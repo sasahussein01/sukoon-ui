@@ -1,0 +1,658 @@
+<div align="center">
+
+# 🌿 Sukoon UI — سكون
+
+### لغة تصميم هادئة ومميزة لتطبيقات Flutter
+
+**Material 3 كاملة + زجاج سائل + حركة «إزهار البذرة» + عربي أولًا — في مكتبة واحدة، بسطر واحد.**
+
+[![Flutter](https://img.shields.io/badge/Flutter-stable-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
+[![Version](https://img.shields.io/badge/version-3.0.0-0E6B5C)](CHANGELOG.md)
+[![License](https://img.shields.io/badge/license-BSD--style%20%2B%20MIT-6B7C6B)](LICENSE)
+[![RTL](https://img.shields.io/badge/RTL-Arabic--first-C9A24B)](#العربية-واتجاه-rtl)
+[![pub.dev](https://img.shields.io/badge/pub.dev-قريبًا-lightgrey)](#التثبيت)
+
+[البدء السريع](#البدء-السريع--٣-خطوات) ·
+[المكوّنات](docs/COMPONENTS.md) ·
+[الثيمات](docs/THEMING.md) ·
+[الحركة](docs/MOTION.md) ·
+[التأثيرات والصوت](docs/EFFECTS_AND_SOUND.md) ·
+[وصفات جاهزة](docs/RECIPES.md) ·
+[English](#english)
+
+</div>
+
+---
+
+## ما هي «سكون»؟
+
+**Sukoon UI** نظام تصميم (Design System) كامل لتطبيقات Flutter، وُلد من فكرة بسيطة:
+واجهات الهاتف اليوم إما صاخبة ومزدحمة، أو نسخة مكررة من كل تطبيق آخر. «سكون»
+تقترح طريقًا ثالثًا: **هدوء الحجر الحي** — أسطح دافئة مطفية، أخضر مريمية عميق
+كجوهرة، لمسة ذهبية مقتصدة كبذرة، وزاوية «بتلة» مميزة (`28 / 28 / 28 / 10`)
+تتكرر في كل عنصر فتصنع هوية تُعرَف من أول نظرة.
+
+تقنيًا، «سكون» ليست مكتبة ويدجت صغيرة فوق Material — بل **تطوير احترافي لسورس
+Material 3 نفسه** (`material_ui 1.14.0`)، مدمجًا فيه عناصر **الزجاج السائل**
+(`liquid_glass_widgets 1.32.1`) ورسوم **Lottie** أصلية (`lottie 3.8.2`). النتيجة:
+كل ويدجت Material 3 التي تعرفها موجودة وتعمل كما هي، لكنها ترتدي هوية «سكون» —
+ألوانها، خطوطها، زواياها، وحركتها — إضافة إلى أكثر من **٤٠ مكوّنًا جديدًا**
+خاصًا بالمكتبة.
+
+> **استيراد واحد يكفي:**
+> ```dart
+> import 'package:sukoon_ui/sukoon_ui.dart';
+> ```
+> منه تأتي كل ويدجت Material 3 **و** كل مكوّنات Sukoon. لا حاجة لاستيراد
+> `material.dart` بجانبه.
+
+## لقطات من التطبيق التجريبي
+
+| الرئيسية | المكوّنات | الثيمات الجاهزة |
+|:---:|:---:|:---:|
+| ![الرئيسية](docs/assets/01-home.png) | ![المكوّنات](docs/assets/02-components.png) | ![الثيمات](docs/assets/03-presets.png) |
+
+| التأثيرات | مشغّل الموسيقى | جزيرة سكون |
+|:---:|:---:|:---:|
+| ![التأثيرات](docs/assets/04-effects.png) | ![الموسيقى](docs/assets/05-music.png) | ![جزيرة سكون](docs/assets/06-island.png) |
+
+| الإعدادات | الوضع الليلي |
+|:---:|:---:|
+| ![الإعدادات](docs/assets/07-settings.png) | ![الوضع الليلي](docs/assets/08-home-dark.png) |
+
+## لماذا سكون؟
+
+| الميزة | التفاصيل |
+|---|---|
+| 🎨 **٦ ثيمات جاهزة** | `sukoon`، `ocean`، `sunset`، `violet`، `rose`، `mono` — كلٌّ منها فاتح وداكن بالكامل، مع منتقي ثيمات حيّ `SukoonPresetPicker` |
+| 🧩 **Material 3 كاملة** | كل ويدجت Material 3 من السورس المطوَّر، بهوية سكون — بدون كسر أي API تعرفه |
+| 🫧 **زجاج سائل حقيقي** | شريط تنقّل زجاجي عائم، أسطح وأزرار زجاجية بضبابية ولمعة حافة وفيزياء هلامية |
+| 🏝️ **جزيرة سكون** | كبسولة عائمة حية للتنبيهات والأنشطة الحية: مكالمة، موسيقى، مؤقّت، تنزيل، ملاحة… تتحول بنابض بين حالاتها |
+| 🍏 **لمسات آيفونية** | قوائم إعدادات مجمّعة، عنوان كبير منهار، قائمة سياقية، أوراق إجراءات ومشاركة، تنبيهات، وفيزياء تمرير مطاطية |
+| 🌱 **حركة «إزهار البذرة»** | منحنيات حركة خاصة: انكماش قصير نحو البذرة، تفتّح، ثم استقرار هادئ |
+| 🌙 **وضع ليلي عميق** | ليس مجرد قلب ألوان — لوحة داكنة مصممة بعناية ومريحة للعين |
+| 🇸🇦 **عربي أولًا** | RTL كامل، خط IBM Plex Sans Arabic، وخط Inter للنصوص اللاتينية |
+| 🎞️ **رسوم Lottie أصلية** | ٥ رسوم متحركة صُنعت خصيصًا لسكون، حرة الاستخدام داخل تطبيقك |
+| 🔊 **أصوات واجهة اختيارية** | ٧ أصوات مُركّبة أصلية، معطّلة افتراضيًا وتُفعَّل بسطر واحد |
+| ✨ **تأثيرات جاهزة** | قصاصات احتفالية، عدّادات متحركة، خلفيات متدرجة حية، سحب للتحديث بشكل بذرة |
+| 📱 **تكيّفي** | شريط زجاجي سفلي على الهاتف، وسكة تنقّل (Rail) على التابلت والديسكتوب تلقائيًا |
+| ♿ **إمكانية وصول** | تباين WCAG AA للنصوص الأساسية، واحترام إعداد تقليل الحركة في النظام |
+
+## التثبيت
+
+المستودع الرسمي: [github.com/sasahussein01/sukoon-ui](https://github.com/sasahussein01/sukoon-ui)
+— والنشر على pub.dev مخطط له لاحقًا.
+
+أضف المكتبة إلى `pubspec.yaml` في تطبيقك:
+
+```yaml
+dependencies:
+  flutter:
+    sdk: flutter
+  sukoon_ui:
+    git:
+      url: https://github.com/sasahussein01/sukoon-ui.git
+      ref: v3.0.0   # اختياري: ثبّت على إصدار محدد
+```
+
+أو من مسار محلي أثناء التطوير:
+
+```yaml
+dependencies:
+  sukoon_ui:
+    path: ../sukoon-ui-v3
+```
+
+ثم:
+
+```bash
+flutter pub get
+```
+
+## البدء السريع — ٣ خطوات
+
+### ١) غلّف تطبيقك بـ `SukoonApp`
+
+```dart
+import 'package:sukoon_ui/sukoon_ui.dart';
+
+void main() => runApp(const MyApp());
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return SukoonApp(
+      title: 'تطبيقي',
+      preset: SukoonPreset.sukoon,     // الثيم الجاهز
+      themeMode: ThemeMode.system,     // فاتح / داكن / حسب النظام
+      locale: const Locale('ar'),      // عربي + RTL تلقائيًا
+      island: true,                    // جزيرة سكون العائمة
+      home: const HomeScreen(),
+    );
+  }
+}
+```
+
+`SukoonApp` يغلّف `MaterialApp` ويضبط لك: الثيم الفاتح والداكن من الـ preset
+المختار، اتجاه RTL حسب اللغة، ومفوّضات الترجمة (localization delegates).
+
+### ٢) ابنِ شاشة عادية — كل شيء يرث الهوية
+
+```dart
+class HomeScreen extends StatelessWidget {
+  const HomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('الرئيسية')),
+      body: ListView(
+        padding: const EdgeInsets.all(SukoonSpacing.lg),
+        children: [
+          Text('أهلًا بك في سكون', style: context.textTheme.headlineMedium),
+          const SizedBox(height: SukoonSpacing.md),
+          FilledButton(
+            onPressed: () {},
+            child: const Text('ابدأ الآن'),
+          ),
+          const SizedBox(height: SukoonSpacing.md),
+          SukoonGlassCard(
+            child: ListTile(
+              leading: const SukoonAvatar(name: 'سارة'),
+              title: const Text('بطاقة زجاجية'),
+              subtitle: const Text('ضبابية حقيقية ولمعة حافة'),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+```
+
+### ٣) بدّل الثيم حيًّا (اختياري)
+
+```dart
+SukoonPresetPicker(
+  value: currentPreset,
+  onChanged: (preset) => setState(() => currentPreset = preset),
+)
+```
+
+مرّر `currentPreset` إلى `SukoonApp(preset: ...)` وسيتغير التطبيق كله فورًا —
+ألوانًا ووضعًا ليليًا ومكوّنات.
+
+> تفضّل التحكم اليدوي؟ استخدم `MaterialApp` عاديًا مع
+> `theme: SukoonTheme.light(preset: SukoonPreset.ocean)` و
+> `darkTheme: SukoonTheme.dark(preset: SukoonPreset.ocean)`.
+> التفاصيل في [دليل البدء](docs/GETTING_STARTED.md).
+
+## أمثلة سريعة على المكوّنات
+
+**زر زجاجي + زر أساسي:**
+
+```dart
+Row(
+  children: [
+    Expanded(
+      child: FilledButton(onPressed: () {}, child: const Text('تأكيد')),
+    ),
+    const SizedBox(width: SukoonSpacing.sm),
+    SukoonGlassButton(
+      onPressed: () {},
+      child: const Text('إلغاء'),
+    ),
+  ],
+)
+```
+
+**مفتاح تبديل وسلايدر (بهوية سكون):**
+
+```dart
+Switch(value: notifications, onChanged: (v) => setState(() => notifications = v))
+
+Slider(value: volume, onChanged: (v) => setState(() => volume = v))
+
+// أو داخل صف إعدادات جاهز:
+SukoonToggleTile(
+  title: 'الإشعارات',
+  subtitle: 'تنبيهات فورية عند وصول جديد',
+  value: notifications,
+  onChanged: (v) => setState(() => notifications = v),
+)
+SukoonSliderTile(
+  title: 'مستوى الصوت',
+  value: volume,
+  onChanged: (v) => setState(() => volume = v),
+)
+```
+
+**شريط تنقّل زجاجي سفلي:**
+
+```dart
+Scaffold(
+  body: pages[index],
+  bottomNavigationBar: SukoonGlassNavBar(
+    currentIndex: index,
+    onTap: (i) => setState(() => index = i),
+    items: const [
+      GlassTab(icon: Icons.home_rounded, label: 'الرئيسية'),
+      GlassTab(icon: Icons.explore_rounded, label: 'اكتشف'),
+      GlassTab(icon: Icons.person_rounded, label: 'حسابي'),
+    ],
+  ),
+)
+```
+
+> أو استخدم `SukoonAdaptiveScaffold` ليتحول التنقّل تلقائيًا إلى Rail على
+> الشاشات الكبيرة. راجع [دليل المكوّنات](docs/COMPONENTS.md) للكتالوج الكامل.
+
+
+## كتالوج المكوّنات
+
+كل مكوّنات سكون تبدأ بـ `Sukoon`، وإلى جانبها تعمل كل ويدجت Material 3
+(`FilledButton`، `Switch`، `Slider`، `Card`، `TextField`…) بهوية سكون من
+الاستيراد نفسه.
+
+| الفئة | المكوّنات |
+|---|---|
+| **الزجاج** | `SukoonGlassSurface` · `SukoonGlassNavBar` · `SukoonGlassIconButton` · `SukoonGlassCard` · `SukoonGlassButton` |
+| **جزيرة سكون** | `SukoonIsland` + `SukoonIslandHost` — تنبيهات وأنشطة حية: مكالمة، موسيقى، مؤقّت، شحن، تنزيل، ملاحة، تسجيل… |
+| **لمسات آيفونية** | `SukoonGroupedList` · `SukoonLargeTitleAppBar` · `SukoonContextMenu` · `SukoonActionSheet` · `SukoonShareSheet` · `SukoonAlert` · `SukoonScrollPhysics` |
+| **الهوية والحركة** | `SukoonPetalBorder` · `SukoonSeedDot` · `SukoonPressable` · `SukoonBloomIn` · `SukoonSeedLoader` |
+| **الإدخال** | `SukoonOtpInput` · `SukoonRatingStars` · `SukoonStepper` · `SukoonSearchField` · `SukoonSegmentedControl` · `SukoonChipGroup` |
+| **العرض** | `SukoonTimeline` · `SukoonSkeleton` / `SukoonSkeletonList` · `SukoonEmptyState` · `SukoonAccordion` · `SukoonAvatar` / `SukoonAvatarStack` |
+| **البيانات** | `SukoonProgressRing` · `SukoonSparkline` · `SukoonStatCard` · `SukoonAnimatedCounter` |
+| **التنقّل والتخطيط** | `SukoonAdaptiveScaffold` · `SukoonSpeedDialFab` · `SukoonCarousel` + `SukoonPageDots` · `SukoonWeekCalendarStrip` |
+| **الإعدادات** | `SukoonSectionHeader` · `SukoonSettingsTile` · `SukoonToggleTile` · `SukoonSliderTile` · `SukoonPresetPicker` · `SukoonColorSwatches` |
+| **الطبقات العائمة** | `SukoonToast.show(...)` · `SukoonDialogs.confirm(...)` · `SukoonSheets.show(...)` |
+| **التأثيرات** | `SukoonConfetti` · `SukoonGradientMesh` · `SukoonShimmer` · `SukoonPullRefresh` · `SukoonSwipeAction` · `SukoonMarquee` |
+| **Lottie** | `SukoonLottie` · `SukoonSuccessAnimation` · `SukoonEmptyAnimation` · `SukoonLoadingAnimation` · `SukoonHeartBurst` · `SukoonOnboardingAnimation` |
+
+شرح كل مكوّن مع مثال قصير في [docs/COMPONENTS.md](docs/COMPONENTS.md)،
+وشاشات كاملة جاهزة للنسخ في [docs/RECIPES.md](docs/RECIPES.md).
+
+## التخصيص
+
+### الثيمات الجاهزة (Presets)
+
+```dart
+enum SukoonPreset { sukoon, ocean, sunset, violet, rose, mono }
+```
+
+| الـ preset | الروح |
+|---|---|
+| `sukoon` | أخضر مريمية عميق كجوهرة + بذرة ذهبية على عاجي دافئ (الهوية الأساسية) |
+| `ocean` | أزرق-مخضرّ عميق، هدوء البحر |
+| `sunset` | مرجاني وكهرماني، دفء الغروب |
+| `violet` | بنفسجي ملكي |
+| `rose` | وردي ناعم |
+| `mono` | غرافيت أحادي، للواجهات الجادة |
+
+كل preset لوحة كاملة للوضعين الفاتح والداكن. أو ابنِ ثيمك من لون بذرة واحد:
+
+```dart
+MaterialApp(
+  theme: SukoonTheme.fromSeed(seedColor: const Color(0xFF0E6B5C), brightness: Brightness.light),
+  darkTheme: SukoonTheme.fromSeed(seedColor: const Color(0xFF0E6B5C), brightness: Brightness.dark),
+  home: const HomeScreen(),
+)
+```
+
+### رموز التصميم (Tokens)
+
+```dart
+SukoonColors      // لوحة الهوية الأساسية
+SukoonRadius      // زوايا البتلة 28/28/28/10 ومشتقاتها
+SukoonSpacing     // سلّم مسافات متناسق (xs … xl)
+SukoonMotion      // مدد ومنحنيات «إزهار البذرة»
+SukoonElevation   // ظلال ناعمة بلا قسوة
+SukoonType        // سلّم الخطوط: Inter + IBM Plex Sans Arabic
+```
+
+### اختصارات على `context`
+
+```dart
+context.colors        // ColorScheme الحالي
+context.textTheme     // أنماط النصوص
+context.isDark        // هل الوضع الليلي مفعّل؟
+context.isTablet      // عرض متوسط؟
+context.isDesktop     // عرض واسع؟
+```
+
+نقاط التحوّل: `SukoonBreakpoints` — مدمج `< 600`، متوسط `< 1024`، موسّع بعد ذلك.
+التفاصيل الكاملة في [docs/THEMING.md](docs/THEMING.md).
+
+## العربية واتجاه RTL
+
+- مرّر `locale: const Locale('ar')` إلى `SukoonApp` وسيصبح التطبيق RTL
+  بالكامل: التخطيط، الأيقونات الاتجاهية، الحوارات، والأوراق السفلية.
+- الخط العربي **IBM Plex Sans Arabic** مضمّن في المكتبة (رخصة OFL)، واللاتيني
+  **Inter** (OFL أيضًا) بمقاييس قريبة من خطوط آيفون وتتبّع (tracking) مضبوط.
+  خط Apple ‏SF Pro ملكية خاصة ولا يُوزَّع مع المكتبة.
+- زاوية البتلة تنعكس تلقائيًا مع الاتجاه، فتبقى الهوية صحيحة في العربية
+  والإنجليزية معًا.
+- للتبديل بين اللغات أثناء التشغيل، غيّر قيمة `locale` في `SukoonApp` عبر
+  حالة (state) في تطبيقك — لا حاجة لإعادة تشغيل.
+
+## الوضع الليلي
+
+```dart
+SukoonApp(
+  preset: SukoonPreset.sukoon,
+  themeMode: ThemeMode.dark,   // أو light / system
+  home: const HomeScreen(),
+)
+```
+
+اللوحة الداكنة ليست قلبًا آليًا للألوان: أسطح حجرية عميقة، أخضر جوهرة مضيء
+بهدوء، وبذرة ذهبية تبقى مقروءة. الزجاج في الوضع الليلي يلتقط لمعة حافة أفتح
+ليبقى منفصلًا عن الخلفية دون توهّج مزعج.
+
+## جزيرة سكون 🏝️
+
+كبسولة زجاجية عائمة في أعلى الشاشة، مستوحاة من فكرة Dynamic Island لكن
+بهوية سكون الأصلية: نقطة بذرة ذهبية، زوايا بتلة، وتحوّل نابضي بين الحالات
+(مدمجة، مصغّرة، موسّعة، نشاط حي). فعّلها بـ `island: true` في `SukoonApp`
+أو لفّ محتواك بـ `SukoonIslandHost`، ثم:
+
+```dart
+SukoonIsland.success(context, title: 'تم الحفظ');
+
+final music = SukoonIsland.music(
+  context,
+  title: 'ليلة هادئة',
+  artist: 'فرقة سكون',
+  isPlaying: true,
+  onPlayPause: () {},
+  onNext: () {},
+);
+
+SukoonIsland.incomingCall(
+  context,
+  callerName: 'أحمد سامي',
+  onAccept: () {},
+  onDecline: () {},
+);
+```
+
+أنواع جاهزة: مكالمة واردة، موسيقى بموجة صوتية حية، مؤقّت، شحن، تقدم تنزيل،
+نجاح/خطأ، رسالة، ملاحة، تسجيل، فتح قفل، مشاركة، وضع صامت — مع طابور
+وأولوية واختفاء تلقائي، ولمس للتوسيع وسحب للإخفاء. الدليل الكامل والوصفات
+في [docs/ISLAND.md](docs/ISLAND.md).
+
+## الحركة — «إزهار البذرة» Seed Bloom
+
+كل حركة في سكون تتبع إيقاعًا واحدًا: **انكماش قصير نحو نقطة البذرة ← تفتّح ←
+استقرار هادئ**. لا قفزات صاخبة ولا ارتداد مبالغ فيه.
+
+```dart
+SukoonBloomIn(
+  child: SukoonGlassCard(child: /* ... */),
+)
+
+SukoonPressable(
+  magnetic: true,               // انجذاب مغناطيسي خفيف نحو الإصبع
+  onPressed: () {},
+  child: const Text('اضغطني'),
+)
+```
+
+المدد والمنحنيات موثقة في [docs/MOTION.md](docs/MOTION.md)، والمكتبة تحترم
+إعداد **تقليل الحركة** في النظام: عند تفعيله تختفي الحركات الزخرفية وتبقى
+الواجهة واضحة ومباشرة.
+
+## رسوم Lottie الأصلية
+
+خمس رسوم متحركة صُنعت خصيصًا لسكون (ليست من مكتبات خارجية)، حرة الاستخدام
+داخل تطبيقك:
+
+| الرسم | الويدجت | الاستخدام |
+|---|---|---|
+| `seed_loader.json` | `SukoonLoadingAnimation` | تحميل على شكل بذرة تنبض |
+| `success_bloom.json` | `SukoonSuccessAnimation` | نجاح عملية / إتمام دفع |
+| `heart_burst.json` | `SukoonHeartBurst` | إعجاب / مفضلة |
+| `empty_seed.json` | `SukoonEmptyAnimation` | حالة فارغة لطيفة |
+| `onboarding_bloom.json` | `SukoonOnboardingAnimation` | شاشات التعريف |
+
+```dart
+const SukoonSuccessAnimation(size: 160)
+
+SukoonLottie(
+  asset: 'assets/lottie/success_bloom.json',
+  controller: myController,   // تشغيل / إيقاف / عكس / تكرار
+)
+```
+
+عند تفعيل تقليل الحركة تظهر الرسوم كإطار ثابت بدل الحركة. التفاصيل في
+[docs/EFFECTS_AND_SOUND.md](docs/EFFECTS_AND_SOUND.md).
+
+## أصوات الواجهة (اختيارية)
+
+سبعة أصوات قصيرة مُركّبة خصيصًا لسكون (`tap`، `toggleOn`، `toggleOff`،
+`success`، `error`، `bloom`، `tick`)، **معطّلة افتراضيًا** احترامًا للمستخدم:
+
+```dart
+SukoonSounds.instance.enabled = true;   // تفعيل اختياري
+SukoonSounds.instance.volume = 0.6;
+SukoonSounds.instance.play(SukoonSound.success);
+```
+
+تعمل عبر قناة منصّة `sukoon_ui/sounds` (SoundPool على أندرويد)، وتتحول إلى
+لا-عمل صامت وآمن على أي منصّة لا تربط القناة. خطوات ربط أندرويد مع مثال
+Kotlin قصير في [docs/EFFECTS_AND_SOUND.md](docs/EFFECTS_AND_SOUND.md).
+
+## إمكانية الوصول
+
+- أزواج النصوص الأساسية تحقق **WCAG AA**: الحبر على العاجي بنسبة تباين تقارب
+  **13:1**، والأبيض على الأخضر الجوهري الأساسي تقارب **6.5:1** (قيم تقريبية
+  للأزواج المُتحقق منها).
+- احترام إعداد **تقليل الحركة** في النظام في الحركات ورسوم Lottie.
+- أهداف لمس مريحة، وتسميات دلالية (semantics) على المكوّنات التفاعلية.
+- الصوت اختياري ومعطّل افتراضيًا، ولا يحمل أي معلومة وحده دون بديل بصري.
+
+## التوثيق
+
+| الدليل | ماذا فيه؟ |
+|---|---|
+| [البدء](docs/GETTING_STARTED.md) | التثبيت، أول تطبيق، `SukoonApp` مقابل الإعداد اليدوي |
+| [المكوّنات](docs/COMPONENTS.md) | كل مكوّن مع مثال قصير |
+| [جزيرة سكون](docs/ISLAND.md) | الكبسولة العائمة: الأنواع الجاهزة والأنشطة الحية والوصفات |
+| [الثيمات](docs/THEMING.md) | الـ presets، لون البذرة، الرموز، الخطوط، التكيّف |
+| [الحركة](docs/MOTION.md) | فلسفة Seed Bloom والمدد والمنحنيات |
+| [التأثيرات والصوت](docs/EFFECTS_AND_SOUND.md) | Confetti، Lottie، الأصوات وربط أندرويد |
+| [وصفات](docs/RECIPES.md) | شاشات كاملة: دخول، إعدادات، موسيقى، محادثة، محفظة، تعريف |
+| [الهجرة من Material](docs/MIGRATION_FROM_MATERIAL.md) | نقل تطبيق Material قائم إلى سكون |
+
+## أسئلة شائعة
+
+**هل أحتاج استيراد `material.dart` بجانب سكون؟**
+لا. `package:sukoon_ui/sukoon_ui.dart` يصدّر كل ويدجت Material 3 إضافة إلى
+مكوّنات سكون. استيراد الاثنين معًا قد يسبب تعارض أسماء.
+
+**هل تعمل على iOS والويب والديسكتوب؟**
+نعم، هي مكتبة Flutter عادية. صُممت أولًا لتجربة أندرويد، لكن الثيمات
+والمكوّنات تعمل على كل المنصّات. الصوت يحتاج ربط قناة المنصّة (موثق لأندرويد)
+ويصمت بأمان في غيرها.
+
+**هل أستطيع استخدام لون علامتي التجارية؟**
+نعم: `SukoonTheme.fromSeed(seedColor: ...)` يولّد لوحة فاتحة وداكنة كاملة من
+لون واحد، مع الحفاظ على زوايا البتلة والخطوط والحركة.
+
+**هل الخطوط والرسوم والأصوات حرة الاستخدام تجاريًا؟**
+الخطوط برخصة OFL، ورسوم Lottie والأصوات أصلية صُنعت لهذا المشروع. أبقِ ملفات
+الرخص والإشعارات كما هي (انظر [التراخيص](#التراخيص)).
+
+**كيف أبدّل بين العربية والإنجليزية أثناء التشغيل؟**
+احتفظ بـ `locale` في حالة تطبيقك ومرّره إلى `SukoonApp`؛ سيتحدث الاتجاه
+والخطوط فورًا.
+
+**هل النشر على pub.dev متاح؟**
+مخطط له. حاليًا التثبيت عبر Git أو مسار محلي كما في [التثبيت](#التثبيت).
+
+## خارطة الطريق
+
+- [ ] النشر على pub.dev
+- [ ] مكوّنات إضافية: منتقي تاريخ/وقت بهوية سكون، جداول بيانات
+- [ ] قوالب شاشات جاهزة أكثر في الوصفات
+- [ ] دعم أعمق للألوان الديناميكية من خلفية الجهاز (Material You)
+- [ ] موقع توثيق تفاعلي مع معاينة حية للمكوّنات
+
+## المساهمة
+
+المساهمات مرحّب بها — راجع [CONTRIBUTING.md](CONTRIBUTING.md). وجدت خطأ أو
+لديك فكرة؟ افتح Issue من القوالب الجاهزة في `.github/ISSUE_TEMPLATE/`.
+
+## التراخيص
+
+- **Sukoon UI**: مبنية بتطوير سورس `material_ui 1.14.0` — رخصة BSD-style،
+  انظر [LICENSE](LICENSE) و[LICENSE-MATERIAL_UI](LICENSE-MATERIAL_UI)
+  و[AUTHORS-MATERIAL_UI](AUTHORS-MATERIAL_UI) و[UPSTREAM.md](UPSTREAM.md)
+  و[MODIFICATIONS.md](MODIFICATIONS.md).
+- **liquid_glass_widgets 1.32.1**: رخصة MIT، انظر
+  [LICENSE-LIQUID_GLASS_WIDGETS](LICENSE-LIQUID_GLASS_WIDGETS)
+  و[THIRD_PARTY_NOTICES-LIQUID_GLASS](THIRD_PARTY_NOTICES-LIQUID_GLASS).
+- **lottie 3.8.2**: تبعية خارجية برخصتها الخاصة (MIT).
+- **الخطوط** Inter وIBM Plex Sans Arabic: رخصة SIL OFL 1.1 (ملفات OFL مرفقة
+  بجانب الخطوط).
+- **رسوم Lottie والأصوات**: أعمال أصلية أُنتجت لمشروع Sukoon UI وحرة
+  الاستخدام ضمن شروط رخصة المشروع.
+
+أبقِ إشعارات حقوق النشر والرخص عند إعادة التوزيع. هذا المشروع غير تابع
+لـ Google أو Apple ولا يحظى بتأييدهما؛ Material وAndroid علامتان تجاريتان
+لأصحابهما.
+
+---
+
+## English
+
+**Sukoon UI** is a calm, distinctive design system for Flutter apps. It is not
+a thin widget pack on top of Material — it is a professional upgrade of the
+**Material 3 source itself** (`material_ui 1.14.0`), with integrated
+**Liquid Glass** elements (`liquid_glass_widgets 1.32.1`) and original
+**Lottie** animations (`lottie 3.8.2`). Every Material 3 widget you know works
+exactly as before, wearing Sukoon's identity — colors, typography, petal
+corners (`28 / 28 / 28 / 10`), and **Seed Bloom** motion — plus 40+ new
+components.
+
+One import gives you everything:
+
+```dart
+import 'package:sukoon_ui/sukoon_ui.dart';
+```
+
+### Install
+
+Official repository:
+[github.com/sasahussein01/sukoon-ui](https://github.com/sasahussein01/sukoon-ui)
+— a pub.dev release is planned.
+
+```yaml
+dependencies:
+  sukoon_ui:
+    git:
+      url: https://github.com/sasahussein01/sukoon-ui.git
+      ref: v3.0.0
+```
+
+Or, for local development: `sukoon_ui: { path: ../sukoon-ui-v3 }`.
+
+### Quick start
+
+```dart
+import 'package:sukoon_ui/sukoon_ui.dart';
+
+void main() => runApp(const MyApp());
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return SukoonApp(
+      title: 'My App',
+      preset: SukoonPreset.sukoon,
+      themeMode: ThemeMode.system,
+      locale: const Locale('en'),
+      home: const HomeScreen(),
+    );
+  }
+}
+```
+
+Prefer manual control? Use a plain `MaterialApp` with
+`theme: SukoonTheme.light(preset: SukoonPreset.ocean)` and
+`darkTheme: SukoonTheme.dark(preset: SukoonPreset.ocean)`, or generate a full
+theme from one brand color with
+`SukoonTheme.fromSeed(seedColor: ..., brightness: ...)`.
+
+### Highlights
+
+- **6 presets** — `sukoon` (jewel sage-teal + gold seed), `ocean` (deep
+  blue-teal), `sunset` (coral/amber), `violet` (royal purple), `rose`,
+  `mono` (graphite) — each with complete light and dark palettes, plus a live
+  `SukoonPresetPicker` and `SukoonColorSwatches`.
+- **Liquid Glass** — floating glass nav bar, glass surfaces, cards, icon
+  buttons and buttons with real blur, specular edge light and jelly physics.
+- **Sukoon Island** — a Dynamic-Island-inspired floating glass pill with
+  original Sukoon styling: spring morph between compact / minimal / expanded /
+  live-activity states, queue & priority, tap to expand, swipe to dismiss.
+  Ready-made presets: incoming call, now-playing music with live waveform,
+  timer, charging, download progress, success/error, message, navigation,
+  recording, unlock check, share, silent mode. Enable with
+  `SukoonApp(island: true)` or wrap content in `SukoonIslandHost`.
+  See [docs/ISLAND.md](docs/ISLAND.md).
+- **iPhone-style polish pack** — `SukoonGroupedList` (inset grouped
+  settings), `SukoonLargeTitleAppBar` (collapsing), `SukoonContextMenu`
+  (long-press), `SukoonActionSheet`, `SukoonShareSheet`, `SukoonAlert`,
+  search field with cancel, and rubber-band `SukoonScrollPhysics`.
+- **Seed Bloom motion** — anticipation toward the seed point, bloom, calm
+  settle; magnetic press, staggered entrances, reduced-motion respected.
+- **Arabic-first RTL** — IBM Plex Sans Arabic + Inter bundled (OFL; Apple
+  SF Pro is proprietary and not bundled).
+- **Original Lottie** — 5 animations made for Sukoon (loader, success, heart
+  burst, empty state, onboarding), free to use in your app.
+- **Optional UI sounds** — 7 original synthesized sounds, off by default,
+  played via the `sukoon_ui/sounds` platform channel (Android SoundPool;
+  graceful no-op elsewhere).
+- **Effects** — seed-particle confetti, animated counters, gradient-mesh
+  backgrounds, shimmer, seed pull-to-refresh, swipe actions, marquee.
+- **Adaptive** — `SukoonAdaptiveScaffold`: glass bottom nav on phones,
+  navigation rail on tablet/desktop (`SukoonBreakpoints`: compact < 600,
+  medium < 1024, expanded beyond).
+- **Accessible** — main text pairs meet WCAG AA (ink on ivory ≈ 13:1, white
+  on jewel-teal primary ≈ 6.5:1, approximate verified pairs).
+
+### Documentation
+
+- [Getting started](docs/GETTING_STARTED.md) ·
+  [Components](docs/COMPONENTS.md) ·
+  [Sukoon Island](docs/ISLAND.md) ·
+  [Theming](docs/THEMING.md) ·
+  [Motion](docs/MOTION.md) ·
+  [Effects & sound](docs/EFFECTS_AND_SOUND.md) ·
+  [Recipes](docs/RECIPES.md) ·
+  [Migration from Material](docs/MIGRATION_FROM_MATERIAL.md)
+
+### Contributing & license
+
+Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) and the
+issue templates in `.github/ISSUE_TEMPLATE/`.
+
+Sukoon UI is built by upgrading `material_ui 1.14.0` (BSD-style license; see
+[LICENSE](LICENSE), [LICENSE-MATERIAL_UI](LICENSE-MATERIAL_UI),
+[UPSTREAM.md](UPSTREAM.md), [MODIFICATIONS.md](MODIFICATIONS.md)) and
+integrates `liquid_glass_widgets 1.32.1` (MIT; see
+[LICENSE-LIQUID_GLASS_WIDGETS](LICENSE-LIQUID_GLASS_WIDGETS)) and
+`lottie 3.8.2` (MIT). Fonts are SIL OFL 1.1. The bundled Lottie animations and
+UI sounds are original works created for Sukoon UI. Keep all copyright and
+license notices when redistributing. This project is not affiliated with or
+endorsed by Google or Apple.
+
+<div align="center">
+
+**🌿 Sukoon UI — هدوءٌ يُرى، ويُلمَس.**
+
+</div>

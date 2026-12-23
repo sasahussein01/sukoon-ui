@@ -1,0 +1,8 @@
+# Sukoon UI is a fork of material_ui 1.14.0. Upstream code intentionally
+# retains some deprecated Flutter APIs for compatibility, so that single
+# info-level lint is silenced; everything else is reported normally.
+analyzer:
+  errors:
+    deprecated_member_use: ignore
+  exclude:
+    - build/**

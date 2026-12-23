@@ -1,0 +1,43 @@
+# Flutter / Dart
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+build/
+coverage/
+
+# Generated plugin registrants & ephemeral files
+.flutter-plugins
+.flutter-plugins-dependencies
+**/generated_plugin_registrant.dart
+**/GeneratedPluginRegistrant.*
+
+# Android
+example/android/.gradle/
+example/android/local.properties
+example/android/app/build/
+*.keystore
+*.jks
+key.properties
+
+# iOS / macOS
+example/ios/Pods/
+example/ios/.symlinks/
+example/macos/Pods/
+example/macos/.symlinks/
+**/xcuserdata/
+
+# IDEs & editors
+.idea/
+*.iml
+.vscode/
+*.swp
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Misc
+*.log
+doc/api/

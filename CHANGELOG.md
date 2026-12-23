@@ -1,0 +1,91 @@
+# Changelog — سجل التغييرات
+
+كل التغييرات المهمة في Sukoon UI موثقة هنا.
+يتبع المشروع [Semantic Versioning](https://semver.org/lang/ar/).
+
+## [3.0.0] — 2026-12-24
+
+إصدار رئيسي: من «ثيم جميل» إلى **نظام تصميم متكامل** سهل الاستخدام في أي تطبيق.
+
+### أُضيف
+
+- **`SukoonApp`** — غلاف جاهز حول `MaterialApp` يضبط الثيمين الفاتح والداكن،
+  واتجاه RTL، ومفوّضات الترجمة، بسطر واحد:
+  `SukoonApp(title: 'تطبيقي', preset: SukoonPreset.sukoon, themeMode: ThemeMode.system, locale: Locale('ar'), home: ...)`.
+- **٦ ثيمات جاهزة** (`SukoonPreset`): `sukoon` (أخضر مريمية جوهري + بذرة
+  ذهبية)، `ocean`، `sunset`، `violet`، `rose`، `mono` — كلٌّ منها بلوحة فاتحة
+  وداكنة كاملة.
+- **`SukoonTheme.light/dark(preset:)`** للإعداد اليدوي، و
+  **`SukoonTheme.fromSeed(seedColor, brightness)`** لتوليد ثيم كامل من لون واحد.
+- **`SukoonPresetPicker`** للتبديل الحيّ بين الثيمات، و**`SukoonColorSwatches`**
+  كمنتقي ألوان بهوية سكون.
+- **اختصارات `context`**: `context.colors`، `context.textTheme`،
+  `context.isDark`، `context.isTablet`، `context.isDesktop`، مع
+  `SukoonBreakpoints` (مدمج `< 600`، متوسط `< 1024`، موسّع).
+- **`SukoonAdaptiveScaffold`** — تنقّل زجاجي سفلي على الهاتف وسكة تنقّل على
+  التابلت والديسكتوب تلقائيًا.
+- **مكوّنات جديدة**: `SukoonOtpInput`، `SukoonRatingStars`، `SukoonStepper`،
+  `SukoonTimeline`، `SukoonSkeleton`/`SukoonSkeletonList`، `SukoonEmptyState`،
+  `SukoonSearchField`، `SukoonAccordion`، `SukoonAvatar`/`SukoonAvatarStack`،
+  `SukoonSpeedDialFab`، `SukoonSegmentedControl`، `SukoonChipGroup`،
+  `SukoonProgressRing`، `SukoonSparkline`، `SukoonStatCard`،
+  `SukoonSectionHeader`، `SukoonSettingsTile`، `SukoonToggleTile`،
+  `SukoonSliderTile`، `SukoonCarousel` + `SukoonPageDots`،
+  `SukoonWeekCalendarStrip`، ومساعدات `SukoonToast.show`،
+  `SukoonDialogs.confirm`، `SukoonSheets.show`.
+- **Lottie** (`lottie ^3.8.2`): خمس رسوم أصلية صُنعت لسكون
+  (`seed_loader`، `success_bloom`، `heart_burst`، `empty_seed`،
+  `onboarding_bloom`) مع ويدجت `SukoonLottie`، `SukoonSuccessAnimation`،
+  `SukoonEmptyAnimation`، `SukoonLoadingAnimation`، `SukoonHeartBurst`،
+  `SukoonOnboardingAnimation`، وتحكم كامل عبر `SukoonLottieController`
+  (تشغيل/إيقاف/عكس/تكرار)، وإطار ثابت عند تقليل الحركة.
+- **أصوات واجهة أصلية** عبر `SukoonSounds.instance` (معطّلة افتراضيًا):
+  `tap`، `toggleOn`، `toggleOff`، `success`، `error`، `bloom`، `tick` —
+  ملفات WAV مُركّبة خصيصًا، تُشغَّل عبر قناة المنصّة `sukoon_ui/sounds`
+  (SoundPool على أندرويد، وصمت آمن في غيرها).
+- **جزيرة سكون `SukoonIsland`** — كبسولة زجاجية عائمة مستوحاة من Dynamic
+  Island بهوية سكون الأصلية (نقطة بذرة، زوايا بتلة، تحوّل نابضي بين مدمجة/
+  مصغّرة/موسّعة/نشاط حي)، مع طابور وأولوية واختفاء تلقائي ولمس للتوسيع وسحب
+  للإخفاء. أنواع جاهزة: مكالمة واردة، موسيقى بموجة صوتية حية، مؤقّت، شحن،
+  تقدم تنزيل، نجاح/خطأ، رسالة، ملاحة، تسجيل، فتح قفل، مشاركة، وضع صامت.
+  التفعيل عبر `SukoonApp(island: true)` أو `SukoonIslandHost`.
+- **حزمة لمسات آيفونية**: `SukoonGroupedList` (إعدادات مجمّعة داخلية)،
+  `SukoonLargeTitleAppBar` (عنوان كبير منهار)، `SukoonContextMenu` (ضغط
+  مطوّل)، `SukoonActionSheet`، `SukoonShareSheet`، `SukoonAlert`، حقل بحث
+  بزر إلغاء، وفيزياء تمرير مطاطية `SukoonScrollPhysics`.
+- **تأثيرات**: `SukoonConfetti` (انفجار جزيئات بذور)،
+  `SukoonAnimatedCounter`، `SukoonGradientMesh`، `SukoonShimmer`،
+  `SukoonPullRefresh`، `SukoonSwipeAction`، `SukoonMarquee`، وضغط مغناطيسي
+  عبر `SukoonPressable(magnetic: true)`.
+- **توثيق كامل**: README بالعربية أولًا ثم الإنجليزية، وأدلة في `docs/`
+  (البدء، المكوّنات، الثيمات، الحركة، التأثيرات والصوت، وصفات شاشات،
+  الهجرة من Material)، مع قوالب Issues وCI على GitHub Actions.
+
+### حُسّن
+
+- ألوان أكثر نضجًا وتناسقًا عبر كل الـ presets، ووضع ليلي أعمق وأريح للعين.
+- تباين النصوص الأساسية عند مستوى WCAG AA (الحبر على العاجي ≈ 13:1،
+  والأبيض على الأخضر الجوهري ≈ 6.5:1 تقريبًا).
+- تنظيم المكتبة لتسهيل الاستخدام في أي تطبيق: استيراد واحد
+  `package:sukoon_ui/sukoon_ui.dart` يصدّر Material 3 كاملة + مكوّنات سكون.
+
+### الأساس التقني
+
+- تطوير لسورس `material_ui 1.14.0` (Material 3) — لا بناء من الصفر.
+- دمج `liquid_glass_widgets 1.32.1` لعناصر الزجاج السائل.
+- خطوط Inter + IBM Plex Sans Arabic (OFL). خط SF Pro ملكية Apple ولا يُوزَّع.
+
+## [2.0.0] — 2026-12-23
+
+الإصدار الأول من هوية «الحجر الحي»:
+
+- تطوير سورس Material 3 (`material_ui 1.14.0`) بزوايا «بتلة» `28/28/28/10`
+  وحركة «إزهار البذرة» Seed Bloom داخل قلب المكتبة.
+- دمج عناصر الزجاج السائل من `liquid_glass_widgets 1.32.1`: شريط تنقّل زجاجي
+  عائم، أسطح وبطاقات وأزرار زجاجية.
+- لوحة ألوان أساسية (عاجي دافئ، أخضر مريمية عميق، بذرة ذهبية) بوضعين فاتح
+  وداكن، ودعم عربي/RTL كامل بخط IBM Plex Sans Arabic وInter.
+- مكوّنات أولى: `SukoonGlassSurface`، `SukoonGlassNavBar`،
+  `SukoonGlassCard`، `SukoonGlassButton`، `SukoonPressable`، `SukoonBloomIn`،
+  `SukoonSeedLoader` وغيرها.
+- تطبيق تجريبي (example) يعرض الهوية والمكوّنات على أندرويد.
