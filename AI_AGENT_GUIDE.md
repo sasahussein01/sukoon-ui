@@ -1,9 +1,9 @@
-# Sukoon UI v7 — AI Agent Guide
+# Sukoon UI v8 — AI Agent Guide
 
 > **You are an AI coding agent. This file is written for you.** Read it
 > before writing any code against this repository, then build the complete
 > app the user asked for using Sukoon UI as the design system. Everything
-> here is verified against the v7.0.0 source: class names, constructor
+> here is verified against the v8.0.0 source (Flutter flagship; platform packages in §1.5): class names, constructor
 > parameters, and enum values are exact. If you need a class that is not
 > mentioned here, check [docs/API_REFERENCE.md](docs/API_REFERENCE.md)
 > (all 629 public Sukoon declarations) before inventing anything —
@@ -20,7 +20,7 @@
 ## 1. What Sukoon UI is
 
 **Sukoon UI** (سكون, "calm/serenity") is a complete Flutter design system
-for Android-first apps, version **7.0.0**, repo
+for Android-first apps, version **8.0.0**, repo
 <https://github.com/sasahussein01/sukoon-ui>.
 
 It is **not** a small widget pack on top of Material. It is a professional
@@ -61,6 +61,42 @@ declarations on top. Consequences you must internalize:
 
 Requirements: Dart SDK `^3.13.0`, Flutter `>=3.47.0` (per `pubspec.yaml`).
 
+## 1.5 Platform selection (new in v8 — read before choosing a package)
+
+Sukoon UI v8.0.0 is a multi-platform family with one identity (petal
+corners `28/28/28/10`, golden seed dot, 10 light+dark presets, Seed
+Bloom motion, Arabic RTL first). **Flutter is the flagship** and stays
+at the repo root with the full catalog (629 public declarations, 14 v7
+modules, island, wallet, AI chat). The other packages under
+`packages/` are core-component sets sharing the identity and tokens —
+they are **not** ports of the full Flutter catalog. Full matrix:
+[docs/PLATFORMS.md](docs/PLATFORMS.md).
+
+| User's stack | Use | Path | Install | Verification level |
+|---|---|---|---|---|
+| Flutter app | Flutter flagship (this guide) | repo root | git dependency `ref: v8.0.0` (§2) | analyze + tests + 65 goldens + demo APK |
+| Native iOS/macOS (SwiftUI) | `SukoonUI` Swift package | `packages/sukoon-swiftui` | local SPM package (SPM cannot point at a monorepo subdir) | code review only here — build in Xcode before claiming it runs |
+| React Native / Expo | `@sukoon/ui-react-native` | `packages/sukoon-react-native` | `npm install file:…/packages/sukoon-react-native` (not on npm yet; GitHub install of a subdir does not work) | `tsc` strict passes, `dist/` built; no device run here |
+| Web (any framework / React) | `@sukoon/ui-web` | `packages/sukoon-web` | link `src/sukoon.css`, or React wrappers from the repo (not on npm yet) | `tsc --noEmit` passes + static demo |
+| Any other stack / design tokens | `sukoon-tokens` | `packages/sukoon-tokens` | copy the `dist/` file (CSS/TS/Swift/Kotlin/Dart) | 2603 consistency checks pass |
+| Native Android (Jetpack Compose) | `com.sukoon.ui` library module | `packages/sukoon-compose` | local module / includeBuild (not on Maven/JitPack yet); see its README | kotlinc 2.0.21 syntax-checked (3651 lines Kotlin, no syntax errors) + code review; NOT Gradle-built or device-run here — first assembleDebug on a normal machine is the gate |
+
+Rules for agents:
+
+- Match the package to the user's actual stack; do not rewrite a
+  SwiftUI/RN/web app in Flutter (or vice versa) unless asked.
+- Read the chosen package's own `README.md` under `packages/` for its
+  exact component names/props — never invent API from the Flutter
+  catalog (names differ per platform).
+- Compose IS shipped in v8 (`packages/sukoon-compose`, 22 components,
+  `SukoonTheme(preset, darkTheme)`, island queue) but is unpublished to
+  Maven/JitPack and not Gradle/device-verified in the build env — say so
+  honestly. Never write `npm install @sukoon/…` as if published; use the
+  repo paths above.
+- Shared identity values (preset hexes, petal radius, spacing, motion)
+  come from `packages/sukoon-tokens/tokens.json`; do not hand-edit
+  generated `dist/` files.
+
 ## 2. Install
 
 Add to the app's `pubspec.yaml`:
@@ -72,7 +108,7 @@ dependencies:
   sukoon_ui:
     git:
       url: https://github.com/sasahussein01/sukoon-ui.git
-      ref: v7.0.0
+      ref: v8.0.0
 ```
 
 Then `flutter pub get`. No other setup is required for the UI itself:
@@ -81,7 +117,7 @@ Optional Android host code for UI sounds and battery awareness is in §10 —
 both degrade to a graceful no-op when absent, so an app without them
 still runs.
 
-> Not on pub.dev (yet). Do not write `sukoon_ui: ^7.0.0` — use the git
+> Not on pub.dev (yet). Do not write `sukoon_ui: ^8.0.0` — use the git
 > dependency above. For local development against a checkout, a
 > `path: ../sukoon-ui` dependency also works (that is how `example/` does
 > it).
@@ -1361,7 +1397,7 @@ docs/COOKBOOK.md for copy-paste snippets. Start from the closest file in
 templates/ (ai_chat_app.dart, wallet_app.dart, shop_app.dart).
 
 Rules:
-- Add the git dependency (ref: v7.0.0) exactly as in AI_AGENT_GUIDE.md §2.
+- Add the git dependency (ref: v8.0.0) exactly as in AI_AGENT_GUIDE.md §2.
 - Import ONLY package:sukoon_ui/sukoon_ui.dart — never material.dart.
 - Wrap the app in SukoonApp(island: true, preset: …, locale: Locale('ar')).
 - Use Sukoon components/kits and themed Material 3 widgets; use
@@ -1378,13 +1414,13 @@ My app: <DESCRIBE YOUR APP, SCREENS, AND FEATURES HERE>
 
 ## 15. ملخص بالعربية
 
-**سكون UI** مكتبة تصميم Flutter كاملة (الإصدار 7.0.0): تطوير لسورس
+**سكون UI** مكتبة تصميم Flutter كاملة (الإصدار 8.0.0، مع حزم SwiftUI/Compose/React Native/Web/رموز في `packages/` — §1.5): تطوير لسورس
 Material 3 نفسه + زجاج سائل + جزيرة عائمة للإشعارات والأنشطة الحية +
 ١٠ ثيمات جاهزة + عربي وRTL أولًا. الاستيراد واحد فقط:
 `import 'package:sukoon_ui/sukoon_ui.dart';` — ولا تستورد
 `material.dart` بجانبه أبدًا.
 
-- **التثبيت**: تبعية git على `ref: v7.0.0` (§2)، ثم
+- **التثبيت**: تبعية git على `ref: v8.0.0` (§2)، ثم
   `SukoonApp(island: true, preset: SukoonPreset.sukoon, locale: Locale('ar'), home: …)`.
 - **الثيمات**: `sukoon` الافتراضي، `onyxOlive` الداكن للمحافظ والمال،
   و٨ غيرها (§3) — كلٌّ منها فاتح وداكن، ويُبدَّل حيًّا بـ

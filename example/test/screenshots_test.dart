@@ -14,6 +14,7 @@ import 'package:sukoon_demo/v6_screens.dart';
 import 'package:sukoon_demo/v61_screens.dart';
 import 'package:sukoon_demo/v62_screens.dart';
 import 'package:sukoon_demo/v7_screens.dart';
+import 'package:sukoon_demo/v8_screens.dart';
 import 'package:sukoon_ui/sukoon_ui.dart';
 
 Future<void> _loadFonts() async {
@@ -355,22 +356,23 @@ void main() {
       tester,
       _app(
         scroll(
-          const Column(
+          Column(
             children: [
-              SukoonWidgetStack(
+              const SukoonWidgetStack(
                 height: 186,
                 children: [
                   SukoonMusicWidget(size: SukoonWidgetSize.medium),
                   SukoonWeatherWidget(size: SukoonWidgetSize.medium),
                 ],
               ),
-              SizedBox(height: 20),
+              const SizedBox(height: 20),
               SukoonWidgetGrid(
                 children: [
-                  SukoonWeatherWidget(),
-                  SukoonActivityWidget(),
-                  SukoonBatteryWidget(),
-                  SukoonClockWidget(),
+                  const SukoonWeatherWidget(),
+                  const SukoonActivityWidget(),
+                  const SukoonBatteryWidget(),
+                  // Fixed time: a live clock makes this golden flaky.
+                  SukoonClockWidget(time: DateTime(2026, 12, 24, 21, 15)),
                 ],
               ),
             ],
@@ -757,5 +759,10 @@ void main() {
 
   testWidgets('64 motion', (tester) async {
     await _shoot(tester, _app(const MotionScreenV7(), tab: 3), '64-motion');
+  });
+
+  // ---- v8 multi-platform ----
+  testWidgets('65 platforms', (tester) async {
+    await _shoot(tester, _app(const PlatformsScreen(), tab: 3), '65-platforms');
   });
 }

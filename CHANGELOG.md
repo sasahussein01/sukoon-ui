@@ -3,6 +3,33 @@
 كل التغييرات المهمة في Sukoon UI موثقة هنا.
 يتبع المشروع [Semantic Versioning](https://semver.org/lang/ar/).
 
+## [8.0.0] — 2026-12-24
+
+إصدار «تعدد المنصات»: هوية سكون الواحدة خارج Flutter، بلا كسر
+لواجهة Flutter الرائدة (تبقى في جذر المستودع، `ref: v8.0.0`).
+
+### أُضيف
+- **SwiftUI** `packages/sukoon-swiftui`: iOS 17+/macOS 14+، عشر
+  هويات، PetalShape، جزيرة، مكوّنات أساس، أمثلة واختبارات
+  (مراجعة كود فقط في بيئة البناء — لا Swift toolchain).
+- **React Native** `packages/sukoon-react-native`
+  (`@sukoon/ui-react-native`): Provider + 22 مكوّنًا، بلا تبعيات
+  أصلية، TypeScript strict (`tsc` ناجح)، `dist/` مبني.
+- **Web** `packages/sukoon-web` (`@sukoon/ui-web`): CSS بلا إطار
+  + مكوّنات React وdemo ثابت (`tsc --noEmit` ناجح).
+- **Tokens** `packages/sukoon-tokens`: `tokens.json` مصدر حقيقة
+  يولّد CSS/TS/Swift/Kotlin/Dart؛ فحص اتساق 2603 فحصًا ناجحًا.
+- **Jetpack Compose** `packages/sukoon-compose`: أندرويد أصلي —
+  عشر هويات فاتح/داكن، PetalShape RTL، Seed Bloom، 22 مكوّنًا
+  وجزيرة بقائمة أولويات ومثال معرض؛ فحص صياغة kotlinc ناجح،
+  بلا بناء Gradle في بيئة البناء (التنزيلات محجوبة).
+- الديمو: شاشة «المنصات» (بطاقات + مقتطفات + نقاط الهويات العشر)
+  ولقطة golden جديدة `65-platforms` (المجموع 65).
+- توثيق: `docs/PLATFORMS.md` (مصفوفة منصات)، `docs/V8.md`، قسم
+  متعدد المنصات في README، قسم اختيار منصة في AI_AGENT_GUIDE.md،
+  تحديث llms.txt.
+- الديمو 8.0.0 (versionCode 10) بنفس مفتاح debug السابق.
+
 ## [7.0.0] — 2026-12-24
 
 إصدار «التوسعة الضخمة»: 14 موديولًا جديدًا كاملًا تحت

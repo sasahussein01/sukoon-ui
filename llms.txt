@@ -1,6 +1,7 @@
 # Sukoon UI
 
-> Sukoon UI v7.0.0 is a complete Flutter design system (Arabic RTL first):
+> Sukoon UI v8.0.0 is a multi-platform design system (Arabic RTL first).
+> Flutter is the flagship at the repo root: a complete Flutter design system
 > a professional fork/upgrade of the Material 3 source with integrated
 > Liquid Glass elements, a floating "Sukoon Island" for notifications and
 > live activities, 10 light+dark theme presets, a Wallet flagship kit, an
@@ -19,7 +20,7 @@
 >   sukoon_ui:
 >     git:
 >       url: https://github.com/sasahussein01/sukoon-ui.git
->       ref: v7.0.0
+>       ref: v8.0.0
 > ```
 > Minimal app: `SukoonApp(island: true, preset: SukoonPreset.sukoon,
 > locale: Locale('ar'), home: HomeScreen())`.
@@ -37,6 +38,11 @@
   classes/enums/extensions/typedefs generated from `lib/src/sukoon/**`
   with purpose, required parameters, all parameters, enum values, and
   static members. Verify every class name here; never invent API.
+- [docs/PLATFORMS.md](docs/PLATFORMS.md): v8 platform matrix — Flutter
+  flagship (root), SwiftUI / React Native / Web / Tokens under
+  `packages/` (SwiftUI, Jetpack Compose, React Native, Web, Tokens);
+  components, verification level, and install per platform.
+- [docs/V8.md](docs/V8.md): v8.0.0 multi-platform release notes.
 - [docs/V7.md](docs/V7.md): The 14 v7 mega modules overview.
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): File map with line counts.
 - [docs/COOKBOOK.md](docs/COOKBOOK.md): Copy-paste, compile-checked
@@ -159,10 +165,23 @@
   `sukoon_ui/sounds` and `sukoon_ui/battery` platform channels.
 - `test/`: Widget/unit tests. `tool/`: APK packaging/verification
   scripts for the demo build.
+- `packages/sukoon-swiftui/`: SwiftUI package (iOS 17+/macOS 14+,
+  local SPM; code-review verified only in this build environment).
+- `packages/sukoon-react-native/`: `@sukoon/ui-react-native`
+  (TypeScript strict, zero native deps; install via `file:` path,
+  not yet on npm).
+- `packages/sukoon-web/`: `@sukoon/ui-web` (framework-agnostic CSS +
+  React wrappers + static demo; not yet on npm).
+- `packages/sukoon-tokens/`: Design-token source of truth
+  (`tokens.json` → CSS/TS/Swift/Kotlin/Dart; 2603 consistency checks).
+- `packages/sukoon-compose/`: native Android Jetpack Compose library
+  (com.sukoon.ui, 10 presets light/dark, 22 components, island queue,
+  example gallery; local module/includeBuild, not on Maven/JitPack;
+  kotlinc syntax-checked, not Gradle/device-verified in build env).
 
 ## Key facts for agents
 
-- Version: 7.0.0 (`ref: v7.0.0`). Dart SDK ^3.13.0, Flutter >=3.47.0.
+- Version: 8.0.0 (`ref: v8.0.0`). Dart SDK ^3.13.0, Flutter >=3.47.0.
 - Presets: sukoon, ocean, sunset, violet, rose, mono, aurora, pearl,
   midnight, onyxOlive (fintech dark). Each has light + dark schemes.
 - `SukoonApp(island: true)` is required for island/live activities.
@@ -175,3 +194,5 @@
   parameters/callbacks; never ship demo data as real.
 - Verify: `flutter analyze` clean; check class names in
   docs/API_REFERENCE.md before writing code.
+- Platform choice: match the user's stack (AI_AGENT_GUIDE.md §1.5);
+  read the chosen `packages/*/README.md` for exact non-Flutter API.

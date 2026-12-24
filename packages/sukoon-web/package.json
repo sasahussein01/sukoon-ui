@@ -1,0 +1,43 @@
+{
+  "name": "@sukoon/ui-web",
+  "version": "8.0.0",
+  "description": "Sukoon UI for the web — framework-agnostic CSS components plus React wrappers. Petal corners, golden seed dot, Arabic RTL first-class.",
+  "license": "BSD-3-Clause",
+  "type": "module",
+  "main": "./src/react/index.ts",
+  "types": "./src/react/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/react/index.ts",
+      "default": "./src/react/index.ts"
+    },
+    "./css": "./src/sukoon.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "demo",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "react": "^19.0.0",
+    "typescript": "^5.7.0"
+  },
+  "keywords": [
+    "sukoon",
+    "design-system",
+    "ui",
+    "rtl",
+    "arabic",
+    "react",
+    "css"
+  ]
+}

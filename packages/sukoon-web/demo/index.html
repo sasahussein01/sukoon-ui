@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-sukoon-preset="sukoon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سكون UI — عرض الويب</title>
+<link rel="stylesheet" href="../src/sukoon.css">
+<style>
+  body { margin: 0; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 28px 20px 140px;
+          display: flex; flex-direction: column; gap: 22px; }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+  section { display: flex; flex-direction: column; gap: 14px; }
+  .toolbar { position: sticky; top: 12px; z-index: 50; }
+  .toolbar .sk-card { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  select.sk-input { width: auto; min-height: 44px; }
+  .nav-dock { position: fixed; inset-inline: 0; bottom: 0; z-index: 40;
+              max-width: 560px; margin: 0 auto; }
+  .island-dock { position: sticky; top: 92px; z-index: 45; }
+</style>
+</head>
+<body class="sk-root">
+<div class="wrap">
+
+  <header>
+    <p class="sk-label sk-muted"><span class="sk-seed-dot"></span> Sukoon UI v8 · Web</p>
+    <h1 class="sk-display">هدوء يليق<br>بتجربتك.</h1>
+    <p class="sk-body sk-muted">مكتبة تصميم عربية أولًا: زوايا بتلة 28/28/28/10، نقطة بذرة ذهبية، وحركة Seed Bloom.</p>
+  </header>
+
+  <div class="toolbar">
+    <div class="sk-card sk-card--flat">
+      <label class="sk-label" for="preset">الهوية</label>
+      <select id="preset" class="sk-input">
+        <option value="sukoon">سكون</option>
+        <option value="ocean">محيط</option>
+        <option value="sunset">غروب</option>
+        <option value="violet">بنفسجي</option>
+        <option value="rose">وردي</option>
+        <option value="mono">أحادي</option>
+        <option value="aurora">أورورا</option>
+        <option value="pearl">لؤلؤي</option>
+        <option value="midnight">منتصف الليل</option>
+        <option value="onyxOlive">زيتوني ليلي</option>
+      </select>
+      <span class="row"><button class="sk-toggle" id="darkToggle" role="switch" aria-checked="false" aria-label="الوضع الليلي"></button>
+      <span class="sk-label">ليلي</span></span>
+      <span class="row"><button class="sk-toggle" id="dirToggle" role="switch" aria-checked="true" aria-label="اتجاه RTL"></button>
+      <span class="sk-label">RTL</span></span>
+    </div>
+  </div>
+
+  <div class="island-dock">
+    <div class="sk-island" id="island" role="button" tabindex="0" aria-expanded="false">
+      <span class="sk-island__dot"></span>
+      <span class="sk-island__compact">♪ هدوء المساء · ٢:٤١</span>
+      <div class="sk-island__expanded">
+        <strong>هدوء المساء</strong>
+        <span>قائمة تشغيل للتركيز — اضغط للإغلاق</span>
+        <div class="sk-progress"><div class="sk-progress__bar" style="--sk-progress-value:62%"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <h2 class="sk-title">الأزرار</h2>
+    <div class="row">
+      <button class="sk-btn sk-btn--primary" id="toastBtn">ابدأ الآن</button>
+      <button class="sk-btn sk-btn--secondary">استكشف</button>
+      <button class="sk-btn sk-btn--ghost">لاحقًا</button>
+      <button class="sk-btn sk-btn--primary sk-btn--sm">صغير</button>
+      <button class="sk-btn sk-btn--primary" disabled>معطّل</button>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sk-title">البحث والحقول</h2>
+    <div class="sk-search">
+      <span class="sk-search__icon" aria-hidden="true">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </span>
+      <input type="search" placeholder="ابحث عن شيء هادئ…">
+    </div>
+    <div class="grid">
+      <div class="sk-field">
+        <label class="sk-field__label" for="name">الاسم</label>
+        <input class="sk-input" id="name" placeholder="مثال: سارة">
+        <span class="sk-field__hint">يظهر في ملفك الشخصي</span>
+      </div>
+      <div class="sk-field">
+        <label class="sk-field__label" for="mail">البريد</label>
+        <input class="sk-input" id="mail" type="email" value="sara@" aria-invalid="true">
+        <span class="sk-field__error">صيغة البريد غير مكتملة</span>
+      </div>
+    </div>
+    <div class="sk-field">
+      <span class="sk-field__label">رمز التحقق</span>
+      <div class="sk-otp" id="otp" role="group" aria-label="رمز التحقق">
+        <input class="sk-otp__cell" inputmode="numeric" autocomplete="one-time-code" aria-label="١">
+        <input class="sk-otp__cell" inputmode="numeric" aria-label="٢">
+        <input class="sk-otp__cell" inputmode="numeric" aria-label="٣">
+        <input class="sk-otp__cell" inputmode="numeric" aria-label="٤">
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sk-title">التحكم</h2>
+    <div class="row">
+      <span class="row"><button class="sk-toggle" role="switch" aria-checked="true" aria-label="الإشعارات"></button><span>الإشعارات</span></span>
+      <span class="row"><button class="sk-toggle" role="switch" aria-checked="false" aria-label="الاهتزاز"></button><span>الاهتزاز</span></span>
+    </div>
+    <div class="sk-field">
+      <label class="sk-field__label" for="vol">مستوى الصوت <span id="volVal">٦٥٪</span></label>
+      <input class="sk-slider" id="vol" type="range" min="0" max="100" value="65">
+    </div>
+    <div class="row" id="chips">
+      <button class="sk-chip sk-chip--selected" aria-pressed="true">الكل</button>
+      <button class="sk-chip" aria-pressed="false">موسيقى</button>
+      <button class="sk-chip" aria-pressed="false">قراءة</button>
+      <button class="sk-chip" aria-pressed="false">تأمل</button>
+    </div>
+    <div class="sk-segmented" role="tablist" aria-label="الفترة" id="segmented">
+      <button class="sk-segmented__option sk-segmented__option--active" role="tab" aria-selected="true">يومي</button>
+      <button class="sk-segmented__option" role="tab" aria-selected="false">أسبوعي</button>
+      <button class="sk-segmented__option" role="tab" aria-selected="false">شهري</button>
+    </div>
+    <div class="row">
+      <span>تقييمك</span>
+      <div class="sk-rating" id="rating" role="radiogroup" aria-label="التقييم">
+        <button class="sk-rating__star sk-rating__star--filled" role="radio" aria-checked="false" aria-label="١">★</button>
+        <button class="sk-rating__star sk-rating__star--filled" role="radio" aria-checked="false" aria-label="٢">★</button>
+        <button class="sk-rating__star sk-rating__star--filled" role="radio" aria-checked="false" aria-label="٣">★</button>
+        <button class="sk-rating__star sk-rating__star--filled" role="radio" aria-checked="true" aria-label="٤">★</button>
+        <button class="sk-rating__star" role="radio" aria-checked="false" aria-label="٥">★</button>
+      </div>
+    </div>
+    <div class="sk-field">
+      <span class="sk-field__label">تقدّم الهدف</span>
+      <div class="sk-progress"><div class="sk-progress__bar" style="--sk-progress-value:72%"></div></div>
+      <div class="sk-progress sk-progress--indeterminate"><div class="sk-progress__bar"></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sk-title">البطاقات</h2>
+    <div class="grid">
+      <article class="sk-card sk-card--interactive">
+        <div class="row">
+          <span class="sk-avatar" role="img" aria-label="سارة حسين">سح<span class="sk-avatar__status"></span></span>
+          <div><strong>سارة حسين</strong><br><span class="sk-muted">مصممة منتجات</span></div>
+        </div>
+        <p class="sk-body" style="margin-top:14px">بطاقة بزوايا بتلة: ثلاث زوايا سخية وزاوية بذرة صغيرة تنعكس مع الاتجاه.</p>
+      </article>
+      <article class="sk-card sk-card--tonal">
+        <p class="sk-label">رصيد الهدوء</p>
+        <p class="sk-headline">١٢٬٤٨٠ نقطة</p>
+        <p class="sk-body">أكملت ٧ أيام متتالية من التأمل الصباحي.</p>
+      </article>
+      <article class="sk-card sk-card--gold">
+        <p class="sk-label">البذرة الذهبية</p>
+        <p class="sk-body">نقطة ذهبية صغيرة تميّز الإجراء الأساسي والحالة المختارة في كل مكان.</p>
+        <p style="margin-top:12px"><button class="sk-btn sk-btn--secondary sk-btn--sm" id="dialogBtn">افتح الحوار</button></p>
+      </article>
+    </div>
+    <div class="row">
+      <span class="sk-avatar sk-avatar--sm" role="img" aria-label="أحمد">أ</span>
+      <span class="sk-avatar" role="img" aria-label="ليلى">ل</span>
+      <span class="sk-avatar sk-avatar--lg" role="img" aria-label="عمر">ع<span class="sk-avatar__status"></span></span>
+    </div>
+  </section>
+</div>
+
+<div class="nav-dock">
+  <nav class="sk-bottom-nav sk-bottom-nav--floating" aria-label="التنقل الرئيسي" id="bottomNav">
+    <button class="sk-bottom-nav__item sk-bottom-nav__item--active" aria-current="page">
+      <span class="sk-bottom-nav__icon">⌂</span><span class="sk-bottom-nav__label">الرئيسية</span>
+    </button>
+    <button class="sk-bottom-nav__item">
+      <span class="sk-bottom-nav__icon">◎</span><span class="sk-bottom-nav__label">استكشف</span>
+    </button>
+    <button class="sk-bottom-nav__item">
+      <span class="sk-bottom-nav__icon">♡</span><span class="sk-bottom-nav__label">المفضلة</span>
+    </button>
+    <button class="sk-bottom-nav__item">
+      <span class="sk-bottom-nav__icon">☰</span><span class="sk-bottom-nav__label">حسابي</span>
+    </button>
+  </nav>
+</div>
+
+<dialog class="sk-dialog" id="dialog" aria-labelledby="dialogTitle">
+  <div class="sk-dialog__body">
+    <h2 class="sk-title" id="dialogTitle">تأكيد الهدوء؟</h2>
+    <p class="sk-body sk-muted">سيتم تفعيل وضع التركيز وإسكات الإشعارات لمدة ساعة.</p>
+  </div>
+  <div class="sk-dialog__actions">
+    <button class="sk-btn sk-btn--ghost" id="dialogCancel">إلغاء</button>
+    <button class="sk-btn sk-btn--primary" id="dialogOk">فعّل الآن</button>
+  </div>
+</dialog>
+
+<div class="sk-toast-stack" id="toasts" aria-live="polite"></div>
+
+<script>
+  const root = document.documentElement;
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+
+  // Preset / dark / direction switchers
+  $('#preset').addEventListener('change', (e) => {
+    root.dataset.sukoonPreset = e.target.value;
+    toast('تم تطبيق هوية «' + e.target.selectedOptions[0].textContent + '»', 'success');
+  });
+  function wireSwitch(el, onChange) {
+    el.addEventListener('click', () => {
+      const next = el.getAttribute('aria-checked') !== 'true';
+      el.setAttribute('aria-checked', String(next));
+      onChange(next);
+    });
+  }
+  wireSwitch($('#darkToggle'), (dark) => {
+    root.classList.toggle('dark', dark);
+    root.classList.toggle('light', !dark);
+    root.dataset.sukoonMode = dark ? 'dark' : 'light';
+  });
+  wireSwitch($('#dirToggle'), (rtl) => {
+    root.dir = rtl ? 'rtl' : 'ltr';
+    root.lang = rtl ? 'ar' : 'en';
+  });
+  $$('.sk-toggle').forEach((el) => {
+    if (el.id !== 'darkToggle' && el.id !== 'dirToggle') wireSwitch(el, () => {});
+  });
+
+  // Toasts
+  function toast(message, tone = 'default') {
+    const el = document.createElement('div');
+    el.className = 'sk-toast' + (tone !== 'default' ? ' sk-toast--' + tone : '');
+    el.setAttribute('role', 'status');
+    el.textContent = message;
+    $('#toasts').append(el);
+    setTimeout(() => {
+      el.classList.add('sk-toast--leaving');
+      setTimeout(() => el.remove(), 220);
+    }, 3200);
+  }
+  $('#toastBtn').addEventListener('click', () => toast('أهلًا بك في سكون — كل شيء جاهز', 'success'));
+
+  // Slider fill + Arabic-Indic percentage
+  const vol = $('#vol');
+  const paintSlider = () => {
+    vol.style.setProperty('--sk-slider-fill', vol.value + '%');
+    $('#volVal').textContent =
+      Number(vol.value).toLocaleString('ar-EG') + '٪';
+  };
+  vol.addEventListener('input', paintSlider);
+  paintSlider();
+
+  // Chips (single-select), segmented, bottom nav, rating
+  function singleSelect(container, itemSel, activeClass, attr) {
+    $$(itemSel, container).forEach((item) =>
+      item.addEventListener('click', () => {
+        $$(itemSel, container).forEach((i) => {
+          i.classList.remove(activeClass);
+          if (attr) i.setAttribute(attr, 'false');
+          if (attr === 'aria-current') i.removeAttribute(attr);
+        });
+        item.classList.add(activeClass);
+        if (attr) item.setAttribute(attr, attr === 'aria-current' ? 'page' : 'true');
+      }));
+  }
+  singleSelect($('#chips'), '.sk-chip', 'sk-chip--selected', 'aria-pressed');
+  singleSelect($('#segmented'), '.sk-segmented__option', 'sk-segmented__option--active', 'aria-selected');
+  singleSelect($('#bottomNav'), '.sk-bottom-nav__item', 'sk-bottom-nav__item--active', 'aria-current');
+  const stars = $$('.sk-rating__star');
+  stars.forEach((star, i) =>
+    star.addEventListener('click', () => {
+      stars.forEach((s, j) => {
+        s.classList.toggle('sk-rating__star--filled', j <= i);
+        s.setAttribute('aria-checked', String(j === i));
+      });
+      toast('شكرًا! قيّمت التجربة ' + (i + 1).toLocaleString('ar-EG') + ' من ٥', 'success');
+    }));
+
+  // Island expand/collapse
+  const island = $('#island');
+  const toggleIsland = () => {
+    const open = island.classList.toggle('sk-island--expanded');
+    island.setAttribute('aria-expanded', String(open));
+  };
+  island.addEventListener('click', toggleIsland);
+  island.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleIsland(); }
+  });
+
+  // Dialog (native <dialog>)
+  const dialog = $('#dialog');
+  $('#dialogBtn').addEventListener('click', () => dialog.showModal());
+  $('#dialogCancel').addEventListener('click', () => dialog.close());
+  $('#dialogOk').addEventListener('click', () => {
+    dialog.close();
+    toast('تم تفعيل وضع التركيز لمدة ساعة', 'success');
+  });
+  dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+
+  // OTP auto-advance / backspace / paste
+  const cells = $$('.sk-otp__cell');
+  cells.forEach((cell, i) => {
+    cell.addEventListener('input', () => {
+      cell.value = cell.value.replace(/\D/g, '').slice(-1);
+      cell.classList.toggle('sk-otp__cell--filled', Boolean(cell.value));
+      if (cell.value && i < cells.length - 1) cells[i + 1].focus();
+      if (cells.every((c) => c.value)) toast('تم إدخال الرمز بنجاح', 'success');
+    });
+    cell.addEventListener('keydown', (e) => {
+      if (e.key === 'Backspace' && !cell.value && i > 0) cells[i - 1].focus();
+    });
+    cell.addEventListener('paste', (e) => {
+      e.preventDefault();
+      const digits = (e.clipboardData.getData('text').match(/\d/g) || []).slice(0, cells.length);
+      digits.forEach((d, j) => {
+        cells[j].value = d;
+        cells[j].classList.add('sk-otp__cell--filled');
+      });
+      cells[Math.min(digits.length, cells.length - 1)].focus();
+    });
+  });
+</script>
+</body>
+</html>

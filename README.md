@@ -2,12 +2,12 @@
 
 # 🌿 Sukoon UI — سكون
 
-### لغة تصميم هادئة ومميزة لتطبيقات Flutter
+### لغة تصميم هادئة ومميزة — Flutter رائدة، وSwiftUI وReact Native وWeb بنفس الهوية
 
 **Material 3 كاملة + زجاج سائل + حركة «إزهار البذرة» + عربي أولًا — في مكتبة واحدة، بسطر واحد.**
 
 [![Flutter](https://img.shields.io/badge/Flutter-stable-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
-[![Version](https://img.shields.io/badge/version-7.0.0-0E6B5C)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-8.0.0-0E6B5C)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/license-BSD--style%20%2B%20MIT-6B7C6B)](LICENSE)
 [![RTL](https://img.shields.io/badge/RTL-Arabic--first-C9A24B)](#العربية-واتجاه-rtl)
 [![pub.dev](https://img.shields.io/badge/pub.dev-قريبًا-lightgrey)](#التثبيت)
@@ -37,7 +37,7 @@ app with Sukoon UI.** Start here:
 (وفيه ملخص عربي وبرومبت جاهز للنسخ).
 
 ```text
-Build me a complete Flutter app using Sukoon UI v7, a design-system
+Build me a complete Flutter app using Sukoon UI v8, a design-system
 library (Material 3 fork + liquid glass + floating island, Arabic RTL
 first). Repository: https://github.com/sasahussein01/sukoon-ui
 
@@ -47,7 +47,7 @@ docs/COOKBOOK.md for copy-paste snippets. Start from the closest file in
 templates/ (ai_chat_app.dart, wallet_app.dart, shop_app.dart).
 
 Rules:
-- Add the git dependency (ref: v7.0.0) exactly as in AI_AGENT_GUIDE.md §2.
+- Add the git dependency (ref: v8.0.0) exactly as in AI_AGENT_GUIDE.md §2.
 - Import ONLY package:sukoon_ui/sukoon_ui.dart — never material.dart.
 - Wrap the app in SukoonApp(island: true, preset: …, locale: Locale('ar')).
 - Use Sukoon components/kits and themed Material 3 widgets; use
@@ -63,6 +63,61 @@ My app: <DESCRIBE YOUR APP, SCREENS, AND FEATURES HERE>
 ```
 
 ---
+
+## جديد في v8 — تعدد المنصات 🌿
+
+هوية سكون الواحدة أصبحت عائلة متعددة المنصات: **Flutter هي
+الرائدة** في جذر المستودع (629 نوعًا + 14 موديولًا، نفس تبعية git
+بـ `ref: v8.0.0`)، وحزم أساس بنفس الهوية في `packages/` —
+SwiftUI وJetpack Compose وReact Native وWeb ورموز تصميم
+موحّدة — أندرويد الأصلي مشمول بحزمة Compose كاملة
+(`packages/sukoon-compose`، 22 مكوّنًا + ثيمات عشر + جزيرة). المصفوفة الكاملة ومستوى تحقق كل منصة في
+[docs/PLATFORMS.md](docs/PLATFORMS.md) وملخص الإصدار في
+[docs/V8.md](docs/V8.md).
+
+| المنصة | المسار | التثبيت |
+|---|---|---|
+| **Flutter** (رائدة) | جذر المستودع | تبعية git `ref: v8.0.0` |
+| SwiftUI | `packages/sukoon-swiftui` | حزمة SPM محلية |
+| React Native | `packages/sukoon-react-native` | `npm install file:…/packages/sukoon-react-native` |
+| Web (CSS + React) | `packages/sukoon-web` | ربط `src/sukoon.css` أو React |
+| Tokens | `packages/sukoon-tokens` | نسخ ملف `dist/` المناسب |
+| Jetpack Compose | `packages/sukoon-compose` | موديول Gradle محلي / includeBuild |
+
+```yaml
+# Flutter
+dependencies:
+  sukoon_ui:
+    git:
+      url: https://github.com/sasahussein01/sukoon-ui.git
+      ref: v8.0.0
+```
+
+```swift
+// SwiftUI — Package.swift (local package)
+.package(path: "../sukoon-ui/packages/sukoon-swiftui")
+```
+
+```bash
+# React Native / Expo
+npm install file:../path/to/sukoon-ui/packages/sukoon-react-native
+```
+
+```html
+<!-- Web — CSS only, any framework -->
+<link rel="stylesheet" href="packages/sukoon-web/src/sukoon.css">
+<html lang="ar" dir="rtl" data-sukoon-preset="sukoon">
+<button class="sk-btn sk-btn--primary">ابدأ الآن</button>
+```
+
+```sh
+# Tokens — regenerate + verify (2603 consistency checks)
+cd packages/sukoon-tokens && python3 generate.py && python3 check_consistency.py
+```
+
+> حزم npm (`@sukoon/ui-web`، `@sukoon/ui-react-native`) غير منشورة
+> بعد؛ التثبيت الحالي من هذا المستودع. SwiftUI مراجعة كود فقط في
+> بيئة البناء الحالية، وRN/Web مُتحقق منهما بفحص الأنواع `tsc`.
 
 ## جديد في v7 — 14 موديولًا ضخمًا 🌿
 
@@ -118,6 +173,10 @@ Material 3 نفسه** (`material_ui 1.14.0`)، مدمجًا فيه عناصر **
 |:---:|
 | ![محفظة سكون](docs/assets/41-wallet-dark.png) |
 
+| المنصات — v8 (Flutter رائدة + SwiftUI/RN/Web/Tokens) |
+|:---:|
+| ![المنصات](docs/assets/65-platforms.png) |
+
 ## لماذا سكون؟
 
 | الميزة | التفاصيل |
@@ -151,7 +210,7 @@ dependencies:
   sukoon_ui:
     git:
       url: https://github.com/sasahussein01/sukoon-ui.git
-      ref: v7.0.0   # اختياري: ثبّت على إصدار محدد
+      ref: v8.0.0   # اختياري: ثبّت على إصدار محدد
 ```
 
 أو من مسار محلي أثناء التطوير:
@@ -523,6 +582,7 @@ Kotlin قصير في [docs/EFFECTS_AND_SOUND.md](docs/EFFECTS_AND_SOUND.md).
 
 | الدليل | ماذا فيه؟ |
 |---|---|
+| [المنصات](docs/PLATFORMS.md) | مصفوفة Flutter/SwiftUI/Compose/RN/Web/Tokens (v8) |
 | [البدء](docs/GETTING_STARTED.md) | التثبيت، أول تطبيق، `SukoonApp` مقابل الإعداد اليدوي |
 | [المكوّنات](docs/COMPONENTS.md) | كل مكوّن مع مثال قصير |
 | [جزيرة سكون](docs/ISLAND.md) | الكبسولة العائمة: الأنواع الجاهزة والأنشطة الحية والوصفات |
@@ -561,7 +621,8 @@ Kotlin قصير في [docs/EFFECTS_AND_SOUND.md](docs/EFFECTS_AND_SOUND.md).
 
 ## خارطة الطريق
 
-- [ ] النشر على pub.dev
+- [x] حزمة Jetpack Compose (v8 — `packages/sukoon-compose`)
+- [ ] النشر على pub.dev وnpm
 - [ ] مكوّنات إضافية: منتقي تاريخ/وقت بهوية سكون، جداول بيانات
 - [ ] قوالب شاشات جاهزة أكثر في الوصفات
 - [ ] دعم أعمق للألوان الديناميكية من خلفية الجهاز (Material You)
@@ -621,7 +682,7 @@ dependencies:
   sukoon_ui:
     git:
       url: https://github.com/sasahussein01/sukoon-ui.git
-      ref: v7.0.0
+      ref: v8.0.0
 ```
 
 Or, for local development: `sukoon_ui: { path: ../sukoon-ui-v3 }`.
@@ -700,7 +761,7 @@ theme from one brand color with
 
 ### Documentation
 
-- [Getting started](docs/GETTING_STARTED.md) ·
+- [Platforms](docs/PLATFORMS.md) · [v8 notes](docs/V8.md) · [Getting started](docs/GETTING_STARTED.md) ·
   [Components](docs/COMPONENTS.md) ·
   [Sukoon Island](docs/ISLAND.md) ·
   [Theming](docs/THEMING.md) ·
