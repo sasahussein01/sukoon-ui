@@ -258,6 +258,11 @@ export 'src/sukoon/island/sukoon_island_v3.dart';
 export 'src/sukoon/kits/sukoon_kits_v6a.dart' hide SukoonHourForecast;
 export 'src/sukoon/kits/sukoon_kits_v6b.dart';
 
+// Sukoon UI v6.1: Wallet Flagship kit.
+export 'src/sukoon/kits/sukoon_wallet.dart';
+export 'src/sukoon/kits/sukoon_ai_chat.dart';
+export 'src/sukoon/foundation/sukoon_guard.dart';
+
 // Integrated Liquid Glass elements (liquid_glass_widgets 1.33.0, MIT).
 export 'package:liquid_glass_widgets/liquid_glass_widgets.dart'
     show

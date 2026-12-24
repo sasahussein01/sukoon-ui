@@ -42,7 +42,11 @@ enum SukoonPreset {
   pearl('Pearl', 'لؤلؤي', Color(0xFF8A7B5C), Color(0xFFC9A86A)),
 
   /// Deep navy night sky with a molten-gold accent.
-  midnight('Midnight', 'منتصف الليل', Color(0xFF1B3A6B), Color(0xFFD9A441));
+  midnight('Midnight', 'منتصف الليل', Color(0xFF1B3A6B), Color(0xFFD9A441)),
+
+  /// Premium dark-fintech olive: near-black olive surfaces, luminous
+  /// mint-teal primary, warm gold accent. Hand-tuned both ways.
+  onyxOlive('Onyx Olive', 'زيتوني ليلي', Color(0xFF7FE3C0), Color(0xFFD9B36A));
 
   const SukoonPreset(this.label, this.arabicLabel, this.seed, this.accent);
 
@@ -64,6 +68,11 @@ enum SukoonPreset {
       return brightness == Brightness.light
           ? SukoonPresetScheme.flagshipLight
           : SukoonPresetScheme.flagshipDark;
+    }
+    if (this == SukoonPreset.onyxOlive) {
+      return brightness == Brightness.light
+          ? SukoonPresetScheme.onyxLight
+          : SukoonPresetScheme.onyxDark;
     }
     return SukoonPresetScheme.fromSeed(seed, brightness, accent: accent);
   }
@@ -151,6 +160,91 @@ abstract final class SukoonPresetScheme {
     inverseSurface: Color(0xFFE6EDE8),
     onInverseSurface: Color(0xFF1B2821),
     inversePrimary: Color(0xFF0B6552),
+    surfaceTint: Colors.transparent,
+  );
+
+  /// Hand-tuned Onyx Olive light scheme: warm olive-ivory surfaces,
+  /// deep olive primary, antique-gold tertiary. Main pairs meet WCAG
+  /// AA: ink on ivory ≈ 14.9:1, white on deep-olive primary ≈ 9.5:1,
+  /// muted olive-grey on ivory ≈ 5.8:1.
+  static const ColorScheme onyxLight = ColorScheme(
+    brightness: Brightness.light,
+    primary: Color(0xFF3E4A2A),
+    onPrimary: Color(0xFFFFFFFF),
+    primaryContainer: Color(0xFFDCE6C4),
+    onPrimaryContainer: Color(0xFF243012),
+    secondary: Color(0xFF5C6650),
+    onSecondary: Color(0xFFFFFFFF),
+    secondaryContainer: Color(0xFFE3E7D2),
+    onSecondaryContainer: Color(0xFF2A301E),
+    tertiary: Color(0xFF8A6420),
+    onTertiary: Color(0xFFFFFFFF),
+    tertiaryContainer: Color(0xFFF3E2B8),
+    onTertiaryContainer: Color(0xFF45300A),
+    error: Color(0xFFB3261E),
+    onError: Color(0xFFFFFFFF),
+    errorContainer: Color(0xFFF9DEDC),
+    onErrorContainer: Color(0xFF410E0B),
+    surface: Color(0xFFF5F3EA),
+    onSurface: Color(0xFF1C2014),
+    surfaceDim: Color(0xFFE9E7D8),
+    surfaceBright: Color(0xFFFFFEF8),
+    surfaceContainerLowest: Color(0xFFFFFFFF),
+    surfaceContainerLow: Color(0xFFFAF8F0),
+    surfaceContainer: Color(0xFFEFEAD9),
+    surfaceContainerHigh: Color(0xFFE6E0C8),
+    surfaceContainerHighest: Color(0xFFDBD4B8),
+    onSurfaceVariant: Color(0xFF59614E),
+    outline: Color(0xFFA9AE95),
+    outlineVariant: Color(0xFFE0DEC9),
+    shadow: Color(0xFF23281A),
+    scrim: Color(0xFF12140E),
+    inverseSurface: Color(0xFF262B1D),
+    onInverseSurface: Color(0xFFF2F1E6),
+    inversePrimary: Color(0xFF9FE8CB),
+    surfaceTint: Colors.transparent,
+  );
+
+  /// Hand-tuned Onyx Olive dark scheme: premium dark fintech —
+  /// near-black olive surfaces, lifted olive containers, luminous
+  /// mint-teal primary, warm gold tertiary. Main pairs exceed WCAG
+  /// AA: warm white on surface ≈ 16.7:1, dark ink on mint primary
+  /// ≈ 10.8:1, muted olive-grey on surface ≈ 8.2:1.
+  static const ColorScheme onyxDark = ColorScheme(
+    brightness: Brightness.dark,
+    primary: Color(0xFF7FE3C0),
+    onPrimary: Color(0xFF06231A),
+    primaryContainer: Color(0xFF17493A),
+    onPrimaryContainer: Color(0xFFB8F2DC),
+    secondary: Color(0xFFBFC7AC),
+    onSecondary: Color(0xFF272E1C),
+    secondaryContainer: Color(0xFF333A28),
+    onSecondaryContainer: Color(0xFFE2E6D4),
+    tertiary: Color(0xFFD9B36A),
+    onTertiary: Color(0xFF33270C),
+    tertiaryContainer: Color(0xFF4A3B1C),
+    onTertiaryContainer: Color(0xFFF3E2B8),
+    error: Color(0xFFF2B8B5),
+    onError: Color(0xFF601410),
+    errorContainer: Color(0xFF8C1D18),
+    onErrorContainer: Color(0xFFF9DEDC),
+    surface: Color(0xFF12140E),
+    onSurface: Color(0xFFF4F3EC),
+    surfaceDim: Color(0xFF0D0F09),
+    surfaceBright: Color(0xFF2B2F21),
+    surfaceContainerLowest: Color(0xFF0A0C07),
+    surfaceContainerLow: Color(0xFF1A1D13),
+    surfaceContainer: Color(0xFF23261B),
+    surfaceContainerHigh: Color(0xFF2B2F21),
+    surfaceContainerHighest: Color(0xFF353A29),
+    onSurfaceVariant: Color(0xFFA9AE9C),
+    outline: Color(0xFF5C6350),
+    outlineVariant: Color(0xFF333829),
+    shadow: Color(0xFF000000),
+    scrim: Color(0xFF000000),
+    inverseSurface: Color(0xFFEDEBDD),
+    onInverseSurface: Color(0xFF22261A),
+    inversePrimary: Color(0xFF1F6B52),
     surfaceTint: Colors.transparent,
   );
 

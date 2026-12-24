@@ -7,7 +7,7 @@
 **Material 3 كاملة + زجاج سائل + حركة «إزهار البذرة» + عربي أولًا — في مكتبة واحدة، بسطر واحد.**
 
 [![Flutter](https://img.shields.io/badge/Flutter-stable-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
-[![Version](https://img.shields.io/badge/version-3.0.0-0E6B5C)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-6.1.0-0E6B5C)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/license-BSD--style%20%2B%20MIT-6B7C6B)](LICENSE)
 [![RTL](https://img.shields.io/badge/RTL-Arabic--first-C9A24B)](#العربية-واتجاه-rtl)
 [![pub.dev](https://img.shields.io/badge/pub.dev-قريبًا-lightgrey)](#التثبيت)
@@ -60,11 +60,16 @@ Material 3 نفسه** (`material_ui 1.14.0`)، مدمجًا فيه عناصر **
 |:---:|:---:|
 | ![الإعدادات](docs/assets/07-settings.png) | ![الوضع الليلي](docs/assets/08-home-dark.png) |
 
+| المحفظة الرائدة — زيتوني ليلي (v6.1) |
+|:---:|
+| ![محفظة سكون](docs/assets/41-wallet-dark.png) |
+
 ## لماذا سكون؟
 
 | الميزة | التفاصيل |
 |---|---|
-| 🎨 **٦ ثيمات جاهزة** | `sukoon`، `ocean`، `sunset`، `violet`، `rose`، `mono` — كلٌّ منها فاتح وداكن بالكامل، مع منتقي ثيمات حيّ `SukoonPresetPicker` |
+| 🎨 **١٠ ثيمات جاهزة** | `sukoon`، `ocean`، `sunset`، `violet`، `rose`، `mono`، `aurora`، `pearl`، `midnight`، `onyxOlive` (زيتوني ليلي) — كلٌّ منها فاتح وداكن بالكامل، مع منتقي ثيمات حيّ `SukoonPresetPicker` |
+| 💳 **محفظة رائدة (v6.1)** | `SukoonWalletScreen` كاملة: رصيد بعدّ متحرك ومبدّل عملات، أصول ورسوم، إرسال/تحويل/إضافة، مكافآت، وجزيرة حية — بيانات محاكاة، [الدليل](docs/WALLET.md) |
 | 🧩 **Material 3 كاملة** | كل ويدجت Material 3 من السورس المطوَّر، بهوية سكون — بدون كسر أي API تعرفه |
 | 🫧 **زجاج سائل حقيقي** | شريط تنقّل زجاجي عائم، أسطح وأزرار زجاجية بضبابية ولمعة حافة وفيزياء هلامية |
 | 🏝️ **جزيرة سكون** | كبسولة عائمة حية للتنبيهات والأنشطة الحية: مكالمة، موسيقى، مؤقّت، تنزيل، ملاحة… تتحول بنابض بين حالاتها |
@@ -92,7 +97,7 @@ dependencies:
   sukoon_ui:
     git:
       url: https://github.com/sasahussein01/sukoon-ui.git
-      ref: v6.0.0   # اختياري: ثبّت على إصدار محدد
+      ref: v6.1.0   # اختياري: ثبّت على إصدار محدد
 ```
 
 أو من مسار محلي أثناء التطوير:
@@ -279,7 +284,10 @@ Scaffold(
 ### الثيمات الجاهزة (Presets)
 
 ```dart
-enum SukoonPreset { sukoon, ocean, sunset, violet, rose, mono }
+enum SukoonPreset {
+  sukoon, ocean, sunset, violet, rose, mono,
+  aurora, pearl, midnight, onyxOlive, // زيتوني ليلي — ثيم المحفظة
+}
 ```
 
 | الـ preset | الروح |
@@ -290,6 +298,10 @@ enum SukoonPreset { sukoon, ocean, sunset, violet, rose, mono }
 | `violet` | بنفسجي ملكي |
 | `rose` | وردي ناعم |
 | `mono` | غرافيت أحادي، للواجهات الجادة |
+| `aurora` | أخضر مزرقّ متلألئ يذوب في بنفسجي، كضوء قطبي |
+| `pearl` | محايد دافئ مضيء بلمسة ذهب شامبين |
+| `midnight` | كحلي ليلي عميق بذهب منصهر |
+| `onyxOlive` | **زيتوني ليلي**: فحم زيتوني داكن بروح فينتك فاخرة + فاتح كامل — ثيم المحفظة الرائدة |
 
 كل preset لوحة كاملة للوضعين الفاتح والداكن. أو ابنِ ثيمك من لون بذرة واحد:
 
@@ -461,6 +473,7 @@ Kotlin قصير في [docs/EFFECTS_AND_SOUND.md](docs/EFFECTS_AND_SOUND.md).
 | [المكوّنات](docs/COMPONENTS.md) | كل مكوّن مع مثال قصير |
 | [جزيرة سكون](docs/ISLAND.md) | الكبسولة العائمة: الأنواع الجاهزة والأنشطة الحية والوصفات |
 | [الثيمات](docs/THEMING.md) | الـ presets، لون البذرة، الرموز، الخطوط، التكيّف |
+| [المحفظة الرائدة](docs/WALLET.md) | شاشة المحفظة، العملات، التدفقات، الجزيرة، الخصوصية (v6.1) |
 | [الحركة](docs/MOTION.md) | فلسفة Seed Bloom والمدد والمنحنيات |
 | [التأثيرات والصوت](docs/EFFECTS_AND_SOUND.md) | Confetti، Lottie، الأصوات وربط أندرويد |
 | [وصفات](docs/RECIPES.md) | شاشات كاملة: دخول، إعدادات، موسيقى، محادثة، محفظة، تعريف |
@@ -554,7 +567,7 @@ dependencies:
   sukoon_ui:
     git:
       url: https://github.com/sasahussein01/sukoon-ui.git
-      ref: v6.0.0
+      ref: v6.1.0
 ```
 
 Or, for local development: `sukoon_ui: { path: ../sukoon-ui-v3 }`.
@@ -590,10 +603,16 @@ theme from one brand color with
 
 ### Highlights
 
-- **6 presets** — `sukoon` (jewel sage-teal + gold seed), `ocean` (deep
+- **10 presets** — `sukoon` (jewel sage-teal + gold seed), `ocean` (deep
   blue-teal), `sunset` (coral/amber), `violet` (royal purple), `rose`,
-  `mono` (graphite) — each with complete light and dark palettes, plus a live
-  `SukoonPresetPicker` and `SukoonColorSwatches`.
+  `mono` (graphite), `aurora`, `pearl`, `midnight`, and `onyxOlive`
+  (dark olive-charcoal fintech + light) — each with complete light and
+  dark palettes, plus a live `SukoonPresetPicker` and
+  `SukoonColorSwatches`.
+- **Wallet Flagship (v6.1)** — `SukoonWalletScreen`: animated balance
+  with USD/EGP/SAR/EUR switcher, assets with big charts, send/convert/
+  add flows, rewards, privacy blur, and wallet live activities on the
+  Island. Simulated data only. See [docs/WALLET.md](docs/WALLET.md).
 - **Liquid Glass** — floating glass nav bar, glass surfaces, cards, icon
   buttons and buttons with real blur, specular edge light and jelly physics.
 - **Sukoon Island** — a Dynamic-Island-inspired floating glass pill with
@@ -634,7 +653,8 @@ theme from one brand color with
   [Motion](docs/MOTION.md) ·
   [Effects & sound](docs/EFFECTS_AND_SOUND.md) ·
   [Recipes](docs/RECIPES.md) ·
-  [Migration from Material](docs/MIGRATION_FROM_MATERIAL.md)
+  [Migration from Material](docs/MIGRATION_FROM_MATERIAL.md) ·
+  [Wallet Flagship](docs/WALLET.md) · [دليل المبتدئين](docs/BEGINNER.md)
 
 ### Contributing & license
 
@@ -657,6 +677,47 @@ endorsed by Google or Apple.
 
 </div>
 
+
+## الجديد في v6.1.0 💳 — المحفظة الرائدة Wallet Flagship
+
+![محفظة سكون — زيتوني ليلي](docs/assets/41-wallet-dark.png)
+
+- **ثيم زيتوني ليلي** `SukoonPreset.onyxOlive`: فحم زيتوني داكن
+  بروح فينتك فاخرة مع لوحة فاتحة كاملة — الـ presets الآن **عشرة**
+- **شاشة محفظة كاملة** `SukoonWalletScreen`: هيدر ببطاقة ذات خامة
+  مرسومة وحساب مقنّع وزر عين، ورصيد بعدّ متحرك ومبدّل عملات
+  (USD/EGP/SAR/EUR) وشريحة ٢٤ ساعة وتفصيل دونات
+- **إجراءات وتدفقات**: إضافة/إرسال (لوحة أرقام مخصصة ورسوم
+  وتأكيد بالوجه)/دعوة/تحويل بقلبة، وبطاقتا كسب ومكافآت
+  (قصاصات + صوت عملة + جزيرة)
+- **أصول ومعاملات**: `SukoonAssetTile`/`SukoonAssetSheet` برسم
+  كبير وشراء/بيع، وخط معاملات زمني ببحث وفلترة
+- **جزيرة وخصوصية**: `SukoonWalletIsland` (تنبيه سعر/نشاط تحويل
+  حي/مكافآت)، `SukoonPrivacyBlur`، `SukoonAutoTheme`، وتنسيق
+  أموال بأرقام عربية/إنجليزية
+- تبويب «المحفظة» في التطبيق التجريبي ولقطات 41–46
+
+> كل بيانات المحفظة **محاكاة للعرض** — لا أموال حقيقية ولا APIs
+> مالية. التفاصيل في [docs/WALLET.md](docs/WALLET.md).
+
+### 🤖 سكون AI — محادثة ذكاء اصطناعي بسطر واحد
+
+![سكون AI — ترحيب هادئ](docs/assets/47-ai-greeting-light.png)
+
+- **تطبيق كامل بسطر واحد**: `SukoonAIChatApp(userName: 'سارة')`
+  أو `SukoonWalletApp()` — تصميم بمستوى الشركات العالمية تلقائيًا،
+  حتى لو كنت مبتدئًا تمامًا في التصميم
+- **شاشة محادثة رائدة** `SukoonAIChatScreen`: ترحيب هادئ متحرك،
+  اقتراحات، مؤلّف رسائل بأوضاع (بحث/تفكير بعمق/صوت)، منتقي
+  نماذج، بثّ كتابي، مؤشر تفكير بذرة، كتل كود، درج سجل، إعدادات
+- **أسلوبان**: Calm Light الهادئ الفاتح وWarm Dark الدافئ الداكن
+- **حماية للمبتدئين**: `SukoonPage`/`SukoonSection`/`SukoonStack`
+  بمسافات مضبوطة، و`SukoonGuard` ينبّه لضعف التباين في وضع التطوير،
+  ومعرض قوالب `SukoonTemplateGallery`
+- دليل عربي: [docs/BEGINNER.md](docs/BEGINNER.md) — «صمّم زي
+  الشركات العالمية في ٣ خطوات»
+
+> ردود الذكاء الاصطناعي **محاكاة للعرض** — اربط خدمتك عبر `onSend`.
 
 ## الجديد في v6.0.0 ✨
 

@@ -8,6 +8,7 @@ import 'dart:math' as math;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
+import '../../app.dart' show ThemeMode;
 import '../../button_style.dart';
 import '../../choice_chip.dart';
 import '../../color_scheme.dart';
@@ -17,6 +18,7 @@ import '../../icons.dart';
 import '../../material.dart';
 import '../../theme.dart';
 import '../app/sukoon_app.dart';
+import '../foundation/sukoon_presets.dart';
 import '../sukoon_shapes.dart';
 import '../sukoon_tokens.dart';
 
@@ -1112,4 +1114,90 @@ class SukoonLearnedQuickActions extends StatelessWidget {
       },
     );
   }
+}
+
+/// What the screen is mostly showing, for [SukoonAutoTheme.pick].
+enum SukoonAutoContent {
+  /// Everyday screens: follows the time of day.
+  general,
+
+  /// Money / wallet screens: flagship trust by day, Onyx Olive
+  /// dark-fintech at night.
+  wallet,
+
+  /// Photos, video, music: Aurora through the evening and night.
+  media,
+
+  /// Reading, writing, deep work: always calm Mono.
+  focus,
+}
+
+/// Picks a [SukoonPreset] (and [ThemeMode]) from the moment, the
+/// battery, and what is on screen — the "auto" position of the theme
+/// switch.
+///
+/// ```dart
+/// final now = DateTime.now();
+/// SukoonApp(
+///   preset: SukoonAutoTheme.pick(
+///     now: now,
+///     batteryPercent: battery.level,
+///     content: SukoonAutoContent.wallet,
+///   ),
+///   themeMode: SukoonAutoTheme.modeFor(now),
+///   home: HomePage(),
+/// )
+/// ```
+///
+/// Pure and deterministic: the clock is injected, nothing is read
+/// from the platform, so every rule is unit-testable.
+abstract final class SukoonAutoTheme {
+  /// The preset for [now] (local time), optionally given the battery
+  /// charge [batteryPercent] (0–100; null = unknown, ignored) and the
+  /// [content] kind. Rules, in priority order:
+  ///
+  /// 1. [SukoonAutoContent.focus] → [SukoonPreset.mono], always.
+  /// 2. Low battery (< 20%) → [SukoonPreset.mono] (calm, low
+  ///    saturation), except wallet content at night (18:00–06:00),
+  ///    which keeps [SukoonPreset.onyxOlive] — its near-black olive
+  ///    surfaces are already the battery-friendly choice there.
+  /// 3. Wallet → [SukoonPreset.onyxOlive] at night (18:00–06:00),
+  ///    flagship [SukoonPreset.sukoon] by day.
+  /// 4. Otherwise by time of day:
+  ///    * night 22:00–06:00 → [SukoonPreset.midnight]
+  ///      ([SukoonAutoContent.media] → [SukoonPreset.aurora]),
+  ///    * dawn 06:00–09:00 → [SukoonPreset.pearl],
+  ///    * day 09:00–17:00 → [SukoonPreset.sukoon],
+  ///    * evening 17:00–22:00 → [SukoonPreset.sunset]
+  ///      ([SukoonAutoContent.media] → [SukoonPreset.aurora]).
+  static SukoonPreset pick({
+    required DateTime now,
+    int? batteryPercent,
+    SukoonAutoContent content = SukoonAutoContent.general,
+  }) {
+    final int hour = now.hour;
+    final bool walletNight = hour >= 18 || hour < 6;
+    if (content == SukoonAutoContent.focus) return SukoonPreset.mono;
+    if (batteryPercent != null && batteryPercent < 20) {
+      return content == SukoonAutoContent.wallet && walletNight
+          ? SukoonPreset.onyxOlive
+          : SukoonPreset.mono;
+    }
+    if (content == SukoonAutoContent.wallet) {
+      return walletNight ? SukoonPreset.onyxOlive : SukoonPreset.sukoon;
+    }
+    final bool media = content == SukoonAutoContent.media;
+    if (hour >= 22 || hour < 6) {
+      return media ? SukoonPreset.aurora : SukoonPreset.midnight;
+    }
+    if (hour < 9) return SukoonPreset.pearl;
+    if (hour < 17) return SukoonPreset.sukoon;
+    return media ? SukoonPreset.aurora : SukoonPreset.sunset;
+  }
+
+  /// [ThemeMode.dark] from 18:00 to 06:00, [ThemeMode.light]
+  /// otherwise — pair with [pick] so preset and brightness move
+  /// together.
+  static ThemeMode modeFor(DateTime now) =>
+      now.hour >= 18 || now.hour < 6 ? ThemeMode.dark : ThemeMode.light;
 }

@@ -228,7 +228,13 @@ def main():
             assets = dirpath
     # flutter assemble --output=build/flutter_assemble layout (v5):
     assemble_out = os.path.join(demo, "build/flutter_assemble")
-    if os.path.exists(os.path.join(assemble_out, "AssetManifest.bin")):
+    if os.path.exists(os.path.join(assemble_out, "flutter_assets",
+                                   "AssetManifest.bin")):
+        assets = os.path.join(assemble_out, "flutter_assets")
+        cand = os.path.join(assemble_out, "arm64-v8a/app.so")
+        if os.path.exists(cand):
+            app_so = cand
+    elif os.path.exists(os.path.join(assemble_out, "AssetManifest.bin")):
         assets = assemble_out
         cand = os.path.join(assemble_out, "arm64-v8a/app.so")
         if os.path.exists(cand):
@@ -259,8 +265,12 @@ def main():
             for f in files:
                 full = os.path.join(dirpath, f)
                 rel = os.path.relpath(full, apk_dir)
-                compress = zipfile.ZIP_STORED if rel.startswith("lib/") \
-                    else zipfile.ZIP_DEFLATED
+                # Android R+ (targetSdk>=30) install fails with -124 unless
+                # resources.arsc is STORED and 4-byte aligned; native libs
+                # must be STORED + page-aligned (zipalign -p below).
+                compress = zipfile.ZIP_STORED if (
+                    rel.startswith("lib/") or rel == "resources.arsc"
+                ) else zipfile.ZIP_DEFLATED
                 z.write(full, rel, compress_type=compress)
     aligned = os.path.join(work, "aligned.apk")
     run([f"{BT}/zipalign", "-f", "-p", "4", unsigned, aligned])
@@ -278,6 +288,7 @@ def main():
          "pass:android", "--key-pass", "pass:android",
          "--out", out_apk, aligned])
     run([f"{BT}/apksigner", "verify", "--verbose", out_apk])
+    run([f"{BT}/zipalign", "-c", "-v", "4", out_apk])
     run([f"{BT}/aapt2", "dump", "badging", out_apk])
     print("APK:", out_apk, os.path.getsize(out_apk), "bytes")
 

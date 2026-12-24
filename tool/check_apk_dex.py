@@ -57,6 +57,39 @@ def defined_classes(dex):
             defined.add(types[class_idx])
     return defined
 
+
+def packaging_problems(apk):
+    """Android R+ install guard (error -124): resources.arsc must be
+    STORED and 4-byte aligned; native .so must be STORED and
+    page-aligned (4096). Returns list of problem strings."""
+    problems = []
+    with open(apk, "rb") as fh:
+        raw = fh.read()
+    with zipfile.ZipFile(apk) as z:
+        for info in z.infolist():
+            is_arsc = info.filename == "resources.arsc"
+            is_so = info.filename.startswith("lib/") and info.filename.endswith(".so")
+            if not (is_arsc or is_so):
+                continue
+            if info.compress_type != zipfile.ZIP_STORED:
+                problems.append(
+                    f"{info.filename}: compression={info.compress_type}, must be Stored")
+                continue
+            off = info.header_offset
+            if raw[off:off + 4] != b"PK\x03\x04":
+                problems.append(f"{info.filename}: bad local header")
+                continue
+            name_len, extra_len = struct.unpack_from("<HH", raw, off + 26)
+            data_off = off + 30 + name_len + extra_len
+            align = 4096 if is_so else 4
+            status = "OK  " if data_off % align == 0 else "MISS"
+            print(f"{status} {info.filename} Stored, data offset {data_off} "
+                  f"(align {align})")
+            if data_off % align != 0:
+                problems.append(
+                    f"{info.filename}: data offset {data_off} not {align}-aligned")
+    return problems
+
 REQUIRED = [
     # The exact class from the v4 crash, plus its coroutines family.
     "Lkotlinx/coroutines/flow/StateFlowKt;",
@@ -121,11 +154,16 @@ def main():
         print(f"{'OK  ' if found else 'MISS'} entry {entry}")
         if not found:
             missing.append(entry)
-    if missing:
-        print(f"\nFAIL: {len(missing)} required item(s) missing — "
-              "this APK would crash on launch.")
+    problems = packaging_problems(apk)
+    for prob in problems:
+        print(f"MISS packaging: {prob}")
+    if missing or problems:
+        print(f"\nFAIL: {len(missing)} missing item(s), "
+              f"{len(problems)} packaging problem(s) — this APK would "
+              "fail to install or crash on launch.")
         return 1
-    print("\nPASS: all required runtime classes present in dex.")
+    print("\nPASS: runtime classes present; resources.arsc/.so Stored "
+          "and aligned (R+ install-safe).")
     return 0
 
 

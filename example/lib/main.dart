@@ -1,8 +1,8 @@
 import 'package:sukoon_ui/sukoon_ui.dart';
 
 import 'v4_screens.dart';
-import 'v5_screens.dart';
 import 'v6_screens.dart';
+import 'v61_screens.dart';
 
 void main() => runApp(const SukoonDemoApp());
 
@@ -21,11 +21,11 @@ class _SukoonDemoAppState extends State<SukoonDemoApp> {
   @override
   Widget build(BuildContext context) {
     final screens = <Widget>[
-      HomeScreen(onOpenComponents: () => setState(() => _tab = 1)),
+      HomeScreen(onOpenComponents: () => setState(() => _tab = 3)),
+      const WalletFlagshipTab(),
+      const AIChatTab(),
       const ComponentsScreen(),
       const IslandScreen(),
-      const AdaptiveScreen(),
-      const KitsV5Screen(),
       const StudioScreen(),
       const ElevationScreen(),
       ProfileScreen(
@@ -54,6 +54,16 @@ class _SukoonDemoAppState extends State<SukoonDemoApp> {
               label: 'الرئيسية',
             ),
             GlassTab(
+              icon: Icon(Icons.account_balance_wallet_outlined),
+              activeIcon: Icon(Icons.account_balance_wallet_rounded),
+              label: 'المحفظة',
+            ),
+            GlassTab(
+              icon: Icon(Icons.auto_awesome_outlined),
+              activeIcon: Icon(Icons.auto_awesome_rounded),
+              label: 'سكون AI',
+            ),
+            GlassTab(
               icon: Icon(Icons.widgets_outlined),
               activeIcon: Icon(Icons.widgets_rounded),
               label: 'العناصر',
@@ -62,16 +72,6 @@ class _SukoonDemoAppState extends State<SukoonDemoApp> {
               icon: Icon(Icons.waves_outlined),
               activeIcon: Icon(Icons.waves_rounded),
               label: 'الجزيرة',
-            ),
-            GlassTab(
-              icon: Icon(Icons.auto_awesome_outlined),
-              activeIcon: Icon(Icons.auto_awesome_rounded),
-              label: 'تكيّف',
-            ),
-            GlassTab(
-              icon: Icon(Icons.grid_view_outlined),
-              activeIcon: Icon(Icons.grid_view_rounded),
-              label: 'الحزم',
             ),
             GlassTab(
               icon: Icon(Icons.palette_outlined),

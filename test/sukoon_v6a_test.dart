@@ -22,8 +22,8 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   group('presets v6', () {
-    test('nine presets with the three new identities', () {
-      expect(SukoonPreset.values.length, 9);
+    test('ten presets with the new identities', () {
+      expect(SukoonPreset.values.length, 10);
       expect(SukoonPreset.aurora.label, 'Aurora');
       expect(SukoonPreset.aurora.arabicLabel, 'أورورا');
       expect(SukoonPreset.aurora.seed, const Color(0xFF0E7C86));

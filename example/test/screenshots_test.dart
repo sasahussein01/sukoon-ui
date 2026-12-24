@@ -11,6 +11,7 @@ import 'package:sukoon_demo/main.dart';
 import 'package:sukoon_demo/v4_screens.dart';
 import 'package:sukoon_demo/v5_screens.dart';
 import 'package:sukoon_demo/v6_screens.dart';
+import 'package:sukoon_demo/v61_screens.dart';
 import 'package:sukoon_ui/sukoon_ui.dart';
 
 Future<void> _loadFonts() async {
@@ -66,6 +67,14 @@ Widget _app(Widget screen, {bool dark = false, int tab = 0, bool nav = true, Suk
                     activeIcon: Icon(Icons.home_rounded),
                     label: 'الرئيسية'),
                 GlassTab(
+                    icon: Icon(Icons.account_balance_wallet_outlined),
+                    activeIcon: Icon(Icons.account_balance_wallet_rounded),
+                    label: 'المحفظة'),
+                GlassTab(
+                    icon: Icon(Icons.auto_awesome_outlined),
+                    activeIcon: Icon(Icons.auto_awesome_rounded),
+                    label: 'سكون AI'),
+                GlassTab(
                     icon: Icon(Icons.widgets_outlined),
                     activeIcon: Icon(Icons.widgets_rounded),
                     label: 'العناصر'),
@@ -73,14 +82,6 @@ Widget _app(Widget screen, {bool dark = false, int tab = 0, bool nav = true, Suk
                     icon: Icon(Icons.waves_outlined),
                     activeIcon: Icon(Icons.waves_rounded),
                     label: 'الجزيرة'),
-                GlassTab(
-                    icon: Icon(Icons.auto_awesome_outlined),
-                    activeIcon: Icon(Icons.auto_awesome_rounded),
-                    label: 'تكيّف'),
-                GlassTab(
-                    icon: Icon(Icons.grid_view_outlined),
-                    activeIcon: Icon(Icons.grid_view_rounded),
-                    label: 'الحزم'),
                 GlassTab(
                     icon: Icon(Icons.palette_outlined),
                     activeIcon: Icon(Icons.palette_rounded),
@@ -406,5 +407,90 @@ void main() {
           SukoonCompassKit(),
         ])), tab: 6),
         '40-radar');
+  });
+
+  // ---- v6.1 Wallet Flagship + AI Chat ----
+  testWidgets('41 wallet dark hero', (tester) async {
+    await _shoot(tester, _app(const WalletFlagshipTab(), tab: 1, dark: true, preset: SukoonPreset.onyxOlive), '41-wallet-dark');
+  });
+
+  testWidgets('42 wallet light', (tester) async {
+    await _shoot(tester, _app(const SafeArea(bottom: false, child: SukoonWalletScreen()), tab: 1, preset: SukoonPreset.onyxOlive), '42-wallet-light');
+  });
+
+  testWidgets('43 asset sheet', (tester) async {
+    await _shoot(tester, _app(const WalletFlagshipTab(), tab: 1, dark: true, preset: SukoonPreset.onyxOlive), '43-asset-sheet',
+      interact: (tester) async {
+        await tester.scrollUntilVisible(find.text('عملة سكون'), 300,
+            scrollable: find.byType(Scrollable).first);
+        await tester.pump(const Duration(milliseconds: 600));
+        await tester.tap(find.text('عملة سكون').first);
+        await tester.pump(const Duration(milliseconds: 700));
+      });
+  });
+
+  testWidgets('44 send flow', (tester) async {
+    await _shoot(tester, _app(const WalletFlagshipTab(), tab: 1, dark: true, preset: SukoonPreset.onyxOlive), '44-send-flow',
+      interact: (tester) async {
+        await tester.tap(find.text('إرسال').first);
+        await tester.pump(const Duration(milliseconds: 700));
+      });
+  });
+
+  testWidgets('45 earn rewards', (tester) async {
+    await _shoot(tester, _app(scroll(const Column(children: [
+      Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Expanded(child: SukoonEarnCard(earnedUsd: 128.40)),
+        SizedBox(width: 12),
+        Expanded(child: SukoonRewardsCard()),
+      ]),
+      SizedBox(height: 16),
+      SukoonReferCard(),
+    ])), tab: 1, dark: true, preset: SukoonPreset.onyxOlive), '45-earn-rewards');
+  });
+
+  testWidgets('46 transactions', (tester) async {
+    await _shoot(tester, _app(const WalletFlagshipTab(), tab: 1, dark: true, preset: SukoonPreset.onyxOlive), '46-transactions',
+      interact: (tester) async {
+        await tester.drag(find.byType(ListView).first, const Offset(0, -2600));
+        await tester.pump(const Duration(milliseconds: 600));
+        await tester.drag(find.byType(ListView).first, const Offset(0, -900));
+      });
+  });
+
+  testWidgets('47 ai greeting light', (tester) async {
+    await _shoot(tester, _app(const AIChatTab(), tab: 2), '47-ai-greeting-light');
+  });
+
+  testWidgets('48 ai chat dark', (tester) async {
+    await _shoot(tester, _app(const SukoonAIChatScreen(
+      userName: 'مصطفى',
+      style: SukoonAIStyle.warmDark,
+      initialMessages: [
+        SukoonAIMessage(text: 'ازاي أبني تطبيق محفظة شكله احترافي؟', isUser: true),
+        SukoonAIMessage(
+          text: 'ابدأ من **النتيجة**: رصيد واضح، إجراءات سريعة، ومكافآت ذهبية.\n# الخطوات\n- بطاقة رصيد ضخمة بأرقام جدولية\n- صف إجراءات: إضافة، إرسال، دعوة، تحويل\n- جزيرة إشعارات حية للتأكيدات\nجرّب `SukoonWalletScreen` وستحصل على كل هذا فورًا.',
+          isUser: false,
+          code: 'void main() => runApp(\n  const SukoonWalletApp(),\n);',
+          codeLanguage: 'dart',
+        ),
+      ],
+    ), tab: 2, dark: true), '48-ai-chat-dark');
+  });
+
+  testWidgets('49 ai model picker', (tester) async {
+    await _shoot(tester, _app(const AIChatTab(), tab: 2), '49-ai-model-picker',
+      interact: (tester) async {
+        await tester.tap(find.text('سكون تلقائي').first);
+        await tester.pump(const Duration(milliseconds: 700));
+      });
+  });
+
+  testWidgets('50 ai history', (tester) async {
+    await _shoot(tester, _app(const SukoonAIHistoryDrawer(userName: 'مصطفى'), tab: 2), '50-ai-history');
+  });
+
+  testWidgets('51 ai settings', (tester) async {
+    await _shoot(tester, _app(const SukoonAISettingsScreen(userName: 'مصطفى'), tab: 2, dark: true), '51-ai-settings');
   });
 }
