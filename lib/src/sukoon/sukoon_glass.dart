@@ -106,7 +106,13 @@ class SukoonGlassNavBar extends StatelessWidget {
   }
 }
 
-/// Round glass icon button with liquid stretch press physics.
+/// Round glass icon button with a calm press dent.
+///
+/// The liquid stretch is kept tiny and un-anchored, and the button is
+/// locked into a fixed [size] slot with its paint clipped to that slot:
+/// pressing or dragging it can never make it deform, grow, or jump out
+/// of place (the old `stretch: 0.25` with anchored stretch did exactly
+/// that on device).
 class SukoonGlassIconButton extends StatelessWidget {
   const SukoonGlassIconButton({
     super.key,
@@ -123,15 +129,29 @@ class SukoonGlassIconButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return lg.GlassButton(
-      icon: icon,
-      onTap: onTap,
-      label: label,
+    return SizedBox(
       width: size,
       height: size,
-      settings: sukoonGlassSettings(context, blur: 12, thickness: 22),
-      useOwnLayer: true,
-      stretch: 0.25,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(size / 2),
+        child: RepaintBoundary(
+          child: lg.GlassButton(
+            icon: icon,
+            onTap: onTap,
+            label: label,
+            width: size,
+            height: size,
+            settings: sukoonGlassSettings(context, blur: 12, thickness: 22),
+            useOwnLayer: true,
+            // Barely-there liquid give, symmetric about the center —
+            // no anchored stretch pulling the button out of its slot,
+            // and a gentle shrink (not growth) while pressed.
+            stretch: 0.05,
+            anchorStretch: false,
+            interactionScale: 0.96,
+          ),
+        ),
+      ),
     );
   }
 }

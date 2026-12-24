@@ -263,6 +263,11 @@ export 'src/sukoon/kits/sukoon_wallet.dart';
 export 'src/sukoon/kits/sukoon_ai_chat.dart';
 export 'src/sukoon/foundation/sukoon_guard.dart';
 
+// Sukoon UI v6.2: slide-to-confirm fix, notification system v2, feature pack.
+export 'src/sukoon/inputs/sukoon_slide_confirm.dart';
+export 'src/sukoon/feedback/sukoon_notify.dart';
+export 'src/sukoon/kits/sukoon_v62_pack.dart';
+
 // Integrated Liquid Glass elements (liquid_glass_widgets 1.33.0, MIT).
 export 'package:liquid_glass_widgets/liquid_glass_widgets.dart'
     show

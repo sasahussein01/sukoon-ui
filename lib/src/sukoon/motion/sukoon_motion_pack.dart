@@ -440,11 +440,19 @@ class _SukoonSwipeDeckState extends State<SukoonSwipeDeck>
                   hint: 'اسحب يمينًا أو يسارًا للتصنيف',
                   child: GestureDetector(
                     behavior: HitTestBehavior.opaque,
-                    onPanUpdate: _busy
+                    // Horizontal only: a pan recognizer here stole the
+                    // arena from any enclosing vertical scrollable.
+                    onHorizontalDragUpdate: _busy
                         ? null
-                        : (DragUpdateDetails d) =>
-                              setState(() => _drag += d.delta),
-                    onPanEnd: _busy ? null : _onPanEnd,
+                        : (DragUpdateDetails d) => setState(
+                            () => _drag = Offset(_drag.dx + d.delta.dx, 0),
+                          ),
+                    onHorizontalDragEnd: _busy ? null : _onPanEnd,
+                    // Arena lost / pointer cancelled: never leave the
+                    // top card stranded off-center.
+                    onHorizontalDragCancel: _busy
+                        ? null
+                        : () => _animateTo(Offset.zero),
                     child: Transform.translate(
                       offset: topOffset,
                       child: Transform.rotate(
@@ -1133,11 +1141,19 @@ class _SukoonMagneticButtonState extends State<SukoonMagneticButton> {
   Offset _target = Offset.zero;
   bool _engaged = false;
 
+  /// Offset currently painted by the tween, recorded by its builder.
+  /// The child's render box moves with the magnetic translation, so
+  /// measuring the pointer against the painted center feeds back on
+  /// itself (the closer it leans, the weaker the pull, then jitter).
+  /// Subtracting the painted offset recovers the home center.
+  Offset _painted = Offset.zero;
+
   void _attract(Offset globalPointer) {
     if (context.reduceMotion) return;
     final RenderObject? render = _key.currentContext?.findRenderObject();
     if (render is! RenderBox || !render.hasSize) return;
-    final Offset center = render.localToGlobal(render.size.center(Offset.zero));
+    final Offset center =
+        render.localToGlobal(render.size.center(Offset.zero)) - _painted;
     final Offset delta = globalPointer - center;
     final double distance = delta.distance;
     if (distance > widget.radius) {
@@ -1198,8 +1214,10 @@ class _SukoonMagneticButtonState extends State<SukoonMagneticButton> {
                   ? const Duration(milliseconds: 110)
                   : SukoonMotion.settle,
               curve: _engaged ? Curves.easeOut : SukoonMotion.bloomCurve,
-              builder: (BuildContext context, Offset offset, Widget? child) =>
-                  Transform.translate(offset: offset, child: child),
+              builder: (BuildContext context, Offset offset, Widget? child) {
+                _painted = offset;
+                return Transform.translate(offset: offset, child: child);
+              },
               child: KeyedSubtree(key: _key, child: widget.child),
             ),
           ),

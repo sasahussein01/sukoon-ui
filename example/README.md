@@ -1,17 +1,138 @@
-# sukoon_demo
+# Sukoon UI — Example / Demo App
 
-A new Flutter project.
+The full Arabic RTL showcase of Sukoon UI v6.2: every component, kit, and
+flagship surface in one app. If you are an AI agent, this is the best
+real-usage reference after [../AI_AGENT_GUIDE.md](../AI_AGENT_GUIDE.md) —
+grep it for any class to see it used in context.
 
-## Getting Started
+## Run it
 
-This project is a starting point for a Flutter application.
+```bash
+cd example
+flutter pub get
+flutter run            # on a device/emulator
+flutter build apk --release
+```
 
-A few resources to get you started if this is your first Flutter project:
+The example depends on the library by path (`sukoon_ui: path: ../`), so
+local library changes show up immediately. Version: `6.2.0+8`.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## App structure
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+`SukoonDemoApp` (`lib/main.dart`) holds the preset + theme mode in state
+above `SukoonApp(island: true)` and switches six tabs with a
+`SukoonGlassNavBar` over an `IndexedStack`:
+
+| Tab | Screen | Source |
+|---|---|---|
+| الرئيسية (Home) | `HomeScreen` | `lib/main.dart` |
+| المحفظة (Wallet) | `WalletFlagshipTab` | `lib/v61_screens.dart` |
+| سكون AI | `AIChatTab` | `lib/v61_screens.dart` |
+| العناصر (Components) | `ComponentsScreen` | `lib/main.dart` |
+| الإشعارات (Notifications) | `NotificationsScreen` | `lib/v62_screens.dart` |
+| حسابي (Profile/Settings) | `ProfileScreen` | `lib/main.dart` |
+
+Deeper galleries (studio, charts, kits, elevation pack, v6.2 pack,
+template gallery) are pushed as routes from the home/components/profile
+screens.
+
+## File by file (`lib/`)
+
+### `main.dart` (2190 lines)
+
+Entry point and core showcase. `main()` → `SukoonDemoApp` (stateful
+shell: preset, `ThemeMode`, tab index; `SukoonApp` + `SukoonGlassNavBar`
++ `IndexedStack`). Shared private pieces (`_Page`, `_Header`,
+`_SectionTitle`, `_SeedArt`, `_Avatar`). Screens: `HomeScreen`
+(hero, widget stack, quick actions, bloom-in entrances),
+`ComponentsScreen` (the component gallery: buttons, toggles, sliders,
+slide-to-confirm, inputs, feedback…), `MusicScreen`, `ChatScreen`,
+`ProfileScreen` (preset picker + dark toggle wired to the shell state),
+`WalletCard` / `WalletScreen` (earlier wallet composition),
+`LoginScreen`, `IslandScreen` (island presets playground).
+Imports `v4_screens.dart`, `v6_screens.dart`, `v61_screens.dart`,
+`v62_screens.dart`.
+
+### `v4_screens.dart` (953 lines)
+
+v4 flagship galleries. Shared `V4Page` / `V4Header` / `V4Card`
+(petal-border card). `StudioScreen` (`SukoonStudio`), `ChartsScreen`
+(line/bar/donut/gauge/activity rings/animated counter), `KitsHubScreen`
+(hub + live-activity/split-island demos), and one page per kit:
+`OnboardingKitPage`, `PaywallKitPage`, `PinKitPage`, `StoryKitPage`,
+`ChatKitPage`, `ShopKitPage`, `BankingKitPage`, `SmartHomeKitPage`,
+`WeatherKitPage`, `CalendarKitPage`, `MotionKitPage`, plus
+`CatalogScreen` (searchable component catalog).
+
+### `v5_screens.dart` (604 lines)
+
+v5 galleries. `AdaptiveScreen` (`SukoonAdaptiveController`,
+circadian, learned quick actions), `FormsScreen` (`SukoonSchemaForm`
+from a declared `SukoonFormSchema`), `ShadersScreen`
+(`SukoonShaderBackground` kinds), `GamificationScreen` (XP/level/
+streak/habits/achievements/signature), `KitsV5Screen` (focus timer,
+kanban, table, drawing, offline banner…). Imports `v4_screens.dart`
+for the shared page chrome. Note: as of v6.2 this file is **not wired
+into the demo navigation** (nothing imports it) — treat it as reference
+usage for the v5 APIs, and wire it in if you want those galleries live.
+
+### `v6_screens.dart` (443 lines)
+
+v6 visual-flagship + elevation pack. `ElevationScreen` hub with tiles
+into private demos: `_WidgetsDemo` (`SukoonWidgetStack`/`SukoonWidgetGrid`
+of home widgets), `_StandByDemo` (`SukoonStandBy`), `_LockDemo`
+(`SukoonLockScreen` + `SukoonIslandClock`), `_PayDemo`
+(`SukoonPaySheet` + `SukoonPassStack`), `_AudioDemo`
+(`SukoonLyricsView`, `SukoonPodcastPlayer`, `SukoonVoiceMemoRecorder`),
+`_RadarDemo` (`SukoonRadarKit`, `SukoonCompassKit`, `SukoonLevelKit`),
+plus control center and camera entries. Uses `SukoonMaterialCard` +
+`SukoonIconContainer` + `SukoonIcon` hub tiles.
+
+### `v61_screens.dart` (47 lines)
+
+v6.1 flagship tabs, deliberately thin: `WalletFlagshipTab`
+(`SukoonWalletScreen` forced into onyx-olive dark for the money shot),
+`AIChatTab` (`SukoonAIChatScreen`), `TemplatesTab`
+(`SukoonTemplateGallery` with an `onPick` callback).
+
+### `v62_screens.dart` (385 lines)
+
+v6.2 showcase. `NotificationsScreen`: a `SukoonNotifyCenter` seeded
+with sample `SukoonNotification`s, send buttons per channel
+(island/banner/toast), quiet-hours toggle (`SukoonQuietHours`), and the
+`SukoonNotificationCenter` list. `V62PackScreen`: the v6.2 pack in one
+scrolling page — `SukoonPullToRefresh`, `SukoonSlideToConfirm` (with
+controller), `SukoonSmartSearch`, `SukoonFilterSortBar` +
+`SukoonSortOption`, `SukoonEmojiRating`, `SukoonProgressSteps`,
+`SukoonPresenceAvatar`, `SukoonAnimatedCheck`, `SukoonCopyButton`,
+`SukoonWizard` + `SukoonWizardStep`, states and detent sheet.
+
+## Android host (`android/`)
+
+Standard Flutter Android project (AGP 9.3.1, Kotlin 2.4.20) with one
+important file:
+
+- `android/app/src/main/java/com/sukoon/sukoon_demo/MainActivity.java` —
+  reference implementation of the two optional Sukoon platform channels:
+  `sukoon_ui/sounds` (`play` → SoundPool playback of the bundled WAVs)
+  and `sukoon_ui/battery` (`getLevel` → `BatteryManager` capacity).
+  Copy this pattern into your own app to enable UI sounds and battery
+  awareness; without it both are silent no-ops. See
+  [../docs/EFFECTS_AND_SOUND.md](../docs/EFFECTS_AND_SOUND.md) and
+  [../AI_AGENT_GUIDE.md](../AI_AGENT_GUIDE.md) §10.
+
+No manual coroutines/lifecycle declarations are needed — Gradle brings
+them transitively through the Flutter embedding. Manual-packaging
+pitfalls (missing coroutines crash, `resources.arsc` stored+aligned)
+are documented in [BUILD_NOTES.md](BUILD_NOTES.md) and
+[../BUILD_NOTES.md](../BUILD_NOTES.md); they do not affect normal
+Gradle builds.
+
+## Notes
+
+- All wallet/AI/camera/pay data in the demo is **simulated**.
+- Screenshots in the repo README/docs are golden renders of these actual
+  screens, not emulator captures; the distributed demo APK is
+  debug-signed and arm64-only.
+- Starter apps for your own project live in [../templates/](../templates/)
+  (AI chat, wallet, shop) — single files you can copy to `lib/main.dart`.

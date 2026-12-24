@@ -164,6 +164,11 @@ class _SukoonSplitIslandState extends State<SukoonSplitIsland>
   Offset _drag = Offset.zero;
   bool _leaving = false;
 
+  /// True while the pill is animating back home after a short swipe,
+  /// so [AnimatedSlide] uses the travel duration instead of snapping
+  /// instantly (duration zero while the finger is down).
+  bool _returning = false;
+
   @override
   void initState() {
     super.initState();
@@ -186,10 +191,19 @@ class _SukoonSplitIslandState extends State<SukoonSplitIsland>
   void _dismiss(Offset direction) {
     if (_leaving) return;
     _leaving = true;
+    _returning = false;
     HapticFeedback.mediumImpact();
     setState(() => _drag = direction);
     Future<void>.delayed(SukoonMotion.travel, () {
       if (mounted) widget.onDismiss?.call();
+    });
+  }
+
+  void _springHome() {
+    if (_leaving || _drag == Offset.zero) return;
+    setState(() {
+      _returning = true;
+      _drag = Offset.zero;
     });
   }
 
@@ -213,8 +227,11 @@ class _SukoonSplitIslandState extends State<SukoonSplitIsland>
       },
       child: AnimatedSlide(
         offset: Offset(_drag.dx / widget.width, _drag.dy / widget.height),
-        duration: _leaving ? SukoonMotion.travel : Duration.zero,
+        duration: _leaving || _returning ? SukoonMotion.travel : Duration.zero,
         curve: SukoonMotion.travelCurve,
+        onEnd: () {
+          if (_returning && mounted) setState(() => _returning = false);
+        },
         child: AnimatedOpacity(
           opacity: _leaving ? 0 : 1,
           duration: SukoonMotion.travel,
@@ -230,15 +247,30 @@ class _SukoonSplitIslandState extends State<SukoonSplitIsland>
               if (v < -220 || _drag.dy < -28) {
                 _dismiss(const Offset(0, -140));
               } else {
-                setState(() => _drag = Offset.zero);
+                _springHome();
               }
+            },
+            onVerticalDragCancel: _springHome,
+            // Follow the finger sideways too (previously only the
+            // release velocity was read, so a horizontal swipe did
+            // not move the pill at all until it suddenly vanished).
+            onHorizontalDragUpdate: (DragUpdateDetails d) {
+              if (_leaving) return;
+              setState(() {
+                _returning = false;
+                _drag = Offset(_drag.dx + d.delta.dx, _drag.dy);
+              });
             },
             onHorizontalDragEnd: (DragEndDetails d) {
               final double v = d.primaryVelocity ?? 0;
-              if (v.abs() > 520) {
-                _dismiss(Offset(v.sign * (widget.width + 80), 0));
+              if (v.abs() > 520 || _drag.dx.abs() > widget.width * 0.35) {
+                final double sign = v.abs() > 520 ? v.sign : _drag.dx.sign;
+                _dismiss(Offset(sign * (widget.width + 80), 0));
+              } else {
+                _springHome();
               }
             },
+            onHorizontalDragCancel: _springHome,
             child: Container(
               width: widget.width,
               height: widget.height,

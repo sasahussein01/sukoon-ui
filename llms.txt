@@ -1,0 +1,173 @@
+# Sukoon UI
+
+> Sukoon UI v6.2.0 is a complete Flutter design system (Arabic RTL first):
+> a professional fork/upgrade of the Material 3 source with integrated
+> Liquid Glass elements, a floating "Sukoon Island" for notifications and
+> live activities, 10 light+dark theme presets, a Wallet flagship kit, an
+> AI chat kit, home widgets / control center / lock screen / pay / camera
+> kits, schema forms, charts, shader backgrounds, Lottie animations, UI
+> sounds, haptics, and Seed Bloom motion. One import
+> (`package:sukoon_ui/sukoon_ui.dart`) exports the full Material 3 widget
+> set with Sukoon identity plus 376 public Sukoon declarations. Never
+> import `package:flutter/material.dart` next to it.
+>
+> Install (git dependency, not pub.dev):
+> ```yaml
+> dependencies:
+>   sukoon_ui:
+>     git:
+>       url: https://github.com/sasahussein01/sukoon-ui.git
+>       ref: v6.2.0
+> ```
+> Minimal app: `SukoonApp(island: true, preset: SukoonPreset.sukoon,
+> locale: Locale('ar'), home: HomeScreen())`.
+
+## For AI agents (read first)
+
+- [AI_AGENT_GUIDE.md](AI_AGENT_GUIDE.md): Complete guide for an AI coding
+  agent building an app with Sukoon cold — install, SukoonApp setup, the
+  10 presets, RTL rules, full component catalog with exact class names
+  and parameters, island + SukoonNotify notifications, slide-to-confirm,
+  wallet/AI-chat kits, v6.2 pack, screen recipes, state notes, Android
+  platform channels (sounds/battery), design do/don't, troubleshooting,
+  verification script, paste-ready prompt, Arabic summary.
+- [docs/API_REFERENCE.md](docs/API_REFERENCE.md): All 376 public Sukoon
+  classes/enums/extensions/typedefs generated from `lib/src/sukoon/**`
+  with purpose, required parameters, all parameters, enum values, and
+  static members. Verify every class name here; never invent API.
+- [docs/COOKBOOK.md](docs/COOKBOOK.md): Copy-paste, compile-checked
+  snippets for everything (app shell, controls, slide-to-confirm,
+  notifications, island, dialogs/sheets, forms, charts, shop, wallet,
+  AI chat, widgets/control center/lock/pay/camera, studio exports,
+  adaptive, settings).
+- [templates/ai_chat_app.dart](templates/ai_chat_app.dart): Runnable
+  single-file AI chat starter (SukoonAIChatScreen + notification center
+  + settings with preset picker).
+- [templates/wallet_app.dart](templates/wallet_app.dart): Runnable
+  single-file wallet starter (SukoonWalletScreen on onyxOlive dark +
+  charts + slide-to-confirm charge + pay sheet/passes).
+- [templates/shop_app.dart](templates/shop_app.dart): Runnable
+  single-file shop starter (smart search, filter/sort, product grid,
+  cart sheet, detent checkout with slide-to-confirm, order notification).
+
+## Documentation
+
+- [README.md](README.md): Human-facing overview (Arabic + English),
+  screenshots, feature table, quick start.
+- [docs/GETTING_STARTED.md](docs/GETTING_STARTED.md): Installation and
+  first app.
+- [docs/BEGINNER.md](docs/BEGINNER.md): Beginner guide (SukoonPage,
+  SukoonSection, SukoonGuard).
+- [docs/COMPONENTS.md](docs/COMPONENTS.md): Component catalog (Arabic).
+- [docs/THEMING.md](docs/THEMING.md): Presets, seeds, custom themes.
+- [docs/MOTION.md](docs/MOTION.md): Seed Bloom motion system.
+- [docs/ISLAND.md](docs/ISLAND.md): Sukoon Island deep-dive.
+- [docs/WALLET.md](docs/WALLET.md): Wallet Flagship kit guide.
+- [docs/FORMS.md](docs/FORMS.md): Schema forms.
+- [docs/EFFECTS_AND_SOUND.md](docs/EFFECTS_AND_SOUND.md): Effects, UI
+  sounds, Android host channel snippets (Java/Kotlin).
+- [docs/SHADERS.md](docs/SHADERS.md): Shader backgrounds.
+- [docs/ADAPTIVE.md](docs/ADAPTIVE.md): Adaptive intelligence
+  (circadian, battery budget, one-hand, precision touch).
+- [docs/EXPORTS.md](docs/EXPORTS.md): Studio token exports (Figma, CSS,
+  Compose, SwiftUI, React Native).
+- [docs/ELEVATION.md](docs/ELEVATION.md): Elevation/materials.
+- [docs/RECIPES.md](docs/RECIPES.md): Full-screen recipes.
+- [docs/MIGRATION_FROM_MATERIAL.md](docs/MIGRATION_FROM_MATERIAL.md):
+  Migrating an existing Material app (change one import).
+- [docs/V6_2.md](docs/V6_2.md): v6.2 release notes (slide-to-confirm,
+  SukoonNotify, v6.2 pack, smoothness fixes).
+- [docs/V6.md](docs/V6.md), [docs/V5.md](docs/V5.md),
+  [docs/V4.md](docs/V4.md): Earlier release notes.
+- [CHANGELOG.md](CHANGELOG.md): Full changelog.
+- [BUILD_NOTES.md](BUILD_NOTES.md): Manual APK packaging requirements
+  (coroutines in dex, resources.arsc stored+aligned, debug signing).
+
+## Source layout
+
+- `lib/sukoon_ui.dart`: Public entry point. Exports Material 3 (forked),
+  the Sukoon layer below, and curated `Glass*` widgets from
+  liquid_glass_widgets.
+- `lib/src/sukoon/app/`: `sukoon_app.dart` (SukoonApp,
+  SukoonAdaptiveScaffold, SukoonBloomRoute, SukoonContext extension),
+  `sukoon_ios_pack.dart` (large-title app bar, context menu, action/share
+  sheets, alert, search-with-cancel).
+- `lib/src/sukoon/foundation/`: `sukoon_presets.dart` (10 SukoonPreset
+  values), `sukoon_materials.dart` (matte/frosted/pearl/glossy,
+  gradients, shadows), `sukoon_icons.dart` (42 seed icons),
+  `sukoon_guard.dart` (SukoonPage/Section/Stack/Guard).
+- `lib/src/sukoon/sukoon_theme.dart`, `sukoon_tokens.dart`,
+  `sukoon_shapes.dart`, `sukoon_glass.dart`: Theme builder, design
+  tokens (colors/radius/spacing/motion/type/elevation/breakpoints),
+  petal border/pressable/bloom-in/seed loader, glass surfaces/nav bar.
+- `lib/src/sukoon/inputs/`: `sukoon_inputs.dart` (OTP, rating, stepper,
+  search, segmented, chips, swatches, preset picker, week strip),
+  `sukoon_inputs_v4.dart` (month calendar, time dial, range slider,
+  before/after, palette, gallery + showSukoon*Sheet helpers),
+  `sukoon_slide_confirm.dart` (SukoonSlideToConfirm + controller +
+  matte/glass style, new in 6.2).
+- `lib/src/sukoon/island/`: `sukoon_island.dart` (SukoonIsland presets +
+  live activities), `sukoon_island_v2.dart` (split island,
+  SukoonIslandPresetsV2), `sukoon_island_v3.dart` (cast/hotspot/VPN/
+  share/car/workout/widget-row presets, island clock).
+- `lib/src/sukoon/feedback/`: `sukoon_notify.dart` (SukoonNotify,
+  SukoonNotifyCenter, SukoonNotificationCenter, SukoonQuietHours,
+  SukoonNotifyBanner — new in 6.2), `sukoon_feedback.dart` (toast,
+  dialogs, sheets, skeleton, empty state, progress ring),
+  `sukoon_effects.dart` (confetti, gradient mesh, shimmer, pull refresh,
+  swipe action, marquee), `sukoon_haptics.dart` (haptic patterns, sound
+  pack v2 + composer).
+- `lib/src/sukoon/charts/sukoon_charts.dart`: Line/bar/donut charts,
+  activity rings, gauge, sparkline, animated counter.
+- `lib/src/sukoon/forms/sukoon_forms.dart`: Schema-driven forms
+  (SukoonFormSchema, SukoonSchemaForm, validators).
+- `lib/src/sukoon/layout/sukoon_layout.dart`: Section header, avatars,
+  settings/toggle/slider tiles, grouped list, stat card, timeline,
+  accordion, speed-dial FAB, carousel, page dots.
+- `lib/src/sukoon/media/`: `sukoon_media.dart` (Lottie animations,
+  SukoonSounds), `sukoon_shaders.dart` (4 fragment-shader backgrounds).
+- `lib/src/sukoon/motion/sukoon_motion_pack.dart`: Tilt card, swipe
+  deck, parallax header, staggered entrances/lists/grids, shared-axis
+  and petal-morph routes, magnetic button.
+- `lib/src/sukoon/adaptive/sukoon_adaptive.dart`: Circadian theme, auto
+  theme, battery awareness/effect budget, adaptive controller/scope,
+  one-hand mode, precision touch, learned quick actions.
+- `lib/src/sukoon/studio/`: `sukoon_studio.dart` (in-app theme studio,
+  contrast checker), `sukoon_exports.dart` (token exports).
+- `lib/src/sukoon/kits/`: `sukoon_wallet.dart` (Wallet Flagship),
+  `sukoon_ai_chat.dart` (AI chat flagship + one-liner apps),
+  `sukoon_kits_flow.dart` (onboarding, paywall, PIN, stories),
+  `sukoon_kits_life.dart` (balance, transactions, transfer, smart home,
+  weather), `sukoon_kits_social.dart` (chat, shop primitives, cart),
+  `sukoon_kits_v5.dart` (gamification, habits, focus timer, kanban,
+  table, signature, offline banner), `sukoon_kits_v6a.dart` (home
+  widgets, standby, control center, lock screen, pay, passes, camera,
+  lyrics, podcast, voice memo), `sukoon_kits_v6b.dart` (radar, compass,
+  shortcuts, screen time, focus modes, app library, notes, mail, files,
+  translate, dialer, contacts, maps), `sukoon_v62_pack.dart` (states,
+  smart search, filter/sort, wizard, emoji rating, progress steps,
+  presence avatar, animated check, copy button, detent sheet, confetti
+  shapes, pull-to-refresh — new in 6.2).
+- `assets/`: Bundled fonts (Inter + IBM Plex Sans Arabic), Lottie JSON,
+  UI sound WAVs. `shaders/`: fragment shaders. No app-side setup needed.
+- `example/`: Full demo app (see example/README.md). Its
+  `MainActivity.java` is the reference Android host for the
+  `sukoon_ui/sounds` and `sukoon_ui/battery` platform channels.
+- `test/`: Widget/unit tests. `tool/`: APK packaging/verification
+  scripts for the demo build.
+
+## Key facts for agents
+
+- Version: 6.2.0 (`ref: v6.2.0`). Dart SDK ^3.13.0, Flutter >=3.47.0.
+- Presets: sukoon, ocean, sunset, violet, rose, mono, aurora, pearl,
+  midnight, onyxOlive (fintech dark). Each has light + dark schemes.
+- `SukoonApp(island: true)` is required for island/live activities.
+- Notifications: prefer `SukoonNotify.show` + `SukoonNotifyCenter` +
+  `SukoonNotificationCenter`; respect `SukoonQuietHours`.
+- Irreversible/money actions: `SukoonSlideToConfirm` (RTL-aware).
+- Sounds off by default (`SukoonSounds.instance.enabled`); needs the
+  `sukoon_ui/sounds` Android host channel, silent no-op without it.
+- Wallet/AI-chat/camera/pay data is simulated — wire real data through
+  parameters/callbacks; never ship demo data as real.
+- Verify: `flutter analyze` clean; check class names in
+  docs/API_REFERENCE.md before writing code.

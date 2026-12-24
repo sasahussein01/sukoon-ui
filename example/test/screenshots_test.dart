@@ -12,6 +12,7 @@ import 'package:sukoon_demo/v4_screens.dart';
 import 'package:sukoon_demo/v5_screens.dart';
 import 'package:sukoon_demo/v6_screens.dart';
 import 'package:sukoon_demo/v61_screens.dart';
+import 'package:sukoon_demo/v62_screens.dart';
 import 'package:sukoon_ui/sukoon_ui.dart';
 
 Future<void> _loadFonts() async {
@@ -79,17 +80,9 @@ Widget _app(Widget screen, {bool dark = false, int tab = 0, bool nav = true, Suk
                     activeIcon: Icon(Icons.widgets_rounded),
                     label: 'العناصر'),
                 GlassTab(
-                    icon: Icon(Icons.waves_outlined),
-                    activeIcon: Icon(Icons.waves_rounded),
-                    label: 'الجزيرة'),
-                GlassTab(
-                    icon: Icon(Icons.palette_outlined),
-                    activeIcon: Icon(Icons.palette_rounded),
-                    label: 'الاستوديو'),
-                GlassTab(
-                    icon: Icon(Icons.auto_awesome_motion_outlined),
-                    activeIcon: Icon(Icons.auto_awesome_motion_rounded),
-                    label: 'الارتقاء'),
+                    icon: Icon(Icons.notifications_none_rounded),
+                    activeIcon: Icon(Icons.notifications_rounded),
+                    label: 'الإشعارات'),
                 GlassTab(
                     icon: Icon(Icons.person_outline_rounded),
                     activeIcon: Icon(Icons.person_rounded),
@@ -308,7 +301,7 @@ void main() {
       );
 
   testWidgets('30 elevation hub', (tester) async {
-    await _shoot(tester, _app(const ElevationScreen(), tab: 6), '30-elevation');
+    await _shoot(tester, _app(const ElevationScreen(), tab: 3), '30-elevation');
   });
 
   testWidgets('31 home widgets', (tester) async {
@@ -326,18 +319,18 @@ void main() {
             SukoonBatteryWidget(),
             SukoonClockWidget(),
           ]),
-        ])), tab: 6),
+        ])), tab: 3),
         '31-widgets');
   });
 
   testWidgets('32 standby', (tester) async {
-    await _shoot(tester, _app(scroll(SukoonStandBy(height: 560, time: DateTime(2026, 12, 24, 21, 15))), tab: 6),
+    await _shoot(tester, _app(scroll(SukoonStandBy(height: 560, time: DateTime(2026, 12, 24, 21, 15))), tab: 3),
         '32-standby');
   });
 
   testWidgets('33 control center', (tester) async {
     await _shoot(
-        tester, _app(scroll(const SukoonControlCenter()), tab: 6), '33-control');
+        tester, _app(scroll(const SukoonControlCenter()), tab: 3), '33-control');
   });
 
   testWidgets('34 lock screen', (tester) async {
@@ -357,12 +350,12 @@ void main() {
             SukoonWalletPass(kind: SukoonPassKind.boarding, title: 'رحلة الرياض'),
             SukoonWalletPass(kind: SukoonPassKind.ticket, title: 'حفل النور'),
           ]),
-        ])), tab: 6),
+        ])), tab: 3),
         '35-pay');
   });
 
   testWidgets('36 camera', (tester) async {
-    await _shoot(tester, _app(scroll(const SukoonCameraKit(height: 700)), tab: 6),
+    await _shoot(tester, _app(scroll(const SukoonCameraKit(height: 700)), tab: 3),
         '36-camera');
   });
 
@@ -379,7 +372,7 @@ void main() {
           ], activeIndex: 2),
           SizedBox(height: 20),
           SukoonPodcastPlayer(),
-        ])), tab: 6),
+        ])), tab: 3),
         '37-lyrics');
   });
 
@@ -405,7 +398,7 @@ void main() {
           SukoonRadarKit(),
           SizedBox(height: 20),
           SukoonCompassKit(),
-        ])), tab: 6),
+        ])), tab: 3),
         '40-radar');
   });
 
@@ -492,5 +485,17 @@ void main() {
 
   testWidgets('51 ai settings', (tester) async {
     await _shoot(tester, _app(const SukoonAISettingsScreen(userName: 'مصطفى'), tab: 2, dark: true), '51-ai-settings');
+  });
+
+  testWidgets('52 notifications center', (tester) async {
+    await _shoot(tester, _app(const NotificationsScreen(), tab: 4), '52-notifications');
+  });
+
+  testWidgets('53 v62 pack slide confirm', (tester) async {
+    await _shoot(tester, _app(const V62PackScreen(), tab: 3), '53-v62-pack');
+  });
+
+  testWidgets('54 account wallet card fixed', (tester) async {
+    await _shoot(tester, _app(ProfileScreen(dark: false, onThemeChanged: (_) {}), tab: 5), '54-account-fixed');
   });
 }

@@ -3,6 +3,7 @@ import 'package:sukoon_ui/sukoon_ui.dart';
 import 'v4_screens.dart';
 import 'v6_screens.dart';
 import 'v61_screens.dart';
+import 'v62_screens.dart';
 
 void main() => runApp(const SukoonDemoApp());
 
@@ -21,13 +22,11 @@ class _SukoonDemoAppState extends State<SukoonDemoApp> {
   @override
   Widget build(BuildContext context) {
     final screens = <Widget>[
-      HomeScreen(onOpenComponents: () => setState(() => _tab = 3)),
+      HomeScreen(onOpenComponents: () => setState(() => _tab = 3), onOpenNotifications: () => setState(() => _tab = 4)),
       const WalletFlagshipTab(),
       const AIChatTab(),
       const ComponentsScreen(),
-      const IslandScreen(),
-      const StudioScreen(),
-      const ElevationScreen(),
+      const NotificationsScreen(),
       ProfileScreen(
         dark: _mode == ThemeMode.dark,
         preset: _preset,
@@ -69,19 +68,9 @@ class _SukoonDemoAppState extends State<SukoonDemoApp> {
               label: 'العناصر',
             ),
             GlassTab(
-              icon: Icon(Icons.waves_outlined),
-              activeIcon: Icon(Icons.waves_rounded),
-              label: 'الجزيرة',
-            ),
-            GlassTab(
-              icon: Icon(Icons.palette_outlined),
-              activeIcon: Icon(Icons.palette_rounded),
-              label: 'الاستوديو',
-            ),
-            GlassTab(
-              icon: Icon(Icons.auto_awesome_motion_outlined),
-              activeIcon: Icon(Icons.auto_awesome_motion_rounded),
-              label: 'الارتقاء',
+              icon: Icon(Icons.notifications_none_rounded),
+              activeIcon: Icon(Icons.notifications_rounded),
+              label: 'الإشعارات',
             ),
             GlassTab(
               icon: Icon(Icons.person_outline_rounded),
@@ -283,8 +272,9 @@ class _Avatar extends StatelessWidget {
 // ---------------------------------------------------------------------------
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key, this.onOpenComponents});
+  const HomeScreen({super.key, this.onOpenComponents, this.onOpenNotifications});
   final VoidCallback? onOpenComponents;
+  final VoidCallback? onOpenNotifications;
 
   @override
   Widget build(BuildContext context) {
@@ -299,7 +289,7 @@ class HomeScreen extends StatelessWidget {
             action: Badge(
               label: const Text('3'),
               child: IconButton.filledTonal(
-                onPressed: () {},
+                onPressed: onOpenNotifications,
                 icon: const Icon(Icons.notifications_none_rounded),
               ),
             ),
@@ -410,6 +400,41 @@ class HomeScreen extends StatelessWidget {
                 ),
                 if (item.$2 != 'الإعدادات') const SizedBox(width: 12),
               ],
+            ],
+          ),
+        ),
+        const _SectionTitle('المزيد من سكون'),
+        SukoonBloomIn(
+          index: 3,
+          child: Wrap(
+            spacing: 10,
+            runSpacing: 10,
+            children: [
+              for (final item in <(IconData, String, Widget)>[
+                (Icons.waves_rounded, 'الجزيرة', const IslandScreen()),
+                (Icons.palette_outlined, 'الاستوديو', const StudioScreen()),
+                (Icons.auto_awesome_motion_outlined, 'الارتقاء', const ElevationScreen()),
+                (Icons.bolt_outlined, 'حزمة v6.2', const V62PackScreen()),
+                (Icons.bar_chart_rounded, 'الرسوم', const ChartsScreen()),
+                (Icons.grid_view_rounded, 'الحزم', const KitsHubScreen()),
+                (Icons.search_rounded, 'الكتالوج', const CatalogScreen()),
+                (Icons.music_note_outlined, 'الموسيقى', const MusicScreen()),
+                (Icons.chat_bubble_outline_rounded, 'المحادثة', const ChatScreen()),
+                (Icons.login_rounded, 'تسجيل الدخول', const LoginScreen()),
+              ])
+                ActionChip(
+                  avatar: Icon(item.$1, size: 18),
+                  label: Text(item.$2),
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => Scaffold(
+                        extendBody: true,
+                        appBar: AppBar(title: Text(item.$2)),
+                        body: item.$3,
+                      ),
+                    ),
+                  ),
+                ),
             ],
           ),
         ),
@@ -828,34 +853,11 @@ class _ComponentsScreenState extends State<ComponentsScreen> {
                   ),
                 ),
                 const Spacer(),
-                SukoonGlassSurface(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 18,
-                    vertical: 14,
-                  ),
-                  child: Row(
-                    children: [
-                      const Icon(Icons.waves_rounded, color: Colors.white),
-                      const SizedBox(width: 12),
-                      const Expanded(
-                        child: Text(
-                          'بطاقة زجاجية عائمة',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                      SukoonGlassIconButton(
-                        icon: const Icon(
-                          Icons.arrow_back_rounded,
-                          color: Colors.white,
-                        ),
-                        onTap: () {},
-                        size: 42,
-                      ),
-                    ],
-                  ),
+                SukoonSlideToConfirm(
+                  label: 'اسحب للتأكيد',
+                  confirmedLabel: 'تم التأكيد',
+                  style: SukoonSlideToConfirmStyle.glass,
+                  onConfirmed: () {},
                 ),
               ],
             ),
@@ -1517,9 +1519,9 @@ class WalletCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return _SeedArt(
-      height: 205,
+      height: 232,
       child: Padding(
-        padding: const EdgeInsets.all(22),
+        padding: const EdgeInsets.fromLTRB(22, 20, 22, 20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -1541,7 +1543,7 @@ class WalletCard extends StatelessWidget {
               '12,480 ج.م',
               style: TextStyle(
                 color: Colors.white,
-                fontSize: 36,
+                fontSize: 34,
                 fontWeight: FontWeight.w700,
               ),
             ),
@@ -1557,13 +1559,24 @@ class WalletCard extends StatelessWidget {
                   ),
                 ),
                 const Spacer(),
-                SukoonGlassSurface(
-                  radius: 99,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 16,
-                    vertical: 9,
+                SukoonPressable(
+                  onTap: () => SukoonNotify.show(
+                    context,
+                    SukoonNotification(
+                      id: 'charge-card-${DateTime.now().millisecondsSinceEpoch}',
+                      title: 'شحن المحفظة',
+                      body: 'اسحب زر التأكيد في حزمة v6.2 لإتمام الشحن',
+                      icon: Icons.account_balance_wallet_rounded,
+                      category: 'المحفظة',
+                    ),
                   ),
-                  child: const Row(
+                  child: SukoonGlassSurface(
+                    radius: 99,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 18,
+                      vertical: 11,
+                    ),
+                    child: const Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Icon(Icons.add_rounded, color: Colors.white, size: 18),
@@ -1575,7 +1588,8 @@ class WalletCard extends StatelessWidget {
                           fontWeight: FontWeight.w600,
                         ),
                       ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
               ],

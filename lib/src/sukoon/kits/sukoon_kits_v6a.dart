@@ -2072,6 +2072,7 @@ class SukoonVerticalSlider extends StatelessWidget {
     final double v = value.clamp(0.0, 1.0);
     final Color fill = activeColor ?? colors.primary;
     return Semantics(
+      slider: true,
       label: label,
       value: '${(v * 100).round()}٪',
       increasedValue: '${((v + 0.1).clamp(0.0, 1.0) * 100).round()}٪',

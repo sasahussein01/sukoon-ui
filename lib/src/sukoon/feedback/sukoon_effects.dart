@@ -368,7 +368,7 @@ class SukoonPullRefresh extends StatelessWidget {
 }
 
 /// Swipe-to-act row (archive / delete style) with petal action panels.
-class SukoonSwipeAction extends StatelessWidget {
+class SukoonSwipeAction extends StatefulWidget {
   const SukoonSwipeAction({
     super.key,
     required this.child,
@@ -398,6 +398,16 @@ class SukoonSwipeAction extends StatelessWidget {
   final Key? dismissKey;
 
   @override
+  State<SukoonSwipeAction> createState() => _SukoonSwipeActionState();
+}
+
+class _SukoonSwipeActionState extends State<SukoonSwipeAction> {
+  /// Stable fallback key. Creating a [UniqueKey] in build (the old
+  /// code) reset the [Dismissible] state on every rebuild, killing
+  /// an in-progress swipe and snapping the row home mid-drag.
+  final Key _fallbackKey = UniqueKey();
+
+  @override
   Widget build(BuildContext context) {
     final ColorScheme scheme = context.colors;
     Widget panel(Color color, IconData icon, Alignment alignment) {
@@ -414,32 +424,34 @@ class SukoonSwipeAction extends StatelessWidget {
     }
 
     return Dismissible(
-      key: dismissKey ?? UniqueKey(),
-      direction: onSwipeStart != null && onSwipeEnd != null
+      key: widget.dismissKey ?? _fallbackKey,
+      direction: widget.onSwipeStart != null && widget.onSwipeEnd != null
           ? DismissDirection.horizontal
-          : onSwipeStart != null
+          : widget.onSwipeStart != null
           ? DismissDirection.startToEnd
-          : DismissDirection.endToStart,
+          : widget.onSwipeEnd != null
+          ? DismissDirection.endToStart
+          : DismissDirection.none,
       background: panel(
         scheme.primary,
-        startIcon,
+        widget.startIcon,
         context.isRtl ? Alignment.centerRight : Alignment.centerLeft,
       ),
       secondaryBackground: panel(
         scheme.error,
-        endIcon,
+        widget.endIcon,
         context.isRtl ? Alignment.centerLeft : Alignment.centerRight,
       ),
       confirmDismiss: (DismissDirection direction) async {
         HapticFeedback.mediumImpact();
         if (direction == DismissDirection.startToEnd) {
-          onSwipeStart?.call();
+          widget.onSwipeStart?.call();
         } else {
-          onSwipeEnd?.call();
+          widget.onSwipeEnd?.call();
         }
         return false; // Action handled by caller; row springs back.
       },
-      child: child,
+      child: widget.child,
     );
   }
 }

@@ -140,6 +140,16 @@ class SukoonSeedDot extends StatelessWidget {
 /// Seed Bloom press feedback: the surface dents like soft clay toward its
 /// seed point, then blooms back with a gentle shape overshoot. Includes a
 /// light haptic tick. Honors reduced-motion.
+///
+/// The press is transform-only (scale about the child's own center, inside
+/// a [RepaintBoundary]): it never changes layout, so the child — and
+/// everything around it — stays exactly in its slot while pressed.
+///
+/// With [magnetic], the surface also leans a few pixels toward the finger
+/// and springs back on release. Magnetic tracking uses a raw [Listener],
+/// never a pan recognizer, so it cannot steal the gesture arena from an
+/// enclosing scrollable: a vertical drag still scrolls the list (and the
+/// lean is cancelled as soon as the movement looks like a scroll).
 class SukoonPressable extends StatefulWidget {
   const SukoonPressable({
     super.key,
@@ -155,8 +165,9 @@ class SukoonPressable extends StatefulWidget {
   final bool haptics;
   final double pressedScale;
 
-  /// Magnetic/elastic drag: the surface follows the finger slightly and
-  /// springs back on release.
+  /// Magnetic/elastic lean: the surface follows the finger slightly
+  /// (pixel-clamped) and springs back on release. Does not block
+  /// scrolling.
   final bool magnetic;
 
   @override
@@ -164,62 +175,152 @@ class SukoonPressable extends StatefulWidget {
 }
 
 class _SukoonPressableState extends State<SukoonPressable>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _controller = AnimationController(
+    with TickerProviderStateMixin {
+  late final AnimationController _press = AnimationController(
     vsync: this,
     duration: SukoonMotion.bloom,
     reverseDuration: SukoonMotion.quick,
   );
-  late final Animation<double> _scale =
-      Tween<double>(begin: 1.0, end: widget.pressedScale).animate(
-        CurvedAnimation(parent: _controller, curve: SukoonMotion.pressCurve),
-      );
+  late final CurvedAnimation _pressCurve = CurvedAnimation(
+    parent: _press,
+    curve: SukoonMotion.pressCurve,
+    reverseCurve: Curves.easeOut,
+  );
+
+  /// Spring-back driver for the magnetic lean (0 = released position,
+  /// 1 = home). The bloom curve overshoots past 1, so the lean settles
+  /// with a small elastic overshoot instead of stopping dead.
+  late final AnimationController _spring = AnimationController(
+    vsync: this,
+    duration: SukoonMotion.settle,
+  )..addListener(_onSpringTick);
+
+  /// Current magnetic translation, in logical pixels (never a fraction
+  /// of the child's size, so small and large children lean the same).
+  Offset _offset = Offset.zero;
+  Offset _springFrom = Offset.zero;
+
+  int? _pointer;
+  Offset _downAt = Offset.zero;
+  bool _scrollIntent = false;
+
+  static const double _maxLeanX = 14;
+  static const double _maxLeanY = 10;
+  static const double _leanFactor = 0.35;
 
   @override
   void dispose() {
-    _controller.dispose();
+    _pressCurve.dispose();
+    _press.dispose();
+    _spring.dispose();
     super.dispose();
   }
 
-  void _down(TapDownDetails _) {
-    if (MediaQuery.disableAnimationsOf(context)) return;
-    _controller.forward();
+  bool get _reduceMotion => MediaQuery.disableAnimationsOf(context);
+
+  void _onSpringTick() {
+    final double t = SukoonMotion.bloomCurve.transform(_spring.value);
+    setState(() => _offset = Offset.lerp(_springFrom, Offset.zero, t)!);
+  }
+
+  void _springHome() {
+    if (_offset == Offset.zero) return;
+    if (_reduceMotion) {
+      setState(() => _offset = Offset.zero);
+      return;
+    }
+    _springFrom = _offset;
+    _spring.forward(from: 0);
+  }
+
+  void _pointerDown(PointerDownEvent event) {
+    if (_pointer != null) return;
+    _pointer = event.pointer;
+    _downAt = event.position;
+    _scrollIntent = false;
+    _spring.stop();
+  }
+
+  void _pointerMove(PointerMoveEvent event) {
+    if (event.pointer != _pointer || _scrollIntent || _reduceMotion) return;
+    final Offset travelled = event.position - _downAt;
+    // A mostly-vertical movement past touch slop is a scroll, not a
+    // lean: give the surface back and stop following this pointer so
+    // the child does not trail along while the list scrolls.
+    if (travelled.dy.abs() > 18 &&
+        travelled.dy.abs() > travelled.dx.abs() * 1.4) {
+      _scrollIntent = true;
+      _springHome();
+      return;
+    }
+    setState(() {
+      _offset = Offset(
+        (travelled.dx * _leanFactor).clamp(-_maxLeanX, _maxLeanX),
+        (travelled.dy * _leanFactor).clamp(-_maxLeanY, _maxLeanY),
+      );
+    });
+  }
+
+  void _pointerEnd(PointerEvent event) {
+    if (event.pointer != _pointer) return;
+    _pointer = null;
+    _springHome();
+  }
+
+  void _tapDown(TapDownDetails _) {
+    if (_reduceMotion) return;
+    _press.forward();
     if (widget.haptics) HapticFeedback.selectionClick();
   }
 
-  Offset _drag = Offset.zero;
-
-  void _up() {
-    _controller.reverse();
-    if (_drag != Offset.zero) setState(() => _drag = Offset.zero);
-  }
+  void _tapEnd() => _press.reverse();
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTapDown: widget.onTap == null ? null : _down,
-      onTapUp: widget.onTap == null ? null : (_) => _up(),
-      onTapCancel: widget.onTap == null ? null : _up,
-      onTap: widget.onTap,
-      onPanUpdate: widget.magnetic
-          ? (DragUpdateDetails d) => setState(() {
-              _drag = Offset(
-                (_drag.dx + d.delta.dx * 0.35).clamp(-14, 14),
-                (_drag.dy + d.delta.dy * 0.35).clamp(-10, 10),
-              );
-            })
-          : null,
-      onPanEnd: widget.magnetic ? (_) => _up() : null,
-      child: AnimatedSlide(
-        offset: Offset(_drag.dx / 200, _drag.dy / 200),
-        duration: _drag == Offset.zero
-            ? SukoonMotion.settle
-            : const Duration(milliseconds: 60),
-        curve: SukoonMotion.bloomCurve,
-        child: ScaleTransition(scale: _scale, child: widget.child),
+    if (widget.onTap == null && !widget.magnetic) return widget.child;
+    Widget result = RepaintBoundary(
+      child: AnimatedBuilder(
+        animation: _pressCurve,
+        builder: (BuildContext context, Widget? child) {
+          final double scale =
+              1 + (widget.pressedScale - 1) * _pressCurve.value;
+          // Transform-only: translate in pixels, scale about the center.
+          // Neither affects layout, so the slot never moves.
+          return Transform.translate(
+            offset: _offset,
+            child: Transform.scale(
+              scale: scale,
+              alignment: Alignment.center,
+              child: child,
+            ),
+          );
+        },
+        child: widget.child,
       ),
     );
+    if (widget.onTap != null) {
+      result = GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTapDown: _tapDown,
+        onTapUp: (_) => _tapEnd(),
+        onTapCancel: _tapEnd,
+        onTap: widget.onTap,
+        child: result,
+      );
+    }
+    if (widget.magnetic) {
+      // Listener observes raw pointers without entering the gesture
+      // arena, so scrollables and other recognizers keep working.
+      result = Listener(
+        behavior: HitTestBehavior.opaque,
+        onPointerDown: _pointerDown,
+        onPointerMove: _pointerMove,
+        onPointerUp: _pointerEnd,
+        onPointerCancel: _pointerEnd,
+        child: result,
+      );
+    }
+    return result;
   }
 }
 

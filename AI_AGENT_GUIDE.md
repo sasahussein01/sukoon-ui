@@ -1,0 +1,1405 @@
+# Sukoon UI v6.2 — AI Agent Guide
+
+> **You are an AI coding agent. This file is written for you.** Read it
+> before writing any code against this repository, then build the complete
+> app the user asked for using Sukoon UI as the design system. Everything
+> here is verified against the v6.2.0 source: class names, constructor
+> parameters, and enum values are exact. If you need a class that is not
+> mentioned here, check [docs/API_REFERENCE.md](docs/API_REFERENCE.md)
+> (all 376 public Sukoon declarations) before inventing anything —
+> **never invent a Sukoon class, parameter, or enum value.**
+>
+> Companion files: [llms.txt](llms.txt) (repo map) ·
+> [docs/COOKBOOK.md](docs/COOKBOOK.md) (copy-paste snippets) ·
+> [docs/API_REFERENCE.md](docs/API_REFERENCE.md) (full API) ·
+> [templates/](templates/) (three runnable single-file starter apps) ·
+> [example/](example/) (the full demo app — real usage of everything).
+
+---
+
+## 1. What Sukoon UI is
+
+**Sukoon UI** (سكون, "calm/serenity") is a complete Flutter design system
+for Android-first apps, version **6.2.0**, repo
+<https://github.com/sasahussein01/sukoon-ui>.
+
+It is **not** a small widget pack on top of Material. It is a professional
+fork/upgrade of the Material 3 source itself (`material_ui 1.14.0`), with
+integrated Liquid Glass elements (`liquid_glass_widgets 1.33.0`), original
+Lottie animations (`lottie 3.8.2`), and 376 public Sukoon-specific
+declarations on top. Consequences you must internalize:
+
+1. **One import gives you everything**: every Material 3 widget you know
+   (`Scaffold`, `FilledButton`, `Slider`, `Switch`, `TextField`,
+   `NavigationBar`, `AlertDialog`, …) **plus** all `Sukoon*` components,
+   all wearing the Sukoon identity (colors, petal corners, fonts, motion).
+2. **Never import `package:flutter/material.dart`** next to it — you will
+   get duplicate-name errors. The only import is
+   `package:sukoon_ui/sukoon_ui.dart`. (It also re-exports
+   `package:flutter/widgets.dart` and a curated set of `Glass*` widgets
+   from liquid_glass_widgets: `GlassButton`, `GlassCard`, `GlassChip`,
+   `GlassContainer`, `GlassDialog`, `GlassListTile`, `GlassModalSheet`,
+   `GlassScaffold`, `GlassSearchBar`, `GlassSegmentedControl`,
+   `GlassSlider`, `GlassSwitch`, `GlassTab`, `GlassTabBar`,
+   `GlassTextField`, `GlassToast`, `AdaptiveGlass`, …)
+3. **Arabic RTL is first-class**: default locale is Arabic, the Arabic
+   font is IBM Plex Sans Arabic, Latin is Inter (bundled as
+   `SukoonSans`/`SukoonArabic` — do not add your own font assets for
+   these; Apple SF Pro is proprietary and intentionally not bundled).
+4. **Identity**: calm matte "living stone" surfaces, deep sage-teal
+   primary, a sparing golden "seed" accent, and the signature **petal
+   corner** (three generous corners + one small seed corner, `28/28/28/10`
+   at large radius) repeated everywhere. Signature motion is **Seed
+   Bloom**: contract toward the seed point → bloom open → settle
+   elastically in shape only, never bouncing position.
+5. **Flagship surfaces** you should prefer over hand-rolling: the
+   floating **Sukoon Island** (live activities/notifications), the
+   **Wallet** kit, the **AI Chat** kit, home **widgets**, **control
+   center**, **lock screen**, **pay** sheet, **camera** kit, and (new in
+   6.2) **slide-to-confirm**, the **SukoonNotify** notification system,
+   and the **v6.2 pack** (states, smart search, filter/sort, wizard, …).
+
+Requirements: Dart SDK `^3.13.0`, Flutter `>=3.47.0` (per `pubspec.yaml`).
+
+## 2. Install
+
+Add to the app's `pubspec.yaml`:
+
+```yaml
+dependencies:
+  flutter:
+    sdk: flutter
+  sukoon_ui:
+    git:
+      url: https://github.com/sasahussein01/sukoon-ui.git
+      ref: v6.2.0
+```
+
+Then `flutter pub get`. No other setup is required for the UI itself:
+fonts, Lottie assets, sounds, and shaders ship inside the package.
+Optional Android host code for UI sounds and battery awareness is in §10 —
+both degrade to a graceful no-op when absent, so an app without them
+still runs.
+
+> Not on pub.dev (yet). Do not write `sukoon_ui: ^6.2.0` — use the git
+> dependency above. For local development against a checkout, a
+> `path: ../sukoon-ui` dependency also works (that is how `example/` does
+> it).
+
+## 3. Minimal app, `SukoonApp`, presets, RTL
+
+```dart
+import 'package:sukoon_ui/sukoon_ui.dart';
+
+void main() => runApp(const MyApp());
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return SukoonApp(
+      title: 'تطبيقي',
+      preset: SukoonPreset.sukoon,   // one of the 10 presets below
+      themeMode: ThemeMode.system,   // light / dark / system
+      locale: const Locale('ar'),    // Arabic + RTL (this is the default)
+      island: true,                  // floating Sukoon Island host
+      home: const HomeScreen(),
+    );
+  }
+}
+```
+
+`SukoonApp` wraps `MaterialApp` and wires light+dark themes from the
+preset, localization delegates, and (with `island: true`) the
+`SukoonIslandHost` overlay. Full constructor:
+`SukoonApp({required home, title = '', preset = SukoonPreset.sukoon,
+seedColor, themeMode = ThemeMode.system, locale = Locale('ar'),
+supportedLocales = [ar, en], theme, darkTheme,
+debugShowCheckedModeBanner = false, builder, routes, navigatorKey,
+island = false})`.
+
+Notes that matter:
+
+- **`island: true` is required** for `SukoonIsland.*` and for
+  `SukoonNotify.show` island delivery. Without a host, island calls have
+  nowhere to render (SukoonNotify falls back to a banner automatically).
+  Set it once at the root; do not add your own `SukoonIslandHost` too.
+- **`seedColor`** overrides the preset with a theme generated from any
+  color. **`theme`/`darkTheme`** override the generated `ThemeData`
+  entirely (escape hatch; you lose Sukoon identity unless you build them
+  from `SukoonTheme`).
+- If you cannot use `SukoonApp` (existing app shell), use the theme
+  directly — same identity, you wire localization/island yourself:
+
+```dart
+MaterialApp(
+  theme: SukoonTheme.light(preset: SukoonPreset.ocean),
+  darkTheme: SukoonTheme.dark(preset: SukoonPreset.ocean),
+  // or from any seed: SukoonTheme.fromSeed(const Color(0xFF7C4DFF))
+  home: const HomeScreen(),
+)
+```
+
+### The 10 presets (`SukoonPreset`)
+
+Every preset ships a complete hand-coordinated light **and** dark scheme.
+Each value exposes `.label` (English), `.arabicLabel`, `.seed`, `.accent`,
+and `.colorScheme(brightness)`.
+
+| Value | Arabic | Character | Reach for it when… |
+|---|---|---|---|
+| `SukoonPreset.sukoon` | سكون | Flagship jewel sage-teal, luminous mint, golden seed, warm ivory | Default. Calm, premium, general apps |
+| `SukoonPreset.ocean` | محيط | Deep blue-teal + warm sand | Travel, water, productivity |
+| `SukoonPreset.sunset` | غروب | Warm coral + amber, golden hour | Food, social, lifestyle |
+| `SukoonPreset.violet` | بنفسجي | Royal violet + soft gold | Creative, AI, entertainment |
+| `SukoonPreset.rose` | وردي | Calm rose + sage | Health, beauty, care |
+| `SukoonPreset.mono` | أحادي | Graphite near-neutral | Ultra-minimal, pro tools |
+| `SukoonPreset.aurora` | أورورا | Iridescent teal → violet | Futuristic, media |
+| `SukoonPreset.pearl` | لؤلؤي | Luminous warm neutral + champagne gold | Luxury, editorial |
+| `SukoonPreset.midnight` | منتصف الليل | Deep navy night + molten gold | Night-first apps |
+| `SukoonPreset.onyxOlive` | زيتوني ليلي | Near-black olive, luminous mint-teal, warm gold | **Fintech/wallet** (pair with `ThemeMode.dark`) |
+
+Let users switch live with `SukoonPresetPicker({required selected,
+required onChanged, arabic = true})` and hold the preset in state above
+`SukoonApp` (see `templates/ai_chat_app.dart` settings tab).
+
+### RTL / Arabic rules
+
+- `locale: Locale('ar')` gives RTL automatically. Use
+  `EdgeInsetsDirectional`, `AlignmentDirectional`,
+  `BorderRadiusDirectional` (e.g. `SukoonRadius.petal`) and
+  `PositionedDirectional` so layouts mirror correctly. Avoid hard
+  `left/right` in your own code.
+- Direction-aware components already mirror: slide-to-confirm starts on
+  the right in RTL and is dragged left; swipe actions, calendars
+  (week starts Saturday, Arabic month/weekday names by default), and
+  back arrows follow reading direction. Do not "fix" them.
+- Arabic-Indic digits (١٢٣) are opt-in where supported
+  (`arabicDigits: true` in the wallet kit, `arabicNumerals` in calendar
+  sheets). Default UI text in kits is Arabic; most labels are
+  constructor parameters if you need English.
+- For an English LTR app: `locale: const Locale('en')`. Everything still
+  works; pass English labels to kit parameters.
+
+## 4. Golden rules (read before coding)
+
+1. **One import**: `package:sukoon_ui/sukoon_ui.dart`. Never
+   `material.dart` beside it.
+2. **Prefer Sukoon components over hand-rolled equivalents**, and
+   Material 3 widgets (themed) over custom painting. The catalog in §6
+   and the kits in §6 cover almost every screen an app needs.
+3. **Use tokens, not magic numbers**: `SukoonSpacing`, `SukoonRadius`,
+   `SukoonMotion`, `context.colors` (see §5). Hard-coded colors break
+   presets and dark mode.
+4. **State lives in your app** (§9). Sukoon widgets are controlled
+   (`value` + `onChanged`) or self-contained kits with callbacks. There
+   is no bundled state-management framework and none is needed.
+5. **Simulated data is simulated**: wallet/AI-chat/camera/pay kits ship
+   with demo data and fake flows. Wire real data through their
+   parameters/callbacks; never present demo balances/replies as real.
+6. **Sounds are off by default** and stay off until the user opts in
+   (§10). Haptics are on but subtle; respect `SukoonHaptics.enabled`.
+7. **Reduced motion is honored** by Sukoon animations
+   (`MediaQuery.disableAnimationsOf`). Do not add your own looping
+   animations that ignore it.
+8. **Verify class names** against [docs/API_REFERENCE.md](docs/API_REFERENCE.md)
+   or grep `lib/src/sukoon`. If it is not there, it does not exist.
+9. **Run `flutter analyze`** and fix everything before declaring done.
+   The templates in `templates/` analyze clean — use them as the bar.
+
+## 5. Tokens, theme access, context helpers
+
+```dart
+// In any build():
+final colors = context.colors;      // ColorScheme (SukoonContext extension)
+final text = context.textTheme;     // TextTheme
+final dark = context.isDark;        // bool
+// Also: context.theme, context.sukoon (alias), context.screenSize,
+// context.isPhone (<600), context.isTablet (600–1024),
+// context.isDesktop (>=1024), context.reduceMotion, context.isRtl
+```
+
+| Token class | Members |
+|---|---|
+| `SukoonColors` | Raw flagship palette: `lightBackground/Surface/Ink/Muted/Primary/Seed/Outline/Error…`, `darkBackground/Surface/Ink/Muted/Primary/Seed/Outline/Error…`. Prefer `context.colors` roles; use these only for fixed brand art |
+| `SukoonRadius` | `xs=10, sm=14, md=20, lg=28, xl=36, pill=999`; `petal`, `petalLarge`, `petalSmall` (directional), `petalFixed`, `petalSmallFixed` |
+| `SukoonSpacing` | `xxs=4, xs=8, sm=12, md=16, lg=20, xl=24, xxl=32, page=20, touch=48` |
+| `SukoonMotion` | Durations `anticipation=140ms, bloom=320ms, settle=460ms, travel=380ms, quick=180ms`; curves `bloomCurve`, `travelCurve`, `pressCurve` |
+| `SukoonType` | `latinFamily='SukoonSans'`, `arabicFamily='SukoonArabic'`, `fallback` |
+| `SukoonElevation` | `flat=0, card=0.6, raised=2, floating=4, overlay=8` (whisper-soft; prefer tonal layering) |
+| `SukoonBreakpoints` | `compact=600, medium=1024, expanded=1440` |
+
+Page scaffolding helpers (beginner-proof layout, v6.1):
+`SukoonPage({required children, scrollable = true, gap, maxContentWidth,
+…})` — a correctly padded, max-width, scrolling page column;
+`SukoonSection({required title, required child, subtitle, actionLabel,
+onAction})`; `SukoonStack({required children, gap})`;
+`SukoonGuard({required child, enabled = kDebugMode})` — debug-only WCAG
+contrast checker overlay. **Build screens with `SukoonPage` +
+`SukoonSection` by default**; drop to raw `ListView` only when you need
+custom slivers.
+
+Adaptive shell: `SukoonAdaptiveScaffold({required destinations,
+required selectedIndex, required onDestinationSelected, required body,
+floatingActionButton, useGlassNav = true})` with
+`SukoonDestination({required icon, required label, selectedIcon})` —
+floating glass bottom bar on phones, navigation rail on tablet/desktop.
+For a phone-only app, `SukoonGlassNavBar({required tabs (List<GlassTab>),
+required selectedIndex, required onTabSelected, bottomAccessory})` inside
+`Scaffold(extendBody: true, bottomNavigationBar: …)` is the flagship look
+(see all three templates).
+
+Navigation motion: `Navigator.push(context, SukoonBloomRoute(page: …))`
+(seed-bloom transition), `SukoonPetalMorphRoute(page: …)`,
+`SukoonSharedAxisRoute(page: …, axis: SukoonSharedAxis.horizontal)`.
+
+---
+
+## 6. Component catalog
+
+Constructor parameters below are the key ones; full parameter lists are in
+[docs/API_REFERENCE.md](docs/API_REFERENCE.md). Snippets assume
+`import 'package:sukoon_ui/sukoon_ui.dart';` and a `SukoonApp` ancestor.
+Copy-paste versions of everything: [docs/COOKBOOK.md](docs/COOKBOOK.md).
+
+### 6.1 Buttons & pressables
+
+Material 3 buttons are Sukoon-themed (petal shape, seed-bloom press):
+`FilledButton`, `FilledButton.tonal`, `ElevatedButton`, `OutlinedButton`,
+`TextButton`, `IconButton`, `FloatingActionButton`, `SegmentedButton`.
+Use them freely — they are the primary button API.
+
+Sukoon-specific:
+
+```dart
+// Glass pill button (over colorful/gradient backgrounds):
+SukoonGlassButton(label: 'ابدأ الآن', icon: Icon(Icons.play_arrow_rounded),
+    onTap: () {})
+// SukoonGlassButton({required label, required onTap, icon, height = 54})
+
+SukoonGlassIconButton(icon: Icons.favorite_rounded, label: 'مفضلة',
+    onTap: () {})
+// ({required icon, required onTap, size = 48, label = ''})
+
+// Any child becomes a calm pressable (scale + haptic):
+SukoonPressable(onTap: () {}, child: MyCard())
+// ({required child, onTap, haptics = true, pressedScale = 0.965,
+//   magnetic = false})
+
+// Magnetic pull toward the finger (hero CTAs):
+SukoonMagneticButton(onTap: () {}, child: Text('اسحبني'))
+// ({required child, onTap, radius = 96, strength = 0.38, maxOffset = 16})
+
+// Button that grows under precision-touch frustration (§6.14):
+SukoonAdaptiveButton(label: 'تأكيد', icon: Icons.check_rounded,
+    onPressed: () {})
+
+// Speed-dial FAB:
+SukoonSpeedDialFab(actions: [/* FloatingActionButton-ish widgets */])
+```
+
+### 6.2 Toggles, sliders, steppers, segmented, chips
+
+```dart
+Switch(value: on, onChanged: (v) => setState(() => on = v))       // themed M3
+Checkbox(value: v, onChanged: …); Radio<int>(…); Slider(value: v, onChanged: …)
+RangeSlider(values: range, onChanged: …)                            // themed M3
+
+// Settings rows (the iOS-grouped look) — prefer these in settings:
+SukoonGroupedList(header: 'عام', children: [
+  SukoonToggleTile(icon: Icons.dark_mode_rounded, title: 'الوضع الليلي',
+      value: dark, onChanged: (v) => setState(() => dark = v)),
+  SukoonSliderTile(icon: Icons.brightness_6_rounded, title: 'السطوع',
+      value: brightness, min: 0, max: 1, valueLabel: '٧٢٪',
+      onChanged: (v) => setState(() => brightness = v)),
+  SukoonSettingsTile(icon: Icons.language_rounded, title: 'اللغة',
+      subtitle: 'العربية', onTap: () {}),
+])
+
+// Vertical glass slider (control-center style):
+SukoonVerticalSlider(value: v, onChanged: …, icon: Icons.volume_up_rounded,
+    label: 'الصوت')   // ({required value, onChanged, icon, label, height, width})
+
+// Two-thumb range with seed labels:
+SukoonRangeSlider(start: 20, end: 80, min: 0, max: 100,
+    onChanged: (start, end) {})  // check API_REFERENCE for exact callback
+
+SukoonStepper(value: qty, min: 1, max: 99,
+    onChanged: (v) => setState(() => qty = v))
+SukoonQuantityStepper(value: qty, onChanged: …)        // shop flavor
+
+SukoonSegmentedControl<String>(
+  segments: const [
+    (value: 'day', label: 'يومي', icon: null),
+    (value: 'week', label: 'أسبوعي', icon: null),
+  ], // List<({T value, String label, IconData? icon})>
+  selected: period, onChanged: (v) => setState(() => period = v))
+
+SukoonChipGroup(labels: const ['الكل', 'قهوة', 'منزل'],
+    selected: sel, // Set<int> of selected indexes
+    multiSelect: false, onChanged: (Set<int> v) => setState(() => sel = v))
+SukoonColorSwatches(colors: palette, selected: color, onChanged: …)
+SukoonRatingStars(value: 4.0, onChanged: (double v) {})         // ({required value, onChanged, count = 5, size = 32})
+SukoonEmojiRating(value: mood, onChanged: (v) {})      // v6.2, §7
+```
+
+
+### 6.3 Slide-to-confirm (new in 6.2) — use for irreversible actions
+
+Payments, charges, sending money, deleting, confirming an order: anywhere
+a tap is too easy to do by accident.
+
+```dart
+final controller = SukoonSlideToConfirmController();
+
+SukoonSlideToConfirm(
+  controller: controller,
+  label: 'اسحب للشحن',            // default 'اسحب للتأكيد'
+  confirmedLabel: 'تم الشحن',      // default 'تم التأكيد'
+  style: SukoonSlideToConfirmStyle.matte, // .matte (default) | .glass
+  // height = 64, threshold = 0.85, enabled = true, haptics = true,
+  // icon, thumbSize, semanticLabel, onProgressChanged also available
+  onConfirmed: () async {
+    await charge();               // your async work
+    controller.reset();           // re-arm (or on failure, to retry)
+  },
+)
+// controller.isCompleted, controller.progress (0..1),
+// controller.complete() confirms programmatically (fires onConfirmed once)
+```
+
+Behavior contract: thumb follows the finger 1:1, track fills, release
+below `threshold` springs home without confirming, past it (or a fast
+fling) it settles, swaps arrow→check, fires a haptic, and calls
+`onConfirmed` **exactly once** until reset. RTL-aware (starts right,
+drags left). Safe inside scroll views. Fully operable via accessibility
+increase/decrease actions. `onConfirmed: null` or `enabled: false`
+disables it. Use `.glass` only floating over colorful content; `.matte`
+is the default stone track.
+
+### 6.4 Island + notifications
+
+Two layers: the low-level **Island** (floating pill, live activities)
+and the v6.2 **SukoonNotify** system (one notification model → island /
+banner / toast / silent + a persistent center). **Prefer SukoonNotify
+for notifications; use SukoonIsland presets for live activities**
+(music, timer, call, download…).
+
+Prerequisite: `SukoonApp(island: true, …)`.
+
+```dart
+// --- SukoonNotify (v6.2) ---
+final center = SukoonNotifyCenter(); // ChangeNotifier store, newest first
+// center.notifications, center.unreadCount, center.add(n), center.addAll(…),
+// center.markRead(id), center.markAllRead({category}), center.remove(id)
+// (returns item for undo), center.clear({onlyRead}), center.groupedByDay(),
+// center.groupedByCategory(), center.byId(id)
+
+SukoonNotify.show(
+  context,
+  SukoonNotification(
+    id: 'msg-42',                       // stable id; center de-dupes by it
+    title: 'سارة',
+    body: 'وصلت الرسالة الجديدة',
+    icon: Icons.chat_bubble_rounded,
+    category: 'الرسائل',
+    priority: SukoonNotifyPriority.high, // low | normal | high | critical
+    actions: [
+      SukoonNotificationAction(label: 'رد', onPressed: () {}),
+      SukoonNotificationAction(label: 'أرشفة', onPressed: () {}),
+    ],
+    // progress: 0.4,        // determinate progress (downloads/trips)
+    // imageColor: …,        // seed-art medallion tint
+    // appName: …, time: …, read: false, onTap: …
+  ),
+  channel: SukoonNotifyChannel.island, // island | banner | toast | silent
+  center: center,                       // also store it in the center
+  quietHours: SukoonQuietHours.night,   // 23:00→07:00, critical breaks through
+  // duration: Duration(seconds: 5),
+);
+// Returns the channel actually used (silent if quiet hours held it,
+// banner if no Island host). SukoonNotify.banner(context, n) and
+// SukoonNotify.dismissBanner() are also public.
+
+// Quiet hours: overnight windows wrap midnight; start == end = all day.
+const quiet = SukoonQuietHours(
+  start: TimeOfDay(hour: 23, minute: 0),
+  end: TimeOfDay(hour: 7, minute: 0),
+  allowPriority: SukoonNotifyPriority.critical, // minimum that may interrupt
+  // enabled = true
+);
+// quiet.isQuietAt(DateTime.now()), quiet.shouldDeliver(priority: …)
+// Pure helpers: sukoonNotifyShouldDeliver(…), sukoonRelativeTimeArabic(…)
+
+// The center screen (grouped rows, swipe archive/delete with undo,
+// mark-all-read, clear-all, calm empty state):
+SukoonNotificationCenter(
+  controller: center,
+  grouping: SukoonNotifyGrouping.day, // day | category | none
+  // title, showHeader, emptyTitle, emptyMessage, onTapNotification, padding
+)
+
+// Standalone banner widget (SukoonNotify.banner uses it internally):
+SukoonNotifyBanner(notification: n, onTap: () {}, onDismissed: () {})
+```
+
+```dart
+// --- SukoonIsland presets (live activities & moments) ---
+SukoonIsland.success(context, 'تم الحفظ');
+SukoonIsland.error(context, 'تعذّر الاتصال');
+SukoonIsland.message(context, sender: 'سارة', preview: 'وصلت؟', onTap: () {});
+SukoonIsland.incomingCall(context, caller: 'أمي',
+    onAccept: () {}, onDecline: () {});
+final music = SukoonIsland.music(context, title: 'ليالي السكون',
+    artist: 'فرقة النور', playing: true, onPlayPause: () {});
+final timer = SukoonIsland.timer(context,
+    duration: const Duration(minutes: 5), label: 'المؤقّت', onDone: () {});
+SukoonIsland.charging(context, percent: 82);
+final dl = SukoonIsland.download(context, fileName: 'تقرير.pdf', progress: 0.4);
+SukoonIsland.navigation(context, instruction: 'انعطف يمينًا', distance: '٢٠٠ م');
+final rec = SukoonIsland.recording(context, label: 'جارٍ التسجيل');
+SukoonIsland.unlock(context);                    // label: 'تم الفتح'
+SukoonIsland.share(context, from: 'سارة', item: 'صورة', onAccept: () {});
+SukoonIsland.silentMode(context, on: true);
+SukoonIsland.dismiss(); SukoonIsland.expand();
+SukoonIsland.collapse(); SukoonIsland.minimize();
+
+// Custom content / persistent live activity (update via the handle):
+final activity = SukoonIsland.liveActivity(context, SukoonIslandContent(
+  compact: Row(mainAxisSize: MainAxisSize.min, children: [/* … */]),
+  expanded: MyExpandedView(),       // shown on tap/expand
+  // minimal, expandedWidth = 340, expandedHeight = 150,
+  // duration, priority: SukoonIslandPriority.normal,
+  // persistent: true, onTap, id
+));
+activity.dismiss(); // SukoonLiveActivity handle
+SukoonIsland.show(context, content); // one-shot version
+
+// Island v2 (SukoonIslandV2 / SukoonIslandPresetsV2):
+SukoonIslandV2.showSplit(context,
+  start: const SukoonSplitActivity(icon: Icons.call_rounded, label: 'مكالمة'),
+  end: const SukoonSplitActivity(icon: Icons.timer_rounded, label: '٠٤:٥٩'));
+SukoonIslandPresetsV2.showFaceUnlock(context);
+SukoonIslandPresetsV2.showShareProgress(context, progress: 0.6, from: 'سارة');
+SukoonIslandPresetsV2.showFocusMode(context, remaining: const Duration(minutes: 25));
+SukoonIslandPresetsV2.showLowBattery(context, percent: 12);
+SukoonIslandPresetsV2.showRecordingWaveform(context);
+
+// Island v3 (SukoonIslandV3):
+SukoonIslandV3.showCastPicker(context, onSelect: (device) {});
+SukoonIslandV3.showHotspot(context, connectedDevices: 2);
+SukoonIslandV3.showVpn(context, server: 'القاهرة', connected: true);
+SukoonIslandV3.showShareReceive(context, from: 'سارة', item: 'صورة',
+    onAccept: () {}, onDecline: () {});
+SukoonIslandV3.showCarNowPlaying(context, title: 'ليالي السكون',
+    artist: 'فرقة النور', playing: true, progress: 0.35);
+SukoonIslandV3.showWorkoutRings(context, move: 0.78, exercise: 0.55,
+    stand: 0.9);
+SukoonIslandV3.showWidgetRow(context, items: [
+  SukoonIslandWidgetItem(icon: Icons.wifi_rounded, label: 'واي فاي',
+      active: true, onTap: () {}),
+]);
+// Widgets: SukoonIslandClock, SukoonIslandWidgetRow + SukoonIslandWidgetItem,
+// SukoonLiveActivityCard, SukoonSplitIsland + SukoonSplitActivity.
+```
+
+
+### 6.5 Dialogs, sheets, menus, toasts
+
+```dart
+final ok = await SukoonDialogs.confirm(context,
+    title: 'حذف العنصر؟', message: 'لا يمكن التراجع.',
+    confirmLabel: 'حذف', destructive: true);       // -> bool
+await SukoonDialogs.info(context, title: 'تم', message: 'حُفظت تغييراتك.');
+
+final picked = await SukoonSheets.show<int>(context,
+    builder: (context) => MySheetContent());       // modal bottom sheet
+final action = await SukoonSheets.actions(context, title: 'خيارات',
+    actions: [(icon: Icons.share_rounded, label: 'مشاركة'),
+              (icon: Icons.delete_rounded, label: 'حذف')]); // -> int?
+
+// v6.2 detent sheet (half → near-full snap points, petal drag handle):
+await showSukoonDetentSheet<void>(context, title: 'التفاصيل',
+  builder: (context, scroll) => ListView(controller: scroll, children: […]));
+// SukoonSheetDetents.show(...) is the same; detents default [0.5, 0.92],
+// initialDetent and title optional. ALWAYS pass `scroll` to your scrollable.
+
+// iOS-flavored:
+final i = await SukoonActionSheet.show(context, title: 'صورة',
+    actions: [SukoonMenuAction(icon: Icons.camera_rounded,
+        label: 'التقط صورة', onTap: () {})]);      // -> int?
+final t = await SukoonShareSheet.show(context, title: 'مشاركة',
+    targets: [(icon: Icons.chat_rounded, label: 'رسائل')]);
+final a = await SukoonAlert.show(context, title: 'تنبيه',
+    message: '…', actions: ['حسنًا', 'إلغاء'], destructiveIndex: 1);
+
+SukoonContextMenu(                                  // long-press menu
+  actions: [SukoonMenuAction(icon: Icons.copy_rounded, label: 'نسخ',
+      onTap: () {})],
+  child: MyCard(),
+)
+
+SukoonToast.show(context, 'تم الحفظ', icon: Icons.check_rounded,
+    actionLabel: 'تراجع', onAction: () {});
+SukoonToast.success(context, 'تم بنجاح');
+SukoonToast.error(context, 'حدث خطأ');
+```
+
+Material `AlertDialog`, `showModalBottomSheet`, `SnackBar`, `MenuAnchor`
+etc. also work and are themed; prefer the Sukoon helpers for the
+signature entrance motion.
+
+### 6.6 Forms & inputs
+
+Plain fields: themed `TextField` / `TextFormField` (petal outline).
+Sukoon inputs:
+
+```dart
+SukoonSearchField(hint: 'ابحث…', onChanged: (q) {}, onSubmitted: (q) {})
+SukoonSearchWithCancel(hint: 'ابحث…', onChanged: …, onCancel: …)
+SukoonOtpInput(length: 4, onChanged: …, onCompleted: (code) {})
+SukoonWeekCalendarStrip(selected: day, onChanged: (d) {})
+SukoonMonthCalendar(mode: SukoonCalendarMode.single, // or .range
+    selectedDate: day, onDateSelected: (d) {},
+    onRangeSelected: (start, end) {})
+final date = await showSukoonDateSheet(context);
+final range = await showSukoonDateRangeSheet(context);
+final time = await showSukoonTimeSheet(context);
+SukoonTimeDial(initialTime: const TimeOfDay(hour: 9, minute: 0),
+    onChanged: (t) {})
+await showSukoonGallery(context, children: [/* pages */], captions: […]);
+SukoonGalleryViewer(children: […], initialIndex: 0)
+SukoonBeforeAfter(before: imgA, after: imgB)       // comparison slider
+SukoonPaletteFromSeeds(seeds: [Colors.teal, Colors.amber])
+```
+
+**Schema forms** — declare fields, get a stepped, validated form:
+
+```dart
+const schema = SukoonFormSchema(title: 'إنشاء حساب', fields: [
+  SukoonFormField(id: 'name', label: 'الاسم', required: true),
+  SukoonFormField(id: 'email', label: 'البريد', type: SukoonFieldType.email,
+      required: true),
+  SukoonFormField(id: 'pass', label: 'كلمة المرور',
+      type: SukoonFieldType.password, required: true),
+  SukoonFormField(id: 'plan', label: 'الخطة', type: SukoonFieldType.chips,
+      options: ['أساسي', 'احترافي']),
+  // SukoonFieldType: text, email, phone, password, otp, dropdown, chips,
+  // slider, toggle, date. SukoonFormField also: hint, min, max, step,
+  // initialValue, validator.
+]);
+SukoonSchemaForm(
+  schema: schema,
+  fieldsPerStep: 3,
+  showIslandSuccess: true,
+  onSubmit: (values) async { /* Map<String, Object?> */ },
+  // onSuccess, initialValues, submitLabel/nextLabel/backLabel
+)
+// Validators: SukoonFormValidators.validate(field, value), .isEmpty(value)
+```
+
+### 6.7 Charts & data
+
+```dart
+SukoonLineChart(points: [SukoonChartPoint(value: 42, label: 'السبت'), …],
+    height: 200, showArea: true, smooth: true, onPointSelected: (i) {})
+SukoonBarChart(bars: [SukoonBarData(value: 30, label: 'طعام'), …],
+    showValues: false, onBarSelected: (i) {})
+SukoonDonutChart(segments: [SukoonDonutSegment(value: 45, label: 'أساسي'), …],
+    centerLabel: 'الإجمالي', centerValue: '١٠٠')
+SukoonActivityRings(rings: [SukoonRingData(value: 0.82, label: 'الحركة'), …])
+SukoonGauge(value: 76, min: 0, max: 100, label: 'الأداء', unit: '%')
+SukoonSparkline(data: [12, 18, 15, 22, 19], height: 44, pulse: false)
+SukoonAnimatedCounter(value: 4250, suffix: ' ج.م', decimals: 0)
+SukoonProgressRing(value: 0.68, size: 92, center: Text('٦٨٪'))
+SukoonStatCard(label: 'الرصيد', value: 2847.16, suffix: ' $',
+    delta: '+2.4%', icon: Icons.wallet_rounded,
+    sparkline: [18, 19.2, 18.6, 20.1])   // value is a double (count-up)
+// Helpers: sukoonFormatValue(v), sukoonChartPalette(context)
+```
+
+### 6.8 Layout, lists, cards, materials, glass, icons
+
+```dart
+SukoonSectionHeader(title: 'الأقسام', actionLabel: 'الكل', onAction: () {})
+SukoonAvatar(name: 'سارة أحمد', size: 48, online: true, badgeCount: 2)
+SukoonAvatarStack(names: ['سارة', 'عمر', 'ليلى'], maxVisible: 4)
+SukoonAccordion(items: [/* see API_REFERENCE */])
+SukoonTimeline(items: [/* see API_REFERENCE */])
+SukoonCarousel(height: 190, children: [/* pages */], onPageChanged: (i) {})
+SukoonPageDots(count: 4, index: page)
+SukoonLargeTitleAppBar(title: 'المكتبة')  // sliver; inside CustomScrollView
+
+// Materials: matte | frosted | pearl | glossy — one family, petal corner
+SukoonMaterialCard(material: SukoonMaterial.matte, onTap: () {},
+    child: …)  // ({required child, material, padding, onTap, radius, tint, elevation})
+SukoonIconContainer(variant: SukoonIconContainerVariant.gradient,
+    child: Icon(Icons.wallet_rounded))
+// SukoonGradients.*, SukoonShadows.*, SukoonSpecularBorder (painter),
+// SukoonTypeScale, SukoonTextStyleX extension on TextStyle
+
+// Glass (liquid glass, use sparingly over color/imagery):
+SukoonGlassSurface(child: …)                 // ({required child, radius, padding, blur = 14})
+SukoonGlassCard(onTap: () {}, child: …)
+SukoonGlassNavBar(tabs: [GlassTab(icon: …, label: 'الرئيسية')], …) // §5
+// Plus re-exported Glass* widgets (GlassCard, GlassButton, GlassSwitch,
+// GlassSlider, GlassSegmentedControl, GlassSearchBar, GlassTextField, …)
+
+// Original seed icon set (42 glyphs, CustomPainter-drawn):
+SukoonIcon(SukoonIconName.wallet, size: 24, filled: false)
+// SukoonIconName: home, music, wallet, heart, focus, island, palette,
+// charts, chat, bag, gear, camera, mic, compass, radar, clock, calendar,
+// battery, sun, moon, star, shield, bell, search, plus, check, arrow,
+// play, pause, phone, mail, note, folder, mapPin, flashlight, wifi,
+// bluetooth, airplane, lock, face, qr, timer
+// SukoonIcons helper class also exists (see API_REFERENCE).
+// Material Icons.* remain available and themed — mixing is fine.
+```
+
+Shapes: `SukoonPetalBorder({radius = SukoonRadius.lg, seedRadius =
+SukoonRadius.xs, side})` as any `ShapeBorder`; `SukoonSeedDot({size = 8,
+color})` the golden seed; `SukoonSeedLoader({size = 44})` loading
+indicator; `SukoonBloomIn({required child, index = 0, delay})` staggered
+entrance — wrap list items with increasing `index`.
+
+### 6.9 Feedback, effects, motion
+
+```dart
+SukoonSkeleton(width: 200, height: 16); SukoonSkeletonList(count: 4)
+SukoonEmptyState(title: 'لا شيء هنا بعد', message: '…',
+    icon: Icons.spa_outlined, actionLabel: 'ابدأ', onAction: () {})
+SukoonStates.empty() / .error() / .offline() / .noResults()   // v6.2, §7
+SukoonShimmer(child: MyPlaceholder())
+SukoonGradientMesh(child: MyHero())          // breathing gradient backdrop
+SukoonMarquee(text: 'نص طويل يتحرك بهدوء…')
+SukoonSwipeAction(onSwipeStart: () {}, onSwipeEnd: () {}, child: MyRow())
+SukoonPullRefresh(onRefresh: () async {}, child: MyList())
+SukoonPullToRefresh(onRefresh: () async {}, child: MyList())  // v6.2, §7
+SukoonConfetti.burst(context);               // golden seeds + petal shards
+SukoonConfettiShapes.celebration(context);   // v6.2: burst + success haptic
+SukoonScrollPhysics()                        // bouncing physics, Sukoon feel
+SukoonTiltCard(onTap: () {}, child: MyCard()) // 3D tilt + shine
+SukoonParallaxHeader(title: '…', background: MyArt(), expandedHeight: 280)
+SukoonStaggeredListView(itemCount: n, itemBuilder: (c, i) => …)
+SukoonStaggeredGridView(itemCount: n, itemBuilder: …, gridDelegate: …)
+SukoonStaggeredEntrance(index: i, child: …)
+SukoonSwipeDeck(itemCount: n, itemBuilder: (c, i) => MyCard(),
+    onSwipe: (i, dir) {}, onEmpty: () {})    // card deck; SukoonSwipeDirection
+```
+
+### 6.10 Shaders
+
+```dart
+SukoonShaderBackground(
+  kind: SukoonShaderKind.auroraSilk, // auroraSilk | liquidMetal |
+                                     // grainGradient | seedConstellation
+  intensity: 1.0, speed: 1.0,
+  borderRadius: BorderRadius.circular(SukoonRadius.xl),
+  child: MyHeroContent(),
+)
+```
+
+Fragment shaders ship in the package (`shaders/*.frag`) and are declared
+in its pubspec — no app-side setup. Use for hero/login/wallet headers,
+not whole scrolling screens (GPU cost; see effect budget §6.14).
+
+### 6.11 Sounds & haptics
+
+```dart
+// Sounds: OFF by default. Opt in only with a user-facing toggle.
+SukoonSounds.instance.enabled = true;
+SukoonSounds.instance.volume = 0.55;         // 0..1, keep subtle
+SukoonSounds.instance.play(SukoonSound.success);
+// SukoonSound: tap, toggleOn, toggleOff, success, error, bloom, tick
+// Helpers: .tap(), .toggle(on), .success(), .error(), .bloom(), .tick()
+// Pack v2 (same channel): SukoonSoundPackV2: islandPop, shutter, coin,
+// levelUp, heartbeat — via SukoonSoundComposer.play(sound) /
+// .chain([SukoonSoundCue(sound, delayBefore: …)]),
+// presets SukoonSoundComposer.levelUpSequence / .islandSequence.
+// Requires the Android host channel (§10); silent no-op without it.
+
+// Haptics: on by default, calm rhythms.
+SukoonHaptics.success(); SukoonHaptics.warning(); SukoonHaptics.error();
+SukoonHaptics.heartbeat(); SukoonHaptics.seedBloom();
+SukoonHaptics.islandPop(); SukoonHaptics.tick();
+SukoonHaptics.play(SukoonHapticPattern.success);
+SukoonHaptics.enabled = false;               // respect user setting
+// SukoonHapticPattern: success, warning, error, heartbeat, seedBloom,
+// islandPop, tick. Custom: SukoonHapticPattern([SukoonHapticBeat(
+// SukoonHapticKind.light), SukoonHapticBeat(SukoonHapticKind.medium,
+// Duration(milliseconds: 90))]); SukoonHapticKind: selection, light,
+// medium, heavy, vibrate.
+```
+
+### 6.12 Seed Bloom animation & Lottie
+
+Seed Bloom is built into buttons, dialogs, island morphs, route
+transitions (`SukoonBloomRoute`), and entrances (`SukoonBloomIn`,
+`SukoonStaggeredEntrance`). For your own animations use `SukoonMotion`
+durations/curves (§5) so everything moves as one material.
+
+Bundled original Lottie animations (no asset setup needed):
+
+```dart
+SukoonSuccessAnimation(size: 120, onCompleted: () {})
+SukoonLoadingAnimation(size: 96)
+SukoonEmptyAnimation(size: 150)
+SukoonHeartBurst(size: 110, onCompleted: () {})
+SukoonOnboardingAnimation(size: 200)
+SukoonLottie.bundled('success_bloom', size: 160)  // bundled by name
+SukoonLottie(asset: 'assets/my.json', size: 160, repeat: true,
+    controller: SukoonLottieController(), onCompleted: () {})
+```
+
+### 6.13 Studio + exports (theme design & token export)
+
+```dart
+// In-app theme studio (preset/seed/radius/motion/font/glass knobs,
+// live preview, contrast checker, export):
+SukoonStudio(
+  initialConfig: const SukoonStudioConfig(preset: SukoonPreset.sukoon),
+  onChanged: (config) {},
+  showExport: true, showContrast: true,
+)
+// SukoonStudioConfig({preset, seedColor, radiusScale = 1, motionSpeed = 1,
+// fontScale = 1, glassIntensity = 0.5, darkMode = false})
+
+final config = SukoonStudioConfig(preset: SukoonPreset.ocean);
+config.toDartCode();         // Flutter theme code
+config.toFigmaTokensJson();  // W3C design tokens
+config.toCssVariables();     // web CSS variables
+config.toComposeKotlin();    // Jetpack Compose
+config.toSwiftUI();          // SwiftUI
+config.toReactNativeTs();    // React Native TypeScript
+
+// WCAG contrast:
+SukoonContrast.ratio(foreground, background);       // -> double
+SukoonContrast.ratingOf(foreground, background);    // SukoonContrastRating
+SukoonContrast.describe(foreground, background);    // human text
+// SukoonContrastRating: aaa, aa, aaLarge, fail
+```
+
+### 6.14 Adaptive intelligence
+
+```dart
+// Circadian theme: scheme breathes with time of day.
+SukoonCircadianTheme(child: MyAppBody())  // or builder:, enabled, interval
+final phase = SukoonCircadianPhase.of(DateTime.now());
+// SukoonCircadianPhase: dawn, morning, noon, golden, evening, night
+final shifted = context.colors.circadian();       // SukoonCircadianScheme ext
+SukoonCircadian.at(DateTime.now(), strength: 1.0);
+
+// Auto theme pick (time + battery + content):
+final preset = SukoonAutoTheme.pick(now: DateTime.now(),
+    batteryPercent: 82, content: SukoonAutoContent.wallet);
+final mode = SukoonAutoTheme.modeFor(DateTime.now());
+// SukoonAutoContent: general, wallet, media, focus
+
+// Battery-aware effect budget (needs §10 channel; safe without it):
+final battery = SukoonBatteryAwareness();
+await battery.refresh();
+battery.budget; // SukoonEffectBudget: full | reduced | minimal
+// Thresholds: >=35% full, 15–34% reduced, <15% minimal.
+
+// One controller for all adaptive switches:
+final adaptive = SukoonAdaptiveController(
+    circadianEnabled: true, oneHandMode: false, precisionTouchEnabled: true);
+SukoonAdaptiveScope(controller: adaptive, child: MyAppBody())
+// Read: SukoonAdaptiveScope.of(context) / .maybeOf(context)
+
+SukoonOneHandMode(enabled: oneHand, onChanged: (v) {}, child: MyBody())
+SukoonPrecisionTouch(child: MyBody())  // targets grow after frustrated taps
+// Read scale: SukoonTouchScale.of(context); SukoonTouchPadding(child: …)
+
+// Learned quick actions (frequency × recency ranking):
+final learner = SukoonQuickActionsLearner();
+SukoonLearnedQuickActions(
+  actions: [SukoonQuickAction(id: 'pay', label: 'ادفع', icon: Icons.payments_rounded)],
+  learner: learner, onSelected: (String actionId) {})
+```
+
+### 6.15 Home widgets, control center, lock screen, pay, camera
+
+These are **in-app UI kits** (simulated OS surfaces), not Android
+home-screen widgets — use them for dashboards, previews, onboarding
+mockups, and flagship demo screens. All take demo defaults; pass your
+data via parameters (full lists in API_REFERENCE).
+
+```dart
+// Home widgets (SukoonWidgetSize: small | medium | large):
+SukoonHomeWidget(size: SukoonWidgetSize.medium, title: '…', child: …)
+SukoonWeatherWidget(city: 'القاهرة', temp: 28, condition: 'مشمس غالبًا')
+SukoonCalendarWidget(events: [SukoonCalendarEvent(time: '١٠:٠٠', title: 'اجتماع')])
+SukoonBatteryWidget(percent: 82, charging: false,
+    devices: [SukoonBatteryDevice(name: 'السماعات', percent: 64)])
+SukoonActivityWidget(move: 0.78, exercise: 0.55, stand: 0.9)
+SukoonMusicWidget(title: 'ليالي السكون', artist: 'فرقة النور',
+    onPlayPause: () {}, onNext: () {}, onPrevious: () {})
+SukoonPhotosWidget(caption: 'ذكريات الصيف')
+SukoonRemindersWidget(items: [SukoonReminderItem(title: 'شراء القهوة', due: 'اليوم')])
+SukoonClockWidget(city: 'القاهرة')
+SukoonWidgetStack(children: [/* widgets, swipeable stack */])
+SukoonWidgetGrid(children: [/* widgets, jiggle edit mode */])
+SukoonStandBy(mode: SukoonStandByMode.clock, nightTint: true, height: 440)
+// SukoonStandByMode: clock | calendar | photos
+
+// Control center (glass tiles + vertical sliders, all callbacks optional):
+SukoonControlCenter(
+  initialWifi: true, initialBrightness: 0.72, initialVolume: 0.45,
+  onWifiChanged: (v) {}, onBrightnessChanged: (v) {},
+  onFlashlightChanged: (v) {}, onCameraTap: () {}, /* … */)
+
+// Lock screen with stacked notifications + live activities:
+SukoonLockScreen(height: 660,
+  notifications: [SukoonNotificationItem(app: 'الرسائل', title: 'سارة',
+      body: 'وصلت؟', icon: Icons.chat_bubble_rounded)],
+  liveActivities: [SukoonIslandClock(compact: true)])
+SukoonNotificationStack(items: [/* SukoonNotificationItem… */],
+    initiallyExpanded: false, onItemTap: (i) {})
+
+// Pay (face-confirm simulation) + passes:
+SukoonPaySheet(amount: 84.50, currency: 'ج.م', merchant: 'مقهى السكون',
+    onSuccess: () {}, onStateChanged: (SukoonPayState s) {})
+// SukoonPayState: idle | verifying | success
+SukoonWalletPass(kind: SukoonPassKind.boarding, title: 'رحلة القاهرة ← دبي',
+    fields: [SukoonPassField(label: 'الرحلة', value: 'SK 204')])
+// SukoonPassKind: boarding | ticket | loyalty
+SukoonPassStack(passes: [/* List<SukoonWalletPass> */])
+
+// Camera UI kit (viewfinder UI only — no real camera):
+SukoonCameraKit(height: 580, initialMode: SukoonCameraMode.photo,
+    onCapture: (SukoonCameraMode mode) {}, onModeChanged: (m) {}, onZoomChanged: (z) {})
+// SukoonCameraMode: pano | portrait | photo | video
+
+// Audio kits:
+SukoonLyricsView(lines: […], activeIndex: 2, onLineTap: (i) {})
+SukoonPodcastPlayer(title: 'حكايات السكون', onPlayPause: (playing) {})
+SukoonVoiceMemoRecorder(onStop: (duration) {}, onRecordingChanged: (r) {})
+SukoonWaveformPlayer(amplitudes: […], duration: Duration(minutes: 2))
+```
+
+### 6.16 More kits (life / social / flow / v5 / v6b)
+
+Full parameter lists in API_REFERENCE; these are the entry points:
+
+```dart
+// Flow: onboarding, paywall, PIN, stories
+SukoonOnboardingKit(pages: [SukoonOnboardingPage(title: '…', body: '…',
+    icon: Icons.spa_rounded)], onFinished: () {}, onSkip: () {})
+SukoonPaywallKit(plans: [SukoonPlan(id: 'pro', title: 'احترافي',
+    priceLabel: '٩٩ ج.م', periodLabel: '/شهر', isRecommended: true)],
+    features: ['…'], onSubscribe: (plan) {})
+SukoonPinLockKit(length: 4, onCompleted: (pin) {}, onBiometric: () {})
+SukoonStoryViewer(stories: [SukoonStory(authorName: 'سارة')], onClose: () {})
+
+// Life: banking-ish, smart home, weather
+SukoonBalanceCard(balanceLabel: '١٢٬٤٥٠ ج.م', holderName: 'مصطفى')
+SukoonTransactionTile(title: 'راتب', amountLabel: '+١٬٨٥٠', isIncome: true)
+await showSukoonTransferSheet(context,
+    recipients: [SukoonTransferRecipient(id: '1', name: 'سارة')],
+    onTransfer: (recipient, amount, note) {});
+SukoonDeviceTile(name: 'الإضاءة', icon: Icons.lightbulb_rounded,
+    isOn: true, onChanged: (v) {})
+SukoonThermostatDial(value: 22, onChanged: (v) {})
+SukoonWeatherHeader(temperatureLabel: '٢٨°', conditionLabel: 'مشمس')
+SukoonHourlyStrip(hours: [SukoonHourForecast(timeLabel: 'الآن',
+    temperatureLabel: '٢٨°')])
+SukoonTempCurve(temperatures: [24, 26, 28, 27])
+
+// Social / shop primitives
+SukoonChatBubble(text: 'أهلًا!', isMe: true, timeLabel: '٩:٤١',
+    status: SukoonMessageStatus.read)   // sent | delivered | read
+SukoonChatComposer(onSend: (text) {}, onMicTap: () {}, onAttachTap: () {})
+SukoonTypingIndicator(); SukoonReactionBar(onReactionSelected: (r) {})
+SukoonVoiceNote(duration: Duration(seconds: 42), isPlaying: false,
+    onPlayPause: () {})
+SukoonProductCard(title: 'قهوة سكون', priceLabel: '٢٤٠ ج.م', rating: 4.8,
+    onAdd: () {}, onTap: () {})
+await showSukoonCartSheet(context,
+    items: [SukoonCartItem(id: 'p1', title: 'قهوة', priceLabel: '٢٤٠ ج.م')],
+    totalValue: '٢٨٠ ج.م', onCheckout: () {});
+SukoonCheckoutSummary(subtotalValue: '٢٤٠', deliveryValue: '٤٠',
+    totalValue: '٢٨٠')
+
+// v5: gamification, focus, productivity
+SukoonXpBar(level: 12, xp: 640, xpForNextLevel: 1000)
+SukoonLevelRing(level: 12, fraction: 0.68)
+SukoonStreakFlame(count: 21)
+SukoonHabitTracker(habits: [SukoonHabit(id: 'read', title: 'قراءة')],
+    onToggle: (habit, day) {})
+SukoonAchievementsSheet(achievements: [SukoonAchievement(id: 'a1',
+    title: 'أول خطوة', unlocked: true)])
+SukoonFocusTimer(onPhaseComplete: (phase) {})  // SukoonPomodoroController
+SukoonKanbanBoard(columns: [SukoonKanbanColumn(id: 'todo', title: 'للتنفيذ',
+    cards: [SukoonKanbanCard(id: 'c1', title: 'مهمة')])],
+    onMove: (card, fromColumnId, toColumnId, index) {})
+SukoonSortableTable(columns: [SukoonTableColumn(label: 'الاسم')],
+    rows: [['سارة'], ['عمر']])
+SukoonSignaturePad(controller: SukoonSignatureController())
+SukoonDrawingCanvas(onChanged: (strokes) {})
+SukoonOfflineBanner(status: SukoonSyncStatus.offline, queuedCount: 3,
+    onRetry: () {})   // synced | syncing | offline | failed
+
+// v6b: system-app kits (all demo-data driven, callbacks optional)
+SukoonRadarKit(); SukoonCompassKit(); SukoonLevelKit();
+SukoonShortcutsBuilder(onChanged: (blocks) {}, onRunComplete: () {});
+SukoonScreenTimeDashboard(); SukoonBatteryHealthDashboard();
+SukoonFocusModesPicker(onModeChanged: (mode, enabled) {});
+SukoonAppLibrary(onAppSelected: (app) {});
+SukoonMemoriesCarousel(); SukoonNotesKit(); SukoonRemindersKit();
+SukoonMailKit(onMailAction: (message, action) {}); // SukoonMailAction
+SukoonFilesKit(); SukoonTranslateKit(onTranslate: (text, from, to) => text);
+SukoonDialerKit(onCall: (number) {}); SukoonContactsKit();
+SukoonMapsSheetKit(onPlaceSelected: (place) {});
+```
+
+> Callback signatures for kit widgets: confirm in API_REFERENCE/source.
+> Most are optional — a kit with no callbacks renders its demo state,
+> which is perfect for mockups and dangerous if shipped as "real".
+
+### 6.17 Wallet kit (flagship)
+
+```dart
+// Whole screen (simulated data by default — pass yours):
+SukoonWalletScreen(
+  balanceUsd: 2847.16,
+  assets: sukoonWalletDemoAssets,        // List<SukoonWalletAsset>
+  transactions: sukoonWalletDemoTxs,     // List<SukoonWalletTx>
+  accountLast4: '1155',
+  initialCurrency: SukoonCurrency.usd,   // usd | egp | sar | eur
+  arabicDigits: false,
+  showPortfolioChart: true,
+)
+// One-liner app: SukoonWalletApp(dark: true)
+// Pair with preset: SukoonPreset.onyxOlive + ThemeMode.dark.
+
+// Pieces, if you compose your own wallet:
+SukoonWalletHeader(accountLast4: '1155', hidden: false, onToggleHidden: () {})
+SukoonBalanceHero(balanceUsd: 2847.16, change24h: 0.024,
+    currency: SukoonCurrency.egp, onCurrencyChanged: (c) {})
+SukoonWalletActions(onAdd: () {}, onSend: () {}, onRefer: () {},
+    onConvert: () {}, onMore: () {})
+SukoonEarnCard(earnedUsd: 120, apy: 0.085, onTap: () {})
+SukoonRewardsCard(rewardsUsd: 22.59, onClaim: () {})
+SukoonAssetTile(asset: asset, currency: SukoonCurrency.usd, onTap: () {})
+SukoonAssetSheet(asset: asset)           // also SukoonAssetSheet.show(…)
+SukoonSendSheet(recipient: 'سارة أحمد', currency: SukoonCurrency.usd)
+SukoonConvertSheet(); SukoonAddSheet();
+SukoonReferCard(code: 'SUKOON-2026', friendsJoined: 3, friendsGoal: 5)
+SukoonAnimatedMoney(amountUsd: 2847.16, currency: SukoonCurrency.egp,
+    hidden: false, arabicDigits: true)
+SukoonPrivacyBlur(hidden: true, onToggle: () {}, child: balanceWidget)
+SukoonAmountKeypad(logic: SukoonKeypadLogic(), onChanged: (text) {})
+SukoonSeedCoin(symbol: 'SKN'); SukoonSeedEmblem(size: 34)
+SukoonMoneyFormatter.format(2847.16, currency: SukoonCurrency.egp)
+SukoonMoneyFormatter.group(1234567.89); SukoonMoneyFormatter.arabizeDigits('123')
+
+// Island integration:
+SukoonWalletIsland.priceAlert(context, 'SKN', 0.064);
+SukoonWalletIsland.transfer(context, 50, 'سارة');
+SukoonWalletIsland.rewardsClaimed(context, 22.59);
+```
+
+Data models: `SukoonWalletAsset({required symbol, name, priceUsd,
+change24h, holdings, spark, color})`, `SukoonWalletTx({required title,
+subtitle, amountUsd, dayLabel, incoming, icon})`. Currency rates in
+`SukoonCurrency` are indicative demo rates — pass real rates/data in
+production. Full guide: [docs/WALLET.md](docs/WALLET.md).
+Starter: [templates/wallet_app.dart](templates/wallet_app.dart).
+
+### 6.18 AI chat kit (flagship)
+
+```dart
+SukoonAIChatScreen(
+  userName: 'مصطفى',
+  style: SukoonAIStyle.calmLight,        // calmLight | warmDark
+  credits: 15000,
+  initialMessages: [SukoonAIMessage(text: 'أهلًا!', isUser: false)],
+  onSend: (text) { /* TODO: your backend */ },
+  simulatedReply: null,                  // override the fake reply text
+)
+// One-liner app: SukoonAIChatApp(userName: 'مصطفى', dark: false)
+// Pieces: SukoonAIComposer(style, modelName, onSend, onModelTap, onAttach,
+// initialMode: SukoonAIMode.chat|search|deepThink|voice),
+// SukoonModelPickerSheet, SukoonAIHistoryDrawer, SukoonAISettingsScreen,
+// SukoonMarkdownText(text: …), SukoonCodeBlock(code: …, language: 'dart'),
+// SukoonThinkingIndicator(), SukoonTemplateGallery(onPick: (i) {}),
+// models: sukoonAIModels (List<SukoonAIModel>),
+// SukoonAIMessage({required text, required isUser, code, codeLanguage})
+```
+
+The screen keeps its own message list and streams a **simulated** reply;
+`onSend` is your hook to a real API. For a fully custom chat, compose
+`SukoonChatBubble` + `SukoonChatComposer` (§6.16) or the AI pieces above.
+Starter: [templates/ai_chat_app.dart](templates/ai_chat_app.dart).
+
+---
+
+## 7. The v6.2 pack (`kits/sukoon_v62_pack.dart`)
+
+New in 6.2, all exported from the main import. Use these instead of
+hand-rolling states/search/filters/wizards.
+
+```dart
+// Illustrated states — empty / error / offline / no results:
+SukoonStates.empty(title: 'لا عناصر بعد', message: '…',
+    actionLabel: 'أضف أول عنصر', onAction: () {})
+SukoonStates.error(onAction: retry)       // actionLabel defaults 'حاول مرة أخرى'
+SukoonStates.offline(onAction: retry)
+SukoonStates.noResults(actionLabel: 'مسح الفلاتر', onAction: clear)
+// General: SukoonStates(kind: SukoonStateKind.empty, title, message,
+// actionLabel, onAction, compact = false)
+// SukoonStateKind: empty | error | offline | noResults
+
+// Smart search with suggestions + recents:
+SukoonSmartSearch(
+  hint: 'ابحث…',
+  suggestions: ['قهوة سكون', 'شمعة البذرة'],
+  recent: ['قهوة'],
+  onChanged: (q) {}, onSubmitted: (q) {}, onSelected: (q) {},
+  // controller, autofocus, maxSuggestions = 6, recentLabel, suggestionsLabel
+)
+// SukoonSmartSearch.filterSuggestions(...) is a pure helper.
+
+// Filter chips + sort menu in one bar:
+SukoonFilterSortBar(
+  filters: const ['قهوة', 'منزل', 'إكسسوارات'],
+  selectedFilters: selected,              // Set<String>
+  onFiltersChanged: (Set<String> f) => setState(() => selected = f),
+  sortOptions: const [
+    SukoonSortOption(id: 'new', label: 'الأحدث'),
+    SukoonSortOption(id: 'cheap', label: 'الأرخص'),
+  ],
+  selectedSortId: sortId,
+  onSortChanged: (String? id) => setState(() => sortId = id),
+)
+
+// Progress steps + full wizard:
+SukoonProgressSteps(labels: const ['الحساب', 'العنوان', 'الدفع'],
+    currentIndex: 1, onStepTap: (i) {})
+SukoonWizard(
+  steps: [
+    SukoonWizardStep(title: 'بياناتك', icon: Icons.person_rounded,
+        content: MyStepForm()),
+    SukoonWizardStep(title: 'التأكيد', content: MyReview()),
+  ],
+  validateStep: (i) => formIsValid(i),    // false blocks + shows message
+  onStepChanged: (i) {},
+  onFinish: () {},
+  // initialStep, nextLabel/backLabel/finishLabel, invalidMessage
+)
+
+SukoonEmojiRating(value: mood, onChanged: (int v) => setState(() => mood = v))
+// ({required value, required onChanged, labels, size = 52})
+
+SukoonPresenceAvatar(name: 'سارة أحمد', size: 52,
+    presence: SukoonPresence.online)      // online | away | busy | offline
+SukoonAnimatedCheck(size: 76) // draws itself; color, animate, duration
+SukoonCopyButton(text: 'SUKOON-2026', label: 'نسخ', copiedLabel: 'تم النسخ',
+    onCopied: () {})                      // clipboard + island/toast feedback
+
+// Detent sheet + confetti shapes + pull-to-refresh: see §6.5 / §6.9.
+showSukoonDetentSheet<void>(context, title: '…',
+    builder: (context, scroll) => ListView(controller: scroll, children: […]));
+SukoonConfettiShapes.burst(context);
+SukoonConfettiShapes.celebration(context);  // + success haptic
+SukoonPullToRefresh(onRefresh: () async { await reload(); },
+    child: MyListView())                    // seed-bloom pull indicator
+```
+
+
+## 8. Full-screen recipes
+
+Copy the closest template and adapt:
+[templates/ai_chat_app.dart](templates/ai_chat_app.dart) ·
+[templates/wallet_app.dart](templates/wallet_app.dart) ·
+[templates/shop_app.dart](templates/shop_app.dart).
+All three analyze clean and use only the public import.
+
+**Login / onboarding**
+`SukoonOnboardingKit` (pages with icon or Lottie) → login screen:
+`SukoonShaderBackground(kind: auroraSilk)` hero or `SukoonGradientMesh`,
+`SukoonOnboardingAnimation`, email/password `TextFormField`s (or a
+`SukoonSchemaForm`), `FilledButton` CTA, `SukoonOtpInput` for code
+verification, `SukoonPinLockKit` for app lock, `SukoonIsland.success`
+on login, `SukoonDialogs.confirm` for destructive exits. Or one schema:
+`SukoonFormSchema` + `SukoonSchemaForm(showIslandSuccess: true)`.
+
+**Home / dashboard**
+`SukoonApp(island: true)` + `SukoonGlassNavBar` (or
+`SukoonAdaptiveScaffold`) + `SukoonPage` with `SukoonSection`s:
+`SukoonStatCard` row, `SukoonLineChart`/`SukoonBarChart`,
+`SukoonWidgetStack`/`SukoonWidgetGrid` of home widgets,
+`SukoonLearnedQuickActions`, `SukoonBloomIn(index: i)` entrances,
+`SukoonPullToRefresh`. Loading: `SukoonSkeletonList`; empty:
+`SukoonStates.empty`; offline: `SukoonOfflineBanner` +
+`SukoonStates.offline`.
+
+**Wallet / fintech**
+Preset `onyxOlive` + dark + `SukoonWalletScreen` (or compose
+`SukoonBalanceHero` + `SukoonWalletActions` + `SukoonAssetTile` list).
+Money movement: `SukoonSendSheet`/`showSukoonTransferSheet`, confirm
+with `SukoonSlideToConfirm`, celebrate with
+`SukoonConfettiShapes.celebration`, notify via `SukoonWalletIsland.*`
+and `SukoonNotify.show`. Privacy: `SukoonPrivacyBlur`. Pay:
+`SukoonPaySheet` + `SukoonPassStack`. Template:
+[templates/wallet_app.dart](templates/wallet_app.dart).
+
+**AI chat**
+`SukoonAIChatScreen` + `onSend` → your API; `SukoonAIStyle.warmDark`
+for dark. Custom: `SukoonAIComposer` + `SukoonMarkdownText` +
+`SukoonCodeBlock` + `SukoonThinkingIndicator`. Template:
+[templates/ai_chat_app.dart](templates/ai_chat_app.dart).
+
+**Settings**
+`SukoonGroupedList` + `SukoonToggleTile`/`SukoonSliderTile`/
+`SukoonSettingsTile`, `SukoonPresetPicker` for theme,
+`SukoonSegmentedControl` for mode, `SukoonNotificationCenter` as the
+notifications screen, quiet-hours toggle wired to
+`SukoonQuietHours.night`, sound toggle wired to
+`SukoonSounds.instance.enabled` (default off), haptics toggle wired to
+`SukoonHaptics.enabled`. Advanced: embed `SukoonStudio` as a
+"customize" screen.
+
+**Shop / catalog**
+`SukoonSmartSearch` + `SukoonFilterSortBar` + grid of
+`SukoonProductCard` + `showSukoonCartSheet` + `SukoonCheckoutSummary` +
+`SukoonSlideToConfirm(style: glass)` in a `showSukoonDetentSheet` +
+`SukoonNotify.show` order confirmation + `SukoonStates.noResults`.
+Template: [templates/shop_app.dart](templates/shop_app.dart) — this
+exact flow, working.
+
+**Social / messaging**
+`SukoonChatBubble` list + `SukoonChatComposer` + `SukoonTypingIndicator`
++ `SukoonReactionBar` (long-press via `SukoonContextMenu`) +
+`SukoonVoiceNote` + `SukoonStoryViewer` + `SukoonPresenceAvatar` +
+`SukoonIsland.message` for incoming messages while in-app,
+`SukoonNotify` for the persistent center.
+
+**Health / habits / focus**
+`SukoonActivityRings`, `SukoonHabitTracker`, `SukoonStreakFlame`,
+`SukoonXpBar`, `SukoonFocusTimer` (+ island focus activity),
+`SukoonGauge`, `SukoonEmojiRating` for mood check-ins.
+
+## 9. State management notes
+
+- Sukoon is **state-framework agnostic**. Widgets are controlled
+  (`value`/`onChanged`, `selected`/`onChanged`) — hold state in
+  `StatefulWidget`s, `ValueNotifier`s, or your framework of choice
+  (Provider/Riverpod/Bloc all work; none is bundled or required).
+- Stores/controllers provided: `SukoonNotifyCenter` (ChangeNotifier —
+  create once near the root, pass down, `dispose()` it),
+  `SukoonSlideToConfirmController`, `SukoonAdaptiveController`,
+  `SukoonBatteryAwareness`, `SukoonQuickActionsLearner`,
+  `SukoonPomodoroController`, `SukoonSignatureController`,
+  `SukoonSwipeDeckController`, `SukoonLottieController`,
+  `SukoonKeypadLogic`. Controllers are plain objects: create in
+  `initState`/fields, dispose `ChangeNotifier`s.
+- App-level settings (preset, themeMode, locale, sounds on/off) belong
+  in state **above** `SukoonApp` so changing them rebuilds the shell —
+  see `templates/ai_chat_app.dart`.
+- Kits with internal demo state (wallet, AI chat, camera, control
+  center…) manage themselves and report through callbacks. If you need
+  full control, compose the pieces instead of the whole kit screen.
+- Persist with whatever you already use (`shared_preferences`, Hive,
+  your backend). Sukoon stores nothing on disk by itself.
+
+## 10. Platform setup (Android)
+
+The UI needs **zero** platform setup. Two optional host channels unlock
+sounds and battery awareness; without them both are silent no-ops.
+Reference implementation: `example/android/app/src/main/java/com/sukoon/sukoon_demo/MainActivity.java`
+— copy that pattern into your `MainActivity`.
+
+| Channel | Method | Args → Result | Used by |
+|---|---|---|---|
+| `sukoon_ui/sounds` | `play` | `{name: String, volume: double}` → `null` | `SukoonSounds`, `SukoonSoundComposer`. Host plays `flutter_assets/packages/sukoon_ui/assets/sounds/<name>.wav` via SoundPool |
+| `sukoon_ui/battery` | `getLevel` | → `int` percent (or `null`) | `SukoonBatteryAwareness` (effect budget). Host reads `BatteryManager.BATTERY_PROPERTY_CAPACITY` |
+
+Sound names: `tap`, `toggle_on`, `toggle_off`, `success`, `error`,
+`bloom`, `tick` (+ pack v2: `island_pop`, `shutter`, `coin`, `level_up`,
+`heartbeat`). All WAVs are original/synthesized and bundled in the
+package; the host only needs SoundPool playback (full Java + Kotlin
+snippets in [docs/EFFECTS_AND_SOUND.md](docs/EFFECTS_AND_SOUND.md)).
+
+Other platform notes:
+
+- **Fonts/shaders/Lottie**: bundled in the package, declared in its
+  pubspec. Do not re-declare them in the app.
+- **Min SDK / compile SDK**: standard current Flutter defaults work;
+  the example uses AGP 9.3.1 / Kotlin 2.4.20. No manual
+  coroutines/lifecycle declarations — Gradle brings them transitively
+  through the Flutter embedding.
+- **Release build**: `flutter build apk --release` (or appbundle) on a
+  normal machine. Sign with your own keystore for distribution; the
+  repo's demo APK is debug-signed and arm64-only (see §12).
+
+## 11. Design do / don't
+
+**Do**
+
+- One preset per app identity; let dark mode be the preset's own dark
+  scheme. Use `onyxOlive`+dark for money, `sukoon` for calm general.
+- Petal corners everywhere (`SukoonRadius.petal`, themed M3 shapes do
+  this for you). Page padding `SukoonSpacing.page`, section gaps
+  `SukoonSpacing.xl`/`xxl` (or just `SukoonPage`).
+- Matte stone surfaces for content; glass (glass components, frosted
+  material) only floating over color/imagery (nav bar, island, hero
+  overlays). One glass layer per screen region is plenty.
+- Golden seed as a *sparing* accent: seed dot, progress tip, selected
+  marker — not backgrounds or body text.
+- Seed Bloom motion: `SukoonBloomIn` staggers, `SukoonBloomRoute`
+  navigation, `SukoonMotion` curves for custom animation. Shape
+  settles; position does not bounce.
+- Island for live/ongoing things, `SukoonNotify` for notifications,
+  toast for tiny confirmations, dialog only when a decision is required.
+- Slide-to-confirm for irreversible/money actions; normal buttons else.
+- Arabic-first copy with English labels passed where needed; test RTL
+  mirroring and 1.3× text scale (`SukoonGuard` helps in debug).
+
+**Don't**
+
+- Don't import `material.dart`, add a second design system, or override
+  the theme with raw `ThemeData` colors — presets/dark mode will break.
+- Don't hard-code hex colors or pixel radii in screens; use
+  `context.colors` + tokens.
+- Don't stack glass on glass, shaders behind scrolling lists, or
+  confetti on routine actions. Calm is the brand.
+- Don't enable UI sounds by default, and don't ship demo data
+  (wallet balances, AI replies, camera) as if real.
+- Don't imitate another OS's proprietary assets (SF Pro, Apple logos,
+  Dynamic Island branding) — Sukoon's island/glass are original
+  interpretations; keep them that way.
+- Don't invent Sukoon APIs. Check API_REFERENCE; if missing, compose
+  from M3 + tokens.
+
+## 12. Troubleshooting
+
+| Symptom | Cause & fix |
+|---|---|
+| `The name 'FilledButton' is defined in the libraries …` / duplicate imports | You imported both `material.dart` and `sukoon_ui.dart`. Remove `material.dart` — Sukoon re-exports M3. |
+| Island never appears | `SukoonApp(island: true)` not set (or you used plain `MaterialApp` without `SukoonIslandHost`). `SukoonNotify` falls back to banner; raw `SukoonIsland.*` needs the host. |
+| Sounds never play | Expected until you (1) set `SukoonSounds.instance.enabled = true` **and** (2) implement the `sukoon_ui/sounds` host channel (§10). |
+| Battery budget always `full` | `sukoon_ui/battery` host channel missing (§10) — safe fallback by design. |
+| `NoClassDefFoundError: Lkotlinx/coroutines/flow/StateFlowKt;` at launch | Hand-packaged APK missing transitive AndroidX/coroutines classes (this bit the v4 demo). With Gradle (`flutter build apk`) it cannot happen — coroutines arrive via `androidx.lifecycle`. If you package manually, resolve the **full** dependency tree and verify class *definitions* in dex (`tool/check_apk_dex.py` in this repo). See [BUILD_NOTES.md](BUILD_NOTES.md). |
+| Install fails: `Targeting R+ requires the resources.arsc … stored uncompressed and aligned on a 4-byte boundary` (`-124`) | Hand-zipped APK: `resources.arsc` (and native `.so`) must be `ZIP_STORED`, then `zipalign -f -p 4`, then sign, then verify (`apksigner verify`, `zipalign -c -v 4`). Gradle builds do this for you. Pipeline: [BUILD_NOTES.md](BUILD_NOTES.md). |
+| `INSTALL_FAILED_UPDATE_INCOMPATIBLE` / signature mismatch | Demo APKs are **debug-signed**. Uninstall the old build before installing a differently-signed one; use one consistent key across versions you distribute. |
+| App installs but is huge / arm64-only | The repo demo APK is arm64-only by design. Your own `flutter build apk --release` / `appbundle` builds all ABIs unless you split. |
+| Text looks wrong / font missing | Don't declare your own `SukoonSans`/`SukoonArabic` families — they ship in the package. If you overrode `theme:`, build from `SukoonTheme.light()/dark()` to keep typography. |
+| Slide-to-confirm won't confirm | Release below `threshold` (0.85) springs back by design; `onConfirmed: null` or `enabled: false` disables. After confirming once it stays confirmed until `controller.reset()`. |
+| Notification stored but nothing pops | Quiet hours held it (`SukoonNotify.show` returned `SukoonNotifyChannel.silent`), or channel was `silent`. Critical priority breaks through quiet hours. |
+| Analyzer: `The argument type 'String' can't be assigned to 'double'` on `SukoonStatCard` | `value` is a `double` (animated count-up); put units in `suffix`. Similar traps: `SukoonPassStack.passes` is `List<SukoonWalletPass>`, `SukoonChipGroup.selected` is `Set<int>`, `SukoonSegmentedControl.segments` is a list of records. |
+
+## 13. Verify your work (do this before declaring done)
+
+```bash
+flutter pub get
+flutter analyze        # must be clean
+flutter test           # if you added tests
+```
+
+Class-name existence check (every Sukoon class name you mention must exist in
+the library) — run against this repo:
+
+```bash
+python3 - <<'PY'
+import re, glob, sys
+lib = set()
+for f in glob.glob('lib/src/sukoon/**/*.dart', recursive=True):
+    lib |= set(re.findall(r'\b(Sukoon[A-Z]\w*)', open(f).read()))
+missing = set()
+for f in ['AI_AGENT_GUIDE.md', 'docs/COOKBOOK.md', 'docs/API_REFERENCE.md']:
+    for name in re.findall(r'\b(Sukoon[A-Z]\w*)', open(f).read()):
+        if name not in lib:
+            missing.add((f, name))
+print('MISSING:', sorted(missing) if missing else 'none')
+sys.exit(1 if missing else 0)
+PY
+```
+
+Then run the app (or at minimum the closest template) and eyeball:
+RTL mirroring, dark mode, island behavior, and one full user flow
+end-to-end. Report honestly what you could not verify on a device.
+
+## 14. Paste-ready prompt (give this to another AI agent)
+
+```text
+Build me a complete Flutter app using Sukoon UI v6.2, a design-system
+library (Material 3 fork + liquid glass + floating island, Arabic RTL
+first). Repository: https://github.com/sasahussein01/sukoon-ui
+
+First read AI_AGENT_GUIDE.md in the repo root completely, then
+docs/API_REFERENCE.md for exact class names/parameters and
+docs/COOKBOOK.md for copy-paste snippets. Start from the closest file in
+templates/ (ai_chat_app.dart, wallet_app.dart, shop_app.dart).
+
+Rules:
+- Add the git dependency (ref: v6.2.0) exactly as in AI_AGENT_GUIDE.md §2.
+- Import ONLY package:sukoon_ui/sukoon_ui.dart — never material.dart.
+- Wrap the app in SukoonApp(island: true, preset: …, locale: Locale('ar')).
+- Use Sukoon components/kits and themed Material 3 widgets; use
+  SukoonSpacing/SukoonRadius/context.colors tokens, no hard-coded colors.
+- Notifications via SukoonNotify + SukoonNotificationCenter; live
+  activities via SukoonIsland; irreversible actions via
+  SukoonSlideToConfirm; states via SukoonStates.
+- Never invent a Sukoon class or parameter — verify in API_REFERENCE.md.
+- Wire real data/logic through callbacks; demo data must not ship as real.
+- Sounds off by default. Run flutter analyze and fix everything.
+
+My app: <DESCRIBE YOUR APP, SCREENS, AND FEATURES HERE>
+```
+
+## 15. ملخص بالعربية
+
+**سكون UI** مكتبة تصميم Flutter كاملة (الإصدار 6.2.0): تطوير لسورس
+Material 3 نفسه + زجاج سائل + جزيرة عائمة للإشعارات والأنشطة الحية +
+١٠ ثيمات جاهزة + عربي وRTL أولًا. الاستيراد واحد فقط:
+`import 'package:sukoon_ui/sukoon_ui.dart';` — ولا تستورد
+`material.dart` بجانبه أبدًا.
+
+- **التثبيت**: تبعية git على `ref: v6.2.0` (§2)، ثم
+  `SukoonApp(island: true, preset: SukoonPreset.sukoon, locale: Locale('ar'), home: …)`.
+- **الثيمات**: `sukoon` الافتراضي، `onyxOlive` الداكن للمحافظ والمال،
+  و٨ غيرها (§3) — كلٌّ منها فاتح وداكن، ويُبدَّل حيًّا بـ
+  `SukoonPresetPicker`.
+- **أهم المكوّنات**: أزرار وسلايدرات Material 3 بهوية سكون،
+  `SukoonSlideToConfirm` (اسحب للتأكيد، جديد 6.2) للأفعال التي لا
+  رجعة فيها، نظام الإشعارات `SukoonNotify` + مركز الإشعارات
+  `SukoonNotificationCenter` + ساعات الهدوء `SukoonQuietHours`،
+  الجزيرة `SukoonIsland` للأنشطة الحية، حوارات وأوراق
+  (`SukoonDialogs`/`SukoonSheets`/`showSukoonDetentSheet`)، نماذج
+  (`SukoonSchemaForm`)، رسوم بيانية، محفظة كاملة
+  `SukoonWalletScreen`، محادثة ذكاء اصطناعي `SukoonAIChatScreen`،
+  ويدجت ومركز تحكم وشاشة قفل ودفع وكاميرا، وحزمة 6.2: حالات
+  `SukoonStates`، بحث ذكي `SukoonSmartSearch`، فلترة وترتيب
+  `SukoonFilterSortBar`، معالج `SukoonWizard`، وغيرها (§6–§7).
+- **ابدأ من قالب جاهز**: `templates/ai_chat_app.dart` أو
+  `templates/wallet_app.dart` أو `templates/shop_app.dart` — ملف واحد
+  كامل يعمل فورًا.
+- **قواعد ذهبية**: لا تخترع كلاسات — تحقق من
+  `docs/API_REFERENCE.md`؛ استخدم التوكنز لا الألوان الصلبة؛ الأصوات
+  معطّلة افتراضيًا وتحتاج قناة أندرويد (§10)؛ البيانات التجريبية في
+  المحفظة والمحادثة محاكاة ويجب ربط بيانات حقيقية عبر الـ callbacks؛
+  وشغّل `flutter analyze` قبل اعتبار العمل منتهيًا (§13).
+- **لإرسالها لوكيل آخر**: انسخ البرومبت الجاهز في §14 وأرسله مع رابط
+  المستودع.
+
+## 16. Documentation map
+
+| File | What it is |
+|---|---|
+| [AI_AGENT_GUIDE.md](AI_AGENT_GUIDE.md) | This guide — start here (AI agents) |
+| [llms.txt](llms.txt) | Machine-readable repo map |
+| [docs/API_REFERENCE.md](docs/API_REFERENCE.md) | All 376 public Sukoon declarations, generated from source |
+| [docs/COOKBOOK.md](docs/COOKBOOK.md) | Copy-paste snippets for everything |
+| [templates/](templates/) | 3 runnable single-file starter apps |
+| [example/](example/) | Full demo app (see [example/README.md](example/README.md)) |
+| [README.md](README.md) | Human-facing overview (Arabic + English) |
+| [docs/GETTING_STARTED.md](docs/GETTING_STARTED.md) · [docs/BEGINNER.md](docs/BEGINNER.md) | Getting started / beginner guide |
+| [docs/COMPONENTS.md](docs/COMPONENTS.md) · [docs/THEMING.md](docs/THEMING.md) · [docs/MOTION.md](docs/MOTION.md) | Components, theming, motion |
+| [docs/ISLAND.md](docs/ISLAND.md) · [docs/WALLET.md](docs/WALLET.md) · [docs/FORMS.md](docs/FORMS.md) | Island, wallet, forms deep-dives |
+| [docs/EFFECTS_AND_SOUND.md](docs/EFFECTS_AND_SOUND.md) · [docs/SHADERS.md](docs/SHADERS.md) · [docs/ADAPTIVE.md](docs/ADAPTIVE.md) · [docs/EXPORTS.md](docs/EXPORTS.md) · [docs/ELEVATION.md](docs/ELEVATION.md) | Effects/sound, shaders, adaptive, exports, elevation |
+| [docs/RECIPES.md](docs/RECIPES.md) · [docs/MIGRATION_FROM_MATERIAL.md](docs/MIGRATION_FROM_MATERIAL.md) | Screen recipes, migrating from Material |
+| [docs/V6_2.md](docs/V6_2.md) · [docs/V6.md](docs/V6.md) · [docs/V5.md](docs/V5.md) · [docs/V4.md](docs/V4.md) | Release notes per version |
+| [CHANGELOG.md](CHANGELOG.md) · [BUILD_NOTES.md](BUILD_NOTES.md) | Changelog, APK packaging notes |

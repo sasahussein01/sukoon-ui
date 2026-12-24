@@ -1331,23 +1331,26 @@ class _SukoonRangeSliderState extends State<SukoonRangeSlider> {
           label: widget.semanticLabel,
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
-            onPanDown: enabled
+            // Horizontal recognizer, not pan: a pan here stole the
+            // arena from enclosing vertical scrollables, so a list
+            // could not be scrolled starting on the slider.
+            onHorizontalDragDown: enabled
                 ? (DragDownDetails d) => handleDown(d.localPosition)
                 : null,
-            onPanUpdate: enabled
+            onHorizontalDragUpdate: enabled
                 ? (DragUpdateDetails d) {
                     if (_activeThumb != null) {
                       _setThumb(_activeThumb!, valueForX(d.localPosition.dx));
                     }
                   }
                 : null,
-            onPanEnd: enabled
+            onHorizontalDragEnd: enabled
                 ? (_) {
                     setState(() => _activeThumb = null);
                     widget.onChangeEnd?.call(_start, _end);
                   }
                 : null,
-            onPanCancel: enabled
+            onHorizontalDragCancel: enabled
                 ? () => setState(() => _activeThumb = null)
                 : null,
             child: SizedBox(
