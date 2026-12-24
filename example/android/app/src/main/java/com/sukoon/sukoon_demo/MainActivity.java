@@ -1,6 +1,8 @@
 package com.sukoon.sukoon_demo;
 
+import android.content.Context;
 import android.content.res.AssetFileDescriptor;
+import android.os.BatteryManager;
 import android.media.AudioAttributes;
 import android.media.SoundPool;
 
@@ -16,7 +18,8 @@ import io.flutter.plugin.common.MethodChannel;
 /**
  * Sukoon UI demo host.
  *
- * Implements the `sukoon_ui/sounds` platform channel used by
+ * Implements the `sukoon_ui/battery` channel (SukoonBatteryAwareness)
+ * and the `sukoon_ui/sounds` platform channel used by
  * SukoonSounds: plays the bundled original UI sounds with SoundPool.
  * Copy this pattern into your own app to enable Sukoon sounds.
  */
@@ -36,6 +39,21 @@ public class MainActivity extends FlutterActivity {
                 .setMaxStreams(4)
                 .setAudioAttributes(attrs)
                 .build();
+
+        // Battery level for SukoonBatteryAwareness (adaptive effects).
+        new MethodChannel(flutterEngine.getDartExecutor().getBinaryMessenger(),
+                "sukoon_ui/battery")
+                .setMethodCallHandler((call, result) -> {
+                    if (!"getLevel".equals(call.method)) {
+                        result.notImplemented();
+                        return;
+                    }
+                    BatteryManager bm = (BatteryManager)
+                            getSystemService(Context.BATTERY_SERVICE);
+                    int level = bm == null ? -1 : bm.getIntProperty(
+                            BatteryManager.BATTERY_PROPERTY_CAPACITY);
+                    result.success(level >= 0 ? level : null);
+                });
 
         new MethodChannel(flutterEngine.getDartExecutor().getBinaryMessenger(),
                 "sukoon_ui/sounds")

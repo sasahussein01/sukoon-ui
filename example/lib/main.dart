@@ -1,6 +1,7 @@
 import 'package:sukoon_ui/sukoon_ui.dart';
 
 import 'v4_screens.dart';
+import 'v5_screens.dart';
 
 void main() => runApp(const SukoonDemoApp());
 
@@ -22,7 +23,8 @@ class _SukoonDemoAppState extends State<SukoonDemoApp> {
       HomeScreen(onOpenComponents: () => setState(() => _tab = 1)),
       const ComponentsScreen(),
       const IslandScreen(),
-      const KitsHubScreen(),
+      const AdaptiveScreen(),
+      const KitsV5Screen(),
       const StudioScreen(),
       ProfileScreen(
         dark: _mode == ThemeMode.dark,
@@ -58,6 +60,11 @@ class _SukoonDemoAppState extends State<SukoonDemoApp> {
               icon: Icon(Icons.waves_outlined),
               activeIcon: Icon(Icons.waves_rounded),
               label: 'الجزيرة',
+            ),
+            GlassTab(
+              icon: Icon(Icons.auto_awesome_outlined),
+              activeIcon: Icon(Icons.auto_awesome_rounded),
+              label: 'تكيّف',
             ),
             GlassTab(
               icon: Icon(Icons.grid_view_outlined),

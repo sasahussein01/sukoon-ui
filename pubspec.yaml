@@ -1,6 +1,6 @@
 name: sukoon_ui
 description: "Sukoon UI — a flagship design system for Flutter apps: upgraded Material 3 source, liquid glass, Sukoon Island notifications, 6 theme presets, Lottie, UI sounds, Seed Bloom motion, Arabic RTL first."
-version: 4.0.0
+version: 5.0.0
 homepage: https://github.com/sasahussein01/sukoon-ui
 repository: https://github.com/sasahussein01/sukoon-ui
 issue_tracker: https://github.com/sasahussein01/sukoon-ui/issues
@@ -33,6 +33,10 @@ flutter:
     - assets/sounds/
   shaders:
     - packages/sukoon_ui/shaders/ink_sparkle.frag
+    - packages/sukoon_ui/shaders/aurora_silk.frag
+    - packages/sukoon_ui/shaders/liquid_metal.frag
+    - packages/sukoon_ui/shaders/grain_gradient.frag
+    - packages/sukoon_ui/shaders/seed_constellation.frag
   fonts:
     # iPhone-like Latin type: Inter (open, SF-adjacent metrics, tight tracking
     # applied in SukoonTheme). Apple SF Pro is proprietary and is NOT bundled.

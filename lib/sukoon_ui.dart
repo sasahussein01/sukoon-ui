@@ -239,6 +239,15 @@ export 'src/sukoon/kits/sukoon_kits_social.dart';
 export 'src/sukoon/motion/sukoon_motion_pack.dart';
 export 'src/sukoon/studio/sukoon_studio.dart';
 
+// Sukoon UI v5: adaptive intelligence, studio exports, schema forms,
+// shader backgrounds, kits v5, haptics + sound composer.
+export 'src/sukoon/adaptive/sukoon_adaptive.dart';
+export 'src/sukoon/forms/sukoon_forms.dart';
+export 'src/sukoon/media/sukoon_shaders.dart';
+export 'src/sukoon/studio/sukoon_exports.dart';
+export 'src/sukoon/feedback/sukoon_haptics.dart';
+export 'src/sukoon/kits/sukoon_kits_v5.dart';
+
 // Integrated Liquid Glass elements (liquid_glass_widgets 1.33.0, MIT).
 export 'package:liquid_glass_widgets/liquid_glass_widgets.dart'
     show

@@ -9,6 +9,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sukoon_demo/main.dart';
 import 'package:sukoon_demo/v4_screens.dart';
+import 'package:sukoon_demo/v5_screens.dart';
 import 'package:sukoon_ui/sukoon_ui.dart';
 
 Future<void> _loadFonts() async {
@@ -71,6 +72,10 @@ Widget _app(Widget screen, {bool dark = false, int tab = 0, bool nav = true, Suk
                     icon: Icon(Icons.waves_outlined),
                     activeIcon: Icon(Icons.waves_rounded),
                     label: 'الجزيرة'),
+                GlassTab(
+                    icon: Icon(Icons.auto_awesome_outlined),
+                    activeIcon: Icon(Icons.auto_awesome_rounded),
+                    label: 'تكيّف'),
                 GlassTab(
                     icon: Icon(Icons.grid_view_outlined),
                     activeIcon: Icon(Icons.grid_view_rounded),
@@ -206,15 +211,15 @@ void main() {
   });
 
   testWidgets('14 studio', (tester) async {
-    await _shoot(tester, _app(const StudioScreen(), tab: 4), '14-studio');
+    await _shoot(tester, _app(const StudioScreen(), tab: 5), '14-studio');
   });
 
   testWidgets('15 charts', (tester) async {
-    await _shoot(tester, _app(const ChartsScreen(), tab: 3), '15-charts');
+    await _shoot(tester, _app(const ChartsScreen(), tab: 4), '15-charts');
   });
 
   testWidgets('16 kits hub', (tester) async {
-    await _shoot(tester, _app(const KitsHubScreen(), tab: 3), '16-kits');
+    await _shoot(tester, _app(const KitsHubScreen(), tab: 4), '16-kits');
   });
 
   testWidgets('17 onboarding kit', (tester) async {
@@ -268,5 +273,26 @@ void main() {
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     await _shoot(
         tester, _app(HomeScreen(onOpenComponents: () {})), '24-textscale');
+  });
+
+  testWidgets('25 adaptive', (tester) async {
+    await _shoot(tester, _app(const AdaptiveScreen(), tab: 3), '25-adaptive');
+  });
+
+  testWidgets('26 forms', (tester) async {
+    await _shoot(tester, _app(const FormsScreen(), tab: 4), '26-forms');
+  });
+
+  testWidgets('27 shaders', (tester) async {
+    await _shoot(tester, _app(const ShadersScreen(), tab: 4), '27-shaders');
+  });
+
+  testWidgets('28 gamification', (tester) async {
+    await _shoot(
+        tester, _app(const GamificationScreen(), tab: 4), '28-gamification');
+  });
+
+  testWidgets('29 kits v5 kanban', (tester) async {
+    await _shoot(tester, _app(const KitsV5Screen(), tab: 4), '29-kitsv5');
   });
 }
