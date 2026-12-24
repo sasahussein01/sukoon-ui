@@ -15,6 +15,7 @@ import 'package:sukoon_demo/v61_screens.dart';
 import 'package:sukoon_demo/v62_screens.dart';
 import 'package:sukoon_demo/v7_screens.dart';
 import 'package:sukoon_demo/v8_screens.dart';
+import 'package:sukoon_demo/v9_screens.dart';
 import 'package:sukoon_ui/sukoon_ui.dart';
 
 Future<void> _loadFonts() async {
@@ -764,5 +765,28 @@ void main() {
   // ---- v8 multi-platform ----
   testWidgets('65 platforms', (tester) async {
     await _shoot(tester, _app(const PlatformsScreen(), tab: 3), '65-platforms');
+  });
+
+  // ---- v9 agent + brand icons + island logos ----
+  testWidgets('66 agent thread dark', (tester) async {
+    await _shoot(tester, _app(const AgentScreenV9(), tab: 2, nav: false), '66-agent-thread-dark');
+  });
+  testWidgets('67 brand icons', (tester) async {
+    await _shoot(tester, _app(const BrandIconsScreenV9(), tab: 3), '67-brand-icons');
+  });
+  testWidgets('68 connect buttons', (tester) async {
+    await _shoot(tester, _app(const ConnectScreenV9(), tab: 3), '68-connect-buttons');
+  });
+  testWidgets('69 masonry', (tester) async {
+    await _shoot(tester, _app(const MasonryScreenV9(), tab: 0, nav: false), '69-masonry');
+  });
+  testWidgets('70 island logos', (tester) async {
+    await _shoot(tester, _app(const IslandLogosScreenV9(), tab: 4, dark: true), '70-island-logos');
+  });
+  testWidgets('71 agent summary', (tester) async {
+    await _shoot(tester, _app(const AgentSummaryScreenV9(), tab: 2, dark: true), '71-agent-summary');
+  });
+  testWidgets('72 language chips', (tester) async {
+    await _shoot(tester, _app(const LanguageChipsScreenV9(), tab: 3), '72-language-chips');
   });
 }

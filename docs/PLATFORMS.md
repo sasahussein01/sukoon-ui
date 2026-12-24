@@ -1,6 +1,6 @@
-# Sukoon UI v8 — المنصات / Platforms
+# Sukoon UI v9 — المنصات / Platforms
 
-منذ v8.0.0 أصبحت «سكون» عائلة متعددة المنصات بهوية واحدة: زوايا
+منذ v9.0.0 أصبحت «سكون» عائلة متعددة المنصات بهوية واحدة: زوايا
 «بتلة» `28/28/28/10` (الزاوية الصغيرة أسفل جهة البداية وتُعكس في
 RTL)، نقطة البذرة الذهبية، أخضر مريمية وذهب، **10 هويات لونية**
 (فاتح + داكن)، وحركة «إزهار البذرة» Seed Bloom، وعربي RTL أولًا.
@@ -15,7 +15,7 @@ RTL)، نقطة البذرة الذهبية، أخضر مريمية وذهب، *
 
 | المنصة | المسار | المكوّنات | مستوى التحقق | التثبيت |
 |---|---|---|---|---|
-| **Flutter** (رائدة) | جذر المستودع | Material 3 كاملة بهوية سكون + 629 نوع سكون + 14 موديول v7 + جزيرة/محفظة/AI | `flutter analyze` نظيف، اختبارات ويدجت، 65 لقطة golden، APK تجريبي موقّع debug (arm64) مفحوص dex/arsc | تبعية git `ref: v8.0.0` (أدناه) |
+| **Flutter** (رائدة) | جذر المستودع | Material 3 كاملة بهوية سكون + 629 نوع سكون + 14 موديول v7 + جزيرة/محفظة/AI | `flutter analyze` نظيف، اختبارات ويدجت، 65 لقطة golden، APK تجريبي موقّع debug (arm64) مفحوص dex/arsc | تبعية git `ref: v9.0.0` (أدناه) |
 | **SwiftUI** | `packages/sukoon-swiftui` | Button/Style، Toggle، Slider، Card، Chip، SectionHeader، SettingsRow، TextField، SearchBar، OTPField، TabBar، Island، Sheet/Alert، Rating، ProgressRing/Bar، Avatar/Badge، Segmented، SeedLoader، PetalShape، الثيمات العشر | **مراجعة فقط** — لا مترجم Swift في بيئة البناء؛ لم يُبنَ ولم تُشغَّل اختباراته هنا | حزمة محلية SPM (أدناه) |
 | **React Native** | `packages/sukoon-react-native` | Provider + Button، Toggle، Slider، Card، TextField، Chip، BottomNav، Island، Toast، Dialog، Sheet، Rating، ProgressBar/Ring، Avatar/Badge، Segmented، SearchBar، OtpInput، Stepper، SeedLoader، SectionHeader، SettingsRow | `tsc` بوضع strict ناجح + `dist/` مبني؛ بلا تبعيات أصلية (Animated فقط)؛ لم يُشغَّل على جهاز/محاكي هنا | `file:` من هذا المستودع (أدناه) |
 | **Web** | `packages/sukoon-web` | CSS بلا إطار (`.sk-btn`، `.sk-card`، `.sk-toggle`، `.sk-slider`، `.sk-chip`، `.sk-input`، `.sk-bottom-nav`، `.sk-island`، `.sk-toast`، `.sk-dialog`، `.sk-rating`، `.sk-progress`، `.sk-avatar`، `.sk-segmented`…) + React: Provider، Button، Toggle، Slider، Chip، Segmented، Rating، Toast، Dialog، TextField، SearchBar، OtpInput، Card، Avatar، Progress، Island، BottomNav | `tsc --noEmit` ناجح + صفحة demo ثابتة في `demo/index.html` | CSS مباشرة أو npm عند النشر (أدناه) |
@@ -31,7 +31,7 @@ dependencies:
   sukoon_ui:
     git:
       url: https://github.com/sasahussein01/sukoon-ui.git
-      ref: v8.0.0
+      ref: v9.0.0
 ```
 
 ```dart

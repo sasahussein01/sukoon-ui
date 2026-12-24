@@ -268,6 +268,15 @@ export 'src/sukoon/inputs/sukoon_slide_confirm.dart';
 export 'src/sukoon/feedback/sukoon_notify.dart';
 export 'src/sukoon/kits/sukoon_v62_pack.dart';
 
+// Sukoon UI v9: Agent Kit Pro, brand/language icons, discovery masonry,
+// island pro + logo islands, foolproof luxury + Guard v2.
+export 'src/sukoon/agent/sukoon_agent.dart';
+export 'src/sukoon/foundation/sukoon_brand_icons.dart';
+export 'src/sukoon/foundation/sukoon_luxury.dart';
+export 'src/sukoon/island/sukoon_island_pro.dart';
+export 'src/sukoon/island/sukoon_island_logos.dart';
+export 'src/sukoon/kits/sukoon_discovery.dart';
+
 // Sukoon UI v7: mega modules (commerce, social, food, travel, health,
 // education, finance, productivity, media pro, auth & security, dataviz
 // pro, motion library, accessibility/i18n, smart components).

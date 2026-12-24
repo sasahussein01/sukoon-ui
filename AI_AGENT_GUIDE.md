@@ -1,12 +1,12 @@
-# Sukoon UI v8 — AI Agent Guide
+# Sukoon UI v9 — AI Agent Guide
 
 > **You are an AI coding agent. This file is written for you.** Read it
 > before writing any code against this repository, then build the complete
 > app the user asked for using Sukoon UI as the design system. Everything
-> here is verified against the v8.0.0 source (Flutter flagship; platform packages in §1.5): class names, constructor
+> here is verified against the v9.0.0 source (Flutter flagship; platform packages in §1.5): class names, constructor
 > parameters, and enum values are exact. If you need a class that is not
 > mentioned here, check [docs/API_REFERENCE.md](docs/API_REFERENCE.md)
-> (all 629 public Sukoon declarations) before inventing anything —
+> (all 758 public Sukoon declarations) before inventing anything —
 > **never invent a Sukoon class, parameter, or enum value.**
 >
 > Companion files: [llms.txt](llms.txt) (repo map) ·
@@ -26,7 +26,7 @@ for Android-first apps, version **8.0.0**, repo
 It is **not** a small widget pack on top of Material. It is a professional
 fork/upgrade of the Material 3 source itself (`material_ui 1.14.0`), with
 integrated Liquid Glass elements (`liquid_glass_widgets 1.33.0`), original
-Lottie animations (`lottie 3.8.2`), and 629 public Sukoon-specific
+Lottie animations (`lottie 3.8.2`), and 758 public Sukoon-specific
 declarations on top. Consequences you must internalize:
 
 1. **One import gives you everything**: every Material 3 widget you know
@@ -63,10 +63,10 @@ Requirements: Dart SDK `^3.13.0`, Flutter `>=3.47.0` (per `pubspec.yaml`).
 
 ## 1.5 Platform selection (new in v8 — read before choosing a package)
 
-Sukoon UI v8.0.0 is a multi-platform family with one identity (petal
+Sukoon UI v9.0.0 is a multi-platform family with one identity (petal
 corners `28/28/28/10`, golden seed dot, 10 light+dark presets, Seed
 Bloom motion, Arabic RTL first). **Flutter is the flagship** and stays
-at the repo root with the full catalog (629 public declarations, 14 v7
+at the repo root with the full catalog (758 public declarations, 14 v7
 modules, island, wallet, AI chat). The other packages under
 `packages/` are core-component sets sharing the identity and tokens —
 they are **not** ports of the full Flutter catalog. Full matrix:
@@ -74,7 +74,7 @@ they are **not** ports of the full Flutter catalog. Full matrix:
 
 | User's stack | Use | Path | Install | Verification level |
 |---|---|---|---|---|
-| Flutter app | Flutter flagship (this guide) | repo root | git dependency `ref: v8.0.0` (§2) | analyze + tests + 65 goldens + demo APK |
+| Flutter app | Flutter flagship (this guide) | repo root | git dependency `ref: v9.0.0` (§2) | analyze + tests + 65 goldens + demo APK |
 | Native iOS/macOS (SwiftUI) | `SukoonUI` Swift package | `packages/sukoon-swiftui` | local SPM package (SPM cannot point at a monorepo subdir) | code review only here — build in Xcode before claiming it runs |
 | React Native / Expo | `@sukoon/ui-react-native` | `packages/sukoon-react-native` | `npm install file:…/packages/sukoon-react-native` (not on npm yet; GitHub install of a subdir does not work) | `tsc` strict passes, `dist/` built; no device run here |
 | Web (any framework / React) | `@sukoon/ui-web` | `packages/sukoon-web` | link `src/sukoon.css`, or React wrappers from the repo (not on npm yet) | `tsc --noEmit` passes + static demo |
@@ -108,7 +108,7 @@ dependencies:
   sukoon_ui:
     git:
       url: https://github.com/sasahussein01/sukoon-ui.git
-      ref: v8.0.0
+      ref: v9.0.0
 ```
 
 Then `flutter pub get`. No other setup is required for the UI itself:
@@ -1397,7 +1397,7 @@ docs/COOKBOOK.md for copy-paste snippets. Start from the closest file in
 templates/ (ai_chat_app.dart, wallet_app.dart, shop_app.dart).
 
 Rules:
-- Add the git dependency (ref: v8.0.0) exactly as in AI_AGENT_GUIDE.md §2.
+- Add the git dependency (ref: v9.0.0) exactly as in AI_AGENT_GUIDE.md §2.
 - Import ONLY package:sukoon_ui/sukoon_ui.dart — never material.dart.
 - Wrap the app in SukoonApp(island: true, preset: …, locale: Locale('ar')).
 - Use Sukoon components/kits and themed Material 3 widgets; use
@@ -1420,7 +1420,7 @@ Material 3 نفسه + زجاج سائل + جزيرة عائمة للإشعارا
 `import 'package:sukoon_ui/sukoon_ui.dart';` — ولا تستورد
 `material.dart` بجانبه أبدًا.
 
-- **التثبيت**: تبعية git على `ref: v8.0.0` (§2)، ثم
+- **التثبيت**: تبعية git على `ref: v9.0.0` (§2)، ثم
   `SukoonApp(island: true, preset: SukoonPreset.sukoon, locale: Locale('ar'), home: …)`.
 - **الثيمات**: `sukoon` الافتراضي، `onyxOlive` الداكن للمحافظ والمال،
   و٨ غيرها (§3) — كلٌّ منها فاتح وداكن، ويُبدَّل حيًّا بـ
@@ -1453,7 +1453,7 @@ Material 3 نفسه + زجاج سائل + جزيرة عائمة للإشعارا
 |---|---|
 | [AI_AGENT_GUIDE.md](AI_AGENT_GUIDE.md) | This guide — start here (AI agents) |
 | [llms.txt](llms.txt) | Machine-readable repo map |
-| [docs/API_REFERENCE.md](docs/API_REFERENCE.md) | All 629 public Sukoon declarations, generated from source |
+| [docs/API_REFERENCE.md](docs/API_REFERENCE.md) | All 758 public Sukoon declarations, generated from source |
 | [docs/COOKBOOK.md](docs/COOKBOOK.md) | Copy-paste snippets for everything |
 | [templates/](templates/) | 3 runnable single-file starter apps |
 | [example/](example/) | Full demo app (see [example/README.md](example/README.md)) |
@@ -1465,3 +1465,51 @@ Material 3 نفسه + زجاج سائل + جزيرة عائمة للإشعارا
 | [docs/RECIPES.md](docs/RECIPES.md) · [docs/MIGRATION_FROM_MATERIAL.md](docs/MIGRATION_FROM_MATERIAL.md) | Screen recipes, migrating from Material |
 | [docs/V6_2.md](docs/V6_2.md) · [docs/V6.md](docs/V6.md) · [docs/V5.md](docs/V5.md) · [docs/V4.md](docs/V4.md) | Release notes per version |
 | [CHANGELOG.md](CHANGELOG.md) · [BUILD_NOTES.md](BUILD_NOTES.md) | Changelog, APK packaging notes |
+
+
+## 9. v9 Agent-app luxury recipe (follow exactly)
+
+To build an AI-agent app that looks like a global-company product,
+do NOT hand-roll layout. Use the kit — measurements are baked in:
+
+```dart
+import 'package:sukoon_ui/sukoon_ui.dart';
+
+void main() => runApp(const SukoonAgentApp(userName: 'أحمد'));
+```
+
+That one line gives: charcoal luxury theme, history drawer, model
+picker, reasoning blocks, tool-call rows with `+added -removed`
+diff pills, executed/file-written cards, syntax-highlighted code,
+files-changed bar with Apply, queue/steer menu, fork divider,
+error card, and the professional composer (attach, model pill,
+mic, voice→send morph, stop while generating, token counter).
+Feed real data via `initialMessages` (`SukoonAgentMessage.user/
+assistant`, `SukoonToolCall`, `SukoonFileChange`) and callbacks
+`onSend`/`onStop`. For custom screens compose `SukoonAgentThread`
++ `SukoonComposerPro` inside `SukoonLuxuryPage`.
+
+Anti-ugly rules: 20px page margins, 16–24px section rhythm, hairline
+borders, mono font only for paths/code, diff green/red only in
+pills, one accent (gold seed dot), Arabic labels with LTR mono
+paths, never pure black/white surfaces — use `SukoonLuxury.agentDark()`
+or `.calmLight()`. Run `SukoonGuardV2.checkAll(theme)` in debug.
+
+### Any icon/logo inside the island (2 lines)
+
+```dart
+SukoonLogoNotify.show(context,
+  brand: SukoonBrand.gmail, title: 'بريد جديد', subtitle: 'من فريق سكون');
+```
+
+Custom widget/avatar: `SukoonLogoNotify.show(context, leading: MyLogo(), title: …)`.
+Presets: `SukoonLogoIslandPresets.gmailNewMail() / githubPrMerged() /
+whatsappMessage() / spotifyPlaying() / agentDone()`.
+
+### Connect buttons & language chips (logo automatic)
+
+```dart
+SukoonConnectButton(brand: SukoonBrand.gmail, onPressed: connectGmail)
+SukoonLanguageChip.forFile('lib/main.dart')
+SukoonBrandIcon(SukoonBrand.python, size: 28, variant: SukoonBrandIconVariant.tile)
+```

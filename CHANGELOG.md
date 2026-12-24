@@ -3,6 +3,28 @@
 كل التغييرات المهمة في Sukoon UI موثقة هنا.
 يتبع المشروع [Semantic Versioning](https://semver.org/lang/ar/).
 
+## [9.0.0] — 2026-12-24
+
+إصدار «الوكيل الفاخر»: أي وكيل أو مبتدئ يبني تطبيق وكيل ذكاء
+اصطناعي بسكون فيخرج بمستوى الشركات العالمية وأهدى.
+
+### أُضيف
+- **Agent Kit Pro**: `SukoonAgentApp` بسطر واحد، خيط وكيل كامل
+  (تفكير، أدوات بحبوب فروق، تنفيذ، كتابة ملفات، كود ملوّن،
+  Diff، Artifact، ملخص، ملفات معدّلة/Apply، طابور، تفرّع،
+  خطأ/إعادة) و`SukoonComposerPro` وقالب `templates/agent_app.dart`.
+- **Brand & Language Icons**: ٤٤ علامة/لغة متجهية أصلية مبسطة،
+  `SukoonBrandIcon`، `SukoonConnectButton`، `SukoonLanguageChip`،
+  معرض علامات — في Flutter والويب (SVG/React). العلامات ملك
+  أصحابها والاستخدام اسمي.
+- **Island Pro + Logo Islands**: حالات وكيل، حافة لامعة،
+  `SukoonLogoNotify` بأي شعار/أيقونة/صورة وأزرار وتقدم،
+  وحالات Gmail/GitHub/WhatsApp/Spotify/وكيل، ومعرض جزيرة شعارات.
+- **Discovery Masonry**: شبكة اكتشاف وبطاقات فن إجرائي وشريط
+  تنقّل زجاجي عائم.
+- **Foolproof Luxury**: `SukoonLuxury` و`SukoonGuardV2` ووصفات
+  تصميم دقيقة في دليل الوكلاء.
+
 ## [8.0.0] — 2026-12-24
 
 إصدار «تعدد المنصات»: هوية سكون الواحدة خارج Flutter، بلا كسر

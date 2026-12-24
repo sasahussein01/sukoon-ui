@@ -47,3 +47,5 @@ export {
   type TextFieldProps,
 } from './forms';
 export { Dialog, Toast, type DialogProps, type ToastProps } from './feedback';
+
+export * from './brand-icons';

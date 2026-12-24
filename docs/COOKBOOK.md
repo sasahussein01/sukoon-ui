@@ -1976,3 +1976,26 @@ SukoonTagInput(initialTags: const ['سكون'])
 SukoonFormatters.currency(1250.5) // formatted Arabic currency string
 SukoonDigits.toArabic('2026')     // ٢٠٢٦
 ```
+
+
+## v9: Agent app in one line
+
+```dart
+void main() => runApp(const SukoonAgentApp(userName: 'أحمد'));
+```
+
+## v9: Logo inside island notification
+
+```dart
+SukoonLogoNotify.show(context,
+    brand: SukoonBrand.github,
+    title: 'تم دمج طلب السحب',
+    subtitle: 'sukoon-ui · v9');
+```
+
+## v9: Connect button with automatic logo
+
+```dart
+SukoonConnectButton(brand: SukoonBrand.gmail, onPressed: () {})
+SukoonLanguageChip.forFile('main.py')
+```
