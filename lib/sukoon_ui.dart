@@ -268,6 +268,11 @@ export 'src/sukoon/inputs/sukoon_slide_confirm.dart';
 export 'src/sukoon/feedback/sukoon_notify.dart';
 export 'src/sukoon/kits/sukoon_v62_pack.dart';
 
+// Sukoon UI v7: mega modules (commerce, social, food, travel, health,
+// education, finance, productivity, media pro, auth & security, dataviz
+// pro, motion library, accessibility/i18n, smart components).
+export 'src/sukoon/modules/modules.dart';
+
 // Integrated Liquid Glass elements (liquid_glass_widgets 1.33.0, MIT).
 export 'package:liquid_glass_widgets/liquid_glass_widgets.dart'
     show

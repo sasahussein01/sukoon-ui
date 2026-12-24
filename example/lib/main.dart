@@ -4,6 +4,7 @@ import 'v4_screens.dart';
 import 'v6_screens.dart';
 import 'v61_screens.dart';
 import 'v62_screens.dart';
+import 'v7_screens.dart';
 
 void main() => runApp(const SukoonDemoApp());
 
@@ -22,7 +23,10 @@ class _SukoonDemoAppState extends State<SukoonDemoApp> {
   @override
   Widget build(BuildContext context) {
     final screens = <Widget>[
-      HomeScreen(onOpenComponents: () => setState(() => _tab = 3), onOpenNotifications: () => setState(() => _tab = 4)),
+      HomeScreen(
+        onOpenComponents: () => setState(() => _tab = 3),
+        onOpenNotifications: () => setState(() => _tab = 4),
+      ),
       const WalletFlagshipTab(),
       const AIChatTab(),
       const ComponentsScreen(),
@@ -182,7 +186,8 @@ class _SeedArt extends StatelessWidget {
     return ClipRRect(
       borderRadius: SukoonRadius.petalLarge,
       child: Container(
-        height: height * MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 1.45),
+        height:
+            height * MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 1.45),
         decoration: const BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topRight,
@@ -272,7 +277,11 @@ class _Avatar extends StatelessWidget {
 // ---------------------------------------------------------------------------
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key, this.onOpenComponents, this.onOpenNotifications});
+  const HomeScreen({
+    super.key,
+    this.onOpenComponents,
+    this.onOpenNotifications,
+  });
   final VoidCallback? onOpenComponents;
   final VoidCallback? onOpenNotifications;
 
@@ -411,15 +420,24 @@ class HomeScreen extends StatelessWidget {
             runSpacing: 10,
             children: [
               for (final item in <(IconData, String, Widget)>[
+                (Icons.hub_outlined, 'وحدات v7', const V7HubScreen()),
                 (Icons.waves_rounded, 'الجزيرة', const IslandScreen()),
                 (Icons.palette_outlined, 'الاستوديو', const StudioScreen()),
-                (Icons.auto_awesome_motion_outlined, 'الارتقاء', const ElevationScreen()),
+                (
+                  Icons.auto_awesome_motion_outlined,
+                  'الارتقاء',
+                  const ElevationScreen(),
+                ),
                 (Icons.bolt_outlined, 'حزمة v6.2', const V62PackScreen()),
                 (Icons.bar_chart_rounded, 'الرسوم', const ChartsScreen()),
                 (Icons.grid_view_rounded, 'الحزم', const KitsHubScreen()),
                 (Icons.search_rounded, 'الكتالوج', const CatalogScreen()),
                 (Icons.music_note_outlined, 'الموسيقى', const MusicScreen()),
-                (Icons.chat_bubble_outline_rounded, 'المحادثة', const ChatScreen()),
+                (
+                  Icons.chat_bubble_outline_rounded,
+                  'المحادثة',
+                  const ChatScreen(),
+                ),
                 (Icons.login_rounded, 'تسجيل الدخول', const LoginScreen()),
               ])
                 ActionChip(
@@ -1577,17 +1595,17 @@ class WalletCard extends StatelessWidget {
                       vertical: 11,
                     ),
                     child: const Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(Icons.add_rounded, color: Colors.white, size: 18),
-                      SizedBox(width: 6),
-                      Text(
-                        'شحن',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.w600,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(Icons.add_rounded, color: Colors.white, size: 18),
+                        SizedBox(width: 6),
+                        Text(
+                          'شحن',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
-                      ),
                       ],
                     ),
                   ),

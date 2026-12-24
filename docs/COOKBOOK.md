@@ -1942,3 +1942,37 @@ class TokensDemo extends StatelessWidget {
   }
 }
 ```
+
+
+## Sukoon v7 mega modules — مقتطفات الموديولات
+
+```dart
+// Commerce: product page + cart + coupon
+SukoonCommerceProductPage(product: SukoonCommerceSamples.heroProduct)
+SukoonCommerceCartView(lines: SukoonCommerceSamples.cart)
+SukoonCommerceCouponField(subtotal: 850, onResult: (r) {})
+
+// Social: stories + feed + profile
+SukoonSocialStoriesTray(stories: SukoonSocialStorySamples.stories)
+SukoonSocialPostCard(post: SukoonSocialSamples.posts.first)
+
+// Health / Education / Finance
+SukoonHealthBmiCalculator()
+SukoonHealthWaterTracker()
+SukoonEduFlashcards(cards: cards)
+SukoonFinanceLoanCalculator()
+SukoonFinanceBudgetPlanner(categories: categories)
+
+// Travel / Food
+SukoonTravelCurrencyConverter()
+SukoonFoodDeliveryTracking(stage: SukoonFoodDeliveryStage.onTheWay)
+
+// Motion library: 32 named effects
+SukoonAnimate(effect: SukoonEffect.seedBloom, child: card)
+SukoonEffectPlayground()
+
+// Smart + a11y/i18n
+SukoonTagInput(initialTags: const ['سكون'])
+SukoonFormatters.currency(1250.5) // formatted Arabic currency string
+SukoonDigits.toArabic('2026')     // ٢٠٢٦
+```

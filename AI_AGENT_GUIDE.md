@@ -1,12 +1,12 @@
-# Sukoon UI v6.2 — AI Agent Guide
+# Sukoon UI v7 — AI Agent Guide
 
 > **You are an AI coding agent. This file is written for you.** Read it
 > before writing any code against this repository, then build the complete
 > app the user asked for using Sukoon UI as the design system. Everything
-> here is verified against the v6.2.0 source: class names, constructor
+> here is verified against the v7.0.0 source: class names, constructor
 > parameters, and enum values are exact. If you need a class that is not
 > mentioned here, check [docs/API_REFERENCE.md](docs/API_REFERENCE.md)
-> (all 376 public Sukoon declarations) before inventing anything —
+> (all 629 public Sukoon declarations) before inventing anything —
 > **never invent a Sukoon class, parameter, or enum value.**
 >
 > Companion files: [llms.txt](llms.txt) (repo map) ·
@@ -20,13 +20,13 @@
 ## 1. What Sukoon UI is
 
 **Sukoon UI** (سكون, "calm/serenity") is a complete Flutter design system
-for Android-first apps, version **6.2.0**, repo
+for Android-first apps, version **7.0.0**, repo
 <https://github.com/sasahussein01/sukoon-ui>.
 
 It is **not** a small widget pack on top of Material. It is a professional
 fork/upgrade of the Material 3 source itself (`material_ui 1.14.0`), with
 integrated Liquid Glass elements (`liquid_glass_widgets 1.33.0`), original
-Lottie animations (`lottie 3.8.2`), and 376 public Sukoon-specific
+Lottie animations (`lottie 3.8.2`), and 629 public Sukoon-specific
 declarations on top. Consequences you must internalize:
 
 1. **One import gives you everything**: every Material 3 widget you know
@@ -72,7 +72,7 @@ dependencies:
   sukoon_ui:
     git:
       url: https://github.com/sasahussein01/sukoon-ui.git
-      ref: v6.2.0
+      ref: v7.0.0
 ```
 
 Then `flutter pub get`. No other setup is required for the UI itself:
@@ -81,7 +81,7 @@ Optional Android host code for UI sounds and battery awareness is in §10 —
 both degrade to a graceful no-op when absent, so an app without them
 still runs.
 
-> Not on pub.dev (yet). Do not write `sukoon_ui: ^6.2.0` — use the git
+> Not on pub.dev (yet). Do not write `sukoon_ui: ^7.0.0` — use the git
 > dependency above. For local development against a checkout, a
 > `path: ../sukoon-ui` dependency also works (that is how `example/` does
 > it).
@@ -1182,6 +1182,32 @@ exact flow, working.
 `SukoonXpBar`, `SukoonFocusTimer` (+ island focus activity),
 `SukoonGauge`, `SukoonEmojiRating` for mood check-ins.
 
+## 8.5 Sukoon v7 mega modules (14 modules, 258 new types)
+
+Everything is exported from the single import. Modules live in
+`lib/src/sukoon/modules/` with per-module barrels; exact signatures are in
+`docs/API_REFERENCE.md` (v7 section) and snippets in `docs/COOKBOOK.md`.
+Sample/demo data classes (`SukoonCommerceSamples`, `SukoonSocialSamples`,
+`SukoonFoodSamples`, `SukoonTravelSamples`) exist for prototyping — wire
+real data through callbacks before shipping.
+
+| Module | Use for | Entry points |
+|---|---|---|
+| commerce | shop apps | `SukoonCommerceProductPage`, `SukoonCommerceCartView`, `SukoonCommerceCheckout`, `SukoonCommerceOrderTracking`, `SukoonCommerceReviews` |
+| social | feeds | `SukoonSocialPostCard`, `SukoonSocialStoriesTray`, `SukoonSocialComments`, `SukoonSocialProfileHeader` |
+| food | delivery | `SukoonFoodRestaurantCard`, `SukoonFoodMenu`, `SukoonFoodDishCustomizer`, `SukoonFoodDeliveryTracking` |
+| travel | booking | `SukoonTravelFlightCard`, `SukoonTravelSeatPicker`, `SukoonTravelBoardingPass`, `SukoonTravelCurrencyConverter` |
+| health | fitness | `SukoonHealthActivityDashboard`, `SukoonHealthSleepChart`, `SukoonHealthBmiCalculator`, `SukoonHealthWaterTracker` |
+| education | learning | `SukoonEduCourseCard`, `SukoonEduQuiz`, `SukoonEduFlashcards`, `SukoonEduCertificate` |
+| finance | money | `SukoonFinanceBudgetPlanner`, `SukoonFinanceLoanCalculator`, `SukoonFinanceWatchlist`, `SukoonFinanceInvoiceCard` |
+| productivity | work | `SukoonProdTaskManager`, `SukoonProdCalendarAgenda`, `SukoonProdNotesEditor`, `SukoonProdFileBrowser` |
+| media_pro | media | `SukoonVideoChrome`, `SukoonEqualizerVisualizer`, `SukoonPhotoEditorToolbar`, `SukoonMasonryGallery` |
+| auth | sign-in | `SukoonAuthFlow`, `SukoonBiometricSheet`, `SukoonPinPadV2`, `SukoonTwoFactorSetup`, `SukoonPasswordStrengthMeter` |
+| dataviz | charts | `SukoonHeatmapCalendar`, `SukoonFunnelChart`, `SukoonRadarChart`, `SukoonCandlestickChart`, `SukoonWaterfallChart`, `SukoonBulletChart`, `SukoonTreemapBars` |
+| motion_lib | animation | `SukoonAnimate(effect: SukoonEffect.seedBloom, child: …)` (32 effects), `SukoonEffectPlayground`, `SukoonTransitions` |
+| a11y_i18n | access | `SukoonFormatters`, `SukoonDigits`, `SukoonTextScale`, `SukoonColorBlindPalette`, `SukoonRtlAudit` |
+| smart | inputs | `SukoonAutocompleteField`, `SukoonTagInput`, `SukoonColorWheelPicker`, `SukoonEmojiPicker`, `SukoonTreeView`, `SukoonPagination` |
+
 ## 9. State management notes
 
 - Sukoon is **state-framework agnostic**. Widgets are controlled
@@ -1325,7 +1351,7 @@ end-to-end. Report honestly what you could not verify on a device.
 ## 14. Paste-ready prompt (give this to another AI agent)
 
 ```text
-Build me a complete Flutter app using Sukoon UI v6.2, a design-system
+Build me a complete Flutter app using Sukoon UI v7, a design-system
 library (Material 3 fork + liquid glass + floating island, Arabic RTL
 first). Repository: https://github.com/sasahussein01/sukoon-ui
 
@@ -1335,7 +1361,7 @@ docs/COOKBOOK.md for copy-paste snippets. Start from the closest file in
 templates/ (ai_chat_app.dart, wallet_app.dart, shop_app.dart).
 
 Rules:
-- Add the git dependency (ref: v6.2.0) exactly as in AI_AGENT_GUIDE.md §2.
+- Add the git dependency (ref: v7.0.0) exactly as in AI_AGENT_GUIDE.md §2.
 - Import ONLY package:sukoon_ui/sukoon_ui.dart — never material.dart.
 - Wrap the app in SukoonApp(island: true, preset: …, locale: Locale('ar')).
 - Use Sukoon components/kits and themed Material 3 widgets; use
@@ -1352,13 +1378,13 @@ My app: <DESCRIBE YOUR APP, SCREENS, AND FEATURES HERE>
 
 ## 15. ملخص بالعربية
 
-**سكون UI** مكتبة تصميم Flutter كاملة (الإصدار 6.2.0): تطوير لسورس
+**سكون UI** مكتبة تصميم Flutter كاملة (الإصدار 7.0.0): تطوير لسورس
 Material 3 نفسه + زجاج سائل + جزيرة عائمة للإشعارات والأنشطة الحية +
 ١٠ ثيمات جاهزة + عربي وRTL أولًا. الاستيراد واحد فقط:
 `import 'package:sukoon_ui/sukoon_ui.dart';` — ولا تستورد
 `material.dart` بجانبه أبدًا.
 
-- **التثبيت**: تبعية git على `ref: v6.2.0` (§2)، ثم
+- **التثبيت**: تبعية git على `ref: v7.0.0` (§2)، ثم
   `SukoonApp(island: true, preset: SukoonPreset.sukoon, locale: Locale('ar'), home: …)`.
 - **الثيمات**: `sukoon` الافتراضي، `onyxOlive` الداكن للمحافظ والمال،
   و٨ غيرها (§3) — كلٌّ منها فاتح وداكن، ويُبدَّل حيًّا بـ
@@ -1391,7 +1417,7 @@ Material 3 نفسه + زجاج سائل + جزيرة عائمة للإشعارا
 |---|---|
 | [AI_AGENT_GUIDE.md](AI_AGENT_GUIDE.md) | This guide — start here (AI agents) |
 | [llms.txt](llms.txt) | Machine-readable repo map |
-| [docs/API_REFERENCE.md](docs/API_REFERENCE.md) | All 376 public Sukoon declarations, generated from source |
+| [docs/API_REFERENCE.md](docs/API_REFERENCE.md) | All 629 public Sukoon declarations, generated from source |
 | [docs/COOKBOOK.md](docs/COOKBOOK.md) | Copy-paste snippets for everything |
 | [templates/](templates/) | 3 runnable single-file starter apps |
 | [example/](example/) | Full demo app (see [example/README.md](example/README.md)) |

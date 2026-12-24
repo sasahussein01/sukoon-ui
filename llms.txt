@@ -1,14 +1,16 @@
 # Sukoon UI
 
-> Sukoon UI v6.2.0 is a complete Flutter design system (Arabic RTL first):
+> Sukoon UI v7.0.0 is a complete Flutter design system (Arabic RTL first):
 > a professional fork/upgrade of the Material 3 source with integrated
 > Liquid Glass elements, a floating "Sukoon Island" for notifications and
 > live activities, 10 light+dark theme presets, a Wallet flagship kit, an
 > AI chat kit, home widgets / control center / lock screen / pay / camera
 > kits, schema forms, charts, shader backgrounds, Lottie animations, UI
-> sounds, haptics, and Seed Bloom motion. One import
+> sounds, haptics, Seed Bloom motion, and 14 v7 mega modules (commerce,
+> social, food, travel, health, education, finance, productivity, media
+> pro, auth/security, dataviz, motion library, a11y/i18n, smart). One import
 > (`package:sukoon_ui/sukoon_ui.dart`) exports the full Material 3 widget
-> set with Sukoon identity plus 376 public Sukoon declarations. Never
+> set with Sukoon identity plus 629 public Sukoon declarations. Never
 > import `package:flutter/material.dart` next to it.
 >
 > Install (git dependency, not pub.dev):
@@ -17,7 +19,7 @@
 >   sukoon_ui:
 >     git:
 >       url: https://github.com/sasahussein01/sukoon-ui.git
->       ref: v6.2.0
+>       ref: v7.0.0
 > ```
 > Minimal app: `SukoonApp(island: true, preset: SukoonPreset.sukoon,
 > locale: Locale('ar'), home: HomeScreen())`.
@@ -28,13 +30,15 @@
   agent building an app with Sukoon cold — install, SukoonApp setup, the
   10 presets, RTL rules, full component catalog with exact class names
   and parameters, island + SukoonNotify notifications, slide-to-confirm,
-  wallet/AI-chat kits, v6.2 pack, screen recipes, state notes, Android
+  wallet/AI-chat kits, v7 mega modules, screen recipes, state notes, Android
   platform channels (sounds/battery), design do/don't, troubleshooting,
   verification script, paste-ready prompt, Arabic summary.
-- [docs/API_REFERENCE.md](docs/API_REFERENCE.md): All 376 public Sukoon
+- [docs/API_REFERENCE.md](docs/API_REFERENCE.md): All 629 public Sukoon
   classes/enums/extensions/typedefs generated from `lib/src/sukoon/**`
   with purpose, required parameters, all parameters, enum values, and
   static members. Verify every class name here; never invent API.
+- [docs/V7.md](docs/V7.md): The 14 v7 mega modules overview.
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): File map with line counts.
 - [docs/COOKBOOK.md](docs/COOKBOOK.md): Copy-paste, compile-checked
   snippets for everything (app shell, controls, slide-to-confirm,
   notifications, island, dialogs/sheets, forms, charts, shop, wallet,
@@ -158,7 +162,7 @@
 
 ## Key facts for agents
 
-- Version: 6.2.0 (`ref: v6.2.0`). Dart SDK ^3.13.0, Flutter >=3.47.0.
+- Version: 7.0.0 (`ref: v7.0.0`). Dart SDK ^3.13.0, Flutter >=3.47.0.
 - Presets: sukoon, ocean, sunset, violet, rose, mono, aurora, pearl,
   midnight, onyxOlive (fintech dark). Each has light + dark schemes.
 - `SukoonApp(island: true)` is required for island/live activities.

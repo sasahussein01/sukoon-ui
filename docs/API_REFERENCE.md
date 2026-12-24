@@ -1,4 +1,4 @@
-# Sukoon UI v6.2 — API Reference (Sukoon layer)
+# Sukoon UI v7 — API Reference (Sukoon layer)
 
 > **Generated from source** (`lib/src/sukoon/**`) and script-verified: every
 > name below is a real public declaration. This file covers only the
@@ -605,3 +605,404 @@ Top-level constants: `sukoonWalletDemoAssets`, `sukoonWalletDemoTxs`.
 
 *376 public Sukoon declarations across 38 files. Regenerate/verify with the script described in AI_AGENT_GUIDE.md §13.*
 
+
+
+## Sukoon UI v7 mega modules (`lib/src/sukoon/modules/**`)
+
+> 258 new public types across 14 modules: commerce, social, food, travel,
+> health, education, finance, productivity, media_pro, auth, dataviz,
+> motion_lib, a11y_i18n, smart. All exported from the single import.
+
+
+### `lib/src/sukoon/modules/a11y_i18n/sukoon_a11y_i18n.dart`
+
+| Name | Kind | Purpose |
+|---|---|---|
+| `SukoonDigits` | class | تحويل الأرقام العربية/الإنجليزية — Arabic ↔ Latin digit conversion. |
+| `SukoonFormatters` | class | منسّقات عربية: أعداد، عملة، تواريخ، زمن نسبي. |
+| `SukoonTextScalePreset` | enum | إعدادات حجم الخط — font scale presets. |
+| `SukoonTextScale` | class | غلاف مقياس خط — applies a [SukoonTextScalePreset] (or raw factor) to |
+| `SukoonTextScalePicker` | class | منتقي حجم الخط — font-size preset picker with live preview line. |
+| `SukoonHighContrast` | class | ألوان تباين عالٍ — high-contrast colour preset (WCAG-AAA leaning). |
+| `SukoonColorVisionKind` | enum | أنواع عمى الألوان — colour-vision deficiency kinds. |
+| `SukoonColorBlindPalette` | class | لوحة آمنة لعمى الألوان — colour-blind-safe categorical palette. |
+| `SukoonColorVisionPreview` | class | معاينة لوحات عمى الألوان — palette preview + vision-kind picker. |
+| `SukoonRtlSeverity` | enum | خطورة مشكلة RTL — RTL issue severity. |
+| `SukoonRtlIssue` | class | مشكلة واحدة من تدقيق RTL — one RTL audit finding. |
+| `SukoonRtlAuditResult` | class | نتيجة تدقيق RTL — RTL audit result. |
+| `SukoonRtlAudit` | class | مدقّق RTL — RTL audit helper. |
+| `SukoonRtlAuditCard` | class | بطاقة عرض نتيجة تدقيق RTL — visual RTL audit report card. |
+
+### `lib/src/sukoon/modules/auth/sukoon_auth_screens.dart`
+
+| Name | Kind | Purpose |
+|---|---|---|
+| `SukoonAuthValidators` | class | مدقّقات عربية لحقول المصادقة — Arabic validators for auth fields. |
+| `SukoonPasswordStrength` | enum | مستوى قوة كلمة المرور — password strength level. |
+| `SukoonPasswordRule` | class | قاعدة واحدة من قواعد كلمة المرور — one password rule + whether it passes. |
+| `SukoonPasswordEvaluation` | class | نتيجة تقييم كلمة مرور — result of evaluating a password. |
+| `SukoonPasswordEvaluator` | class | مقيّم قوة كلمات المرور — pure password-strength evaluator. |
+| `SukoonPasswordStrengthMeter` | class | مقياس قوة كلمة المرور مع قائمة القواعد. |
+| `SukoonSocialProvider` | enum | مزوّد تسجيل اجتماعي — social sign-in provider. |
+| `SukoonSocialAuthButton` | class | زر تسجيل دخول اجتماعي — social sign-in button (glyph, no brand assets). |
+| `SukoonAuthDivider` | class | فاصل «أو» — "or" divider between form and social buttons. |
+| `SukoonAuthField` | class | حقل مصادقة بملصق وخطأ عربي — labelled auth text field with error line. |
+| `SukoonPasswordField` | class | زر كلمة مرور بإظهار/إخفاء — password field with visibility toggle. |
+| `SukoonAuthPrimaryButton` | class | زر الإجراء الرئيسي في شاشات المصادقة — primary auth CTA with loading. |
+| `SukoonLoginScreen` | class | شاشة تسجيل الدخول — login flow screen. |
+| `SukoonRegisterScreen` | class | شاشة إنشاء حساب — register flow screen with strength meter + terms. |
+| `SukoonForgotPasswordScreen` | class | شاشة استعادة كلمة المرور — forgot-password screen with sent state. |
+| `SukoonAuthFlow` | class | تدفق مصادقة متعدد الخطوات — auth flow shell switching login/register/ |
+
+### `lib/src/sukoon/modules/auth/sukoon_auth_security.dart`
+
+| Name | Kind | Purpose |
+|---|---|---|
+| `SukoonBiometricState` | enum | حالة البصمة — biometric prompt state. |
+| `SukoonBiometricSheet` | class | ورقة طلب البصمة بحلقة بصمة متحركة وحالات نجاح/فشل. |
+| `SukoonPinPadV2` | class | لوحة رقم سري: نقاط، اهتزاز عند الخطأ، ومفتاح بصمة. |
+| `SukoonSessionDevice` | class | جهاز جلسة مسجّلة — one signed-in session device. |
+| `SukoonSessionDevicesList` | class | قائمة أجهزة الجلسات مع إلغاء — session devices list with revoke. |
+| `SukoonTwoFactorSetup` | class | إعداد التحقق بخطوتين: رمز مرسوم وإدخال رمز التأكيد. |
+
+### `lib/src/sukoon/modules/commerce/sukoon_commerce_cart.dart`
+
+| Name | Kind | Purpose |
+|---|---|---|
+| `SukoonCommerceTotals` | class |  |
+| `SukoonCommerceFreeShippingProgress` | class | Free-shipping progress nudge. مؤشر التقدّم نحو الشحن المجاني. |
+| `SukoonCommerceCouponField` | class | Coupon entry with idle/checking/valid/invalid/below-minimum states. |
+| `SukoonCommerceCartLineTile` | class | One cart line row (thumb, variants, stepper, line total). |
+| `SukoonCommerceCartView` | class | Full cart: swipe-to-remove lines, free-shipping progress, coupon, |
+| `SukoonCommerceCheckoutStep` | enum | Checkout step. خطوة إتمام الشراء. |
+| `SukoonCommerceCheckout` | class | Calm 3-step checkout: address → payment → review, with a seed-dot |
+| `SukoonCommerceOrderTracking` | class | Order-tracking timeline with a pulsing seed at the current stage. |
+| `SukoonCommerceWishlistGrid` | class | Wishlist grid with move-to-cart. شبكة المفضلة. |
+| `SukoonCommerceRatingDistribution` | class | Rating distribution bars (5★ → 1★). أشرطة توزيع التقييمات. |
+| `SukoonCommerceReviews` | class | Reviews section: distribution summary + review cards with photo |
+
+### `lib/src/sukoon/modules/commerce/sukoon_commerce_models.dart`
+
+| Name | Kind | Purpose |
+|---|---|---|
+| `SukoonCommerceVariant` | class |  |
+| `SukoonCommerceProduct` | class |  |
+| `SukoonCommerceCartLine` | class |  |
+| `SukoonCommerceCouponStatus` | enum | Coupon validation outcome. نتيجة التحقق من كوبون الخصم. |
+| `SukoonCommerceCouponResult` | class |  |
+| `SukoonCommerceReview` | class |  |
+| `SukoonCommerceOrderStage` | enum | Order lifecycle stage. مرحلة دورة حياة الطلب. |
+| `SukoonCommerceOrderStep` | class |  |
+| `SukoonCommercePriceOffer` | class |  |
+| `SukoonCommerceAddress` | class |  |
+| `SukoonCommercePaymentKind` | enum | Payment method kind. نوع وسيلة الدفع. |
+| `SukoonCommercePaymentMethod` | class |  |
+| `SukoonCommerceSamples` | class | Simulated catalogue + helpers so commerce surfaces work out of the box. |
+
+### `lib/src/sukoon/modules/commerce/sukoon_commerce_product.dart`
+
+| Name | Kind | Purpose |
+|---|---|---|
+| `SukoonCommerceGallery` | class | Swipeable product gallery with seed-dot indicators and badges. |
+| `SukoonCommerceColorPicker` | class | Colour swatch picker with a blooming selection ring. منتقي ألوان. |
+| `SukoonCommerceSizePicker` | class | Size / text variant picker. منتقي مقاسات. |
+| `SukoonCommerceFlashSaleTimer` | class | Flash-sale countdown with flip-ish digit boxes. عدّاد عرض خاطف. |
+| `SukoonCommercePriceComparison` | class | Price-comparison table across sellers, cheapest total highlighted. |
+| `SukoonCommerceStickyBuyBar` | class | Sticky bottom buy bar: price, quantity summary and add-to-cart. |
+| `SukoonCommerceProductPage` | class | Full product page: gallery, rating, price, variants, quantity, |
+| `SukoonCommerceProductCard` | class | Compact product card for grids / wishlist / related rails. |
+
+### `lib/src/sukoon/modules/dataviz/sukoon_dataviz.dart`
+
+| Name | Kind | Purpose |
+|---|---|---|
+| `SukoonHeatmapDay` | class | يوم في خريطة حرارية — one heatmap day cell. |
+| `SukoonHeatmapCalendar` | class | خريطة حرارية تقويمية — contribution-style heatmap calendar. |
+| `SukoonFunnelStage` | class | مرحلة قمع — one funnel stage. |
+| `SukoonFunnelChart` | class | رسم قمعي — funnel chart with conversion percentages between stages. |
+| `SukoonRadarAxis` | class | محور رادار — one radar axis with a 0…1 value. |
+| `SukoonRadarChart` | class | رسم راداري — radar / spider chart with petal-soft polygon + seed dots. |
+| `SukoonTreemapItem` | class | عنصر خريطة شجرية — one treemap item. |
+| `SukoonTreemapBars` | class | أشرطة خريطة شجرية — squarified-lite treemap (proportional tiles). |
+| `SukoonCandle` | class | شمعة سعر — one OHLC candle. |
+| `SukoonCandlestickChart` | class | رسم شموع أسعار — candlestick chart with grid + last-price seed line. |
+| `SukoonWaterfallStep` | class | خطوة شلال — one waterfall step (delta; first is usually the total base). |
+| `SukoonWaterfallChart` | class | رسم شلالي — waterfall chart with connector lines. |
+| `SukoonBulletDatum` | class | بيان رصاصة — one bullet datum (value vs target over qualitative bands). |
+| `SukoonBulletChart` | class | رسم رصاصة — bullet chart rows (value bar, target tick, band backdrop). |
+
+### `lib/src/sukoon/modules/education/sukoon_edu_courses.dart`
+
+| Name | Kind | Purpose |
+|---|---|---|
+| `SukoonEduLevel` | enum | مستوى الدورة — course difficulty level. |
+| `SukoonEduCourse` | class | دورة تعليمية — one course in the catalogue / my learning. |
+| `SukoonEduStars` | class | نجوم التقييم — five-star rating row (full / half / empty, RTL safe). |
+| `SukoonEduCourseCard` | class | بطاقة دورة — course card: petal cover art with seed motif, category |
+| `SukoonEduChapter` | class | فصل داخل درس — one chapter / segment of a lesson. |
+| `SukoonEduLessonPlayer` | class | مشغّل الدرس — lesson player UI chrome: painted video area with |
+| `SukoonEduCertificate` | class | بطاقة شهادة — certificate card with a painted double petal border, |
+| `SukoonEduStudyDay` | class | يوم مذاكرة — one day of study activity (minutes) for the streak. |
+| `SukoonEduStreakStrip` | class | شريط سلسلة المذاكرة — study streak heat strip: GitHub-style cells |
+
+### `lib/src/sukoon/modules/education/sukoon_edu_quiz.dart`
+
+| Name | Kind | Purpose |
+|---|---|---|
+| `SukoonEduQuestion` | class | سؤال اختيار من متعدد — one multiple-choice question. |
+| `SukoonEduQuizResult` | class | نتيجة اختبار — the finished quiz result handed to the host. |
+| `SukoonEduQuiz` | class | محرك الاختبارات — quiz engine: one question at a time, progress bar |
+| `SukoonEduFlashcardData` | class | بطاقة تعليمية — one flashcard (front question, back answer). |
+| `SukoonEduFlashcards` | class | بطاقات تعليمية قابلة للقلب — flashcard deck with 3D-ish flip, |
+
+### `lib/src/sukoon/modules/finance/sukoon_finance_budget.dart`
+
+| Name | Kind | Purpose |
+|---|---|---|
+| `SukoonFinanceBudgetCategory` | class | فئة ميزانية — one budget category: limit vs spent. |
+| `SukoonFinanceBudgetPlanner` | class | مخطط الميزانية — budget planner: monthly summary ring, then a row |
+| `SukoonFinanceExpenseSlice` | class | شريحة مصروفات — one slice of the expense donut. |
+| `SukoonFinanceExpenseDonut` | class | دونات المصروفات — expense donut with animated arcs, centre total, |
+| `SukoonFinanceSavingsGoal` | class | هدف ادخار — one savings goal. |
+| `SukoonFinanceSavingsGoalCard` | class | بطاقة هدف ادخار — savings goal card with ring, amounts, quick |
+| `SukoonFinanceSavingsGoals` | class | قائمة أهداف الادخار — savings goals list with an overall summary. |
+
+### `lib/src/sukoon/modules/finance/sukoon_finance_tools.dart`
+
+| Name | Kind | Purpose |
+|---|---|---|
+| `SukoonFinanceLoan` | class | حسابات القروض — pure loan math, exposed for reuse and tests. |
+| `SukoonFinanceLoanCalculator` | class | حاسبة القروض — loan calculator: amount / rate / years sliders, |
+| `SukoonFinanceStock` | class | سهم في قائمة المتابعة — one watchlist stock. |
+| `SukoonFinanceWatchlist` | class | قائمة متابعة الأسهم — stock watchlist rows with sparkline, price |
+| `SukoonFinanceInvoiceStatus` | enum | حالة الفاتورة — invoice status with Arabic label. |
+| `SukoonFinanceInvoiceItem` | class | بند في فاتورة — one invoice line item. |
+| `SukoonFinanceInvoiceCard` | class | بطاقة فاتورة — invoice card: parties, items table, subtotal / tax / |
+
+### `lib/src/sukoon/modules/food/sukoon_food.dart`
+
+| Name | Kind | Purpose |
+|---|---|---|
+| `SukoonFoodRestaurant` | class |  |
+| `SukoonFoodExtra` | class |  |
+| `SukoonFoodSpice` | enum | Spice level. مستوى الحار. |
+| `SukoonFoodDish` | class |  |
+| `SukoonFoodCartLine` | class |  |
+| `SukoonFoodRestaurantCard` | class | Restaurant card with cover, rating, ETA and offer badge. |
+| `SukoonFoodDishTile` | class | One dish row with add button / in-cart quantity. صف طبق واحد. |
+| `SukoonFoodMenuView` | class | Menu view: sticky category rail + grouped dish list. قائمة المطعم. |
+| `SukoonFoodDishCustomizer` | class | Dish customizer sheet: extras checkboxes, spice level, quantity and |
+| `SukoonFoodFloatingCartBar` | class | Floating cart bar that blooms in when the cart has items. |
+| `SukoonFoodRatingSummary` | class | Restaurant rating summary with aspect bars. ملخص تقييم المطعم. |
+| `SukoonFoodDeliveryStage` | enum | Delivery stage. مرحلة التوصيل. |
+| `SukoonFoodCourier` | class |  |
+| `SukoonFoodRoutePainter` | class | Painted map-like route: streets grid, dashed path, restaurant pin, |
+| `SukoonFoodDeliveryTracking` | class | Delivery tracking: painted route, ETA, stage steps, courier card |
+| `SukoonFoodSamples` | class | Simulated food content. محتوى أكل تجريبي. |
+
+### `lib/src/sukoon/modules/health/sukoon_health_activity.dart`
+
+| Name | Kind | Purpose |
+|---|---|---|
+| `SukoonHealthMetric` | class | مقياس نشاط واحد — one activity metric feeding a ring and a stat tile. |
+| `SukoonHealthActivityDashboard` | class | لوحة نشاط اليوم — activity dashboard: three concentric rings |
+| `SukoonHealthDaySteps` | class | خطوات الأسبوع — one day of step history for the weekly strip. |
+| `SukoonHealthStepsGoal` | class | حلقة هدف الخطوات — steps goal ring with distance / calories / |
+| `SukoonHealthScorePart` | class | مكوّن في نقاط الصحة — one contributor to the health score. |
+| `SukoonHealthScoreCard` | class | بطاقة نقاط الصحة — health score ring (weighted average of parts) |
+
+### `lib/src/sukoon/modules/health/sukoon_health_body.dart`
+
+| Name | Kind | Purpose |
+|---|---|---|
+| `SukoonHealthSleepStage` | enum | مراحل النوم — sleep stages, deepest last in the legend order. |
+| `SukoonHealthNight` | class | ليلة نوم واحدة — one night: total minutes per stage. |
+| `SukoonHealthSleepChart` | class | مخطط النوم — sleep chart: stacked stage bars per night, stage |
+| `SukoonHealthHeartCard` | class | بطاقة نبض القلب — heart-rate card with a painted, gently scrolling |
+| `SukoonHealthWaterTracker` | class | متعقّب الماء — water tracker: tap a glass to fill/unfill, goal ring |
+| `SukoonHealthMedication` | class | دواء مجدول — one scheduled medication dose. |
+| `SukoonHealthMedicationList` | class | تذكيرات الأدوية — medication reminders list with taken toggles, |
+| `SukoonHealthBmiCategory` | enum | تصنيف مؤشر كتلة الجسم — BMI category with Arabic label and advice. |
+| `SukoonHealthBmi` | class | حساب مؤشر كتلة الجسم — pure BMI math, exposed for reuse and tests. |
+| `SukoonHealthBmiCalculator` | class | حاسبة مؤشر كتلة الجسم — height/weight sliders, live BMI value, |
+
+### `lib/src/sukoon/modules/media_pro/sukoon_audio_photo_gallery.dart`
+
+| Name | Kind | Purpose |
+|---|---|---|
+| `SukoonEqPreset` | enum | إعدادات معادل صوتي جاهزة — named equalizer presets. |
+| `SukoonEqualizerVisualizer` | class | معادل صوتي مرئي بأعمدة متحركة وإعدادات جاهزة قابلة للسحب. |
+| `SukoonPhotoFilter` | class | فلتر صورة جاهز بمصفوفة ألوان — a named photo filter (color matrix). |
+| `SukoonPhotoAdjustments` | class | تعديلات يدوية على الصورة — manual photo adjustments (−1…+1 each). |
+| `SukoonPhotoEditorToolbar` | class | شريط أدوات تحرير صورة: فلاتر مرسومة ومنزلقات سطوع/تباين/تشبع. |
+| `SukoonMediaTextButton` | class | زر نصي بسيط بأسلوب سكون — small Sukoon text/pill button (module-local). |
+| `SukoonFilteredPhoto` | class | صورة مع تطبيق فلتر وتعديلات — photo with filter + adjustments applied. |
+| `SukoonGalleryPhoto` | class | عنصر في معرض الصور — one gallery photo (painted placeholder or child). |
+| `SukoonMasonryGallery` | class | معرض صور بأعمدة متداخلة الارتفاعات — masonry (staggered) photo grid. |
+| `SukoonGalleryViewerStub` | class | عارض صور مبسّط — minimal full-screen viewer stub with prev/next. |
+| `SukoonMediaIconButton` | class | زر أيقونة دائري بسيط — small round icon button (module-local). |
+
+### `lib/src/sukoon/modules/media_pro/sukoon_video_chrome.dart`
+
+| Name | Kind | Purpose |
+|---|---|---|
+| `SukoonVideoPlaybackState` | enum | حالة التشغيل المعروضة في واجهة الفيديو. |
+| `SukoonVideoChrome` | class | واجهة تحكّم فيديو كاملة: تشغيل/إيقاف، شريط تقدّم مع التخزين المؤقت، |
+
+### `lib/src/sukoon/modules/motion_lib/sukoon_effects.dart`
+
+| Name | Kind | Purpose |
+|---|---|---|
+| `SukoonEffect` | enum | تأثيرات سكون المسماة — the named Sukoon effect catalog (32 effects). |
+| `SukoonAnimate` | class | غلاف تأثير واحد لأي عنصر — apply any [SukoonEffect] to a child. |
+| `SukoonStaggerIn` | class | دخول متدرّج لقائمة — staggered entrance for a list of children. |
+| `SukoonEffectPlayground` | class | ساحة تجربة التأثيرات — playground grid; tap a tile to replay its effect. |
+
+### `lib/src/sukoon/modules/motion_lib/sukoon_page_transitions.dart`
+
+| Name | Kind | Purpose |
+|---|---|---|
+| `SukoonPageTransitionKind` | enum | أنواع انتقالات الصفحات — page transition kinds. |
+| `SukoonTransitions` | class | واجهة انتقالات الصفحات — facade building routes for every kind. |
+| `SukoonFadePageRoute` | class | انتقال تلاشي — fade page route. |
+| `SukoonSlidePageRoute` | class | انتقال انزلاق من حافة النهاية — slide-from-end page route (RTL-safe). |
+| `SukoonScalePageRoute` | class | انتقال تكبير هادئ — scale + fade page route. |
+| `SukoonPetalPageRoute` | class | انتقال تحوّل البتلة — petal-morph page route. |
+| `SukoonSharedAxisPageRoute` | class | انتقال المحور المشترك — shared-axis page route. |
+| `SukoonCircularRevealPageRoute` | class | انتقال الكشف الدائري — circular-reveal page route from [origin]. |
+
+### `lib/src/sukoon/modules/productivity/sukoon_prod_tasks.dart`
+
+| Name | Kind | Purpose |
+|---|---|---|
+| `SukoonProdPriority` | enum | أولوية المهمة — task priority with Arabic label. |
+| `SukoonProdTask` | class | مهمة — one task in the manager. |
+| `SukoonProdTaskManager` | class | مدير المهام — task manager: project filter chips with counts, |
+| `SukoonProdEvent` | class | حدث في الأجندة — one agenda event. |
+| `SukoonProdCalendarAgenda` | class | تقويم الشهر والأجندة — month calendar with event dots, month |
+
+### `lib/src/sukoon/modules/productivity/sukoon_prod_tools.dart`
+
+| Name | Kind | Purpose |
+|---|---|---|
+| `SukoonProdNoteFormat` | enum | أنماط تنسيق الملاحظة — note formatting toggles. |
+| `SukoonProdNotesEditor` | class | محرر الملاحظات — notes editor: title + body fields, a formatting |
+| `SukoonProdFocusSession` | class | جلسة تركيز — one completed pomodoro session. |
+| `SukoonProdPomodoroStats` | class | إحصائيات البومودورو — pomodoro v2 stats: sessions bar chart per |
+| `SukoonProdFileKind` | enum | نوع الملف — file kind with icon. |
+| `SukoonProdFile` | class | ملف أو مجلد — one entry in the file browser. |
+| `SukoonProdFileBrowser` | class | متصفح الملفات الاحترافي — file browser pro: storage bar, kind |
+
+### `lib/src/sukoon/modules/smart/sukoon_smart_inputs.dart`
+
+| Name | Kind | Purpose |
+|---|---|---|
+| `SukoonAutocompleteField` | class | حقل إكمال تلقائي باقتراحات مرتبة — autocomplete with ranked suggestions. |
+| `SukoonTagInput` | class | حقل وسوم بشرائح — tag input with removable chips. |
+| `SukoonColorWheelPicker` | class | منتقي ألوان بعجلة صبغة ومنزلقات — painted hue wheel + HSL sliders. |
+| `SukoonIconChoice` | class | خيار أيقونة — one pickable icon with an Arabic name. |
+| `SukoonIconPickerGrid` | class | شبكة اختيار أيقونات مع بحث — searchable icon picker grid. |
+| `SukoonEmojiCategory` | class | فئة رموز تعبيرية — emoji category. |
+| `SukoonEmojiPickerGrid` | class | منتقي رموز تعبيرية بفئات وأخيرة — emoji picker with categories + recents. |
+
+### `lib/src/sukoon/modules/smart/sukoon_smart_lists.dart`
+
+| Name | Kind | Purpose |
+|---|---|---|
+| `SukoonDateTimeRange` | class | نطاق تاريخ ووقت — a date-time range value. |
+| `SukoonDateTimeRangeSheet` | class | ورقة اختيار نطاق تاريخ ووقت — date-time range picker sheet. |
+| `SukoonMultiSelectOption` | class | خيار قابل للتحديد المتعدد — one multi-select option. |
+| `SukoonMultiSelectList` | class | قائمة تحديد متعدد — multi-select list with select-all + count header. |
+| `SukoonTreeNode` | class | عقدة شجرة — one tree node. |
+| `SukoonTreeView` | class | عرض شجري قابل للطي — expandable tree view with indent guides. |
+| `SukoonBreadcrumbItem` | class | عنصر مسار تنقّل — one breadcrumb item. |
+| `SukoonBreadcrumbs` | class | مسار تنقّل — breadcrumbs with seed separators and overflow collapse. |
+| `SukoonPaginationBar` | class | شريط ترقيم صفحات — pagination bar with ellipsis windowing. |
+| `SukoonPresenceStatus` | enum | حالة الحضور — presence status. |
+| `SukoonStackPerson` | class | شخص في مكدّس الصور — one person in the avatar stack. |
+| `SukoonAvatarStackPro` | class | مكدّس صور بحضور — avatar stack Pro with presence rings + overflow. |
+
+### `lib/src/sukoon/modules/social/sukoon_social_feed.dart`
+
+| Name | Kind | Purpose |
+|---|---|---|
+| `SukoonSocialPost` | class |  |
+| `SukoonSocialReaction` | enum | Reaction kinds with Arabic labels. أنواع التفاعل. |
+| `SukoonSocialVerifiedBadge` | class | Painted verified badge: a petal-seal with a check. شارة توثيق مرسومة. |
+| `SukoonSocialVerifiedPainter` | class | Painter for [SukoonSocialVerifiedBadge]. رسّام شارة التوثيق. |
+| `SukoonSocialLiveBadge` | class | Pulsing LIVE badge. شارة بث مباشر نابضة. |
+| `SukoonSocialLikeBurst` | class | Seed-burst like animation: a heart blooms while golden seeds scatter. |
+| `SukoonSocialReactionsPicker` | class | Reactions picker popup row (long-press the like button to reveal). |
+| `SukoonSocialShareTarget` | class |  |
+| `SukoonSocialShareSheet` | class | Share sheet v2: people rail + destination grid + copy-link row. |
+| `SukoonSocialPostCard` | class | Feed post card: header, media (double-tap to like), actions with |
+| `SukoonSocialSamples` | class | Simulated feed content. محتوى خلاصة تجريبي. |
+
+### `lib/src/sukoon/modules/social/sukoon_social_stories.dart`
+
+| Name | Kind | Purpose |
+|---|---|---|
+| `SukoonSocialStoryFrame` | class |  |
+| `SukoonSocialStoryItem` | class |  |
+| `SukoonSocialStoriesTray` | class | Stories tray: gradient-ring avatars, live + add-story entries. |
+| `SukoonSocialStoryViewer` | class | Full-screen story viewer: segmented progress bars, tap zones |
+| `SukoonSocialComment` | class |  |
+| `SukoonSocialCommentsThread` | class | Comments thread: nested replies, like, reply targeting, composer. |
+| `SukoonSocialFollowState` | enum | Follow relationship state. حالة علاقة المتابعة. |
+| `SukoonSocialFollowButton` | class | Follow button with state morphing. زر متابعة متحوّل الحالات. |
+| `SukoonSocialProfile` | class |  |
+| `SukoonSocialProfileHeader` | class | Profile header: cover, avatar, stats, follow/message actions, |
+| `SukoonSocialStorySamples` | class | Simulated social content. محتوى اجتماعي تجريبي. |
+
+### `lib/src/sukoon/modules/sukoon_life_common.dart`
+
+| Name | Kind | Purpose |
+|---|---|---|
+| `SukoonLifeFormat` | class | Arabic-Indic digit + money formatting shared by the life modules. |
+| `SukoonLifeCard` | class | The calm petal card every life module sits on: tonal surface, hairline |
+| `SukoonLifeSectionTitle` | class | Section heading with the golden seed dot. عنوان قسم مع نقطة البذرة. |
+| `SukoonLifeQtyStepper` | class | Plus/minus quantity stepper with a blooming number. عدّاد كمية. |
+| `SukoonLifeStarRating` | class | Five-star rating row (supports halves), seed-gold by default. |
+| `SukoonLifeThumb` | class | Painted media placeholder: a calm two-tone gradient with a soft icon |
+| `SukoonLifeAvatar` | class | Initial-letter avatar with a deterministic tonal wash. |
+| `SukoonLifeChip` | class | Small tonal chip with optional leading icon. شريحة صغيرة هادئة. |
+| `SukoonLifeProgressBar` | class | Calm determinate progress bar with a seed dot riding the fill edge. |
+| `SukoonLifePrice` | class | Price text with optional struck-through original + discount badge. |
+
+### `lib/src/sukoon/modules/sukoon_module_kit.dart`
+
+| Name | Kind | Purpose |
+|---|---|---|
+| `SukoonModuleCard` | class | بطاقة سكون الأساسية للوحدات — the petal-corner card shell every v7 |
+| `SukoonModuleHeader` | class | عنوان قسم داخل بطاقة — icon medallion + title + subtitle + trailing. |
+| `SukoonModuleRing` | class | حلقة تقدّم متحركة — animated progress ring with a seed-dot cap; the |
+| `SukoonModuleBar` | class | شريط تقدّم بتلة — animated petal progress bar with a seed tip. |
+| `SukoonModuleStat` | class | بلاطة إحصائية — one stat: icon, big value, small label, optional delta. |
+| `SukoonModuleChip` | class | شريحة اختيار — selectable filter chip with seed dot when active. |
+| `SukoonModuleSliderRow` | class | صف منزلق بقيمة — labelled slider row used by calculators. |
+| `SukoonModuleSparkline` | class | خط مصغّر — tiny sparkline with soft area fill and seed end-dot. |
+| `SukoonModuleAction` | class | زر إجراء أساسي للوحدات — full-width calm primary action with seed dot. |
+| `SukoonModuleInfoRow` | class | صف معلومة: تسمية وقيمة — label/value row with dotted leader feel. |
+| `SukoonModuleEmpty` | class | حالة فارغة هادئة داخل وحدة — calm inline empty line with seed art. |
+
+### `lib/src/sukoon/modules/travel/sukoon_travel.dart`
+
+| Name | Kind | Purpose |
+|---|---|---|
+| `SukoonTravelFlight` | class |  |
+| `SukoonTravelFlightCard` | class | Flight card with route arc, times, stops and price. بطاقة رحلة. |
+| `SukoonTravelSeatKind` | enum | Seat kind. نوع المقعد. |
+| `SukoonTravelSeat` | class |  |
+| `SukoonTravelSeatPicker` | class | Seat picker grid with aisle, legend and fee summary. |
+| `SukoonTravelHotel` | class |  |
+| `SukoonTravelHotelCard` | class | Hotel card with stars, amenities and per-night/total price. |
+| `SukoonTravelItineraryItem` | class |  |
+| `SukoonTravelItineraryDay` | class |  |
+| `SukoonTravelItinerary` | class | Itinerary timeline grouped by day. خط سير الرحلة مجمّع بالأيام. |
+| `SukoonTravelBarcodePainter` | class | Painted Code-39-ish barcode from a string seed. باركود مرسوم. |
+| `SukoonTravelBoardingPass` | class | Boarding pass v2: route hero, perforation line with punched |
+| `SukoonTravelDestinationSpot` | class |  |
+| `SukoonTravelDestinationCard` | class | Destination card with overlay name/rating/price. بطاقة وجهة. |
+| `SukoonTravelCurrencyRate` | class |  |
+| `SukoonTravelCurrencyConverter` | class | Currency converter: two amount fields, currency pickers, swap |
+| `SukoonTravelSamples` | class | Simulated travel content. محتوى سفر تجريبي. |
