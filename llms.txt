@@ -1,6 +1,6 @@
 # Sukoon UI
 
-> Sukoon UI v10.0.0 is a multi-platform design system (Arabic RTL first).
+> Sukoon UI v11.0.0 is a multi-platform design system (Arabic RTL first).
 > Flutter is the flagship at the repo root: a complete Flutter design system
 > a professional fork/upgrade of the Material 3 source with integrated
 > Liquid Glass elements, a floating "Sukoon Island" for notifications and
@@ -20,7 +20,7 @@
 >   sukoon_ui:
 >     git:
 >       url: https://github.com/sasahussein01/sukoon-ui.git
->       ref: v10.0.0
+>       ref: v11.0.0
 > ```
 > Minimal app: `SukoonApp(island: true, preset: SukoonPreset.sukoon,
 > locale: Locale('ar'), home: HomeScreen())`.
@@ -42,7 +42,7 @@
   flagship (root), SwiftUI / React Native / Web / Tokens under
   `packages/` (SwiftUI, Jetpack Compose, React Native, Web, Tokens);
   components, verification level, and install per platform.
-- [docs/V8.md](docs/V8.md): v10.0.0 multi-platform release notes.
+- [docs/V8.md](docs/V8.md): v11.0.0 multi-platform release notes.
 - [docs/V7.md](docs/V7.md): The 14 v7 mega modules overview.
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): File map with line counts.
 - [docs/COOKBOOK.md](docs/COOKBOOK.md): Copy-paste, compile-checked
@@ -185,7 +185,7 @@
 
 ## Key facts for agents
 
-- Version: 10.0.0 (`ref: v10.0.0`). Dart SDK ^3.13.0, Flutter >=3.47.0.
+- Version: 10.0.0 (`ref: v11.0.0`). Dart SDK ^3.13.0, Flutter >=3.47.0.
 - Presets: sukoon, ocean, sunset, violet, rose, mono, aurora, pearl,
   midnight, onyxOlive (fintech dark). Each has light + dark schemes.
 - `SukoonApp(island: true)` is required for island/live activities.
@@ -200,3 +200,12 @@
   docs/API_REFERENCE.md before writing code.
 - Platform choice: match the user's stack (AI_AGENT_GUIDE.md §1.5);
   read the chosen `packages/*/README.md` for exact non-Flutter API.
+
+## v11 (library-first luxury, phone + web)
+- docs/V11.md — systems map; docs/EMOJI.md — Fluent Emoji (MIT)
+- AI_AGENT_GUIDE.md §18 — luxury phone app + luxury website playbooks
+- templates/web/ — 6 website templates (HTML + React)
+- templates/{social,health,dashboard}_app.dart — phone starters
+- lib/src/sukoon/v11/ — studio pro, devtools, palette, collaboration,
+  adaptive shell, growth, content, spatial, voice/a11y, sync, emoji,
+  luxury shells (SukoonLuxuryApp, SukoonAgentAppV2)

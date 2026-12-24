@@ -110,6 +110,8 @@ export function Progress({ value, className, style, ...rest }: ProgressProps) {
 export interface IslandProps {
   /** Compact content shown while collapsed. */
   compact: ReactNode;
+  /** Brand logo slot (e.g. <BrandIcon brand="whatsapp" />) shown in a disc. */
+  logo?: ReactNode;
   /** Expanded content; enables tap-to-expand. */
   children?: ReactNode;
   expanded?: boolean;
@@ -120,6 +122,7 @@ export interface IslandProps {
 
 export function Island({
   compact,
+  logo,
   children,
   expanded: expandedProp,
   defaultExpanded = false,
@@ -149,7 +152,7 @@ export function Island({
         }
       }}
     >
-      <span className="sk-island__dot" />
+      {logo ? <span className="sk-island__logo">{logo}</span> : <span className="sk-island__dot" />}
       <span className="sk-island__compact">{compact}</span>
       {children ? <div className="sk-island__expanded">{children}</div> : null}
     </div>

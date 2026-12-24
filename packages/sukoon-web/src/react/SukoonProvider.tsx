@@ -115,7 +115,9 @@ export function SukoonProvider({
       <div
         className={['sk-root', modeClass, className].filter(Boolean).join(' ')}
         data-sukoon-preset={preset}
+        data-preset={preset}
         data-sukoon-mode={mode === 'system' ? undefined : mode}
+        data-theme={mode === 'system' ? undefined : mode}
         dir={dir}
         lang={lang}
         style={style}

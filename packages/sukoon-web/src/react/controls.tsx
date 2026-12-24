@@ -8,29 +8,54 @@ import {
 
 /* ------------------------------------------------------------------ Button */
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'ghost';
-  size?: 'md' | 'sm';
+  variant?: 'primary' | 'secondary' | 'ghost' | 'gold' | 'danger' | 'tonal';
+  size?: 'md' | 'sm' | 'lg';
   block?: boolean;
+  loading?: boolean;
 }
 
 export function Button({
   variant = 'primary',
   size = 'md',
   block = false,
+  loading = false,
   className,
   type = 'button',
+  disabled,
   ...rest
 }: ButtonProps) {
   const cls = [
     'sk-btn',
     `sk-btn--${variant}`,
-    size === 'sm' ? 'sk-btn--sm' : '',
+    size !== 'md' ? `sk-btn--${size}` : '',
     block ? 'sk-btn--block' : '',
+    loading ? 'sk-btn--loading' : '',
     className,
   ]
     .filter(Boolean)
     .join(' ');
-  return <button type={type} className={cls} {...rest} />;
+  return (
+    <button type={type} className={cls} disabled={disabled || loading} aria-busy={loading || undefined} {...rest} />
+  );
+}
+
+/* --------------------------------------------------------------- IconButton */
+export interface IconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  tone?: 'surface' | 'primary' | 'gold';
+  /** Required for accessibility — icon-only buttons need a label. */
+  'aria-label': string;
+}
+
+export function IconButton({ tone = 'surface', className, type = 'button', ...rest }: IconButtonProps) {
+  return (
+    <button
+      type={type}
+      className={['sk-icon-btn', tone !== 'surface' ? `sk-icon-btn--${tone}` : '', className]
+        .filter(Boolean)
+        .join(' ')}
+      {...rest}
+    />
+  );
 }
 
 /* ------------------------------------------------------------------ Toggle */

@@ -17,6 +17,7 @@ import 'package:sukoon_demo/v7_screens.dart';
 import 'package:sukoon_demo/v8_screens.dart';
 import 'package:sukoon_demo/v9_screens.dart';
 import 'package:sukoon_demo/v10_screens.dart';
+import 'package:sukoon_demo/v11_screens.dart';
 import 'package:sukoon_ui/sukoon_ui.dart';
 
 Future<void> _loadFonts() async {
@@ -797,5 +798,56 @@ void main() {
   });
   testWidgets('74 integrations showcase', (tester) async {
     await _shoot(tester, _app(const IntegrationsShowcaseV10(), tab: 3), '74-integrations-showcase');
+  });
+
+  // ---- v11 library-first luxury (phone + web) ----
+  testWidgets('75 studio pro', (tester) async {
+    await _shoot(tester, _app(const StudioProScreenV11(), tab: 3), '75-studio-pro');
+  });
+  testWidgets('76 command palette', (tester) async {
+    await _shoot(tester, _app(const PaletteScreenV11(), tab: 3, dark: true), '76-command-palette');
+  });
+  testWidgets('77 collaboration', (tester) async {
+    await _shoot(tester, _app(const CollabScreenV11(), tab: 0), '77-collaboration');
+  });
+  testWidgets('78 adaptive', (tester) async {
+    await _shoot(tester, _app(const AdaptiveScreenV11(), tab: 3), '78-adaptive');
+  });
+  testWidgets('79 analytics', (tester) async {
+    await _shoot(tester, _app(const AnalyticsScreenV11(), tab: 3), '79-analytics');
+  });
+  testWidgets('80 spatial', (tester) async {
+    await _shoot(tester, _app(const SpatialScreenV11(), tab: 3, dark: true), '80-spatial');
+  });
+  testWidgets('81 voice', (tester) async {
+    await _shoot(tester, _app(const VoiceScreenV11(), tab: 2, dark: true), '81-voice');
+  });
+  testWidgets('82 landing kit', (tester) async {
+    await _shoot(tester, _app(const LandingScreenV11(), tab: 0, nav: false), '82-landing-kit');
+  });
+  testWidgets('83 sync', (tester) async {
+    await _shoot(tester, _app(const SyncScreenV11(), tab: 4), '83-sync');
+  });
+  testWidgets('84 emoji picker', (tester) async {
+    await _shoot(
+      tester,
+      _app(const EmojiScreenV11(), tab: 2, dark: true, nav: false),
+      '84-emoji-picker',
+      interact: (tester) async {
+        await tester.runAsync(() async {
+          final ctx = tester.element(find.byType(EmojiScreenV11));
+          for (final e in SukoonEmojiRegistry.all.take(96)) {
+            await precacheImage(
+              AssetImage(e.assetPath, package: 'sukoon_ui'),
+              ctx,
+            );
+          }
+          await Future<void>.delayed(const Duration(milliseconds: 300));
+        });
+      },
+    );
+  });
+  testWidgets('85 v11 hub', (tester) async {
+    await _shoot(tester, _app(const V11HubScreen(), tab: 0), '85-v11-hub');
   });
 }

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<!-- Sukoon UI v11 — قالب متجر إلكتروني فاخر (منتجات + سلة سفلية + دفع).
+     رابط CSS نسبي من داخل المستودع؛ في مشروعك: import '@sukoon/ui-web/css'. -->
+<html lang="ar" dir="rtl" data-preset="pearl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بذرة — متجر العناية الهادئة</title>
+<meta name="description" content="منتجات عناية طبيعية فاخرة، بتغليف بتلة وتوصيل هادئ لباب بيتك.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../packages/sukoon-web/src/sukoon.css">
+<style>body{margin:0}</style>
+</head>
+<body class="sk-root">
+
+<header class="sk-topnav">
+  <a class="sk-logo" href="#"><span class="sk-logo__mark">ب</span>بذرة</a>
+  <nav class="sk-topnav__links" aria-label="التنقل الرئيسي">
+    <a class="sk-topnav__link" href="#products" aria-current="page">المتجر</a>
+    <a class="sk-topnav__link" href="#story">حكايتنا</a>
+    <a class="sk-topnav__link" href="#reviews">آراء عملائنا</a>
+  </nav>
+  <span class="sk-spacer"></span>
+  <button class="sk-icon-btn" id="themeToggle" aria-label="تبديل الوضع الليلي">🌙</button>
+  <button class="sk-btn sk-btn--primary sk-btn--sm" id="cartBtn">🛍 السلة <span class="sk-badge sk-badge--gold" id="cartCount">٠</span></button>
+</header>
+
+<section class="sk-hero">
+  <span class="sk-hero__orb" style="width:200px;height:200px;top:30px;inset-inline-end:9%"></span>
+  <div class="sk-container sk-hero__inner" style="text-align:center">
+    <span class="sk-eyebrow" style="justify-content:center">مجموعة الخريف الذهبية</span>
+    <h1 class="sk-display sk-display--xl" style="margin:16px auto 0;max-width:780px">عناية تنمو معك،<br><span class="sk-gradient-text">كبذرةٍ في ضوء الصباح</span></h1>
+    <p class="sk-lead" style="margin:20px auto 0;max-width:600px">زيوت طبيعية معصورة على البارد، عطور هادئة، وتغليف صديق للأرض — شحن مجاني فوق ٢٠٠ ر.س.</p>
+    <div class="sk-row" style="justify-content:center;margin-top:30px">
+      <a class="sk-btn sk-btn--primary sk-btn--lg" href="#products">تسوق المجموعة</a>
+      <span class="sk-badge sk-badge--gold">خصم ٢٥٪ بكود: بذرة</span>
+    </div>
+  </div>
+</section>
+
+<main class="sk-container" id="products" style="padding-block:56px">
+  <div class="sk-row sk-row--between" style="margin-bottom:22px">
+    <h2 class="sk-headline">الأكثر محبةً 🌿</h2>
+    <div class="sk-search" style="width:min(300px,58vw)"><span class="sk-search__icon">⌕</span><input type="search" id="search" placeholder="ابحث عن منتج…" aria-label="ابحث عن منتج"></div>
+  </div>
+  <div class="sk-row" id="filters" style="margin-bottom:28px" role="group" aria-label="تصنيفات">
+    <button class="sk-chip sk-chip--selected" aria-pressed="true" data-filter="all">الكل</button>
+    <button class="sk-chip" aria-pressed="false" data-filter="oils">زيوت</button>
+    <button class="sk-chip" aria-pressed="false" data-filter="perfume">عطور</button>
+    <button class="sk-chip" aria-pressed="false" data-filter="home">للمنزل</button>
+  </div>
+
+  <div class="sk-grid sk-stagger" id="productGrid"></div>
+  <div class="sk-empty" id="emptyState" hidden>
+    <div class="sk-empty__art">🌱</div>
+    <h3 class="sk-title">لا شيء ينمو هنا بعد</h3>
+    <p class="sk-muted">جرّب كلمة بحث أخرى أو تصنيفًا مختلفًا.</p>
+  </div>
+</main>
+
+<section class="sk-section" id="story" style="background:color-mix(in srgb,var(--sk-surface-container-low) 60%,transparent);padding-block:64px">
+  <div class="sk-container sk-grid sk-grid--2" style="align-items:center">
+    <div>
+      <span class="sk-eyebrow">حكايتنا</span>
+      <h2 class="sk-display" style="margin:14px 0 12px">من بذرة صغيرة…<br>إلى طقس يومي هادئ</h2>
+      <p class="sk-lead">بدأنا في مطبخ صغير بالرياض، واليوم نصل إلى أكثر من ٨٠ ألف منزل. كل منتج يُصنع بدفعات صغيرة ويُختبر على بشرتنا قبل بشرتك.</p>
+      <div class="sk-row" style="margin-top:26px;gap:28px">
+        <div><div class="sk-stat__value" style="font-size:30px">٨٠ ألف+</div><div class="sk-caption">عميلة سعيدة</div></div>
+        <div><div class="sk-stat__value" style="font-size:30px">٤٫٩ ★</div><div class="sk-caption">متوسط التقييم</div></div>
+        <div><div class="sk-stat__value" style="font-size:30px">١٠٠٪</div><div class="sk-caption">مكونات طبيعية</div></div>
+      </div>
+    </div>
+    <div class="sk-earn-card">
+      <div class="sk-eyebrow">نادي البذرة</div>
+      <h3 class="sk-title" style="margin:10px 0 6px">اجمعي نقاطًا مع كل طلب</h3>
+      <p class="sk-muted" style="margin:0;line-height:1.75">كل ١ ر.س = نقطة بذرة. عند ٥٠٠ نقطة تحصلين على منتج هدية من اختيارك.</p>
+      <div class="sk-progress" style="margin-top:18px" role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100"><div class="sk-progress__bar" style="--sk-progress-value:64%"></div></div>
+      <p class="sk-caption" style="margin-top:8px">لديك ٣٢٠ من ٥٠٠ نقطة ✦</p>
+    </div>
+  </div>
+</section>
+
+<section class="sk-section" id="reviews" style="padding-block:64px">
+  <div class="sk-container">
+    <h2 class="sk-headline" style="text-align:center;margin-bottom:36px">قالوا عن بذرة 💛</h2>
+    <div class="sk-grid">
+      <figure class="sk-testimonial" style="margin:0"><div class="sk-rating sk-rating--readonly" role="img" aria-label="٥ من ٥"><span class="sk-rating__star sk-rating__star--filled">★</span><span class="sk-rating__star sk-rating__star--filled">★</span><span class="sk-rating__star sk-rating__star--filled">★</span><span class="sk-rating__star sk-rating__star--filled">★</span><span class="sk-rating__star sk-rating__star--filled">★</span></div><blockquote class="sk-testimonial__quote" style="margin:14px 0">زيت البذرة غيّر بشرتي في أسبوعين. والتغليف؟ تحفة فنية بحد ذاته.</blockquote><figcaption class="sk-row"><span class="sk-avatar sk-avatar--sm">س م</span><span><strong>سارة المطيري</strong><div class="sk-caption">الرياض</div></span></figcaption></figure>
+      <figure class="sk-testimonial" style="margin:0"><div class="sk-rating sk-rating--readonly" role="img" aria-label="٥ من ٥"><span class="sk-rating__star sk-rating__star--filled">★</span><span class="sk-rating__star sk-rating__star--filled">★</span><span class="sk-rating__star sk-rating__star--filled">★</span><span class="sk-rating__star sk-rating__star--filled">★</span><span class="sk-rating__star sk-rating__star--filled">★</span></div><blockquote class="sk-testimonial__quote" style="margin:14px 0">عطر «هدوء» صار توقيعي. ثابت، ناعم، وكل من يقابلني يسأل عنه.</blockquote><figcaption class="sk-row"><span class="sk-avatar sk-avatar--sm">ل ع</span><span><strong>لمى العنزي</strong><div class="sk-caption">جدة</div></span></figcaption></figure>
+      <figure class="sk-testimonial" style="margin:0"><div class="sk-rating sk-rating--readonly" role="img" aria-label="٥ من ٥"><span class="sk-rating__star sk-rating__star--filled">★</span><span class="sk-rating__star sk-rating__star--filled">★</span><span class="sk-rating__star sk-rating__star--filled">★</span><span class="sk-rating__star sk-rating__star--filled">★</span><span class="sk-rating__star sk-rating__star--filled">★</span></div><blockquote class="sk-testimonial__quote" style="margin:14px 0">طلبت هدية لأمي ووصلت بتغليف يليق بها وبطاقة مكتوبة بخط اليد.</blockquote><figcaption class="sk-row"><span class="sk-avatar sk-avatar--sm">خ ش</span><span><strong>خالد الشمري</strong><div class="sk-caption">الدمام</div></span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<footer class="sk-footer">
+  <div class="sk-container">
+    <div class="sk-row sk-row--between">
+      <a class="sk-logo" href="#"><span class="sk-logo__mark">ب</span>بذرة</a>
+      <div class="sk-row"><a href="#products">المتجر</a><a href="#story">حكايتنا</a><a href="#reviews">الآراء</a></div>
+    </div>
+    <hr class="sk-divider sk-divider--seed" style="margin:30px 0 18px">
+    <p class="sk-caption">© ٢٠٢٦ بذرة — قالب متجر تجريبي من مكتبة Sukoon UI (preset: pearl).</p>
+  </div>
+</footer>
+
+<div class="sk-scrim" id="scrim" hidden></div>
+<section class="sk-sheet" id="cartSheet" hidden role="dialog" aria-modal="true" aria-label="سلة التسوق">
+  <h2 class="sk-title" style="margin-bottom:16px">سلتك 🛍</h2>
+  <div id="cartItems" class="sk-list"></div>
+  <hr class="sk-divider" style="margin:16px 0">
+  <div class="sk-row sk-row--between" style="margin-bottom:18px">
+    <span class="sk-muted">الإجمالي (شامل الضريبة)</span>
+    <strong class="sk-price" id="cartTotal">٠ ر.س</strong>
+  </div>
+  <button class="sk-btn sk-btn--gold sk-btn--lg sk-btn--block" id="checkoutBtn">إتمام الشراء ✦</button>
+  <button class="sk-btn sk-btn--ghost sk-btn--block" id="closeSheet" style="margin-top:10px">متابعة التسوق</button>
+</section>
+<div class="sk-toast-stack" id="toasts" aria-live="polite"></div>
+
+<script>
+const products = [
+  { id: 1, name: 'زيت البذرة الذهبي', cat: 'oils', emoji: '🫒', price: 189, old: 249, rating: 5, desc: 'معصور على البارد لبشرة مشرقة' },
+  { id: 2, name: 'عطر هدوء', cat: 'perfume', emoji: '🌸', price: 320, old: null, rating: 5, desc: 'مسك وورد وخشب صندل هادئ' },
+  { id: 3, name: 'شمعة غروب الزيتون', cat: 'home', emoji: '🕯', price: 95, old: 120, rating: 4, desc: 'شمع صويا برائحة دافئة' },
+  { id: 4, name: 'سيروم الصباح', cat: 'oils', emoji: '☀️', price: 215, old: null, rating: 5, desc: 'فيتامين ج + حمض الهيالورونيك' },
+  { id: 5, name: 'عطر بتلة', cat: 'perfume', emoji: '🌷', price: 285, old: 340, rating: 5, desc: 'ياسمين وعنبر ذهبي' },
+  { id: 6, name: 'مبخرة البتلة', cat: 'home', emoji: '🏺', price: 160, old: null, rating: 4, desc: 'سيراميك يدوي بزوايا بتلة' },
+];
+const cart = new Map();
+const grid = document.getElementById('productGrid');
+const fmt = (n) => n.toLocaleString('ar-EG');
+let filter = 'all', query = '';
+
+function renderProducts() {
+  const shown = products.filter((p) =>
+    (filter === 'all' || p.cat === filter) && p.name.includes(query));
+  document.getElementById('emptyState').hidden = shown.length > 0;
+  grid.innerHTML = shown.map((p) => `
+    <article class="sk-product">
+      <div class="sk-product__media" aria-hidden="true">${p.emoji}</div>
+      <div class="sk-product__body">
+        <div class="sk-row sk-row--between">
+          <h3 class="sk-title" style="font-size:17px">${p.name}</h3>
+          ${p.old ? '<span class="sk-badge sk-badge--gold">خصم</span>' : ''}
+        </div>
+        <p class="sk-muted" style="margin:0;font-size:14px">${p.desc}</p>
+        <div class="sk-rating sk-rating--readonly" role="img" aria-label="${p.rating} من ٥">
+          ${Array.from({ length: 5 }, (_, i) => `<span class="sk-rating__star${i < p.rating ? ' sk-rating__star--filled' : ''}">★</span>`).join('')}
+        </div>
+        <div class="sk-row sk-row--between" style="margin-top:auto;padding-top:8px">
+          <span><span class="sk-price">${fmt(p.price)} ر.س</span>${p.old ? `<span class="sk-price__old">${fmt(p.old)}</span>` : ''}</span>
+          <button class="sk-btn sk-btn--primary sk-btn--sm" data-add="${p.id}">أضف للسلة</button>
+        </div>
+      </div>
+    </article>`).join('');
+  grid.querySelectorAll('[data-add]').forEach((btn) =>
+    btn.addEventListener('click', () => addToCart(+btn.dataset.add)));
+}
+function addToCart(id) {
+  cart.set(id, (cart.get(id) || 0) + 1);
+  renderCart();
+  toast('أُضيف إلى سلتك ✦', 'success');
+}
+function renderCart() {
+  const count = [...cart.values()].reduce((a, b) => a + b, 0);
+  document.getElementById('cartCount').textContent = fmt(count);
+  const items = [...cart.entries()];
+  document.getElementById('cartItems').innerHTML = items.length
+    ? items.map(([id, qty]) => {
+        const p = products.find((x) => x.id === id);
+        return `<div class="sk-list-tile"><span class="sk-list-tile__icon">${p.emoji}</span>
+          <span class="sk-list-tile__body"><span class="sk-list-tile__title" style="display:block">${p.name}</span>
+          <span class="sk-list-tile__sub">الكمية: ${fmt(qty)}</span></span>
+          <strong class="sk-tx-amount">${fmt(p.price * qty)} ر.س</strong></div>`;
+      }).join('')
+    : '<div class="sk-empty" style="padding:28px"><div class="sk-empty__art">🌱</div><p class="sk-muted">سلتك فارغة… ازرع فيها شيئًا جميلًا.</p></div>';
+  const total = items.reduce((sum, [id, qty]) => sum + products.find((x) => x.id === id).price * qty, 0);
+  document.getElementById('cartTotal').textContent = `${fmt(total)} ر.س`;
+}
+function toast(message, tone = 'default') {
+  const el = document.createElement('div');
+  el.className = `sk-toast${tone !== 'default' ? ` sk-toast--${tone}` : ''}`;
+  el.textContent = message;
+  document.getElementById('toasts').appendChild(el);
+  setTimeout(() => { el.classList.add('sk-toast--leaving'); setTimeout(() => el.remove(), 220); }, 3200);
+}
+document.querySelectorAll('#filters .sk-chip').forEach((chip) => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('#filters .sk-chip').forEach((c) => {
+      c.classList.remove('sk-chip--selected'); c.setAttribute('aria-pressed', 'false');
+    });
+    chip.classList.add('sk-chip--selected'); chip.setAttribute('aria-pressed', 'true');
+    filter = chip.dataset.filter; renderProducts();
+  });
+});
+document.getElementById('search').addEventListener('input', (e) => { query = e.target.value.trim(); renderProducts(); });
+const sheet = document.getElementById('cartSheet'), scrim = document.getElementById('scrim');
+const setSheet = (open) => { sheet.hidden = !open; scrim.hidden = !open; };
+document.getElementById('cartBtn').addEventListener('click', () => setSheet(true));
+document.getElementById('closeSheet').addEventListener('click', () => setSheet(false));
+scrim.addEventListener('click', () => setSheet(false));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setSheet(false); });
+document.getElementById('checkoutBtn').addEventListener('click', () => {
+  if (!cart.size) { toast('سلتك فارغة بعد 🌱', 'error'); return; }
+  cart.clear(); renderCart(); setSheet(false);
+  toast('تم استلام طلبك! سيصلك تأكيد قريبًا ✦', 'success');
+});
+const root = document.documentElement;
+document.getElementById('themeToggle').addEventListener('click', (e) => {
+  const dark = root.dataset.theme !== 'dark';
+  root.dataset.theme = dark ? 'dark' : 'light';
+  e.currentTarget.textContent = dark ? '☀️' : '🌙';
+});
+renderProducts(); renderCart();
+</script>
+</body>
+</html>

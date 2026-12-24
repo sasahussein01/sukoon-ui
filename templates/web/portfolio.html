@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<!-- Sukoon UI v11 — قالب معرض أعمال شخصي فاخر.
+     رابط CSS نسبي من داخل المستودع؛ في مشروعك: import '@sukoon/ui-web/css'. -->
+<html lang="ar" dir="rtl" data-preset="onyxOlive" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ليان الحربي — مصممة منتجات رقمية</title>
+<meta name="description" content="معرض أعمال ليان الحربي: تصميم منتجات مالية وتجارب عربية فاخرة للهاتف والويب.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../packages/sukoon-web/src/sukoon.css">
+<style>body{margin:0}.work-media{aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;font-size:84px;border-radius:var(--sk-petal-lg)}</style>
+</head>
+<body class="sk-root">
+
+<header class="sk-topnav sk-topnav--floating">
+  <a class="sk-logo" href="#"><span class="sk-logo__mark">ل</span>ليان الحربي</a>
+  <nav class="sk-topnav__links" aria-label="التنقل الرئيسي">
+    <a class="sk-topnav__link" href="#work" aria-current="page">أعمالي</a>
+    <a class="sk-topnav__link" href="#about">عني</a>
+    <a class="sk-topnav__link" href="#contact">تواصل</a>
+  </nav>
+  <span class="sk-spacer"></span>
+  <button class="sk-icon-btn" id="themeToggle" aria-label="تبديل الوضع الفاتح">☀️</button>
+  <a class="sk-btn sk-btn--gold sk-btn--sm" href="#contact">ابدأ مشروعك</a>
+</header>
+
+<section class="sk-hero">
+  <span class="sk-hero__orb" style="width:260px;height:260px;top:20px;inset-inline-end:6%"></span>
+  <div class="sk-container sk-hero__inner">
+    <div class="sk-stagger" style="max-width:860px">
+      <span class="sk-badge sk-badge--success" style="margin-bottom:20px">متاحة لمشاريع جديدة ✦</span>
+      <h1 class="sk-display sk-display--xl">أصمم منتجات عربية<br><span class="sk-gradient-text">تليق بذائقة أهلها</span></h1>
+      <p class="sk-lead" style="margin-top:22px;max-width:620px">
+        مصممة منتجات منذ ٨ سنوات، أبني تجارب مالية وتجارية فاخرة للهاتف والويب —
+        بهوية واحدة هادئة، من أول شاشة حتى آخر تفصيلة.
+      </p>
+      <div class="sk-row" style="margin-top:32px">
+        <a class="sk-btn sk-btn--primary sk-btn--lg" href="#work">شاهد أعمالي</a>
+        <a class="sk-btn sk-btn--ghost sk-btn--lg" href="#contact">احجز مكالمة</a>
+      </div>
+      <div class="sk-row" style="margin-top:44px;gap:36px">
+        <div><div class="sk-stat__value" style="font-size:32px">٤٠+</div><div class="sk-caption">منتج أُطلق</div></div>
+        <div><div class="sk-stat__value" style="font-size:32px">١٢</div><div class="sk-caption">جائزة تصميم</div></div>
+        <div><div class="sk-stat__value" style="font-size:32px">٩٨٪</div><div class="sk-caption">رضا العملاء</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="sk-container" id="work" style="padding-block:64px">
+  <div class="sk-row sk-row--between" style="margin-bottom:30px">
+    <div><span class="sk-eyebrow">معرض الأعمال</span><h2 class="sk-display" style="margin-top:12px">مشاريع أفتخر بها</h2></div>
+    <div class="sk-tabs sk-tabs--pill" role="tablist" aria-label="تصنيف الأعمال" id="workTabs">
+      <button class="sk-tab" role="tab" aria-selected="true" data-filter="all">الكل</button>
+      <button class="sk-tab" role="tab" aria-selected="false" data-filter="fintech">مالية</button>
+      <button class="sk-tab" role="tab" aria-selected="false" data-filter="commerce">تجارة</button>
+    </div>
+  </div>
+
+  <div class="sk-grid sk-grid--2 sk-stagger" id="workGrid">
+    <article class="sk-card sk-card--interactive" data-cat="fintech" style="padding:18px">
+      <div class="work-media" style="background:var(--sk-gradient-olive)" aria-hidden="true">🌿</div>
+      <div style="padding:20px 8px 8px">
+        <div class="sk-row sk-row--between"><h3 class="sk-title">محفظة سكون</h3><span class="sk-badge sk-badge--gold">٢٠٢٦</span></div>
+        <p class="sk-muted" style="line-height:1.75">إعادة تصميم كاملة لتجربة محفظة رقمية: رصيد زيتوني، مكافآت ذهبية، ونمو التفعيل ٣٤٪.</p>
+        <div class="sk-row"><span class="sk-chip">Flutter</span><span class="sk-chip">ويب</span><span class="sk-chip">هوية</span></div>
+      </div>
+    </article>
+    <article class="sk-card sk-card--interactive" data-cat="commerce" style="padding:18px">
+      <div class="work-media" style="background:linear-gradient(150deg,var(--sk-tertiary-container),var(--sk-primary-container))" aria-hidden="true">🌸</div>
+      <div style="padding:20px 8px 8px">
+        <div class="sk-row sk-row--between"><h3 class="sk-title">متجر بذرة</h3><span class="sk-badge">٢٠٢٥</span></div>
+        <p class="sk-muted" style="line-height:1.75">تجربة تسوق عربية فاخرة للعناية الطبيعية، بمعدل تحويل ضعف متوسط السوق.</p>
+        <div class="sk-row"><span class="sk-chip">تجارة إلكترونية</span><span class="sk-chip">RTL</span></div>
+      </div>
+    </article>
+    <article class="sk-card sk-card--interactive" data-cat="fintech" style="padding:18px">
+      <div class="work-media" style="background:linear-gradient(150deg,#16241c,#2e4a3a)" aria-hidden="true">✦</div>
+      <div style="padding:20px 8px 8px">
+        <div class="sk-row sk-row--between"><h3 class="sk-title">وكيل برمجي ذكي</h3><span class="sk-badge">٢٠٢٥</span></div>
+        <p class="sk-muted" style="line-height:1.75">واجهة وكيل ذكاء اصطناعي: صفوف أدوات، فروقات كود، ومؤلّف رسائل أنيق.</p>
+        <div class="sk-row"><span class="sk-chip">ذكاء اصطناعي</span><span class="sk-chip">React</span></div>
+      </div>
+    </article>
+    <article class="sk-card sk-card--interactive" data-cat="commerce" style="padding:18px">
+      <div class="work-media" style="background:linear-gradient(150deg,var(--sk-primary-container),var(--sk-surface-container))" aria-hidden="true">☕</div>
+      <div style="padding:20px 8px 8px">
+        <div class="sk-row sk-row--between"><h3 class="sk-title">تطبيق مقهى البتلة</h3><span class="sk-badge">٢٠٢٤</span></div>
+        <p class="sk-muted" style="line-height:1.75">طلب مسبق وولاء ذهبي لسلسلة مقاهٍ مختصة في ثلاث مدن.</p>
+        <div class="sk-row"><span class="sk-chip">هاتف</span><span class="sk-chip">ولاء</span></div>
+      </div>
+    </article>
+  </div>
+</main>
+
+<section class="sk-section" id="about" style="background:color-mix(in srgb,var(--sk-surface-container-low) 55%,transparent);padding-block:64px">
+  <div class="sk-container sk-grid sk-grid--2" style="align-items:center">
+    <div class="sk-pearl" style="border-radius:var(--sk-petal-xl);padding:clamp(28px,4vw,44px);text-align:center">
+      <span class="sk-avatar sk-avatar--lg" style="width:110px;height:110px;font-size:36px" role="img" aria-label="ليان الحربي">ل ح</span>
+      <h3 class="sk-title" style="margin:18px 0 4px">ليان الحربي</h3>
+      <p class="sk-caption">مصممة منتجات · الرياض</p>
+      <div class="sk-row" style="justify-content:center;margin-top:18px">
+        <span class="sk-badge sk-badge--gold">Sukoon UI</span><span class="sk-badge">Figma</span><span class="sk-badge">Flutter</span><span class="sk-badge">React</span>
+      </div>
+    </div>
+    <div>
+      <span class="sk-eyebrow">عني</span>
+      <h2 class="sk-display" style="margin:14px 0 14px">الهدوء…<br>أفخم ما يمكن تصميمه</h2>
+      <p class="sk-lead">أؤمن أن الفخامة الحقيقية ليست زخرفة، بل وضوح واثق وتفاصيل مدروسة. أعمل مع فرق المنتجات لبناء أنظمة تصميم عربية تعيش على الهاتف والموقع معًا.</p>
+      <div class="sk-stack" style="margin-top:28px;--sk-stack-gap:14px">
+        <div><div class="sk-row sk-row--between"><strong>أنظمة التصميم</strong><span class="sk-caption">٩٥٪</span></div><div class="sk-progress" style="margin-top:8px" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"><div class="sk-progress__bar" style="--sk-progress-value:95%"></div></div></div>
+        <div><div class="sk-row sk-row--between"><strong>تجربة المستخدم العربية RTL</strong><span class="sk-caption">٩٢٪</span></div><div class="sk-progress" style="margin-top:8px" role="progressbar" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100"><div class="sk-progress__bar" style="--sk-progress-value:92%"></div></div></div>
+        <div><div class="sk-row sk-row--between"><strong>الحركة والتفاعل</strong><span class="sk-caption">٨٨٪</span></div><div class="sk-progress" style="margin-top:8px" role="progressbar" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100"><div class="sk-progress__bar" style="--sk-progress-value:88%"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sk-section" id="contact" style="padding-block:72px">
+  <div class="sk-container--narrow" style="text-align:center">
+    <span class="sk-seed-dot" style="width:11px;height:11px"></span>
+    <h2 class="sk-display" style="margin:18px 0 12px">عندك مشروع يستحق<br><span class="sk-gold-text">لمسة هادئة فاخرة؟</span></h2>
+    <p class="sk-lead">أستقبل مشروعين فقط كل ربع سنة. حدثني عن فكرتك وسأرد خلال يومي عمل.</p>
+    <form id="contactForm" class="sk-stack" style="margin-top:34px;text-align:start;--sk-stack-gap:16px">
+      <div class="sk-grid sk-grid--2" style="gap:16px">
+        <div class="sk-field"><label class="sk-field__label" for="name">اسمك</label><input class="sk-input" id="name" required placeholder="مثال: نورة العتيبي"></div>
+        <div class="sk-field"><label class="sk-field__label" for="email">بريدك الإلكتروني</label><input class="sk-input" id="email" type="email" required placeholder="you@company.com" dir="ltr" style="text-align:end"></div>
+      </div>
+      <div class="sk-field"><label class="sk-field__label" for="kind">نوع المشروع</label>
+        <select class="sk-select" id="kind"><option>تطبيق هاتف</option><option>موقع إلكتروني</option><option>هاتف + ويب معًا</option><option>نظام تصميم</option></select></div>
+      <div class="sk-field"><label class="sk-field__label" for="msg">عن مشروعك</label><textarea class="sk-textarea" id="msg" rows="4" required placeholder="ما الذي تبنيه؟ ولمن؟"></textarea></div>
+      <button class="sk-btn sk-btn--gold sk-btn--lg sk-btn--block" type="submit">أرسل الرسالة ✦</button>
+    </form>
+  </div>
+</section>
+
+<footer class="sk-footer">
+  <div class="sk-container sk-row sk-row--between">
+    <a class="sk-logo" href="#"><span class="sk-logo__mark">ل</span>ليان الحربي</a>
+    <p class="sk-caption">© ٢٠٢٦ — قالب معرض أعمال من Sukoon UI (preset: onyxOlive).</p>
+  </div>
+</footer>
+<div class="sk-toast-stack" id="toasts" aria-live="polite"></div>
+
+<script>
+const root = document.documentElement;
+document.getElementById('themeToggle').addEventListener('click', (e) => {
+  const dark = root.dataset.theme !== 'dark';
+  root.dataset.theme = dark ? 'dark' : 'light';
+  e.currentTarget.textContent = dark ? '☀️' : '🌙';
+});
+document.querySelectorAll('#workTabs .sk-tab').forEach((tab) => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('#workTabs .sk-tab').forEach((t) => t.setAttribute('aria-selected', 'false'));
+    tab.setAttribute('aria-selected', 'true');
+    const filter = tab.dataset.filter;
+    document.querySelectorAll('#workGrid [data-cat]').forEach((card) => {
+      card.style.display = filter === 'all' || card.dataset.cat === filter ? '' : 'none';
+    });
+  });
+});
+document.getElementById('contactForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const el = document.createElement('div');
+  el.className = 'sk-toast sk-toast--success';
+  el.textContent = 'وصلتني رسالتك ✦ سأرد خلال يومي عمل.';
+  document.getElementById('toasts').appendChild(el);
+  setTimeout(() => el.remove(), 3600);
+  e.target.reset();
+});
+</script>
+</body>
+</html>

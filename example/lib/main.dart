@@ -8,6 +8,7 @@ import 'v7_screens.dart';
 import 'v8_screens.dart';
 import 'v9_screens.dart';
 import 'v10_screens.dart';
+import 'v11_screens.dart';
 
 void main() => runApp(const SukoonDemoApp());
 
@@ -423,6 +424,7 @@ class HomeScreen extends StatelessWidget {
             runSpacing: 10,
             children: [
               for (final item in <(IconData, String, Widget)>[
+                (Icons.auto_awesome_rounded, 'فخامة v11', const V11HubScreen()),
                 (Icons.extension_outlined, 'التكاملات', const IntegrationsScreenV10()),
                 (Icons.fingerprint_rounded, 'تكاملات حية', const IntegrationsShowcaseV10()),
                 (Icons.smart_toy_outlined, 'الوكيل', const AgentScreenV9()),

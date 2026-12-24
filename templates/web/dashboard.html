@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<!-- Sukoon UI v11 — قالب لوحة تحكم (شريط جانبي + رسوم + جدول + لوحة أوامر Cmd-K).
+     رابط CSS نسبي من داخل المستودع؛ في مشروعك: import '@sukoon/ui-web/css'. -->
+<html lang="ar" dir="rtl" data-preset="sukoon" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة سكون — نظرة عامة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../packages/sukoon-web/src/sukoon.css">
+<style>body{margin:0}</style>
+</head>
+<body class="sk-root">
+<div class="sk-shell">
+
+  <aside class="sk-sidebar">
+    <a class="sk-logo" href="#"><span class="sk-logo__mark">س</span>سكون</a>
+    <div class="sk-sidebar__section">الرئيسية</div>
+    <a class="sk-sidebar__item" href="#" aria-current="page">⌂ نظرة عامة</a>
+    <a class="sk-sidebar__item" href="#">▦ المحفظة <span class="sk-sidebar__count">٣</span></a>
+    <a class="sk-sidebar__item" href="#">⇄ التحويلات</a>
+    <a class="sk-sidebar__item" href="#">✦ المكافآت</a>
+    <div class="sk-sidebar__section">الإدارة</div>
+    <a class="sk-sidebar__item" href="#">◉ البطاقات</a>
+    <a class="sk-sidebar__item" href="#">⚙ الإعدادات</a>
+    <div style="margin-top:auto" class="sk-earn-card">
+      <strong>بذرتك الذهبية 🌿</strong>
+      <p class="sk-caption" style="margin:6px 0 12px;line-height:1.7">بقي ٢٤٠ نقطة لتصل إلى المستوى الذهبي.</p>
+      <div class="sk-progress" role="progressbar" aria-valuenow="76" aria-valuemin="0" aria-valuemax="100"><div class="sk-progress__bar" style="--sk-progress-value:76%"></div></div>
+    </div>
+  </aside>
+
+  <main class="sk-page-pad">
+    <div class="sk-row sk-row--between" style="margin-bottom:8px">
+      <div>
+        <nav class="sk-breadcrumb" aria-label="مسار التنقل"><a href="#">الرئيسية</a><span aria-hidden="true">‹</span><span aria-current="page">نظرة عامة</span></nav>
+        <h1 class="sk-headline" style="margin-top:8px">مساء الخير، نورة 🌙</h1>
+        <p class="sk-muted" style="margin:4px 0 0">إليك ملخص مالك اليوم — كل شيء هادئ وتحت السيطرة.</p>
+      </div>
+      <div class="sk-row">
+        <button class="sk-btn sk-btn--tonal" id="paletteBtn">بحث سريع <span class="sk-kbd">⌘K</span></button>
+        <button class="sk-icon-btn" id="themeToggle" aria-label="تبديل الوضع الليلي">🌙</button>
+        <span class="sk-avatar" role="img" aria-label="نورة العتيبي">ن ع<span class="sk-avatar__status"></span></span>
+      </div>
+    </div>
+
+    <div class="sk-island" id="island" role="button" tabindex="0" aria-expanded="false" style="margin:18px auto">
+      <span class="sk-island__dot"></span>
+      <span class="sk-island__compact">راتب ديسمبر وصل ✦ ١٨٬٥٠٠ ر.س</span>
+      <div class="sk-island__expanded">
+        <strong>راتب ديسمبر</strong>
+        <p class="sk-caption" style="margin:6px 0 0;line-height:1.7">أُودع في حسابك الجاري قبل ١٢ دقيقة. خصصنا تلقائيًا ١٠٪ لهدف «رحلة اليابان».</p>
+      </div>
+    </div>
+
+    <div class="sk-grid sk-grid--4 sk-stagger" style="margin-top:10px">
+      <div class="sk-stat"><div class="sk-stat__label">◉ الرصيد الإجمالي</div><div class="sk-stat__value">٤٨٬٢٥٠ ر.س</div><div class="sk-stat__delta sk-stat__delta--up">▲ ١٢٫٤٪ هذا الشهر</div></div>
+      <div class="sk-stat"><div class="sk-stat__label">⇄ مصروفات ديسمبر</div><div class="sk-stat__value">٦٬٨٤٠ ر.س</div><div class="sk-stat__delta sk-stat__delta--down">▼ ٣٫١٪ عن نوفمبر</div></div>
+      <div class="sk-stat"><div class="sk-stat__label">✦ نقاط البذرة</div><div class="sk-stat__value">١٢٬٤٨٠</div><div class="sk-stat__delta sk-stat__delta--up">▲ ٨٤٠ هذا الأسبوع</div></div>
+      <div class="sk-stat"><div class="sk-stat__label">◎ هدف اليابان</div><div class="sk-stat__value">٧٦٪</div><div class="sk-stat__delta sk-stat__delta--up">على المسار — أبريل ٢٠٢٧</div></div>
+    </div>
+
+    <div class="sk-grid" style="grid-template-columns:2fr 1fr;margin-top:20px" id="chartsGrid">
+      <section class="sk-card" style="padding:26px">
+        <div class="sk-row sk-row--between">
+          <h2 class="sk-title" style="font-size:18px">التدفق النقدي</h2>
+          <div class="sk-segmented" role="tablist" aria-label="الفترة">
+            <button class="sk-segmented__option sk-segmented__option--active" role="tab" aria-selected="true">أسبوع</button>
+            <button class="sk-segmented__option" role="tab" aria-selected="false">شهر</button>
+            <button class="sk-segmented__option" role="tab" aria-selected="false">سنة</button>
+          </div>
+        </div>
+        <svg class="sk-sparkline" viewBox="0 0 320 90" preserveAspectRatio="none" style="height:150px;margin-top:18px" role="img" aria-label="التدفق النقدي يتصاعد هذا الأسبوع">
+          <defs><linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--sk-primary)" stop-opacity=".32"/>
+            <stop offset="100%" stop-color="var(--sk-tertiary)" stop-opacity=".02"/>
+          </linearGradient></defs>
+          <path d="M6 72 Q40 66 58 60 T110 64 T162 44 T214 48 T266 26 T314 18 L314 90 L6 90 Z" fill="url(#sparkFill)"/>
+          <path d="M6 72 Q40 66 58 60 T110 64 T162 44 T214 48 T266 26 T314 18" fill="none" stroke="var(--sk-primary)" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="314" cy="18" r="4.5" fill="var(--sk-tertiary)" stroke="var(--sk-surface-container-low)" stroke-width="2"/>
+        </svg>
+        <div class="sk-bars" style="height:150px;margin-top:8px" role="img" aria-label="مصروفات أيام الأسبوع">
+          <div class="sk-bar-col"><div class="sk-bar" style="height:38%"><span class="sk-bar__value">٢١٠</span></div><span class="sk-bar__label">السبت</span></div>
+          <div class="sk-bar-col"><div class="sk-bar" style="height:52%"><span class="sk-bar__value">٢٩٠</span></div><span class="sk-bar__label">الأحد</span></div>
+          <div class="sk-bar-col"><div class="sk-bar" style="height:44%"><span class="sk-bar__value">٢٤٥</span></div><span class="sk-bar__label">الاثنين</span></div>
+          <div class="sk-bar-col"><div class="sk-bar" style="height:66%"><span class="sk-bar__value">٣٧٠</span></div><span class="sk-bar__label">الثلاثاء</span></div>
+          <div class="sk-bar-col"><div class="sk-bar sk-bar--gold" style="height:82%"><span class="sk-bar__value">٤٦٠</span></div><span class="sk-bar__label">الأربعاء</span></div>
+          <div class="sk-bar-col"><div class="sk-bar" style="height:58%"><span class="sk-bar__value">٣٢٥</span></div><span class="sk-bar__label">الخميس</span></div>
+          <div class="sk-bar-col"><div class="sk-bar" style="height:47%"><span class="sk-bar__value">٢٦٥</span></div><span class="sk-bar__label">الجمعة</span></div>
+        </div>
+      </section>
+
+      <section class="sk-card" style="padding:26px">
+        <h2 class="sk-title" style="font-size:18px;margin-bottom:18px">أين يذهب مالك؟</h2>
+        <div style="display:flex;align-items:center;gap:22px;flex-wrap:wrap">
+          <span class="sk-ring-progress" style="width:150px;height:150px" role="img" aria-label="السكن ٤٢٪، الطعام ٢٨٪، التنقل ١٨٪، أخرى ١٢٪">
+            <svg width="150" height="150" aria-hidden="true">
+              <circle class="sk-ring-progress__track" cx="75" cy="75" r="64" stroke-width="22"/>
+              <circle cx="75" cy="75" r="64" fill="none" stroke="var(--sk-chart-1)" stroke-width="22" stroke-linecap="round" stroke-dasharray="166 402"/>
+              <circle cx="75" cy="75" r="64" fill="none" stroke="var(--sk-chart-2)" stroke-width="22" stroke-linecap="round" stroke-dasharray="110 402" stroke-dashoffset="-169"/>
+              <circle cx="75" cy="75" r="64" fill="none" stroke="var(--sk-chart-3)" stroke-width="22" stroke-linecap="round" stroke-dasharray="69 402" stroke-dashoffset="-282"/>
+              <circle cx="75" cy="75" r="64" fill="none" stroke="var(--sk-chart-4)" stroke-width="22" stroke-linecap="round" stroke-dasharray="45 402" stroke-dashoffset="-354"/>
+            </svg>
+            <span class="sk-ring-progress__label" style="text-align:center"><span style="display:block;font-size:24px">٦٬٨٤٠</span><span style="font-size:12px;color:var(--sk-on-surface-variant);font-weight:600">ر.س هذا الشهر</span></span>
+          </span>
+          <div class="sk-legend" style="flex-direction:column;gap:10px">
+            <span><span class="sk-legend__dot" style="background:var(--sk-chart-1)"></span>السكن <strong>٤٢٪</strong></span>
+            <span><span class="sk-legend__dot" style="background:var(--sk-chart-2)"></span>الطعام <strong>٢٨٪</strong></span>
+            <span><span class="sk-legend__dot" style="background:var(--sk-chart-3)"></span>التنقل <strong>١٨٪</strong></span>
+            <span><span class="sk-legend__dot" style="background:var(--sk-chart-4)"></span>أخرى <strong>١٢٪</strong></span>
+          </div>
+        </div>
+        <div class="sk-alert sk-alert--success" style="margin-top:22px"><span class="sk-alert__icon">✦</span><div>مصروفاتك أقل من ميزانيتك بـ <strong>١٬١٦٠ ر.س</strong> — أحسنت!</div></div>
+      </section>
+    </div>
+
+    <section style="margin-top:24px">
+      <div class="sk-row sk-row--between" style="margin-bottom:14px">
+        <h2 class="sk-title" style="font-size:18px">أحدث الحركات</h2>
+        <div class="sk-search" style="width:min(320px,60vw)"><span class="sk-search__icon">⌕</span><input type="search" placeholder="ابحث في الحركات…" aria-label="ابحث في الحركات"></div>
+      </div>
+      <div class="sk-table-wrap">
+        <table class="sk-table">
+          <thead><tr><th>الوصف</th><th>التصنيف</th><th>الحالة</th><th class="sk-num">المبلغ</th></tr></thead>
+          <tbody>
+            <tr><td><strong>راتب ديسمبر</strong><div class="sk-caption">شركة الأفق التقنية</div></td><td>دخل</td><td><span class="sk-badge sk-badge--success">مكتمل</span></td><td class="sk-num"><span class="sk-tx-amount sk-tx-amount--in">+١٨٬٥٠٠</span></td></tr>
+            <tr><td><strong>قهوة مختصة</strong><div class="sk-caption">محمصة البذرة</div></td><td>طعام</td><td><span class="sk-badge sk-badge--success">مكتمل</span></td><td class="sk-num"><span class="sk-tx-amount sk-tx-amount--out">−٤٢</span></td></tr>
+            <tr><td><strong>تحويل إلى مريم</strong><div class="sk-caption">عشاء أمس 🌿</div></td><td>تحويل</td><td><span class="sk-badge sk-badge--gold">قيد التنفيذ</span></td><td class="sk-num"><span class="sk-tx-amount sk-tx-amount--out">−٣٠٠</span></td></tr>
+            <tr><td><strong>مكافأة بذرة ذهبية</strong><div class="sk-caption">كاش باك نهاية الأسبوع</div></td><td>مكافآت</td><td><span class="sk-badge sk-badge--success">مكتمل</span></td><td class="sk-num"><span class="sk-tx-amount sk-tx-amount--in">+١٢٠</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="sk-row sk-row--between" style="margin-top:16px">
+        <span class="sk-caption">عرض ٤ من ١٢٨ حركة</span>
+        <nav class="sk-pagination" aria-label="الصفحات">
+          <button class="sk-pagination__btn" disabled aria-label="السابق">›</button>
+          <button class="sk-pagination__btn" aria-current="page">١</button>
+          <button class="sk-pagination__btn">٢</button><button class="sk-pagination__btn">٣</button>
+          <button class="sk-pagination__btn" aria-label="التالي">‹</button>
+        </nav>
+      </div>
+    </section>
+  </main>
+</div>
+
+<nav class="sk-bottom-nav sk-bottom-nav--floating sk-hide-desktop" aria-label="التنقل">
+  <button class="sk-bottom-nav__item sk-bottom-nav__item--active" aria-current="page"><span class="sk-bottom-nav__icon">⌂</span><span class="sk-bottom-nav__label">الرئيسية</span></button>
+  <button class="sk-bottom-nav__item"><span class="sk-bottom-nav__icon">▦</span><span class="sk-bottom-nav__label">المحفظة</span></button>
+  <button class="sk-bottom-nav__item"><span class="sk-bottom-nav__icon">✦</span><span class="sk-bottom-nav__label">المكافآت</span></button>
+  <button class="sk-bottom-nav__item"><span class="sk-bottom-nav__icon">⚙</span><span class="sk-bottom-nav__label">الإعدادات</span></button>
+</nav>
+
+<div class="sk-palette-scrim" id="palette" hidden>
+  <div class="sk-palette" role="dialog" aria-modal="true" aria-label="لوحة الأوامر">
+    <input class="sk-palette__input" id="paletteInput" placeholder="ابحث أو اكتب أمرًا…" aria-label="ابحث أو اكتب أمرًا">
+    <div class="sk-palette__list" role="listbox" id="paletteList"></div>
+  </div>
+</div>
+
+<script>
+const root = document.documentElement;
+document.getElementById('themeToggle').addEventListener('click', (e) => {
+  const dark = root.dataset.theme !== 'dark';
+  root.dataset.theme = dark ? 'dark' : 'light';
+  e.currentTarget.textContent = dark ? '☀️' : '🌙';
+});
+const island = document.getElementById('island');
+const toggleIsland = () => {
+  const open = island.classList.toggle('sk-island--expanded');
+  island.setAttribute('aria-expanded', String(open));
+};
+island.addEventListener('click', toggleIsland);
+island.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleIsland(); } });
+if (matchMedia('(max-width: 899px)').matches) document.getElementById('chartsGrid').style.gridTemplateColumns = '1fr';
+
+// لوحة الأوامر ⌘K
+const commands = [
+  { group: 'إجراءات', label: 'تحويل جديد', icon: '⇄' },
+  { group: 'إجراءات', label: 'طلب بطاقة ذهبية', icon: '✦' },
+  { group: 'إجراءات', label: 'إضافة هدف ادخار', icon: '◎' },
+  { group: 'التنقل', label: 'المحفظة', icon: '▦' },
+  { group: 'التنقل', label: 'المكافآت', icon: '🌿' },
+  { group: 'التنقل', label: 'الإعدادات', icon: '⚙' },
+];
+const palette = document.getElementById('palette'), input = document.getElementById('paletteInput'),
+      list = document.getElementById('paletteList');
+let active = 0, shown = commands;
+function render() {
+  let lastGroup = '';
+  list.innerHTML = shown.map((cmd, i) => {
+    const head = cmd.group !== lastGroup ? `<div class="sk-palette__group">${cmd.group}</div>` : '';
+    lastGroup = cmd.group;
+    return `${head}<button type="button" role="option" aria-selected="${i === active}" data-active="${i === active}" class="sk-palette__item" data-i="${i}"><span aria-hidden="true">${cmd.icon}</span>${cmd.label}</button>`;
+  }).join('') || '<div class="sk-empty" style="padding:32px"><p class="sk-muted">لا توجد نتائج مطابقة</p></div>';
+  list.querySelectorAll('.sk-palette__item').forEach((el) => {
+    el.addEventListener('mouseenter', () => { active = +el.dataset.i; render(); });
+    el.addEventListener('click', closePalette);
+  });
+}
+function openPalette() { palette.hidden = false; input.value = ''; shown = commands; active = 0; render(); input.focus(); }
+function closePalette() { palette.hidden = true; }
+document.getElementById('paletteBtn').addEventListener('click', openPalette);
+palette.addEventListener('click', (e) => { if (e.target === palette) closePalette(); });
+input.addEventListener('input', () => {
+  shown = commands.filter((c) => c.label.includes(input.value.trim()));
+  active = 0; render();
+});
+input.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closePalette();
+  else if (e.key === 'ArrowDown') { e.preventDefault(); active = Math.min(active + 1, shown.length - 1); render(); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); active = Math.max(active - 1, 0); render(); }
+  else if (e.key === 'Enter') closePalette();
+});
+document.addEventListener('keydown', (e) => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); palette.hidden ? openPalette() : closePalette(); }
+});
+</script>
+</body>
+</html>

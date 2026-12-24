@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<!-- Sukoon UI v11 — قالب صفحة هبوط فاخرة. انسخ الملف وعدّل المحتوى.
+     ملاحظة: رابط CSS نسبي من داخل المستودع؛ في مشروعك استبدله بـ
+     <link rel="stylesheet" href="sukoon.css"> أو import '@sukoon/ui-web/css'. -->
+<html lang="ar" dir="rtl" data-preset="sukoon" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سكون — مالك، بهدوء يليق بك</title>
+<meta name="description" content="محفظة رقمية فاخرة: تحويل فوري، مكافآت ذهبية، وتجربة عربية هادئة على الهاتف والويب.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../packages/sukoon-web/src/sukoon.css">
+<style>body{margin:0}.phone{width:min(340px,86vw);margin-inline:auto;border-radius:48px;padding:14px;background:#101a15;box-shadow:var(--sk-shadow-float)}.phone__screen{border-radius:38px;overflow:hidden;background:var(--sk-surface);padding:20px 18px 24px}</style>
+</head>
+<body class="sk-root">
+
+<header class="sk-topnav sk-topnav--floating">
+  <a class="sk-logo" href="#"><span class="sk-logo__mark">س</span>سكون</a>
+  <nav class="sk-topnav__links" aria-label="التنقل الرئيسي">
+    <a class="sk-topnav__link" href="#features" aria-current="page">المزايا</a>
+    <a class="sk-topnav__link" href="#wallet">المحفظة</a>
+    <a class="sk-topnav__link" href="#pricing">الأسعار</a>
+    <a class="sk-topnav__link" href="#faq">الأسئلة</a>
+  </nav>
+  <span class="sk-spacer"></span>
+  <button class="sk-icon-btn" id="themeToggle" aria-label="تبديل الوضع الليلي">🌙</button>
+  <a class="sk-btn sk-btn--ghost sk-btn--sm sk-hide-mobile" href="#">تسجيل الدخول</a>
+  <a class="sk-btn sk-btn--primary sk-btn--sm" href="#pricing">ابدأ مجانًا</a>
+</header>
+
+<section class="sk-hero">
+  <span class="sk-hero__orb" style="width:230px;height:230px;top:36px;inset-inline-end:7%"></span>
+  <span class="sk-hero__orb" style="width:120px;height:120px;bottom:70px;inset-inline-start:5%;animation-delay:1.6s"></span>
+  <div class="sk-container sk-hero__inner" style="text-align:center">
+    <div class="sk-stagger">
+      <span class="sk-eyebrow" style="justify-content:center">محفظة رقمية فاخرة</span>
+      <h1 class="sk-display sk-display--xl" style="margin:18px auto 0;max-width:840px">
+        مالك يدور حولك…<br><span class="sk-gradient-text">بهدوءٍ يليق بك</span>
+      </h1>
+      <p class="sk-lead" style="margin:22px auto 0;max-width:640px">
+        تحويل فوري، بطاقة زيتونية أنيقة، ومكافآت ذهبية تنمو مع كل عملية —
+        تجربة عربية واحدة متطابقة على هاتفك ومتصفحك.
+      </p>
+      <div class="sk-row" style="justify-content:center;margin-top:34px">
+        <a class="sk-btn sk-btn--primary sk-btn--lg" href="#pricing">افتح حسابك</a>
+        <a class="sk-btn sk-btn--ghost sk-btn--lg" href="#wallet">شاهد المحفظة ↓</a>
+      </div>
+      <div class="sk-row" style="justify-content:center;margin-top:40px;gap:16px">
+        <span class="sk-avatar-stack">
+          <span class="sk-avatar sk-avatar--sm">ن ع</span><span class="sk-avatar sk-avatar--sm">م س</span>
+          <span class="sk-avatar sk-avatar--sm">ل خ</span><span class="sk-avatar sk-avatar--sm">+٩</span>
+        </span>
+        <span class="sk-caption"><strong style="color:var(--sk-on-surface)">+٢٤٠ ألف عميل</strong> يثقون بسكون · ★★★★★ ٤٫٩</span>
+      </div>
+    </div>
+
+    <div class="phone" style="margin-top:56px" aria-hidden="true">
+      <div class="phone__screen">
+        <div class="sk-island" style="margin:0 auto 18px"><span class="sk-island__dot"></span><span class="sk-island__compact">تم استلام ١٬٢٠٠ ر.س ✦</span></div>
+        <div class="sk-balance-hero" style="padding:24px">
+          <div class="sk-balance-hero__label">الرصيد الإجمالي</div>
+          <div class="sk-balance-hero__amount" style="font-size:40px">٤٨٬٢٥٠ <small>ر.س</small></div>
+          <div class="sk-balance-hero__sub">▲ ١٢٫٤٪ هذا الشهر</div>
+        </div>
+        <div class="sk-action-tiles" style="grid-template-columns:repeat(4,1fr);margin-top:16px;gap:9px">
+          <button class="sk-action-tile" style="padding:14px 4px;font-size:12px"><span class="sk-action-tile__icon" style="width:42px;height:42px">⇄</span>تحويل</button>
+          <button class="sk-action-tile sk-action-tile--gold" style="padding:14px 4px;font-size:12px"><span class="sk-action-tile__icon" style="width:42px;height:42px">✦</span>مكافآت</button>
+          <button class="sk-action-tile" style="padding:14px 4px;font-size:12px"><span class="sk-action-tile__icon" style="width:42px;height:42px">▣</span>بطاقتي</button>
+          <button class="sk-action-tile" style="padding:14px 4px;font-size:12px"><span class="sk-action-tile__icon" style="width:42px;height:42px">◉</span>ادفع</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sk-section" id="features">
+  <div class="sk-container">
+    <span class="sk-eyebrow">لماذا سكون؟</span>
+    <h2 class="sk-display" style="margin:14px 0 12px">فخامة هادئة، <span class="sk-gold-text">في كل تفصيلة</span></h2>
+    <p class="sk-lead" style="max-width:620px">صُممت سكون كقطعة حرفية: زوايا بتلة ناعمة، نقطة ذهبية ترشدك، وحركة تنبض كالبذرة حين تتفتح.</p>
+    <div class="sk-grid sk-stagger" style="margin-top:44px">
+      <div class="sk-feature"><span class="sk-feature__icon">⚡</span><h3 class="sk-title" style="font-size:18px;margin-bottom:8px">تحويل في ثوانٍ</h3><p class="sk-muted" style="margin:0;line-height:1.75">حوّل لأي بنك محلي فورًا، على مدار الساعة، دون رسوم خفية — وتصلك الجزيرة العائمة بتأكيد أنيق.</p></div>
+      <div class="sk-feature"><span class="sk-feature__icon">✦</span><h3 class="sk-title" style="font-size:18px;margin-bottom:8px">مكافآت ذهبية</h3><p class="sk-muted" style="margin:0;line-height:1.75">نقاط «بذرة» على كل عملية، تتحول إلى خصومات وسفر وتجارب — وتتضاعف في عطلات نهاية الأسبوع.</p></div>
+      <div class="sk-feature"><span class="sk-feature__icon">🛡</span><h3 class="sk-title" style="font-size:18px;margin-bottom:8px">أمان بلا قلق</h3><p class="sk-muted" style="margin:0;line-height:1.75">بصمة وجه، بطاقة افتراضية لكل متجر، وتنبيه فوري لكل حركة — حماية مصرفية بلمسة هادئة.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sk-section" id="wallet" style="background:color-mix(in srgb,var(--sk-surface-container-low) 60%,transparent)">
+  <div class="sk-container sk-grid sk-grid--2" style="align-items:center">
+    <div>
+      <span class="sk-eyebrow">بطاقة سكون</span>
+      <h2 class="sk-display" style="margin:14px 0 12px">زيتونية…<br>وتُلاحَظ أينما حللت</h2>
+      <p class="sk-lead">بطاقة معدنية بلمسة ذهبية، حدود مرنة تتحكم بها من التطبيق، وكاش باك يصل إلى ٥٪ لدى شركائنا.</p>
+      <div class="sk-row" style="margin-top:28px">
+        <a class="sk-btn sk-btn--gold sk-btn--lg" href="#pricing">اطلب بطاقتك</a>
+        <span class="sk-badge sk-badge--gold">إصدار محدود</span>
+      </div>
+    </div>
+    <div class="sk-bank-card sk-hover-lift">
+      <div class="sk-row sk-row--between" style="position:relative"><strong style="font-size:19px">سكون</strong><span class="sk-seed-dot"></span></div>
+      <div class="sk-bank-card__number">5312&nbsp;&nbsp;••••&nbsp;&nbsp;••••&nbsp;&nbsp;2026</div>
+      <div class="sk-row sk-row--between" style="position:relative;font-size:13.5px;opacity:.85"><span>نورة العتيبي</span><span>12/29</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sk-section" id="pricing">
+  <div class="sk-container">
+    <div style="text-align:center">
+      <span class="sk-eyebrow" style="justify-content:center">الأسعار</span>
+      <h2 class="sk-display" style="margin:14px 0 10px">باقة على مقاسك</h2>
+      <div class="sk-tabs sk-tabs--pill" role="tablist" style="margin-top:18px">
+        <button class="sk-tab" role="tab" aria-selected="true">شهري</button>
+        <button class="sk-tab" role="tab" aria-selected="false">سنوي −٢٠٪</button>
+      </div>
+    </div>
+    <div class="sk-grid" style="margin-top:48px;align-items:start">
+      <div class="sk-pricing-card">
+        <span class="sk-label" style="font-size:15px">الأساسية</span>
+        <div class="sk-pricing-card__price">٠ <small>ر.س / شهر</small></div>
+        <p style="margin:0;opacity:.82;line-height:1.7">بداية هادئة لإدارة مالك اليومي.</p>
+        <ul class="sk-pricing-card__features"><li>تحويلات محلية مجانية</li><li>بطاقة افتراضية</li><li>نقاط بذرة ١٪</li></ul>
+        <a class="sk-btn sk-btn--secondary sk-btn--block" href="#" style="margin-top:auto">ابدأ مجانًا</a>
+      </div>
+      <div class="sk-pricing-card sk-pricing-card--featured">
+        <div class="sk-row sk-row--between"><span class="sk-label" style="font-size:15px">الذهبية</span><span class="sk-badge sk-badge--gold">الأكثر اختيارًا</span></div>
+        <div class="sk-pricing-card__price">٤٩ <small>ر.س / شهر</small></div>
+        <p style="margin:0;opacity:.85;line-height:1.7">البطاقة الزيتونية وكل امتيازاتها.</p>
+        <ul class="sk-pricing-card__features"><li>كاش باك حتى ٥٪</li><li>بطاقة معدنية فاخرة</li><li>دخول صالات المطارات</li><li>تحويل دولي بسعر السوق</li></ul>
+        <a class="sk-btn sk-btn--gold sk-btn--block" href="#" style="margin-top:auto">اشترك الآن</a>
+      </div>
+      <div class="sk-pricing-card">
+        <span class="sk-label" style="font-size:15px">الأعمال</span>
+        <div class="sk-pricing-card__price">١٤٩ <small>ر.س / شهر</small></div>
+        <p style="margin:0;opacity:.82;line-height:1.7">لفريقك ومتجرك، بلا تعقيد.</p>
+        <ul class="sk-pricing-card__features"><li>حسابات فريق وبطاقات موظفين</li><li>روابط دفع ومتجر إلكتروني</li><li>تقارير ومحاسبة تلقائية</li></ul>
+        <a class="sk-btn sk-btn--secondary sk-btn--block" href="#" style="margin-top:auto">تحدث معنا</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sk-section" id="faq" style="padding-top:0">
+  <div class="sk-container--narrow">
+    <h2 class="sk-headline" style="text-align:center;margin-bottom:30px">أسئلة تتردد كثيرًا</h2>
+    <div class="sk-accordion" id="faqAccordion">
+      <div class="sk-accordion__item" data-open="true"><button class="sk-accordion__trigger" aria-expanded="true">هل سكون بنك مرخّص؟<span class="sk-accordion__chevron">▾</span></button><div class="sk-accordion__panel">نعم، سكون مؤسسة مالية مرخّصة وتخضع لإشراف الجهات التنظيمية، وودائعك محمية وفق الأنظمة المعمول بها.</div></div>
+      <div class="sk-accordion__item" data-open="false"><button class="sk-accordion__trigger" aria-expanded="false">كيف أفتح حسابي؟<span class="sk-accordion__chevron">▾</span></button><div class="sk-accordion__panel">في أقل من خمس دقائق: رقم جوال، تحقق بالهوية، وبصمة وجه — وتصلك بطاقتك الافتراضية فورًا.</div></div>
+      <div class="sk-accordion__item" data-open="false"><button class="sk-accordion__trigger" aria-expanded="false">هل تعمل سكون على الويب والهاتف معًا؟<span class="sk-accordion__chevron">▾</span></button><div class="sk-accordion__panel">بالتأكيد؛ نفس التجربة ونفس الهوية على التطبيق والمتصفح، ومزامنة لحظية بينهما.</div></div>
+    </div>
+  </div>
+</section>
+
+<footer class="sk-footer">
+  <div class="sk-container">
+    <div class="sk-grid sk-grid--4">
+      <div><a class="sk-logo" href="#"><span class="sk-logo__mark">س</span>سكون</a><p class="sk-caption" style="margin-top:14px;line-height:1.8">مالك، بهدوء يليق بك.<br>صُنع بحب في الرياض.</p></div>
+      <div class="sk-stack" style="--sk-stack-gap:10px"><strong>المنتج</strong><a href="#features">المزايا</a><a href="#wallet">البطاقة</a><a href="#pricing">الأسعار</a></div>
+      <div class="sk-stack" style="--sk-stack-gap:10px"><strong>الشركة</strong><a href="#">من نحن</a><a href="#">الوظائف</a><a href="#">الصحافة</a></div>
+      <div class="sk-stack" style="--sk-stack-gap:10px"><strong>الدعم</strong><a href="#faq">الأسئلة الشائعة</a><a href="#">تواصل معنا</a><a href="#">الخصوصية</a></div>
+    </div>
+    <hr class="sk-divider sk-divider--seed" style="margin:36px 0 20px">
+    <p class="sk-caption">© ٢٠٢٦ سكون المالية — قالب تجريبي من مكتبة Sukoon UI.</p>
+  </div>
+</footer>
+
+<script>
+// تبديل الوضع الليلي + أكورديون + تبويبات الأسعار (بدون أي مكتبات)
+const root = document.documentElement;
+document.getElementById('themeToggle').addEventListener('click', (e) => {
+  const dark = root.dataset.theme !== 'dark';
+  root.dataset.theme = dark ? 'dark' : 'light';
+  e.currentTarget.textContent = dark ? '☀️' : '🌙';
+});
+document.querySelectorAll('#faqAccordion .sk-accordion__trigger').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const item = btn.parentElement, open = item.dataset.open === 'true';
+    document.querySelectorAll('#faqAccordion .sk-accordion__item').forEach((i) => {
+      i.dataset.open = 'false'; i.querySelector('.sk-accordion__trigger').setAttribute('aria-expanded', 'false');
+      const p = i.querySelector('.sk-accordion__panel'); if (p) p.hidden = true;
+    });
+    if (!open) { item.dataset.open = 'true'; btn.setAttribute('aria-expanded', 'true');
+      const p = item.querySelector('.sk-accordion__panel'); if (p) p.hidden = false; }
+  });
+});
+document.querySelectorAll('.sk-tabs .sk-tab').forEach((tab) => {
+  tab.addEventListener('click', () => {
+    tab.parentElement.querySelectorAll('.sk-tab').forEach((t) => t.setAttribute('aria-selected', 'false'));
+    tab.setAttribute('aria-selected', 'true');
+  });
+});
+</script>
+</body>
+</html>

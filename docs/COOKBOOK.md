@@ -1999,3 +1999,26 @@ SukoonLogoNotify.show(context,
 SukoonConnectButton(brand: SukoonBrand.gmail, onPressed: () {})
 SukoonLanguageChip.forFile('main.py')
 ```
+
+
+## v11 — فخامة بسطر واحد
+
+```dart
+// تطبيق هاتف فاخر كامل
+runApp(const SukoonLuxuryApp(title: 'تطبيقي', home: HomePage()));
+
+// صفحة هبوط / متجر / لوحة
+SukoonLandingPage(brand: 'سكون', headline: 'تصميم فاخر تلقائيًا');
+SukoonStorefront(brand: 'متجري', headline: 'تشكيلة الموسم', products: items);
+SukoonDashboardShell(destinations: dests, selectedIndex: i,
+    onDestinationSelected: (v) {}, content: page);
+
+// لوحة أوامر عربية ⌘K
+final cmd = await showSukoonCommandPalette(context, commands: commands);
+
+// إيموجي فاخر حقيقي
+SukoonEmojiButton(onPick: (e) => insert(e.unicode));
+SukoonEmojiText('أحب سكون ❤️🔥');
+
+// موقع فاخر: انسخ templates/web/landing.html واربط sukoon.css
+```

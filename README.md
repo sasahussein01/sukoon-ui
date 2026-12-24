@@ -7,7 +7,7 @@
 **Material 3 كاملة + زجاج سائل + حركة «إزهار البذرة» + عربي أولًا — في مكتبة واحدة، بسطر واحد.**
 
 [![Flutter](https://img.shields.io/badge/Flutter-stable-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
-[![Version](https://img.shields.io/badge/version-9.0.0-0E6B5C)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-11.0.0-0E6B5C)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/license-BSD--style%20%2B%20MIT-6B7C6B)](LICENSE)
 [![RTL](https://img.shields.io/badge/RTL-Arabic--first-C9A24B)](#العربية-واتجاه-rtl)
 [![pub.dev](https://img.shields.io/badge/pub.dev-قريبًا-lightgrey)](#التثبيت)
@@ -22,6 +22,19 @@
 
 </div>
 
+
+## 🌿 الجديد في v11 — مكتبة فاخرة للهاتف والموقع
+
+ليست تطبيقًا؛ **مكتبة أقوى** يبني بها أي شخص أو وكيل ذكاء اصطناعي
+تطبيق هاتف أو موقعًا فاخرًا تلقائيًا: أصداف بسطر واحد
+(`SukoonLuxuryApp`، `SukoonLandingPage`، `SukoonStorefront`،
+`SukoonDashboardShell`، `SukoonAgentAppV2`)، Studio Pro وDevTools،
+لوحة أوامر ⌘K عربية، تعاون حي، تكيّف ساعة→تلفاز، نمو وتحليلات،
+مستندات وبريد وهبوط ومتجر وقرّاء، مكانية وجسيمات، صوت ووصول،
+مزامنة وعدم اتصال، و**إيموجي Fluent 3D حقيقي ومتحرك** بمنتقي
+بروح تيليجرام. الويب وصل لتماثل فاخر: CSS بـ266 صنفًا ومكونات
+React و6 قوالب مواقع جاهزة في `templates/web/`. التفاصيل:
+[docs/V11.md](docs/V11.md) · [docs/EMOJI.md](docs/EMOJI.md).
 
 ## 🔌 الجديد في v10 — تكاملات API كلها
 
@@ -79,7 +92,7 @@ docs/COOKBOOK.md for copy-paste snippets. Start from the closest file in
 templates/ (ai_chat_app.dart, wallet_app.dart, shop_app.dart).
 
 Rules:
-- Add the git dependency (ref: v10.0.0) exactly as in AI_AGENT_GUIDE.md §2.
+- Add the git dependency (ref: v11.0.0) exactly as in AI_AGENT_GUIDE.md §2.
 - Import ONLY package:sukoon_ui/sukoon_ui.dart — never material.dart.
 - Wrap the app in SukoonApp(island: true, preset: …, locale: Locale('ar')).
 - Use Sukoon components/kits and themed Material 3 widgets; use
@@ -100,7 +113,7 @@ My app: <DESCRIBE YOUR APP, SCREENS, AND FEATURES HERE>
 
 هوية سكون الواحدة أصبحت عائلة متعددة المنصات: **Flutter هي
 الرائدة** في جذر المستودع (758 نوعًا + 14 موديولًا، نفس تبعية git
-بـ `ref: v10.0.0`)، وحزم أساس بنفس الهوية في `packages/` —
+بـ `ref: v11.0.0`)، وحزم أساس بنفس الهوية في `packages/` —
 SwiftUI وJetpack Compose وReact Native وWeb ورموز تصميم
 موحّدة — أندرويد الأصلي مشمول بحزمة Compose كاملة
 (`packages/sukoon-compose`، 22 مكوّنًا + ثيمات عشر + جزيرة). المصفوفة الكاملة ومستوى تحقق كل منصة في
@@ -109,7 +122,7 @@ SwiftUI وJetpack Compose وReact Native وWeb ورموز تصميم
 
 | المنصة | المسار | التثبيت |
 |---|---|---|
-| **Flutter** (رائدة) | جذر المستودع | تبعية git `ref: v10.0.0` |
+| **Flutter** (رائدة) | جذر المستودع | تبعية git `ref: v11.0.0` |
 | SwiftUI | `packages/sukoon-swiftui` | حزمة SPM محلية |
 | React Native | `packages/sukoon-react-native` | `npm install file:…/packages/sukoon-react-native` |
 | Web (CSS + React) | `packages/sukoon-web` | ربط `src/sukoon.css` أو React |
@@ -122,7 +135,7 @@ dependencies:
   sukoon_ui:
     git:
       url: https://github.com/sasahussein01/sukoon-ui.git
-      ref: v10.0.0
+      ref: v11.0.0
 ```
 
 ```swift
@@ -242,7 +255,7 @@ dependencies:
   sukoon_ui:
     git:
       url: https://github.com/sasahussein01/sukoon-ui.git
-      ref: v10.0.0   # اختياري: ثبّت على إصدار محدد
+      ref: v11.0.0   # اختياري: ثبّت على إصدار محدد
 ```
 
 أو من مسار محلي أثناء التطوير:
@@ -714,7 +727,7 @@ dependencies:
   sukoon_ui:
     git:
       url: https://github.com/sasahussein01/sukoon-ui.git
-      ref: v10.0.0
+      ref: v11.0.0
 ```
 
 Or, for local development: `sukoon_ui: { path: ../sukoon-ui-v3 }`.

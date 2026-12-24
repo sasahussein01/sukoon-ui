@@ -282,6 +282,23 @@ export 'src/sukoon/kits/sukoon_discovery.dart';
 // pro, motion library, accessibility/i18n, smart components).
 export 'src/sukoon/modules/modules.dart';
 
+// Sukoon UI v11: library-first luxury for phone + web — Studio Pro,
+// DevTools, command palette, collaboration, adaptive shells, growth,
+// content/documents, spatial, voice/a11y, offline sync, premium emoji
+// (Microsoft Fluent Emoji, MIT), one-liner luxury shells.
+export 'src/sukoon/v11/sukoon_adaptive_shell.dart';
+export 'src/sukoon/v11/sukoon_collaboration.dart';
+export 'src/sukoon/v11/sukoon_command_palette.dart';
+export 'src/sukoon/v11/sukoon_content.dart';
+export 'src/sukoon/v11/sukoon_devtools.dart';
+export 'src/sukoon/v11/sukoon_emoji.dart';
+export 'src/sukoon/v11/sukoon_growth.dart';
+export 'src/sukoon/v11/sukoon_luxury_shells.dart';
+export 'src/sukoon/v11/sukoon_spatial.dart';
+export 'src/sukoon/v11/sukoon_studio_pro.dart';
+export 'src/sukoon/v11/sukoon_sync.dart';
+export 'src/sukoon/v11/sukoon_voice_a11y.dart';
+
 // Integrated Liquid Glass elements (liquid_glass_widgets 1.33.0, MIT).
 export 'package:liquid_glass_widgets/liquid_glass_widgets.dart'
     show

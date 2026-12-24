@@ -3,7 +3,7 @@
 > **You are an AI coding agent. This file is written for you.** Read it
 > before writing any code against this repository, then build the complete
 > app the user asked for using Sukoon UI as the design system. Everything
-> here is verified against the v10.0.0 source (Flutter flagship; platform packages in §1.5): class names, constructor
+> here is verified against the v11.0.0 source (Flutter flagship; platform packages in §1.5): class names, constructor
 > parameters, and enum values are exact. If you need a class that is not
 > mentioned here, check [docs/API_REFERENCE.md](docs/API_REFERENCE.md)
 > (all 758 public Sukoon declarations) before inventing anything —
@@ -63,7 +63,7 @@ Requirements: Dart SDK `^3.13.0`, Flutter `>=3.47.0` (per `pubspec.yaml`).
 
 ## 1.5 Platform selection (new in v8 — read before choosing a package)
 
-Sukoon UI v10.0.0 is a multi-platform family with one identity (petal
+Sukoon UI v11.0.0 is a multi-platform family with one identity (petal
 corners `28/28/28/10`, golden seed dot, 10 light+dark presets, Seed
 Bloom motion, Arabic RTL first). **Flutter is the flagship** and stays
 at the repo root with the full catalog (758 public declarations, 14 v7
@@ -74,7 +74,7 @@ they are **not** ports of the full Flutter catalog. Full matrix:
 
 | User's stack | Use | Path | Install | Verification level |
 |---|---|---|---|---|
-| Flutter app | Flutter flagship (this guide) | repo root | git dependency `ref: v10.0.0` (§2) | analyze + tests + 65 goldens + demo APK |
+| Flutter app | Flutter flagship (this guide) | repo root | git dependency `ref: v11.0.0` (§2) | analyze + tests + 65 goldens + demo APK |
 | Native iOS/macOS (SwiftUI) | `SukoonUI` Swift package | `packages/sukoon-swiftui` | local SPM package (SPM cannot point at a monorepo subdir) | code review only here — build in Xcode before claiming it runs |
 | React Native / Expo | `@sukoon/ui-react-native` | `packages/sukoon-react-native` | `npm install file:…/packages/sukoon-react-native` (not on npm yet; GitHub install of a subdir does not work) | `tsc` strict passes, `dist/` built; no device run here |
 | Web (any framework / React) | `@sukoon/ui-web` | `packages/sukoon-web` | link `src/sukoon.css`, or React wrappers from the repo (not on npm yet) | `tsc --noEmit` passes + static demo |
@@ -108,7 +108,7 @@ dependencies:
   sukoon_ui:
     git:
       url: https://github.com/sasahussein01/sukoon-ui.git
-      ref: v10.0.0
+      ref: v11.0.0
 ```
 
 Then `flutter pub get`. No other setup is required for the UI itself:
@@ -1397,7 +1397,7 @@ docs/COOKBOOK.md for copy-paste snippets. Start from the closest file in
 templates/ (ai_chat_app.dart, wallet_app.dart, shop_app.dart).
 
 Rules:
-- Add the git dependency (ref: v10.0.0) exactly as in AI_AGENT_GUIDE.md §2.
+- Add the git dependency (ref: v11.0.0) exactly as in AI_AGENT_GUIDE.md §2.
 - Import ONLY package:sukoon_ui/sukoon_ui.dart — never material.dart.
 - Wrap the app in SukoonApp(island: true, preset: …, locale: Locale('ar')).
 - Use Sukoon components/kits and themed Material 3 widgets; use
@@ -1420,7 +1420,7 @@ Material 3 نفسه + زجاج سائل + جزيرة عائمة للإشعارا
 `import 'package:sukoon_ui/sukoon_ui.dart';` — ولا تستورد
 `material.dart` بجانبه أبدًا.
 
-- **التثبيت**: تبعية git على `ref: v10.0.0` (§2)، ثم
+- **التثبيت**: تبعية git على `ref: v11.0.0` (§2)، ثم
   `SukoonApp(island: true, preset: SukoonPreset.sukoon, locale: Locale('ar'), home: …)`.
 - **الثيمات**: `sukoon` الافتراضي، `onyxOlive` الداكن للمحافظ والمال،
   و٨ غيرها (§3) — كلٌّ منها فاتح وداكن، ويُبدَّل حيًّا بـ
@@ -1518,7 +1518,7 @@ SukoonBrandIcon(SukoonBrand.python, size: 28, variant: SukoonBrandIconVariant.ti
 ## 17. v10 API integrations (optional adapter packages)
 
 Core stays light. Add only needed adapters from `packages/` (git path
-deps, ref v10.0.0). Full matrix: `docs/INTEGRATIONS.md`; per-package
+deps, ref v11.0.0). Full matrix: `docs/INTEGRATIONS.md`; per-package
 README has platform setup (manifest/plist) — always do that setup.
 
 - Device: `sukoon_device` — `SukoonConnectivity.watchIsland(context)`,
@@ -1541,3 +1541,55 @@ README has platform setup (manifest/plist) — always do that setup.
   `SukoonAuthGate(home: ...)`; FCM push lands on island with brand logo.
 - Rules: never add plugins to core; guard every device call; Arabic
   error copy; verify with `flutter analyze` in the adapter package.
+
+
+## 18. v11 — Build a luxury phone app / luxury website (playbooks)
+
+Sukoon is a LIBRARY, not an app. Your job as an agent: compose library
+APIs so the result looks like a global-company product automatically.
+Never hand-roll buttons/cards/colors; never copy demo screens.
+
+### 18.1 Luxury phone app in 6 steps
+1. Depend on sukoon_ui `ref: v11.0.0` (§2). One import only.
+2. Shell: `SukoonLuxuryApp(title: ..., home: ...)` — island, ⌘K
+   palette (pass `commands:`), DevTools in debug come free.
+3. Navigation: `SukoonAdaptiveShell`/`SukoonDashboardShell` with
+   `SukoonShellDestination`s — phone pill, tablet rail, web sidebar,
+   TV focus tiles, watch list, automatically.
+4. Screens from kits, not raw widgets: wallet (§wallet), agent
+   (`SukoonAgentAppV2`), social/health/commerce modules, forms,
+   notifications (`SukoonNotify` + island logos), emoji
+   (`SukoonEmojiButton`, `SukoonBigEmojiBubble`).
+5. Luxury rules: page padding 16–24, 8pt rhythm, petal corners,
+   one primary + gold accents, big calm headlines, tabular money
+   numbers, Seed Bloom motion only, Arabic RTL first.
+6. Verify: `flutter analyze`, widget tests, golden screenshots at
+   390x844 inspected visually, APK dex/arsc checks (§troubleshooting).
+
+### 18.2 Luxury website in 6 steps
+1. Use `packages/sukoon-web`: link `src/sukoon.css`, set
+   `<html dir="rtl" data-preset="sukoon" data-theme="light">`.
+2. Start from a template in `templates/web/` (landing, dashboard,
+   store, agent, portfolio, saas-pricing) — HTML or React twin.
+3. Compose `sk-*` classes / React components (parity table in
+   `packages/sukoon-web/README.md`): topnav, hero, pricing, agent
+   cards, wallet cards, command palette (⌘K), island, emoji picker.
+4. Presets/dark/RTL are attributes only — never fork the CSS.
+5. Responsive: container max 1120, breakpoints 600/1024, bottom nav
+   on mobile, sidebar on desktop (dashboard template shows how).
+6. Verify: `tsc --noEmit` for React; open templates in a browser and
+   eyeball RTL/dark/presets.
+
+### 18.3 v11 API map
+Studio Pro `SukoonStudioPro` · DevTools `SukoonDevToolsOverlay` ·
+Palette `showSukoonCommandPalette` · Collaboration
+`SukoonPresenceStack`/`SukoonLiveCursors`/`showSukoonCollabShareSheet` ·
+Adaptive `SukoonAdaptiveShell`/`SukoonTwoPane`/`SukoonDeviceFrame` ·
+Growth `SukoonCoachTour`/`SukoonAnalyticsDashboard` ·
+Content `SukoonInvoiceDoc`/`SukoonLandingPage`/`SukoonStorefront` ·
+Spatial `SukoonTiltCardV2`/`SukoonParticleField`/`SukoonMagneticDock` ·
+Voice `SukoonVoiceOrb`/`SukoonVoiceCommandSheet` ·
+Sync `SukoonSyncQueueManager`/`SukoonConflictSheet` ·
+Emoji `SukoonEmojiPicker`/`SukoonEmojiText`/`SukoonStickerPack`
+(docs/EMOJI.md — Fluent Emoji MIT; user Telegram packs are imported
+by their owners via `SukoonStickerPack.fromAssets/fromUrls`).

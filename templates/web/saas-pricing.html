@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<!-- Sukoon UI v11 — قالب أسعار SaaS (تبديل شهري/سنوي + مقارنة + أسئلة + تسجيل).
+     رابط CSS نسبي من داخل المستودع؛ في مشروعك: import '@sukoon/ui-web/css'. -->
+<html lang="ar" dir="rtl" data-preset="violet" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أسعار منصة بذرة — ابدأ مجانًا</title>
+<meta name="description" content="باقات مرنة لمنصة بذرة لإدارة فرق العمل: ابدأ مجانًا وارتقِ حين تنمو.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../packages/sukoon-web/src/sukoon.css">
+<style>body{margin:0}</style>
+</head>
+<body class="sk-root">
+
+<header class="sk-topnav">
+  <a class="sk-logo" href="#"><span class="sk-logo__mark">ب</span>بذرة</a>
+  <nav class="sk-topnav__links" aria-label="التنقل الرئيسي">
+    <a class="sk-topnav__link" href="#">المنتج</a>
+    <a class="sk-topnav__link" href="#" aria-current="page">الأسعار</a>
+    <a class="sk-topnav__link" href="#faq">الأسئلة</a>
+  </nav>
+  <span class="sk-spacer"></span>
+  <button class="sk-icon-btn" id="themeToggle" aria-label="تبديل الوضع الليلي">🌙</button>
+  <a class="sk-btn sk-btn--ghost sk-btn--sm sk-hide-mobile" href="#">تسجيل الدخول</a>
+  <button class="sk-btn sk-btn--primary sk-btn--sm" data-open-signup>ابدأ مجانًا</button>
+</header>
+
+<section class="sk-hero">
+  <span class="sk-hero__orb" style="width:210px;height:210px;top:26px;inset-inline-start:8%"></span>
+  <div class="sk-container sk-hero__inner" style="text-align:center;padding-bottom:56px">
+    <span class="sk-eyebrow" style="justify-content:center">الأسعار</span>
+    <h1 class="sk-display sk-display--xl" style="margin:16px auto 0;max-width:760px">ابدأ صغيرًا…<br><span class="sk-gradient-text">وانمُ بهدوء</span></h1>
+    <p class="sk-lead" style="margin:20px auto 0;max-width:580px">بدون بطاقة ائتمان، وبدون مفاجآت. ألغِ في أي وقت واحتفظ ببياناتك.</p>
+    <div class="sk-row" style="justify-content:center;margin-top:32px;gap:14px">
+      <span style="font-weight:650">شهري</span>
+      <button class="sk-toggle" id="billingToggle" role="switch" aria-checked="false" aria-label="الدفع السنوي"></button>
+      <span style="font-weight:650">سنوي</span>
+      <span class="sk-badge sk-badge--gold">وفّر ٢٠٪</span>
+    </div>
+  </div>
+</section>
+
+<main class="sk-container" style="padding-bottom:72px">
+  <div class="sk-grid sk-stagger" style="align-items:start;margin-top:-8px">
+    <div class="sk-pricing-card">
+      <span class="sk-label" style="font-size:15px">البذرة</span>
+      <div class="sk-pricing-card__price"><span data-monthly="٠" data-yearly="٠">٠</span> <small>ر.س / شهر</small></div>
+      <p style="margin:0;opacity:.82;line-height:1.7">للفرد والمشاريع الناشئة.</p>
+      <ul class="sk-pricing-card__features">
+        <li>حتى ٥ أعضاء فريق</li><li>٣ مشاريع نشطة</li><li>تقارير أساسية</li><li>دعم بالبريد</li>
+      </ul>
+      <button class="sk-btn sk-btn--secondary sk-btn--block" style="margin-top:auto" data-open-signup>ابدأ مجانًا</button>
+    </div>
+
+    <div class="sk-pricing-card sk-pricing-card--featured">
+      <div class="sk-row sk-row--between"><span class="sk-label" style="font-size:15px">النمو ✦</span><span class="sk-badge sk-badge--gold">الأكثر اختيارًا</span></div>
+      <div class="sk-pricing-card__price"><span data-monthly="٤٩" data-yearly="٣٩">٤٩</span> <small>ر.س / شهر</small></div>
+      <p style="margin:0;opacity:.85;line-height:1.7">للفرق التي تنمو وتحتاج قوة أكبر.</p>
+      <ul class="sk-pricing-card__features">
+        <li>أعضاء بلا حدود</li><li>مشاريع بلا حدود</li><li>أتمتة وتكاملات (Slack، GitHub…)</li>
+        <li>تقارير متقدمة ورسوم حية</li><li>دعم أولوية خلال ساعة</li>
+      </ul>
+      <button class="sk-btn sk-btn--gold sk-btn--block" style="margin-top:auto" data-open-signup>جرّب ١٤ يومًا مجانًا</button>
+    </div>
+
+    <div class="sk-pricing-card">
+      <span class="sk-label" style="font-size:15px">المؤسسات</span>
+      <div class="sk-pricing-card__price"><span data-monthly="١٤٩" data-yearly="١١٩">١٤٩</span> <small>ر.س / شهر</small></div>
+      <p style="margin:0;opacity:.82;line-height:1.7">أمان وتحكم على مستوى المؤسسة.</p>
+      <ul class="sk-pricing-card__features">
+        <li>تسجيل دخول موحد SSO</li><li>سجلات تدقيق كاملة</li><li>استضافة خاصة</li><li>مدير نجاح مخصص</li>
+      </ul>
+      <button class="sk-btn sk-btn--secondary sk-btn--block" style="margin-top:auto" data-open-signup>تحدث مع المبيعات</button>
+    </div>
+  </div>
+
+  <section style="margin-top:72px">
+    <h2 class="sk-headline" style="text-align:center;margin-bottom:30px">مقارنة سريعة</h2>
+    <div class="sk-table-wrap">
+      <table class="sk-table">
+        <thead><tr><th>الميزة</th><th>البذرة</th><th>النمو ✦</th><th>المؤسسات</th></tr></thead>
+        <tbody>
+          <tr><td>أعضاء الفريق</td><td>٥</td><td>بلا حدود</td><td>بلا حدود</td></tr>
+          <tr><td>المشاريع</td><td>٣</td><td>بلا حدود</td><td>بلا حدود</td></tr>
+          <tr><td>الأتمتة والتكاملات</td><td>—</td><td>✓</td><td>✓</td></tr>
+          <tr><td>تسجيل دخول موحد SSO</td><td>—</td><td>—</td><td>✓</td></tr>
+          <tr><td>الدعم</td><td>بريد</td><td>أولوية</td><td>مدير مخصص</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="faq" style="margin-top:72px">
+    <div class="sk-container--narrow">
+      <h2 class="sk-headline" style="text-align:center;margin-bottom:28px">أسئلة الأسعار</h2>
+      <div class="sk-accordion" id="faqAccordion">
+        <div class="sk-accordion__item" data-open="true"><button class="sk-accordion__trigger" aria-expanded="true">هل أحتاج بطاقة ائتمان للتجربة؟<span class="sk-accordion__chevron">▾</span></button><div class="sk-accordion__panel">لا. جرّب باقة النمو ١٤ يومًا كاملة دون أي بيانات دفع، وسنذكّرك قبل انتهائها.</div></div>
+        <div class="sk-accordion__item" data-open="false"><button class="sk-accordion__trigger" aria-expanded="false">ماذا يحدث لبياناتي عند الإلغاء؟<span class="sk-accordion__chevron">▾</span></button><div class="sk-accordion__panel">تبقى بياناتك متاحة للتصدير ٩٠ يومًا، ويمكنك العودة في أي وقت دون فقدان شيء.</div></div>
+        <div class="sk-accordion__item" data-open="false"><button class="sk-accordion__trigger" aria-expanded="false">هل توجد خصومات للجهات غير الربحية؟<span class="sk-accordion__chevron">▾</span></button><div class="sk-accordion__panel">نعم، خصم ٥٠٪ للجمعيات والمؤسسات التعليمية — راسلنا من بريدك الرسمي.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sk-balance-hero" style="margin-top:72px;text-align:center">
+    <h2 class="sk-display" style="position:relative;z-index:1;margin:0 0 12px">بذرتك الأولى… علينا 🌿</h2>
+    <p class="sk-balance-hero__sub" style="max-width:520px;margin-inline:auto">انضم إلى أكثر من ١٢ ألف فريق يدير عمله بهدوء مع بذرة.</p>
+    <div class="sk-row" style="justify-content:center;margin-top:26px;position:relative;z-index:1">
+      <button class="sk-btn sk-btn--gold sk-btn--lg" data-open-signup>ابدأ مجانًا الآن</button>
+    </div>
+  </section>
+</main>
+
+<footer class="sk-footer">
+  <div class="sk-container sk-row sk-row--between">
+    <a class="sk-logo" href="#"><span class="sk-logo__mark">ب</span>بذرة</a>
+    <p class="sk-caption">© ٢٠٢٦ بذرة — قالب أسعار SaaS من Sukoon UI (preset: violet).</p>
+  </div>
+</footer>
+
+<dialog class="sk-dialog" id="signupDialog" aria-labelledby="signupTitle">
+  <div class="sk-dialog__body">
+    <h2 class="sk-title" id="signupTitle">أنشئ حسابك ✦</h2>
+    <p class="sk-muted" style="margin:6px 0 20px;line-height:1.7">دقيقة واحدة وتبدأ. بدون بطاقة ائتمان.</p>
+    <form id="signupForm" class="sk-stack" style="--sk-stack-gap:15px">
+      <div class="sk-field"><label class="sk-field__label" for="suName">الاسم</label><input class="sk-input" id="suName" required placeholder="اسمك الكريم"></div>
+      <div class="sk-field"><label class="sk-field__label" for="suEmail">البريد المهني</label><input class="sk-input" id="suEmail" type="email" required placeholder="you@company.com" dir="ltr" style="text-align:end"></div>
+      <label class="sk-choice-row"><input type="checkbox" class="sk-check" required>
+        <span style="flex:1;font-size:14px">أوافق على <strong>شروط الاستخدام</strong> وسياسة الخصوصية</span></label>
+      <div class="sk-dialog__actions" style="padding:0">
+        <button type="button" class="sk-btn sk-btn--ghost" id="closeSignup">إلغاء</button>
+        <button type="submit" class="sk-btn sk-btn--primary">إنشاء الحساب</button>
+      </div>
+    </form>
+    <div class="sk-row" style="margin:20px 0 14px"><hr class="sk-divider" style="flex:1"><span class="sk-caption">أو تابع عبر</span><hr class="sk-divider" style="flex:1"></div>
+    <div class="sk-stack" style="--sk-stack-gap:10px" id="connectButtons"></div>
+  </div>
+</dialog>
+<div class="sk-toast-stack" id="toasts" aria-live="polite"></div>
+
+<script>
+const root = document.documentElement;
+document.getElementById('themeToggle').addEventListener('click', (e) => {
+  const dark = root.dataset.theme !== 'dark';
+  root.dataset.theme = dark ? 'dark' : 'light';
+  e.currentTarget.textContent = dark ? '☀️' : '🌙';
+});
+// تبديل شهري/سنوي
+const billing = document.getElementById('billingToggle');
+billing.addEventListener('click', () => {
+  const yearly = billing.getAttribute('aria-checked') !== 'true';
+  billing.setAttribute('aria-checked', String(yearly));
+  document.querySelectorAll('[data-monthly]').forEach((el) => {
+    el.textContent = yearly ? el.dataset.yearly : el.dataset.monthly;
+  });
+});
+// أكورديون
+document.querySelectorAll('#faqAccordion .sk-accordion__trigger').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const item = btn.parentElement, open = item.dataset.open === 'true';
+    document.querySelectorAll('#faqAccordion .sk-accordion__item').forEach((i) => {
+      i.dataset.open = 'false'; i.querySelector('.sk-accordion__trigger').setAttribute('aria-expanded', 'false');
+      const p = i.querySelector('.sk-accordion__panel'); if (p) p.hidden = true;
+    });
+    if (!open) { item.dataset.open = 'true'; btn.setAttribute('aria-expanded', 'true');
+      const p = item.querySelector('.sk-accordion__panel'); if (p) p.hidden = false; }
+  });
+});
+// حوار التسجيل + أزرار الربط بالعلامات
+const dialog = document.getElementById('signupDialog');
+document.querySelectorAll('[data-open-signup]').forEach((btn) =>
+  btn.addEventListener('click', () => dialog.showModal()));
+document.getElementById('closeSignup').addEventListener('click', () => dialog.close());
+dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+document.getElementById('signupForm').addEventListener('submit', (e) => {
+  e.preventDefault(); dialog.close();
+  const el = document.createElement('div');
+  el.className = 'sk-toast sk-toast--success';
+  el.textContent = 'أهلًا بك في بذرة 🌿 تحقق من بريدك لتفعيل الحساب.';
+  document.getElementById('toasts').appendChild(el);
+  setTimeout(() => el.remove(), 3800);
+});
+const brands = [
+  { name: 'Google', ar: 'جوجل', color: '#4285F4', glyph: 'G' },
+  { name: 'GitHub', ar: 'جيت هب', color: '#24292F', glyph: '⌘' },
+  { name: 'Apple', ar: 'آبل', color: '#111111', glyph: '' },
+];
+document.getElementById('connectButtons').innerHTML = brands.map((b) => `
+  <button type="button" class="sk-connect-btn sk-connect-btn--outline sk-connect-btn--block" style="--sk-brand:${b.color}">
+    <span class="sk-connect-btn__disc" aria-hidden="true"><strong>${b.glyph}</strong></span>
+    المتابعة عبر ${b.ar} (${b.name})
+  </button>`).join('');
+</script>
+</body>
+</html>
