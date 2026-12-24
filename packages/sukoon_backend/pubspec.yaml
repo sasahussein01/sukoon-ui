@@ -1,0 +1,36 @@
+name: sukoon_backend
+description: "Sukoon Backend — optional Supabase + Firebase adapters for Sukoon UI: guarded init with graceful demo mode, unified auth user + SukoonAuthGate, realtime/Firestore streams, storage upload with Island progress, and FCM push into the Sukoon Island + notification center. Arabic errors, RTL first."
+version: 10.0.0
+# Monorepo package: depends on sukoon_ui by path (../../). Remove
+# this line and switch to a hosted sukoon_ui constraint to publish.
+publish_to: none
+homepage: https://github.com/sasahussein01/sukoon-ui
+repository: https://github.com/sasahussein01/sukoon-ui/tree/main/packages/sukoon_backend
+issue_tracker: https://github.com/sasahussein01/sukoon-ui/issues
+
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  sukoon_ui:
+    path: ../../
+  supabase_flutter: ^2.18.6
+  firebase_core: ^5.3.0
+  firebase_auth: ^7.2.0
+  cloud_firestore: ^7.3.0
+  firebase_messaging: ^17.2.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+topics:
+  - ui
+  - backend
+  - supabase
+  - firebase
+  - auth

@@ -1,0 +1,44 @@
+name: sukoon_device
+description: "Sukoon Device — optional device adapter for Sukoon UI v10: battery, connectivity, sensors, rich haptics, biometrics, permissions, location, share, deep links, in-app review, background sync and system notifications, all wired into the Sukoon Island / Notify / adaptive effects with Arabic RTL defaults and graceful no-op fallbacks."
+version: 10.0.0
+publish_to: none
+homepage: https://github.com/sasahussein01/sukoon-ui
+repository: https://github.com/sasahussein01/sukoon-ui
+issue_tracker: https://github.com/sasahussein01/sukoon-ui/issues
+
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  sukoon_ui:
+    path: ../../
+  battery_plus: ^7.1.2
+  connectivity_plus: ^7.3.1
+  sensors_plus: ^7.1.1
+  vibration: ^3.3.0
+  local_auth: ^3.0.4
+  permission_handler: ^13.1.1
+  geolocator: ^14.2.0
+  share_plus: ^13.3.1
+  app_links: ^7.2.2
+  in_app_review: ^2.0.12
+  workmanager: ^0.10.11
+  flutter_local_notifications: ^23.2.0
+  # Direct dep: flutter_local_notifications zonedSchedule needs TZDateTime.
+  timezone: ^0.11.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+topics:
+  - ui
+  - device
+  - battery
+  - connectivity
+  - notifications
+  - rtl

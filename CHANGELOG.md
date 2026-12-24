@@ -3,6 +3,28 @@
 كل التغييرات المهمة في Sukoon UI موثقة هنا.
 يتبع المشروع [Semantic Versioning](https://semver.org/lang/ar/).
 
+## [10.0.0] — 2026-12-24
+
+إصدار «التكاملات»: كل مكتبات API القوية حزم اختيارية أنيقة، والقلب
+خفيف كما هو.
+
+### أُضيف
+- **`packages/sukoon_device`**: battery_plus، connectivity_plus
+  (7.3.1 لتعارض dbus)، sensors_plus، vibration، local_auth،
+  permission_handler، geolocator، share_plus، app_links،
+  in_app_review، workmanager، flutter_local_notifications — مربوطة
+  بالجزيرة والتكيّف والدفع ومركز الإشعارات.
+- **`packages/sukoon_media`**: rive، flutter_animate (Seed Bloom)،
+  confetti بذور، cached_network_image، just_audio، video_player،
+  image/file picker، mobile_scanner، qr_flutter (QR دفع/2FA حقيقي).
+- **`packages/sukoon_data`**: dio (إعادة/كاش/أخطاء عربية)،
+  web_socket_channel (بث وكيل)، go_router، Riverpod، Markdown.
+- **`packages/sukoon_backend`**: Supabase + Firebase كاملة
+  (auth/firestore/messaging) بوضع تجريبي آمن ودفع للجزيرة بشعار.
+- تطبيق تجريبي: شاشتا «التكاملات» و«تكاملات حية» (كتالوج ومحاكاة؛
+  الإضافات الأصلية غير مضمّنة في APK التجميع اليدوي).
+- توثيق: `docs/INTEGRATIONS.md` ووصفات في دليل الوكلاء.
+
 ## [9.1.0] — 2026-12-24
 
 إصدار «الشعارات الحقيقية»: استبدال أيقونات العلامات المرسومة يدويًا

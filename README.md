@@ -23,6 +23,18 @@
 </div>
 
 
+## 🔌 الجديد في v10 — تكاملات API كلها
+
+القلب خفيف، والقوة حزم اختيارية في `packages/` بواجهات أنيقة مربوطة
+بالجزيرة والدفع والتكيّف: **`sukoon_device`** (بطارية وشبكة وحساسات
+واهتزاز وبصمة وأذونات وموقع ومشاركة وروابط عميقة وتقييم ومهام خلفية
+وإشعارات نظام) · **`sukoon_media`** (Rive وflutter_animate وconfetti
+وصور شبكية وصوت وفيديو ومرفقات وماسح QR وتوليد QR) ·
+**`sukoon_data`** (dio وWebSocket وgo_router وRiverpod وMarkdown) ·
+**`sukoon_backend`** (Supabase وFirebase كاملة: حسابات ومزامنة ودفع
+للجزيرة بشعار، ووضع تجريبي آمن بدون إعداد). التفاصيل والمصفوفة في
+[docs/INTEGRATIONS.md](docs/INTEGRATIONS.md).
+
 ## ✨ الجديد في v9 — وكيل فاخر + شعارات + جزيرة بشعارات
 
 - **Sukoon Agent Kit Pro**: تطبيق وكيل ذكاء اصطناعي كامل بسطر واحد
@@ -67,7 +79,7 @@ docs/COOKBOOK.md for copy-paste snippets. Start from the closest file in
 templates/ (ai_chat_app.dart, wallet_app.dart, shop_app.dart).
 
 Rules:
-- Add the git dependency (ref: v9.1.0) exactly as in AI_AGENT_GUIDE.md §2.
+- Add the git dependency (ref: v10.0.0) exactly as in AI_AGENT_GUIDE.md §2.
 - Import ONLY package:sukoon_ui/sukoon_ui.dart — never material.dart.
 - Wrap the app in SukoonApp(island: true, preset: …, locale: Locale('ar')).
 - Use Sukoon components/kits and themed Material 3 widgets; use
@@ -88,7 +100,7 @@ My app: <DESCRIBE YOUR APP, SCREENS, AND FEATURES HERE>
 
 هوية سكون الواحدة أصبحت عائلة متعددة المنصات: **Flutter هي
 الرائدة** في جذر المستودع (758 نوعًا + 14 موديولًا، نفس تبعية git
-بـ `ref: v9.1.0`)، وحزم أساس بنفس الهوية في `packages/` —
+بـ `ref: v10.0.0`)، وحزم أساس بنفس الهوية في `packages/` —
 SwiftUI وJetpack Compose وReact Native وWeb ورموز تصميم
 موحّدة — أندرويد الأصلي مشمول بحزمة Compose كاملة
 (`packages/sukoon-compose`، 22 مكوّنًا + ثيمات عشر + جزيرة). المصفوفة الكاملة ومستوى تحقق كل منصة في
@@ -97,7 +109,7 @@ SwiftUI وJetpack Compose وReact Native وWeb ورموز تصميم
 
 | المنصة | المسار | التثبيت |
 |---|---|---|
-| **Flutter** (رائدة) | جذر المستودع | تبعية git `ref: v9.1.0` |
+| **Flutter** (رائدة) | جذر المستودع | تبعية git `ref: v10.0.0` |
 | SwiftUI | `packages/sukoon-swiftui` | حزمة SPM محلية |
 | React Native | `packages/sukoon-react-native` | `npm install file:…/packages/sukoon-react-native` |
 | Web (CSS + React) | `packages/sukoon-web` | ربط `src/sukoon.css` أو React |
@@ -110,7 +122,7 @@ dependencies:
   sukoon_ui:
     git:
       url: https://github.com/sasahussein01/sukoon-ui.git
-      ref: v9.1.0
+      ref: v10.0.0
 ```
 
 ```swift
@@ -230,7 +242,7 @@ dependencies:
   sukoon_ui:
     git:
       url: https://github.com/sasahussein01/sukoon-ui.git
-      ref: v9.1.0   # اختياري: ثبّت على إصدار محدد
+      ref: v10.0.0   # اختياري: ثبّت على إصدار محدد
 ```
 
 أو من مسار محلي أثناء التطوير:
@@ -702,7 +714,7 @@ dependencies:
   sukoon_ui:
     git:
       url: https://github.com/sasahussein01/sukoon-ui.git
-      ref: v9.1.0
+      ref: v10.0.0
 ```
 
 Or, for local development: `sukoon_ui: { path: ../sukoon-ui-v3 }`.

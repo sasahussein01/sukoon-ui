@@ -16,6 +16,7 @@ import 'package:sukoon_demo/v62_screens.dart';
 import 'package:sukoon_demo/v7_screens.dart';
 import 'package:sukoon_demo/v8_screens.dart';
 import 'package:sukoon_demo/v9_screens.dart';
+import 'package:sukoon_demo/v10_screens.dart';
 import 'package:sukoon_ui/sukoon_ui.dart';
 
 Future<void> _loadFonts() async {
@@ -788,5 +789,13 @@ void main() {
   });
   testWidgets('72 language chips', (tester) async {
     await _shoot(tester, _app(const LanguageChipsScreenV9(), tab: 3), '72-language-chips');
+  });
+
+  // ---- v10 integrations ----
+  testWidgets('73 integrations', (tester) async {
+    await _shoot(tester, _app(const IntegrationsScreenV10(), tab: 3), '73-integrations');
+  });
+  testWidgets('74 integrations showcase', (tester) async {
+    await _shoot(tester, _app(const IntegrationsShowcaseV10(), tab: 3), '74-integrations-showcase');
   });
 }

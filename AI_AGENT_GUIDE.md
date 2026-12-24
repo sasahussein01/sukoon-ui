@@ -3,7 +3,7 @@
 > **You are an AI coding agent. This file is written for you.** Read it
 > before writing any code against this repository, then build the complete
 > app the user asked for using Sukoon UI as the design system. Everything
-> here is verified against the v9.1.0 source (Flutter flagship; platform packages in §1.5): class names, constructor
+> here is verified against the v10.0.0 source (Flutter flagship; platform packages in §1.5): class names, constructor
 > parameters, and enum values are exact. If you need a class that is not
 > mentioned here, check [docs/API_REFERENCE.md](docs/API_REFERENCE.md)
 > (all 758 public Sukoon declarations) before inventing anything —
@@ -63,7 +63,7 @@ Requirements: Dart SDK `^3.13.0`, Flutter `>=3.47.0` (per `pubspec.yaml`).
 
 ## 1.5 Platform selection (new in v8 — read before choosing a package)
 
-Sukoon UI v9.1.0 is a multi-platform family with one identity (petal
+Sukoon UI v10.0.0 is a multi-platform family with one identity (petal
 corners `28/28/28/10`, golden seed dot, 10 light+dark presets, Seed
 Bloom motion, Arabic RTL first). **Flutter is the flagship** and stays
 at the repo root with the full catalog (758 public declarations, 14 v7
@@ -74,7 +74,7 @@ they are **not** ports of the full Flutter catalog. Full matrix:
 
 | User's stack | Use | Path | Install | Verification level |
 |---|---|---|---|---|
-| Flutter app | Flutter flagship (this guide) | repo root | git dependency `ref: v9.1.0` (§2) | analyze + tests + 65 goldens + demo APK |
+| Flutter app | Flutter flagship (this guide) | repo root | git dependency `ref: v10.0.0` (§2) | analyze + tests + 65 goldens + demo APK |
 | Native iOS/macOS (SwiftUI) | `SukoonUI` Swift package | `packages/sukoon-swiftui` | local SPM package (SPM cannot point at a monorepo subdir) | code review only here — build in Xcode before claiming it runs |
 | React Native / Expo | `@sukoon/ui-react-native` | `packages/sukoon-react-native` | `npm install file:…/packages/sukoon-react-native` (not on npm yet; GitHub install of a subdir does not work) | `tsc` strict passes, `dist/` built; no device run here |
 | Web (any framework / React) | `@sukoon/ui-web` | `packages/sukoon-web` | link `src/sukoon.css`, or React wrappers from the repo (not on npm yet) | `tsc --noEmit` passes + static demo |
@@ -108,7 +108,7 @@ dependencies:
   sukoon_ui:
     git:
       url: https://github.com/sasahussein01/sukoon-ui.git
-      ref: v9.1.0
+      ref: v10.0.0
 ```
 
 Then `flutter pub get`. No other setup is required for the UI itself:
@@ -1397,7 +1397,7 @@ docs/COOKBOOK.md for copy-paste snippets. Start from the closest file in
 templates/ (ai_chat_app.dart, wallet_app.dart, shop_app.dart).
 
 Rules:
-- Add the git dependency (ref: v9.1.0) exactly as in AI_AGENT_GUIDE.md §2.
+- Add the git dependency (ref: v10.0.0) exactly as in AI_AGENT_GUIDE.md §2.
 - Import ONLY package:sukoon_ui/sukoon_ui.dart — never material.dart.
 - Wrap the app in SukoonApp(island: true, preset: …, locale: Locale('ar')).
 - Use Sukoon components/kits and themed Material 3 widgets; use
@@ -1420,7 +1420,7 @@ Material 3 نفسه + زجاج سائل + جزيرة عائمة للإشعارا
 `import 'package:sukoon_ui/sukoon_ui.dart';` — ولا تستورد
 `material.dart` بجانبه أبدًا.
 
-- **التثبيت**: تبعية git على `ref: v9.1.0` (§2)، ثم
+- **التثبيت**: تبعية git على `ref: v10.0.0` (§2)، ثم
   `SukoonApp(island: true, preset: SukoonPreset.sukoon, locale: Locale('ar'), home: …)`.
 - **الثيمات**: `sukoon` الافتراضي، `onyxOlive` الداكن للمحافظ والمال،
   و٨ غيرها (§3) — كلٌّ منها فاتح وداكن، ويُبدَّل حيًّا بـ
@@ -1513,3 +1513,31 @@ SukoonConnectButton(brand: SukoonBrand.gmail, onPressed: connectGmail)
 SukoonLanguageChip.forFile('lib/main.dart')
 SukoonBrandIcon(SukoonBrand.python, size: 28, variant: SukoonBrandIconVariant.tile)
 ```
+
+
+## 17. v10 API integrations (optional adapter packages)
+
+Core stays light. Add only needed adapters from `packages/` (git path
+deps, ref v10.0.0). Full matrix: `docs/INTEGRATIONS.md`; per-package
+README has platform setup (manifest/plist) — always do that setup.
+
+- Device: `sukoon_device` — `SukoonConnectivity.watchIsland(context)`,
+  `SukoonBattery.bindAdaptive(controller)`,
+  `await SukoonBiometric.authenticate(context)`,
+  `SukoonPermissions.request(context, Permission.camera)`,
+  `SukoonSystemNotifications.show(...)` (mirrors to island+center),
+  `SukoonDeepLinks.watch(context, onLink: ...)`, `SukoonShare.text(...)`.
+- Media: `sukoon_media` — `SukoonScannerScreen(onResult: ...)`,
+  `SukoonQrCode(data: ...)`, `SukoonNetworkImage(url)`,
+  `SukoonAudioPlayer` + view, `SukoonVideo`, `SukoonRive.asset(...)`,
+  `SukoonCelebration.celebrate(context)`, animate presets
+  `widget.bloomIn()`.
+- Data: `sukoon_data` — `SukoonApiClient(baseUrl:, context:)` typed
+  get/post with retry/cache/Arabic island errors;
+  `SukoonLiveStream(url).agentTokens()`; `SukoonRouter.create(...)`
+  with auth guard; `SukoonRiverpodApp`; `SukoonMarkdown(data)`.
+- Backend: `sukoon_backend` — `SukoonSupabase.init(url:, anonKey:)` or
+  `SukoonFirebase.init()`; no config = safe demo mode;
+  `SukoonAuthGate(home: ...)`; FCM push lands on island with brand logo.
+- Rules: never add plugins to core; guard every device call; Arabic
+  error copy; verify with `flutter analyze` in the adapter package.

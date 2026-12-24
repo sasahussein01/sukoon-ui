@@ -1,0 +1,41 @@
+name: sukoon_data
+description: "Sukoon Data — optional data/routing/state/markdown adapters for Sukoon UI: Dio API client, WebSocket live stream, go_router factory, Riverpod providers and Sukoon-styled Markdown, with Arabic-first Island feedback."
+version: 10.0.0
+homepage: https://github.com/sasahussein01/sukoon-ui
+repository: https://github.com/sasahussein01/sukoon-ui
+issue_tracker: https://github.com/sasahussein01/sukoon-ui/issues
+publish_to: none
+
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  sukoon_ui:
+    path: ../../
+  dio: ^5.11.1
+  web_socket_channel: ^3.0.3
+  go_router: ^18.2.1
+  flutter_riverpod: ^3.5.0
+  flutter_markdown: ^0.7.7+1
+  # Direct dep (already pulled in by flutter_markdown 0.7.7+1) so the
+  # code-block element builder can type against md.Element without
+  # importing a transitive package.
+  markdown: ^7.4.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  # Test-only: StreamChannelMixin for the fake WebSocketChannel.
+  stream_channel: ^2.1.4
+
+topics:
+  - ui
+  - networking
+  - routing
+  - state-management
+  - markdown
+  - rtl
