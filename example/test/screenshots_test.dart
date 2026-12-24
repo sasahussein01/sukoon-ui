@@ -10,6 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:sukoon_demo/main.dart';
 import 'package:sukoon_demo/v4_screens.dart';
 import 'package:sukoon_demo/v5_screens.dart';
+import 'package:sukoon_demo/v6_screens.dart';
 import 'package:sukoon_ui/sukoon_ui.dart';
 
 Future<void> _loadFonts() async {
@@ -84,6 +85,10 @@ Widget _app(Widget screen, {bool dark = false, int tab = 0, bool nav = true, Suk
                     icon: Icon(Icons.palette_outlined),
                     activeIcon: Icon(Icons.palette_rounded),
                     label: 'الاستوديو'),
+                GlassTab(
+                    icon: Icon(Icons.auto_awesome_motion_outlined),
+                    activeIcon: Icon(Icons.auto_awesome_motion_rounded),
+                    label: 'الارتقاء'),
                 GlassTab(
                     icon: Icon(Icons.person_outline_rounded),
                     activeIcon: Icon(Icons.person_rounded),
@@ -294,5 +299,112 @@ void main() {
 
   testWidgets('29 kits v5 kanban', (tester) async {
     await _shoot(tester, _app(const KitsV5Screen(), tab: 4), '29-kitsv5');
+  });
+
+  Widget scroll(Widget child) => ListView(
+        padding: const EdgeInsets.fromLTRB(20, 18, 20, 130),
+        children: [child],
+      );
+
+  testWidgets('30 elevation hub', (tester) async {
+    await _shoot(tester, _app(const ElevationScreen(), tab: 6), '30-elevation');
+  });
+
+  testWidgets('31 home widgets', (tester) async {
+    await _shoot(
+        tester,
+        _app(scroll(const Column(children: [
+          SukoonWidgetStack(height: 186, children: [
+            SukoonMusicWidget(size: SukoonWidgetSize.medium),
+            SukoonWeatherWidget(size: SukoonWidgetSize.medium),
+          ]),
+          SizedBox(height: 20),
+          SukoonWidgetGrid(children: [
+            SukoonWeatherWidget(),
+            SukoonActivityWidget(),
+            SukoonBatteryWidget(),
+            SukoonClockWidget(),
+          ]),
+        ])), tab: 6),
+        '31-widgets');
+  });
+
+  testWidgets('32 standby', (tester) async {
+    await _shoot(tester, _app(scroll(SukoonStandBy(height: 560, time: DateTime(2026, 12, 24, 21, 15))), tab: 6),
+        '32-standby');
+  });
+
+  testWidgets('33 control center', (tester) async {
+    await _shoot(
+        tester, _app(scroll(const SukoonControlCenter()), tab: 6), '33-control');
+  });
+
+  testWidgets('34 lock screen', (tester) async {
+    await _shoot(
+        tester,
+        _app(SukoonLockScreen(height: 844, time: DateTime(2026, 12, 24, 21, 15)), nav: false),
+        '34-lockscreen');
+  });
+
+  testWidgets('35 pay sheet', (tester) async {
+    await _shoot(
+        tester,
+        _app(scroll(const Column(children: [
+          SukoonPaySheet(amount: 84.50),
+          SizedBox(height: 24),
+          SukoonPassStack(passes: [
+            SukoonWalletPass(kind: SukoonPassKind.boarding, title: 'رحلة الرياض'),
+            SukoonWalletPass(kind: SukoonPassKind.ticket, title: 'حفل النور'),
+          ]),
+        ])), tab: 6),
+        '35-pay');
+  });
+
+  testWidgets('36 camera', (tester) async {
+    await _shoot(tester, _app(scroll(const SukoonCameraKit(height: 700)), tab: 6),
+        '36-camera');
+  });
+
+  testWidgets('37 lyrics', (tester) async {
+    await _shoot(
+        tester,
+        _app(scroll(const Column(children: [
+          SukoonLyricsView(lines: [
+            'في هدوء الليل تسكن الحكاية',
+            'بذرة صغيرة تحمل البداية',
+            'نور يفيض على ضفاف الروح',
+            'وسكون يهمس: كل شيء يروح',
+            'ثم يزهر القلب من جديد',
+          ], activeIndex: 2),
+          SizedBox(height: 20),
+          SukoonPodcastPlayer(),
+        ])), tab: 6),
+        '37-lyrics');
+  });
+
+  testWidgets('38 aurora home', (tester) async {
+    await _shoot(
+        tester,
+        _app(HomeScreen(onOpenComponents: () {}), preset: SukoonPreset.aurora),
+        '38-aurora');
+  });
+
+  testWidgets('39 midnight dark home', (tester) async {
+    await _shoot(
+        tester,
+        _app(HomeScreen(onOpenComponents: () {}),
+            preset: SukoonPreset.midnight, dark: true),
+        '39-midnight');
+  });
+
+  testWidgets('40 radar compass', (tester) async {
+    await _shoot(
+        tester,
+        _app(scroll(const Column(children: [
+          SukoonRadarKit(),
+          SizedBox(height: 20),
+          SukoonCompassKit(),
+        ])), tab: 6),
+        '40-radar');
   });
 }

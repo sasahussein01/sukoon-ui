@@ -44,8 +44,8 @@ def main():
     deps_dir = sys.argv[2]      # resolved deps
     work = sys.argv[3]          # scratch
     out_apk = sys.argv[4]
-    version_name = sys.argv[5] if len(sys.argv) > 5 else "5.0.0"
-    version_code = sys.argv[6] if len(sys.argv) > 6 else "5"
+    version_name = sys.argv[5] if len(sys.argv) > 5 else "6.0.0"
+    version_code = sys.argv[6] if len(sys.argv) > 6 else "6"
     package = "com.sukoon.sukoon_demo"
 
     if os.path.exists(work):

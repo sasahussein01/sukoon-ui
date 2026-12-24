@@ -2,6 +2,7 @@ import 'package:sukoon_ui/sukoon_ui.dart';
 
 import 'v4_screens.dart';
 import 'v5_screens.dart';
+import 'v6_screens.dart';
 
 void main() => runApp(const SukoonDemoApp());
 
@@ -26,6 +27,7 @@ class _SukoonDemoAppState extends State<SukoonDemoApp> {
       const AdaptiveScreen(),
       const KitsV5Screen(),
       const StudioScreen(),
+      const ElevationScreen(),
       ProfileScreen(
         dark: _mode == ThemeMode.dark,
         preset: _preset,
@@ -75,6 +77,11 @@ class _SukoonDemoAppState extends State<SukoonDemoApp> {
               icon: Icon(Icons.palette_outlined),
               activeIcon: Icon(Icons.palette_rounded),
               label: 'الاستوديو',
+            ),
+            GlassTab(
+              icon: Icon(Icons.auto_awesome_motion_outlined),
+              activeIcon: Icon(Icons.auto_awesome_motion_rounded),
+              label: 'الارتقاء',
             ),
             GlassTab(
               icon: Icon(Icons.person_outline_rounded),
@@ -350,6 +357,18 @@ class HomeScreen extends StatelessWidget {
                 ],
               ),
             ),
+          ),
+        ),
+        const SizedBox(height: 18),
+        const SukoonBloomIn(
+          index: 2,
+          child: SukoonWidgetStack(
+            height: 186,
+            children: [
+              SukoonMusicWidget(size: SukoonWidgetSize.medium),
+              SukoonWeatherWidget(size: SukoonWidgetSize.medium),
+              SukoonActivityWidget(size: SukoonWidgetSize.medium),
+            ],
           ),
         ),
         const SizedBox(height: 18),

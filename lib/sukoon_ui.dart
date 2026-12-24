@@ -248,6 +248,16 @@ export 'src/sukoon/studio/sukoon_exports.dart';
 export 'src/sukoon/feedback/sukoon_haptics.dart';
 export 'src/sukoon/kits/sukoon_kits_v5.dart';
 
+// Sukoon UI v6: visual flagship (materials, gradients, icon set, 3 new
+// presets) + elevation pack (home widgets, standby, control center, lock
+// screen, pay, camera, lyrics, radar, shortcuts, dashboards, life kits,
+// island v3).
+export 'src/sukoon/foundation/sukoon_icons.dart';
+export 'src/sukoon/foundation/sukoon_materials.dart';
+export 'src/sukoon/island/sukoon_island_v3.dart';
+export 'src/sukoon/kits/sukoon_kits_v6a.dart' hide SukoonHourForecast;
+export 'src/sukoon/kits/sukoon_kits_v6b.dart';
+
 // Integrated Liquid Glass elements (liquid_glass_widgets 1.33.0, MIT).
 export 'package:liquid_glass_widgets/liquid_glass_widgets.dart'
     show

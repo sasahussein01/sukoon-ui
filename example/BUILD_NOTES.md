@@ -42,7 +42,7 @@ coroutines انتقاليا عبر `androidx.lifecycle:lifecycle-common:2.7.0`.
    يجب أن ينجح قبل أي إصدار:
 
 ```bash
-python3 tool/check_apk_dex.py sukoon-ui-v5-demo.apk
+python3 tool/check_apk_dex.py sukoon-ui-v6-demo.apk
 ```
 
 نتيجة v5: ‏4797 كلاسًا معرّفًا، وكل الكلاسات المطلوبة موجودة
@@ -62,7 +62,7 @@ flutter assemble --output=build/flutter_assemble \
   -dTargetPlatform=android-arm64 -dBuildMode=release \
   -dTargetFile=lib/main.dart \
   android_aot_bundle_release_android-arm64 copy_flutter_bundle
-python3 ../tool/build_apk.py . <deps-dir> <work-dir> out.apk 5.0.0 5
+python3 ../tool/build_apk.py . <deps-dir> <work-dir> out.apk 6.0.0 6
 ```
 
 ## التبعيات المحلولة (37 مكتبة)

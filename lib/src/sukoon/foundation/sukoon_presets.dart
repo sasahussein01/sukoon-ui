@@ -21,19 +21,28 @@ enum SukoonPreset {
   sukoon('Sukoon', 'سكون', Color(0xFF0B6552), Color(0xFFC98A2E)),
 
   /// Deep blue-teal ocean with a warm sand accent.
-  ocean('Ocean', 'محيط', Color(0xFF0B5E7A), Color(0xFFE0A458)),
+  ocean('Ocean', 'محيط', Color(0xFF0A6484), Color(0xFFE3A653)),
 
   /// Warm coral and amber, like golden hour.
-  sunset('Sunset', 'غروب', Color(0xFFC2512F), Color(0xFFE9B44C)),
+  sunset('Sunset', 'غروب', Color(0xFFC8562B), Color(0xFFECB84E)),
 
   /// Royal violet with a soft gold accent.
-  violet('Violet', 'بنفسجي', Color(0xFF5E3FA8), Color(0xFFD9A441)),
+  violet('Violet', 'بنفسجي', Color(0xFF6842B4), Color(0xFFDFA845)),
 
   /// Calm rose with a sage accent.
-  rose('Rose', 'وردي', Color(0xFFB03A5B), Color(0xFF7FA98C)),
+  rose('Rose', 'وردي', Color(0xFFB8365F), Color(0xFF7FA98C)),
 
   /// Graphite mono — near-neutral, for ultra-minimal apps.
-  mono('Mono', 'أحادي', Color(0xFF3A4149), Color(0xFFC98A2E));
+  mono('Mono', 'أحادي', Color(0xFF363E47), Color(0xFFC98A2E)),
+
+  /// Iridescent teal shifting into violet, like polar light on water.
+  aurora('Aurora', 'أورورا', Color(0xFF0E7C86), Color(0xFF7C5CD6)),
+
+  /// Luminous warm neutral with a champagne-gold accent.
+  pearl('Pearl', 'لؤلؤي', Color(0xFF8A7B5C), Color(0xFFC9A86A)),
+
+  /// Deep navy night sky with a molten-gold accent.
+  midnight('Midnight', 'منتصف الليل', Color(0xFF1B3A6B), Color(0xFFD9A441));
 
   const SukoonPreset(this.label, this.arabicLabel, this.seed, this.accent);
 
