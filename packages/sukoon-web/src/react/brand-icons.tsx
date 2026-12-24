@@ -1,12 +1,14 @@
-import type { ButtonHTMLAttributes, CSSProperties, ReactNode } from 'react';
+import type { ButtonHTMLAttributes, CSSProperties } from 'react';
+import { BRAND_SVG } from './brand-svg-data';
 
 /**
  * Sukoon brand & programming-language icons for the web.
  *
- * Every glyph is an original, simplified inline-SVG rendering (letters,
- * geometric shapes, brand colors) — no official logo artwork is bundled.
- * Brand names/marks belong to their owners and are referenced
- * nominatively so an app can identify the service it connects to.
+ * The logos are the real brand marks (v9.1), from the CC0-1.0 Iconify
+ * "SVG Logos" collection and Simple Icons — see `brand-svg-data.ts`
+ * and the repo's `docs/BRAND_ICONS.md`. Brand names/marks belong to
+ * their owners and are referenced nominatively so an app can identify
+ * the service it connects to.
  *
  * ```tsx
  * <BrandIcon brand="gmail" size={28} />
@@ -105,230 +107,6 @@ export function brandForFileName(fileName: string): SukoonBrand | null {
   return dot > 0 ? brandForExtension(base.slice(dot + 1)) : null;
 }
 
-/* ------------------------------------------------------------ glyph art */
-/* Simplified original shapes on a 48×48 grid, mirroring the Flutter set. */
-
-function T({ x, y, size, fill, children, italic }: {
-  x: number; y: number; size: number; fill: string; children: string; italic?: boolean;
-}) {
-  return (
-    <text x={x} y={y} fontSize={size} fontWeight={800} fill={fill}
-      fontStyle={italic ? 'italic' : undefined}
-      textAnchor="middle" dominantBaseline="central"
-      fontFamily="system-ui, sans-serif">{children}</text>
-  );
-}
-
-const shield = 'M9 6h30l-2.5 29L24 43 11.5 35z';
-const hexagon = 'M24 5 40.5 14.5v19L24 43 7.5 33.5v-19z';
-const applePath =
-  'M25 13c0-5 3-8.5 8-9 0 5-3 8.5-8 9zM24 16c-2.5-3.5-8-4.5-11-.5C8 20 9 30 12.5 37c2 4 4 5 6 5 2 0 3.5-1 5.5-1s3.5 1 5.5 1c2.5 0 4.5-2.5 6.5-6-4-1.5-6-4.5-6-8.5 0-4 2.5-7 6-8.5-2-4-6.5-5-9-3.5-1 .7-2 1.5-3 1z';
-
-const GLYPHS: Record<SukoonBrand, ReactNode> = {
-  gmail: (<>
-    <path d="M8 38V14" stroke="#4285F4" strokeWidth="6.5" strokeLinecap="round" />
-    <path d="M8 13l16 14L40 13" fill="none" stroke="#EA4335" strokeWidth="6.5" strokeLinecap="round" strokeLinejoin="round" />
-    <path d="M40 14v24" stroke="#FBBC04" strokeWidth="6.5" strokeLinecap="round" />
-    <path d="M11 39h26" stroke="#34A853" strokeWidth="5" strokeLinecap="round" />
-  </>),
-  google: (<>
-    <path d="M38.5 13.5A16 16 0 0 0 12 15" fill="none" stroke="#EA4335" strokeWidth="7" strokeLinecap="round" />
-    <path d="M9.5 19A16 16 0 0 0 14 36" fill="none" stroke="#FBBC04" strokeWidth="7" strokeLinecap="round" />
-    <path d="M15 37.5A16 16 0 0 0 38 34" fill="none" stroke="#34A853" strokeWidth="7" strokeLinecap="round" />
-    <path d="M24 24h17" stroke="#4285F4" strokeWidth="7" strokeLinecap="round" />
-  </>),
-  github: (<>
-    <circle cx="24" cy="24" r="20" fill="#181717" />
-    <path d="M13 20 12 10l8 5M35 20l1-10-8 5" fill="#fff" />
-    <circle cx="24" cy="25" r="11.5" fill="#fff" />
-    <circle cx="19.5" cy="24" r="1.9" fill="#181717" />
-    <circle cx="28.5" cy="24" r="1.9" fill="#181717" />
-    <path d="M19.5 29.5a6 4 0 0 0 9 0" fill="none" stroke="#181717" strokeWidth="2" strokeLinecap="round" />
-  </>),
-  gitlab: (<>
-    <path d="M24 42 10 18h28z" fill="#FC6D26" />
-    <path d="M10 18 6 8l12 10z" fill="#E24329" />
-    <path d="M38 18l4-10-12 10z" fill="#FCA326" />
-  </>),
-  apple: <path d={applePath} fill="#000" />,
-  microsoft: (<>
-    <rect x="7" y="7" width="16" height="16" fill="#F25022" />
-    <rect x="25" y="7" width="16" height="16" fill="#7FBA00" />
-    <rect x="7" y="25" width="16" height="16" fill="#00A4EF" />
-    <rect x="25" y="25" width="16" height="16" fill="#FFB900" />
-  </>),
-  facebook: (<>
-    <circle cx="24" cy="24" r="20" fill="#1877F2" />
-    <T x={25} y={27} size={34} fill="#fff">f</T>
-  </>),
-  instagram: (<>
-    <defs>
-      <linearGradient id="sk-ig" x1="0" y1="1" x2="1" y2="0">
-        <stop offset="0" stopColor="#FEDA75" /><stop offset=".35" stopColor="#FA7E1E" />
-        <stop offset=".6" stopColor="#D62976" /><stop offset=".85" stopColor="#962FBF" />
-        <stop offset="1" stopColor="#4F5BD5" />
-      </linearGradient>
-    </defs>
-    <rect x="6" y="6" width="36" height="36" rx="11" fill="url(#sk-ig)" />
-    <circle cx="24" cy="24" r="9" fill="none" stroke="#fff" strokeWidth="3.4" />
-    <circle cx="35" cy="13" r="2.4" fill="#fff" />
-  </>),
-  x: (<>
-    <path d="M10 8l28 32M38 8L10 40" stroke="#000" strokeWidth="7" strokeLinecap="round" />
-  </>),
-  whatsapp: (<>
-    <circle cx="24" cy="23" r="18" fill="#25D366" />
-    <path d="M12 35 8 44l11-4z" fill="#25D366" />
-    <path d="M15.5 18a11 11 0 0 0 14.5 14.5" fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round" />
-    <circle cx="15.5" cy="18" r="3.6" fill="#fff" />
-    <circle cx="30" cy="32.5" r="3.6" fill="#fff" />
-  </>),
-  telegram: (<>
-    <circle cx="24" cy="24" r="20" fill="#26A5E4" />
-    <path d="M38 12 11 23l9 4 3 10 5-8z" fill="#fff" />
-  </>),
-  youtube: (<>
-    <rect x="4" y="11" width="40" height="26" rx="8" fill="#FF0000" />
-    <path d="M20 17v14l12-7z" fill="#fff" />
-  </>),
-  spotify: (<>
-    <circle cx="24" cy="24" r="20" fill="#1DB954" />
-    <path d="M12 21Q24 14 36 21M14.5 27Q24 21 33.5 27M17 33Q24 28 31 33" fill="none" stroke="#000" strokeWidth="3.6" strokeLinecap="round" />
-  </>),
-  netflix: (<>
-    <rect x="8" y="4" width="32" height="40" rx="4" fill="#141414" />
-    <path d="M16 10h5v28h-5zM27 10h5v28h-5z" fill="#B00610" />
-    <path d="M16 10h5l11 28h-5z" fill="#E50914" />
-  </>),
-  amazon: (<>
-    <T x={24} y={21} size={34} fill="#131921">a</T>
-    <path d="M9 33a17 10 0 0 0 28-2" fill="none" stroke="#FF9900" strokeWidth="3.6" strokeLinecap="round" />
-    <path d="M36 31l5-2-3 7z" fill="#FF9900" />
-  </>),
-  paypal: (<>
-    <T x={20} y={24} size={32} fill="#003087" italic>P</T>
-    <T x={29} y={24} size={32} fill="#0079C1" italic>P</T>
-  </>),
-  visa: <T x={24} y={24} size={15} fill="#1A1F71" italic>VISA</T>,
-  mastercard: (<>
-    <circle cx="18" cy="24" r="13" fill="#EB001B" />
-    <circle cx="30" cy="24" r="13" fill="#F79E1B" fillOpacity=".85" />
-  </>),
-  python: (<>
-    <rect x="14" y="19" width="24" height="24" rx="7" fill="#FFD343" />
-    <rect x="10" y="5" width="24" height="24" rx="7" fill="#3776AB" />
-    <circle cx="18" cy="13" r="2.4" fill="#fff" />
-    <circle cx="30" cy="35" r="2.4" fill="#3776AB" />
-  </>),
-  html5: (<><path d={shield} fill="#E34F26" /><T x={24} y={24} size={28} fill="#fff">5</T></>),
-  css3: (<><path d={shield} fill="#1572B6" /><T x={24} y={24} size={28} fill="#fff">3</T></>),
-  javascript: (<>
-    <rect x="5" y="5" width="38" height="38" rx="4" fill="#F7DF1E" />
-    <T x={29} y={33} size={21} fill="#000">JS</T>
-  </>),
-  typescript: (<>
-    <rect x="5" y="5" width="38" height="38" rx="4" fill="#3178C6" />
-    <T x={29} y={33} size={21} fill="#fff">TS</T>
-  </>),
-  java: (<>
-    <path d="M18.5 5a6 6 0 0 0 0 12M29.5 5a6 6 0 0 0 0 12" fill="none" stroke="#ED8B00" strokeWidth="3" strokeLinecap="round" />
-    <path d="M11 22h24l-3 16H14z" fill="#ED8B00" />
-    <path d="M35 24a6 6 0 0 1 0 11" fill="none" stroke="#ED8B00" strokeWidth="3.4" />
-    <path d="M9 43h28" stroke="#5382A1" strokeWidth="3.4" strokeLinecap="round" />
-  </>),
-  kotlin: (<>
-    <path d="M8 6h32L24 24z" fill="#C811E1" />
-    <path d="M8 6l16 18L8 42z" fill="#7F52FF" />
-    <path d="M24 24l16 18H8z" fill="#0095D5" />
-  </>),
-  swift: (<>
-    <path d="M6 14Q24 4 42 10 28 14 20 24q8-2 16 2-12 12-26 10 10-8 8-16-6-2-12-6z" fill="#F05138" />
-    <circle cx="36" cy="13" r="2" fill="#fff" />
-  </>),
-  dart: (<>
-    <path d="M24 5l19 19-19 19L5 24z" fill="#0175C2" />
-    <path d="M24 13l11 11-11 11L13 24z" fill="#13B9FD" />
-    <circle cx="24" cy="24" r="4.5" fill="#fff" />
-  </>),
-  flutter: (<>
-    <path d="M28 5 14 24l6 6L40 5z" fill="#47C5FB" />
-    <path d="M20 30l8 8 12-12h-8z" fill="#02569B" />
-    <path d="M28 38l-6 6-6-6z" fill="#13B9FD" />
-  </>),
-  react: (<>
-    <g fill="none" stroke="#61DAFB" strokeWidth="2.8">
-      <ellipse cx="24" cy="24" rx="20" ry="8" />
-      <ellipse cx="24" cy="24" rx="20" ry="8" transform="rotate(60 24 24)" />
-      <ellipse cx="24" cy="24" rx="20" ry="8" transform="rotate(120 24 24)" />
-    </g>
-    <circle cx="24" cy="24" r="4" fill="#61DAFB" />
-  </>),
-  vue: (<>
-    <path d="M4 8h10l10 18L34 8h10L24 42z" fill="#42B883" />
-    <path d="M14 8h5l5 9 5-9h5L24 26z" fill="#35495E" />
-  </>),
-  angular: (<><path d={shield} fill="#DD0031" /><T x={24} y={24} size={27} fill="#fff">A</T></>),
-  node: (<><path d={hexagon} fill="#339933" /><T x={24} y={25} size={17} fill="#fff">JS</T></>),
-  php: (<>
-    <ellipse cx="24" cy="24" rx="21" ry="11" fill="#777BB4" />
-    <T x={24} y={24} size={16} fill="#fff" italic>php</T>
-  </>),
-  ruby: (<>
-    <path d="M13 8h22l8 12-19 22L5 20z" fill="#CC342D" />
-    <path d="M13 8l11 34L5 20z" fill="#9B1B30" />
-    <path d="M5 20h38" stroke="#fff" strokeWidth="1.6" />
-  </>),
-  go: (<>
-    <circle cx="15" cy="10" r="3.4" fill="#00ADD8" />
-    <circle cx="33" cy="10" r="3.4" fill="#00ADD8" />
-    <T x={24} y={26} size={24} fill="#00ADD8">GO</T>
-  </>),
-  rust: (<>
-    <circle cx="24" cy="24" r="15" fill="none" stroke="#000" strokeWidth="6" strokeDasharray="5.5 6.3" />
-    <T x={24} y={24} size={19} fill="#000">R</T>
-  </>),
-  cpp: (<><path d={hexagon} fill="#00599C" /><T x={24} y={25} size={16} fill="#fff">C++</T></>),
-  csharp: (<><path d={hexagon} fill="#68217A" /><T x={24} y={25} size={18} fill="#fff">C#</T></>),
-  docker: (<>
-    <g fill="#2496ED">
-      <rect x="14" y="12" width="7" height="7" rx="1.2" />
-      <rect x="22" y="12" width="7" height="7" rx="1.2" />
-      <rect x="14" y="20" width="7" height="7" rx="1.2" />
-      <rect x="22" y="20" width="7" height="7" rx="1.2" />
-      <rect x="30" y="20" width="7" height="7" rx="1.2" />
-    </g>
-    <path d="M5 30q1 10 13 11h16q9-1 10-11-4 3-8 0z" fill="#2496ED" />
-    <circle cx="12" cy="35" r="1.8" fill="#fff" />
-  </>),
-  firebase: (<>
-    <path d="M24 4l14 24-8 14H16L10 26z" fill="#FFA000" />
-    <path d="M24 16l9 14-5 12h-9l-4-13z" fill="#FFCA28" />
-    <path d="M24 27l5 8-3 7h-5l-2-8z" fill="#FFF59D" />
-  </>),
-  figma: (<>
-    <rect x="13" y="5" width="11" height="12" rx="5.5" fill="#F24E1E" />
-    <rect x="24" y="5" width="11" height="12" rx="5.5" fill="#FF7262" />
-    <rect x="13" y="17" width="11" height="12" rx="5.5" fill="#A259FF" />
-    <circle cx="29.5" cy="23" r="5.5" fill="#1ABCFE" />
-    <rect x="13" y="29" width="11" height="13" rx="5.5" fill="#0ACF83" />
-  </>),
-  vscode: (<>
-    <path d="M34 5 14 20l20 15v8l8-5V10z" fill="#007ACC" />
-    <path d="M14 20 6 14v20l8-6z" fill="#1F9CF0" />
-  </>),
-  android: (<>
-    <path d="M15 12 11 5M33 12l4-7" stroke="#3DDC84" strokeWidth="3.4" strokeLinecap="round" />
-    <path d="M9 30a15 15 0 0 1 30 0z" fill="#3DDC84" />
-    <rect x="11" y="32" width="26" height="11" rx="3" fill="#3DDC84" />
-    <circle cx="18" cy="23" r="2.2" fill="#fff" />
-    <circle cx="30" cy="23" r="2.2" fill="#fff" />
-  </>),
-  ios: (<>
-    <rect x="5" y="5" width="38" height="38" rx="10" fill="#000" />
-    <path d={applePath} fill="#fff" transform="translate(24 25) scale(.78) translate(-24 -25)" />
-  </>),
-};
-
 /* ------------------------------------------------------------- components */
 
 export interface BrandIconProps {
@@ -343,27 +121,36 @@ export interface BrandIconProps {
 
 export function BrandIcon({ brand, size = 24, variant = 'color', className, style, title }: BrandIconProps) {
   const meta = BRANDS[brand];
-  const glyph = variant === 'tile'
-    ? <g transform="translate(24 24) scale(.72) translate(-24 -24)">{GLYPHS[brand]}</g>
-    : GLYPHS[brand];
+  const data = BRAND_SVG[brand];
+  const logo = (edge: number, x = 0, y = 0) => (
+    <svg x={x} y={y} width={edge} height={edge} viewBox={data.viewBox}
+      preserveAspectRatio="xMidYMid meet" aria-hidden="true"
+      dangerouslySetInnerHTML={{ __html: data.body }} />
+  );
+  if (variant === 'tile') {
+    return (
+      <svg
+        className={['sk-brand-icon', 'sk-brand-icon--tile', className].filter(Boolean).join(' ')}
+        width={size} height={size} viewBox="0 0 48 48" style={style}
+        role={title ? 'img' : undefined} aria-label={title} aria-hidden={title ? undefined : true}
+        data-brand={brand}
+      >
+        <path d="M16 1h31v31a15 15 0 0 1-15 15H16A15 15 0 0 1 1 32V16A15 15 0 0 1 16 1z"
+          fill="#fff" stroke={meta.color} strokeOpacity=".35" strokeWidth="1.1" />
+        {logo(33.6, 7.2, 7.2)}
+        <circle cx="8.5" cy="40.5" r="2.1" fill="var(--sk-tertiary, #C9A227)" />
+      </svg>
+    );
+  }
   return (
     <svg
       className={['sk-brand-icon', `sk-brand-icon--${variant}`, className].filter(Boolean).join(' ')}
-      width={size} height={size} viewBox="0 0 48 48" style={style}
+      width={size} height={size} viewBox={data.viewBox}
+      preserveAspectRatio="xMidYMid meet" style={style}
       role={title ? 'img' : undefined} aria-label={title} aria-hidden={title ? undefined : true}
       data-brand={brand}
-    >
-      {variant === 'tile' && (
-        <>
-          <rect x="1" y="1" width="46" height="46" rx="15" fill={meta.color} fillOpacity=".13"
-            stroke={meta.color} strokeOpacity=".28" strokeWidth="1.4" />
-          <circle cx="8.5" cy="40.5" r="2.1" fill="var(--sk-tertiary, #C9A227)" />
-        </>
-      )}
-      {variant === 'mono'
-        ? <g className="sk-brand-icon__mono">{glyph}</g>
-        : glyph}
-    </svg>
+      dangerouslySetInnerHTML={{ __html: data.body }}
+    />
   );
 }
 

@@ -1,7 +1,7 @@
 {
   "name": "@sukoon/ui-web",
-  "version": "8.0.0",
-  "description": "Sukoon UI for the web — framework-agnostic CSS components plus React wrappers. Petal corners, golden seed dot, Arabic RTL first-class.",
+  "version": "9.1.0",
+  "description": "Sukoon UI for the web \u2014 framework-agnostic CSS components plus React wrappers. Petal corners, golden seed dot, Arabic RTL first-class.",
   "license": "BSD-3-Clause",
   "type": "module",
   "main": "./src/react/index.ts",

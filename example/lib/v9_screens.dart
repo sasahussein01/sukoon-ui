@@ -66,7 +66,7 @@ class BrandIconsScreenV9 extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           Text(
-            '٤٤ علامة ولغة مرسومة كمتجهات أصلية مبسطة',
+            '٤٤ شعارًا حقيقيًا جاهزًا من مصادر مفتوحة',
             style: Theme.of(context).textTheme.bodyMedium,
           ),
           const SizedBox(height: 20),

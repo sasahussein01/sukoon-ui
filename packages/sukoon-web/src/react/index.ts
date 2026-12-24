@@ -49,3 +49,4 @@ export {
 export { Dialog, Toast, type DialogProps, type ToastProps } from './feedback';
 
 export * from './brand-icons';
+export * from './brand-svg-data';

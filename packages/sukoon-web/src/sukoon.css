@@ -1458,9 +1458,9 @@ textarea.sk-input { padding: 14px 18px; min-height: 96px; resize: vertical; }
 }
 
 /* ------------------------------------------------- Brand & language icons */
-/* Simplified original glyphs; marks belong to their owners (nominative). */
+/* Real brand logos (CC0 sources, docs/BRAND_ICONS.md); marks belong to their owners (nominative). */
 .sk-brand-icon { display: inline-block; vertical-align: middle; flex: none; }
-.sk-brand-icon__mono, .sk-brand-icon__mono * {
+.sk-brand-icon--mono, .sk-brand-icon--mono * {
   fill: currentColor !important; stroke: currentColor !important;
 }
 .sk-connect-btn {

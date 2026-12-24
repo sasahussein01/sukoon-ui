@@ -1,6 +1,6 @@
 # Sukoon UI
 
-> Sukoon UI v9.0.0 is a multi-platform design system (Arabic RTL first).
+> Sukoon UI v9.1.0 is a multi-platform design system (Arabic RTL first).
 > Flutter is the flagship at the repo root: a complete Flutter design system
 > a professional fork/upgrade of the Material 3 source with integrated
 > Liquid Glass elements, a floating "Sukoon Island" for notifications and
@@ -20,7 +20,7 @@
 >   sukoon_ui:
 >     git:
 >       url: https://github.com/sasahussein01/sukoon-ui.git
->       ref: v9.0.0
+>       ref: v9.1.0
 > ```
 > Minimal app: `SukoonApp(island: true, preset: SukoonPreset.sukoon,
 > locale: Locale('ar'), home: HomeScreen())`.
@@ -42,7 +42,7 @@
   flagship (root), SwiftUI / React Native / Web / Tokens under
   `packages/` (SwiftUI, Jetpack Compose, React Native, Web, Tokens);
   components, verification level, and install per platform.
-- [docs/V8.md](docs/V8.md): v9.0.0 multi-platform release notes.
+- [docs/V8.md](docs/V8.md): v9.1.0 multi-platform release notes.
 - [docs/V7.md](docs/V7.md): The 14 v7 mega modules overview.
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): File map with line counts.
 - [docs/COOKBOOK.md](docs/COOKBOOK.md): Copy-paste, compile-checked
@@ -181,7 +181,7 @@
 
 ## Key facts for agents
 
-- Version: 8.0.0 (`ref: v9.0.0`). Dart SDK ^3.13.0, Flutter >=3.47.0.
+- Version: 8.0.0 (`ref: v9.1.0`). Dart SDK ^3.13.0, Flutter >=3.47.0.
 - Presets: sukoon, ocean, sunset, violet, rose, mono, aurora, pearl,
   midnight, onyxOlive (fintech dark). Each has light + dark schemes.
 - `SukoonApp(island: true)` is required for island/live activities.

@@ -78,3 +78,6 @@ export { Stepper, type StepperProps } from './components/Stepper';
 export { SeedLoader, type SeedLoaderProps } from './components/SeedLoader';
 export { SectionHeader, type SectionHeaderProps } from './components/SectionHeader';
 export { SettingsRow, type SettingsRowProps } from './components/SettingsRow';
+
+// Real brand-logo SVG data (v9.1, CC0 sources — render with react-native-svg's SvgXml)
+export { BRAND_SVG, type BrandSvg } from './brand-svg-data';

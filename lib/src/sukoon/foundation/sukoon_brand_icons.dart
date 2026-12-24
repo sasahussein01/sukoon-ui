@@ -17,23 +17,26 @@
 /// SukoonBrandGallery(onTap: (brand) => connect(brand))
 /// ```
 ///
-/// Trademark notice: every glyph here is an original, simplified
-/// vector rendering drawn in code (letters, geometric shapes, and brand
-/// colors) — no official logo artwork files are bundled or copied.
-/// Brand names and marks belong to their respective owners and are
-/// referenced nominatively, only so an app can identify the service or
-/// language it connects to. Follow each owner's brand guidelines for
-/// production use.
+/// The logos are the real brand marks, bundled as SVG assets under
+/// `assets/brands/` from the CC0-1.0 Iconify "SVG Logos" collection
+/// (Gil Barbara) and Simple Icons (CC0-1.0) — see
+/// `docs/BRAND_ICONS.md` for the per-brand source list and licenses.
+///
+/// Trademark notice: brand names and logos belong to their respective
+/// owners and are referenced nominatively, only so an app can identify
+/// the service or language it connects to. Follow each owner's brand
+/// guidelines for production use.
 library;
 
 import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../color_scheme.dart';
 import '../../theme.dart';
 
-/// A service, platform, or programming language Sukoon can draw.
+/// A service, platform, or programming language with a real logo.
 enum SukoonBrand {
   gmail('Gmail', 'جيميل', Color(0xFFEA4335), Color(0xFFFFFFFF)),
   google('Google', 'جوجل', Color(0xFF4285F4), Color(0xFFFFFFFF)),
@@ -93,6 +96,12 @@ enum SukoonBrand {
 
   /// Legible foreground color on top of [color].
   final Color onColor;
+
+  /// Bundled real-logo SVG asset for this brand.
+  String get assetPath => 'assets/brands/$name.svg';
+
+  /// Package-qualified asset key (for [SvgPicture.asset] `package:`).
+  static const String assetPackage = 'sukoon_ui';
 
   /// Whether this brand is a programming language / dev tool.
   bool get isLanguage => index >= SukoonBrand.python.index;
@@ -171,12 +180,15 @@ enum SukoonBrandVariant {
   /// One flat color (the icon `color`, else the scheme `onSurface`).
   mono,
 
-  /// Full-color glyph inset on a soft brand-tinted petal tile with a
-  /// golden seed dot — the spectacular Sukoon presentation.
+  /// Real full-color logo on a white app-icon petal tile with a
+  /// brand-tinted border and a golden seed dot. (A flat tint would
+  /// destroy logos that carry their own background — Facebook,
+  /// Telegram, JavaScript… — so the tile keeps the true colors.)
   tile,
 }
 
-/// A brand / language glyph drawn entirely with vector shapes.
+/// The real brand / language logo, rendered from the bundled SVG
+/// asset (see `docs/BRAND_ICONS.md` for sources and licenses).
 ///
 /// ```dart
 /// SukoonBrandIcon(SukoonBrand.github, size: 24)
@@ -192,10 +204,11 @@ class SukoonBrandIcon extends StatelessWidget {
     this.semanticLabel,
   });
 
-  /// Which brand to draw.
+  /// Which brand logo to show.
   final SukoonBrand brand;
 
-  /// Edge length of the square icon.
+  /// Edge length of the square icon box. Wide wordmarks (Visa, PHP,
+  /// Go…) are contain-fitted inside it, never distorted or clipped.
   final double size;
 
   /// Color, mono, or petal-tile presentation.
@@ -208,867 +221,75 @@ class SukoonBrandIcon extends StatelessWidget {
   /// string to exclude the icon from semantics (decorative use).
   final String? semanticLabel;
 
+  Widget _logo(Color? tint, double edge) {
+    return SvgPicture.asset(
+      brand.assetPath,
+      package: SukoonBrand.assetPackage,
+      width: edge,
+      height: edge,
+      fit: BoxFit.contain,
+      colorFilter: tint == null
+          ? null
+          : ColorFilter.mode(tint, BlendMode.srcIn),
+      semanticsLabel: '',
+      excludeFromSemantics: true,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final ColorScheme scheme = Theme.of(context).colorScheme;
-    final Widget glyph = CustomPaint(
-      size: Size.square(size),
-      painter: _BrandPainter(
-        brand: brand,
-        variant: variant,
-        monoColor: color ?? scheme.onSurface,
-        surfaceColor: scheme.surface,
-        tileColor: Color.alphaBlend(
-          brand.color.withValues(alpha: 0.13),
-          scheme.surfaceContainerLow,
-        ),
-        borderColor: brand.color.withValues(alpha: 0.28),
-        seedColor: scheme.tertiary,
-        textDirection: Directionality.of(context),
+    final Widget glyph = switch (variant) {
+      SukoonBrandVariant.color => SizedBox.square(
+        dimension: size,
+        child: _logo(null, size),
       ),
-    );
+      SukoonBrandVariant.mono => SizedBox.square(
+        dimension: size,
+        child: _logo(color ?? scheme.onSurface, size),
+      ),
+      SukoonBrandVariant.tile => SizedBox.square(
+        dimension: size,
+        child: Stack(
+          children: <Widget>[
+            Positioned.fill(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: const Color(0xFFFFFFFF),
+                  border: Border.all(
+                    color: brand.color.withValues(alpha: 0.35),
+                    width: size * 0.022,
+                  ),
+                  borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(size * 0.31),
+                    topRight: Radius.circular(size * 0.31),
+                    bottomRight: Radius.circular(size * 0.31),
+                    bottomLeft: Radius.circular(size * 0.13),
+                  ),
+                ),
+              ),
+            ),
+            Center(child: _logo(null, size * 0.7)),
+            PositionedDirectional(
+              start: size * 0.13,
+              bottom: size * 0.11,
+              child: Container(
+                width: size * 0.085,
+                height: size * 0.085,
+                decoration: BoxDecoration(
+                  color: scheme.tertiary,
+                  shape: BoxShape.circle,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    };
     final String label = semanticLabel ?? brand.label;
     if (label.isEmpty) return ExcludeSemantics(child: glyph);
     return Semantics(label: label, image: true, child: glyph);
   }
-}
-
-/// Draws every glyph on a 48-unit grid with original simplified shapes.
-class _BrandPainter extends CustomPainter {
-  const _BrandPainter({
-    required this.brand,
-    required this.variant,
-    required this.monoColor,
-    required this.surfaceColor,
-    required this.tileColor,
-    required this.borderColor,
-    required this.seedColor,
-    required this.textDirection,
-  });
-
-  final SukoonBrand brand;
-  final SukoonBrandVariant variant;
-  final Color monoColor;
-  final Color surfaceColor;
-  final Color tileColor;
-  final Color borderColor;
-  final Color seedColor;
-  final TextDirection textDirection;
-
-  bool get _mono => variant == SukoonBrandVariant.mono;
-
-  /// A brand color, collapsed to the mono color in mono variant.
-  Color p(Color color) => _mono ? monoColor : color;
-
-  /// A cut-out / on-brand color, collapsed to the surface in mono.
-  Color cut(Color color) => _mono ? surfaceColor : color;
-
-  static const Color _white = Color(0xFFFFFFFF);
-  static const Color _black = Color(0xFF000000);
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final double s = size.shortestSide / 48;
-    canvas.save();
-    canvas.translate((size.width - 48 * s) / 2, (size.height - 48 * s) / 2);
-    canvas.scale(s);
-    if (variant == SukoonBrandVariant.tile) {
-      final RRect tile = RRect.fromRectAndCorners(
-        const Rect.fromLTWH(1, 1, 46, 46),
-        topLeft: const Radius.circular(15),
-        topRight: const Radius.circular(15),
-        bottomRight: const Radius.circular(15),
-        bottomLeft: const Radius.circular(6),
-      );
-      canvas.drawRRect(tile, Paint()..color = tileColor);
-      canvas.drawRRect(
-        tile,
-        Paint()
-          ..color = borderColor
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 1.4,
-      );
-      // Golden seed dot in the small corner.
-      canvas.drawCircle(
-        const Offset(8.5, 40.5),
-        2.1,
-        Paint()..color = seedColor,
-      );
-      canvas.translate(24, 24);
-      canvas.scale(0.72);
-      canvas.translate(-24, -24);
-    }
-    _draw(canvas);
-    canvas.restore();
-  }
-
-  // ---------------------------------------------------------- primitives
-  Paint _fill(Color c) => Paint()
-    ..color = c
-    ..isAntiAlias = true;
-
-  Paint _stroke(Color c, double w) => Paint()
-    ..color = c
-    ..style = PaintingStyle.stroke
-    ..strokeWidth = w
-    ..strokeCap = StrokeCap.round
-    ..strokeJoin = StrokeJoin.round
-    ..isAntiAlias = true;
-
-  void _rr(Canvas c, Rect r, double radius, Color color) => c.drawRRect(
-    RRect.fromRectAndRadius(r, Radius.circular(radius)),
-    _fill(color),
-  );
-
-  void _circle(Canvas c, Offset o, double r, Color color) =>
-      c.drawCircle(o, r, _fill(color));
-
-  void _poly(Canvas c, List<Offset> pts, Color color) {
-    final Path path = Path()..moveTo(pts.first.dx, pts.first.dy);
-    for (final Offset pt in pts.skip(1)) {
-      path.lineTo(pt.dx, pt.dy);
-    }
-    path.close();
-    c.drawPath(path, _fill(color));
-  }
-
-  void _line(Canvas c, List<Offset> pts, Color color, double w) {
-    final Path path = Path()..moveTo(pts.first.dx, pts.first.dy);
-    for (final Offset pt in pts.skip(1)) {
-      path.lineTo(pt.dx, pt.dy);
-    }
-    c.drawPath(path, _stroke(color, w));
-  }
-
-  void _arc(
-    Canvas c,
-    Rect r,
-    double startDeg,
-    double sweepDeg,
-    Color color,
-    double w,
-  ) {
-    c.drawArc(
-      r,
-      startDeg * math.pi / 180,
-      sweepDeg * math.pi / 180,
-      false,
-      _stroke(color, w),
-    );
-  }
-
-  /// A bold letter glyph centered at [center] (JS, TS, f, 5, …).
-  void _text(
-    Canvas c,
-    String text,
-    Offset center,
-    double fontSize,
-    Color color, {
-    FontStyle style = FontStyle.normal,
-    double letterSpacing = 0,
-  }) {
-    final TextPainter tp = TextPainter(
-      text: TextSpan(
-        text: text,
-        style: TextStyle(
-          fontFamily: 'SukoonSans',
-          fontFamilyFallback: const <String>['SukoonArabic'],
-          color: color,
-          fontSize: fontSize,
-          fontWeight: FontWeight.w800,
-          fontStyle: style,
-          letterSpacing: letterSpacing,
-          height: 1,
-        ),
-      ),
-      textDirection: textDirection,
-    )..layout();
-    tp.paint(c, center - Offset(tp.width / 2, tp.height / 2));
-  }
-
-  void _shield(Canvas c, Color color) {
-    final Path path = Path()
-      ..moveTo(9, 6)
-      ..lineTo(39, 6)
-      ..lineTo(36.5, 35)
-      ..lineTo(24, 43)
-      ..lineTo(11.5, 35)
-      ..close();
-    c.drawPath(path, _fill(color));
-  }
-
-  void _hexagon(Canvas c, Color color) {
-    final List<Offset> pts = <Offset>[
-      for (int i = 0; i < 6; i++)
-        Offset(
-          24 + 19 * math.cos((60 * i - 90) * math.pi / 180),
-          24 + 19 * math.sin((60 * i - 90) * math.pi / 180),
-        ),
-    ];
-    _poly(c, pts, color);
-  }
-
-  void _appleShape(Canvas c, Color color, {double scale = 1}) {
-    c.save();
-    c.translate(24, 25);
-    c.scale(scale);
-    c.translate(-24, -25);
-    // Leaf.
-    final Path leaf = Path()
-      ..moveTo(25, 13)
-      ..quadraticBezierTo(25, 5, 33, 4)
-      ..quadraticBezierTo(33, 12, 25, 13)
-      ..close();
-    c.drawPath(leaf, _fill(color));
-    // Body: two lobes with a bite taken out of the right side.
-    final Path body = Path()
-      ..moveTo(24, 16)
-      ..quadraticBezierTo(18, 11, 13, 15)
-      ..quadraticBezierTo(6, 20, 9, 32)
-      ..quadraticBezierTo(12, 42, 18, 42)
-      ..quadraticBezierTo(21, 42, 24, 40.5)
-      ..quadraticBezierTo(27, 42, 30, 42)
-      ..quadraticBezierTo(34, 42, 37, 36)
-      ..quadraticBezierTo(31, 33, 31, 27)
-      ..quadraticBezierTo(31, 21, 37, 18)
-      ..quadraticBezierTo(33, 12, 28, 13)
-      ..quadraticBezierTo(25.5, 13.5, 24, 16)
-      ..close();
-    c.drawPath(body, _fill(color));
-    c.restore();
-  }
-
-  // -------------------------------------------------------------- glyphs
-  void _draw(Canvas c) {
-    switch (brand) {
-      case SukoonBrand.gmail:
-        // Multicolor "M" envelope.
-        _line(
-          c,
-          const <Offset>[Offset(8, 38), Offset(8, 14)],
-          p(const Color(0xFF4285F4)),
-          6.5,
-        );
-        _line(
-          c,
-          const <Offset>[Offset(8, 13), Offset(24, 27), Offset(40, 13)],
-          p(const Color(0xFFEA4335)),
-          6.5,
-        );
-        _line(
-          c,
-          const <Offset>[Offset(40, 14), Offset(40, 38)],
-          p(const Color(0xFFFBBC04)),
-          6.5,
-        );
-        _line(
-          c,
-          const <Offset>[Offset(11, 39), Offset(37, 39)],
-          p(const Color(0xFF34A853)),
-          5,
-        );
-      case SukoonBrand.google:
-        const Rect r = Rect.fromLTWH(8, 8, 32, 32);
-        _arc(c, r, -55, 105, p(const Color(0xFFEA4335)), 7);
-        _arc(c, r, 50, 95, p(const Color(0xFFFBBC04)), 7);
-        _arc(c, r, 145, 95, p(const Color(0xFF34A853)), 7);
-        _arc(c, r, -55, -65, p(const Color(0xFF4285F4)), 7);
-        _line(
-          c,
-          const <Offset>[Offset(24, 24), Offset(41, 24)],
-          p(const Color(0xFF4285F4)),
-          7,
-        );
-      case SukoonBrand.github:
-        _circle(c, const Offset(24, 24), 20, p(const Color(0xFF181717)));
-        // Simplified cat head: ears + face + eyes.
-        _poly(c, const <Offset>[
-          Offset(13, 20),
-          Offset(12, 10),
-          Offset(20, 15),
-        ], cut(_white));
-        _poly(c, const <Offset>[
-          Offset(35, 20),
-          Offset(36, 10),
-          Offset(28, 15),
-        ], cut(_white));
-        _circle(c, const Offset(24, 25), 11.5, cut(_white));
-        _circle(c, const Offset(19.5, 24), 1.9, p(const Color(0xFF181717)));
-        _circle(c, const Offset(28.5, 24), 1.9, p(const Color(0xFF181717)));
-        _arc(
-          c,
-          const Rect.fromLTWH(19, 25, 10, 8),
-          15,
-          150,
-          p(const Color(0xFF181717)),
-          2,
-        );
-      case SukoonBrand.gitlab:
-        _poly(c, const <Offset>[
-          Offset(24, 42),
-          Offset(10, 18),
-          Offset(38, 18),
-        ], p(const Color(0xFFFC6D26)));
-        _poly(c, const <Offset>[
-          Offset(10, 18),
-          Offset(6, 8),
-          Offset(18, 18),
-        ], p(const Color(0xFFE24329)));
-        _poly(c, const <Offset>[
-          Offset(38, 18),
-          Offset(42, 8),
-          Offset(30, 18),
-        ], p(const Color(0xFFFCA326)));
-        _poly(c, const <Offset>[
-          Offset(18, 18),
-          Offset(30, 18),
-          Offset(24, 42),
-        ], p(const Color(0xFFFC6D26)));
-      case SukoonBrand.apple:
-        _appleShape(c, p(_black));
-      case SukoonBrand.microsoft:
-        _rr(
-          c,
-          const Rect.fromLTWH(7, 7, 16, 16),
-          1.5,
-          p(const Color(0xFFF25022)),
-        );
-        _rr(
-          c,
-          const Rect.fromLTWH(25, 7, 16, 16),
-          1.5,
-          p(const Color(0xFF7FBA00)),
-        );
-        _rr(
-          c,
-          const Rect.fromLTWH(7, 25, 16, 16),
-          1.5,
-          p(const Color(0xFF00A4EF)),
-        );
-        _rr(
-          c,
-          const Rect.fromLTWH(25, 25, 16, 16),
-          1.5,
-          p(const Color(0xFFFFB900)),
-        );
-      case SukoonBrand.facebook:
-        _circle(c, const Offset(24, 24), 20, p(const Color(0xFF1877F2)));
-        _text(c, 'f', const Offset(25, 27), 34, cut(_white));
-      case SukoonBrand.instagram:
-        final Rect r = const Rect.fromLTWH(6, 6, 36, 36);
-        if (_mono) {
-          _rr(c, r, 11, monoColor);
-        } else {
-          c.drawRRect(
-            RRect.fromRectAndRadius(r, const Radius.circular(11)),
-            Paint()
-              ..shader = const LinearGradient(
-                begin: Alignment.bottomLeft,
-                end: Alignment.topRight,
-                colors: <Color>[
-                  Color(0xFFFEDA75),
-                  Color(0xFFFA7E1E),
-                  Color(0xFFD62976),
-                  Color(0xFF962FBF),
-                  Color(0xFF4F5BD5),
-                ],
-              ).createShader(r),
-          );
-        }
-        c.drawCircle(const Offset(24, 24), 9, _stroke(cut(_white), 3.4));
-        _circle(c, const Offset(35, 13), 2.4, cut(_white));
-      case SukoonBrand.x:
-        _line(c, const <Offset>[Offset(10, 8), Offset(38, 40)], p(_black), 7);
-        _line(c, const <Offset>[Offset(38, 8), Offset(10, 40)], p(_black), 7);
-      case SukoonBrand.whatsapp:
-        _circle(c, const Offset(24, 23), 18, p(const Color(0xFF25D366)));
-        _poly(c, const <Offset>[
-          Offset(12, 35),
-          Offset(8, 44),
-          Offset(19, 40),
-        ], p(const Color(0xFF25D366)));
-        // Simplified handset.
-        _arc(c, const Rect.fromLTWH(14, 12, 20, 20), 100, 160, cut(_white), 5);
-        _circle(c, const Offset(15.5, 18), 3.6, cut(_white));
-        _circle(c, const Offset(30, 32.5), 3.6, cut(_white));
-      case SukoonBrand.telegram:
-        _circle(c, const Offset(24, 24), 20, p(const Color(0xFF26A5E4)));
-        _poly(c, const <Offset>[
-          Offset(38, 12),
-          Offset(11, 23),
-          Offset(20, 27),
-          Offset(23, 37),
-          Offset(28, 29),
-        ], cut(_white));
-      case SukoonBrand.youtube:
-        _rr(
-          c,
-          const Rect.fromLTWH(4, 11, 40, 26),
-          8,
-          p(const Color(0xFFFF0000)),
-        );
-        _poly(c, const <Offset>[
-          Offset(20, 17),
-          Offset(20, 31),
-          Offset(32, 24),
-        ], cut(_white));
-      case SukoonBrand.spotify:
-        _circle(c, const Offset(24, 24), 20, p(const Color(0xFF1DB954)));
-        for (int i = 0; i < 3; i++) {
-          final double y = 18.0 + i * 6;
-          final double half = 12.0 - i * 2.5;
-          final Path wave = Path()
-            ..moveTo(24 - half, y + 3)
-            ..quadraticBezierTo(24, y - 4, 24 + half, y + 3);
-          c.drawPath(wave, _stroke(cut(_black), 3.6));
-        }
-      case SukoonBrand.netflix:
-        _rr(
-          c,
-          const Rect.fromLTWH(8, 4, 32, 40),
-          4,
-          p(const Color(0xFF141414)),
-        );
-        _poly(c, const <Offset>[
-          Offset(16, 10),
-          Offset(21, 10),
-          Offset(21, 38),
-          Offset(16, 38),
-        ], p(const Color(0xFFB00610)));
-        _poly(c, const <Offset>[
-          Offset(27, 10),
-          Offset(32, 10),
-          Offset(32, 38),
-          Offset(27, 38),
-        ], p(const Color(0xFFB00610)));
-        _poly(c, const <Offset>[
-          Offset(16, 10),
-          Offset(21, 10),
-          Offset(32, 38),
-          Offset(27, 38),
-        ], p(const Color(0xFFE50914)));
-      case SukoonBrand.amazon:
-        _text(c, 'a', const Offset(24, 21), 34, p(const Color(0xFF131921)));
-        _arc(
-          c,
-          const Rect.fromLTWH(8, 22, 30, 18),
-          15,
-          150,
-          p(const Color(0xFFFF9900)),
-          3.6,
-        );
-        _poly(c, const <Offset>[
-          Offset(36, 31),
-          Offset(41, 29),
-          Offset(38, 36),
-        ], p(const Color(0xFFFF9900)));
-      case SukoonBrand.paypal:
-        _text(
-          c,
-          'P',
-          const Offset(20, 24),
-          38,
-          p(const Color(0xFF003087)),
-          style: FontStyle.italic,
-        );
-        _text(
-          c,
-          'P',
-          const Offset(29, 24),
-          38,
-          _mono
-              ? monoColor.withValues(alpha: 0.55)
-              : const Color(0xFF0079C1).withValues(alpha: 0.85),
-          style: FontStyle.italic,
-        );
-      case SukoonBrand.visa:
-        _text(
-          c,
-          'VISA',
-          const Offset(24, 24),
-          19,
-          p(const Color(0xFF1A1F71)),
-          style: FontStyle.italic,
-          letterSpacing: 1,
-        );
-      case SukoonBrand.mastercard:
-        _circle(c, const Offset(18, 24), 13, p(const Color(0xFFEB001B)));
-        _circle(
-          c,
-          const Offset(30, 24),
-          13,
-          _mono
-              ? monoColor.withValues(alpha: 0.55)
-              : const Color(0xFFF79E1B).withValues(alpha: 0.85),
-        );
-      case SukoonBrand.python:
-        // Two-tone interlocking blocks with eyes.
-        _rr(
-          c,
-          const Rect.fromLTWH(10, 5, 24, 24),
-          7,
-          p(const Color(0xFF3776AB)),
-        );
-        _rr(
-          c,
-          const Rect.fromLTWH(14, 19, 24, 24),
-          7,
-          p(const Color(0xFFFFD343)),
-        );
-        _rr(c, const Rect.fromLTWH(14, 19, 20, 10), 5, cut(_white));
-        _circle(c, const Offset(18, 13), 2.4, cut(_white));
-        _circle(c, const Offset(30, 35), 2.4, p(const Color(0xFF3776AB)));
-      case SukoonBrand.html5:
-        _shield(c, p(const Color(0xFFE34F26)));
-        _text(c, '5', const Offset(24, 24), 28, cut(_white));
-      case SukoonBrand.css3:
-        _shield(c, p(const Color(0xFF1572B6)));
-        _text(c, '3', const Offset(24, 24), 28, cut(_white));
-      case SukoonBrand.javascript:
-        _rr(
-          c,
-          const Rect.fromLTWH(5, 5, 38, 38),
-          4,
-          p(const Color(0xFFF7DF1E)),
-        );
-        _text(c, 'JS', const Offset(29, 33), 21, cut(_black));
-      case SukoonBrand.typescript:
-        _rr(
-          c,
-          const Rect.fromLTWH(5, 5, 38, 38),
-          4,
-          p(const Color(0xFF3178C6)),
-        );
-        _text(c, 'TS', const Offset(29, 33), 21, cut(_white));
-      case SukoonBrand.java:
-        // Steaming coffee cup.
-        _arc(
-          c,
-          const Rect.fromLTWH(15, 4, 7, 13),
-          90,
-          180,
-          p(const Color(0xFFED8B00)),
-          3,
-        );
-        _arc(
-          c,
-          const Rect.fromLTWH(26, 4, 7, 13),
-          90,
-          180,
-          p(const Color(0xFF5382A1)),
-          3,
-        );
-        _poly(c, const <Offset>[
-          Offset(11, 22),
-          Offset(35, 22),
-          Offset(32, 38),
-          Offset(14, 38),
-        ], p(const Color(0xFFED8B00)));
-        _arc(
-          c,
-          const Rect.fromLTWH(32, 24, 10, 11),
-          -80,
-          160,
-          p(const Color(0xFFED8B00)),
-          3.4,
-        );
-        _line(
-          c,
-          const <Offset>[Offset(9, 43), Offset(37, 43)],
-          p(const Color(0xFF5382A1)),
-          3.4,
-        );
-      case SukoonBrand.kotlin:
-        _poly(c, const <Offset>[
-          Offset(8, 6),
-          Offset(40, 6),
-          Offset(24, 24),
-        ], p(const Color(0xFFC811E1)));
-        _poly(c, const <Offset>[
-          Offset(8, 6),
-          Offset(24, 24),
-          Offset(8, 42),
-        ], p(const Color(0xFF7F52FF)));
-        _poly(c, const <Offset>[
-          Offset(24, 24),
-          Offset(40, 42),
-          Offset(8, 42),
-        ], p(const Color(0xFF0095D5)));
-      case SukoonBrand.swift:
-        // Stylized swift in flight: swept wing over a curved body.
-        final Path wing = Path()
-          ..moveTo(6, 14)
-          ..quadraticBezierTo(24, 4, 42, 10)
-          ..quadraticBezierTo(28, 14, 20, 24)
-          ..quadraticBezierTo(28, 22, 36, 26)
-          ..quadraticBezierTo(24, 38, 10, 36)
-          ..quadraticBezierTo(20, 28, 18, 20)
-          ..quadraticBezierTo(12, 18, 6, 14)
-          ..close();
-        c.drawPath(wing, _fill(p(const Color(0xFFF05138))));
-        _circle(c, const Offset(36, 13), 2, cut(_white));
-      case SukoonBrand.dart:
-        _poly(c, const <Offset>[
-          Offset(24, 5),
-          Offset(43, 24),
-          Offset(24, 43),
-          Offset(5, 24),
-        ], p(const Color(0xFF0175C2)));
-        _poly(c, const <Offset>[
-          Offset(24, 13),
-          Offset(35, 24),
-          Offset(24, 35),
-          Offset(13, 24),
-        ], p(const Color(0xFF13B9FD)));
-        _circle(c, const Offset(24, 24), 4.5, cut(_white));
-      case SukoonBrand.flutter:
-        _poly(c, const <Offset>[
-          Offset(28, 5),
-          Offset(14, 24),
-          Offset(20, 30),
-          Offset(40, 5),
-        ], p(const Color(0xFF47C5FB)));
-        _poly(c, const <Offset>[
-          Offset(20, 30),
-          Offset(28, 38),
-          Offset(40, 26),
-          Offset(32, 26),
-        ], p(const Color(0xFF02569B)));
-        _poly(c, const <Offset>[
-          Offset(28, 38),
-          Offset(22, 44),
-          Offset(16, 38),
-        ], p(const Color(0xFF13B9FD)));
-      case SukoonBrand.react:
-        final Color atom = p(const Color(0xFF61DAFB));
-        for (int i = 0; i < 3; i++) {
-          c.save();
-          c.translate(24, 24);
-          c.rotate(i * math.pi / 3);
-          c.drawOval(const Rect.fromLTWH(-20, -8, 40, 16), _stroke(atom, 2.8));
-          c.restore();
-        }
-        _circle(c, const Offset(24, 24), 4, atom);
-      case SukoonBrand.vue:
-        _poly(c, const <Offset>[
-          Offset(4, 8),
-          Offset(14, 8),
-          Offset(24, 26),
-          Offset(34, 8),
-          Offset(44, 8),
-          Offset(24, 42),
-        ], p(const Color(0xFF42B883)));
-        _poly(c, const <Offset>[
-          Offset(14, 8),
-          Offset(19, 8),
-          Offset(24, 17),
-          Offset(29, 8),
-          Offset(34, 8),
-          Offset(24, 26),
-        ], p(const Color(0xFF35495E)));
-      case SukoonBrand.angular:
-        _shield(c, p(const Color(0xFFDD0031)));
-        _text(c, 'A', const Offset(24, 24), 27, cut(_white));
-      case SukoonBrand.node:
-        _hexagon(c, p(const Color(0xFF339933)));
-        _text(c, 'JS', const Offset(24, 25), 17, cut(_white));
-      case SukoonBrand.php:
-        c.drawOval(
-          const Rect.fromLTWH(3, 13, 42, 22),
-          _fill(p(const Color(0xFF777BB4))),
-        );
-        _text(
-          c,
-          'php',
-          const Offset(24, 24),
-          16,
-          cut(_white),
-          style: FontStyle.italic,
-        );
-      case SukoonBrand.ruby:
-        _poly(c, const <Offset>[
-          Offset(13, 8),
-          Offset(35, 8),
-          Offset(43, 20),
-          Offset(24, 42),
-          Offset(5, 20),
-        ], p(const Color(0xFFCC342D)));
-        _poly(c, const <Offset>[
-          Offset(13, 8),
-          Offset(24, 42),
-          Offset(5, 20),
-        ], _mono ? monoColor.withValues(alpha: 0.6) : const Color(0xFF9B1B30));
-        _line(
-          c,
-          const <Offset>[Offset(5, 20), Offset(43, 20)],
-          cut(_white),
-          1.6,
-        );
-      case SukoonBrand.go:
-        _text(
-          c,
-          'GO',
-          const Offset(24, 24),
-          24,
-          p(const Color(0xFF00ADD8)),
-          letterSpacing: 1,
-        );
-        _circle(c, const Offset(15, 10), 3.4, p(const Color(0xFF00ADD8)));
-        _circle(c, const Offset(33, 10), 3.4, p(const Color(0xFF00ADD8)));
-      case SukoonBrand.rust:
-        // Gear ring with an R hub.
-        for (int i = 0; i < 8; i++) {
-          final double a = i * math.pi / 4;
-          _line(
-            c,
-            <Offset>[
-              Offset(24 + 14 * math.cos(a), 24 + 14 * math.sin(a)),
-              Offset(24 + 19.5 * math.cos(a), 24 + 19.5 * math.sin(a)),
-            ],
-            p(const Color(0xFF000000)),
-            5.5,
-          );
-        }
-        c.drawCircle(
-          const Offset(24, 24),
-          14.5,
-          _stroke(p(const Color(0xFF000000)), 4.5),
-        );
-        _text(c, 'R', const Offset(24, 24), 19, p(const Color(0xFF000000)));
-      case SukoonBrand.cpp:
-        _hexagon(c, p(const Color(0xFF00599C)));
-        _text(c, 'C++', const Offset(24, 25), 16, cut(_white));
-      case SukoonBrand.csharp:
-        _hexagon(c, p(const Color(0xFF68217A)));
-        _text(c, 'C#', const Offset(24, 25), 18, cut(_white));
-      case SukoonBrand.docker:
-        // Whale carrying containers.
-        for (int row = 0; row < 2; row++) {
-          for (int col = 0; col < 3 - row; col++) {
-            _rr(
-              c,
-              Rect.fromLTWH(14.0 + col * 8, 12.0 + row * 8, 7, 7),
-              1.2,
-              p(const Color(0xFF2496ED)),
-            );
-          }
-        }
-        final Path whale = Path()
-          ..moveTo(5, 30)
-          ..quadraticBezierTo(6, 40, 18, 41)
-          ..lineTo(34, 41)
-          ..quadraticBezierTo(43, 40, 44, 30)
-          ..quadraticBezierTo(40, 33, 36, 30)
-          ..close();
-        c.drawPath(whale, _fill(p(const Color(0xFF2496ED))));
-        _circle(c, const Offset(12, 35), 1.8, cut(_white));
-      case SukoonBrand.firebase:
-        _poly(c, const <Offset>[
-          Offset(24, 4),
-          Offset(38, 28),
-          Offset(30, 42),
-          Offset(16, 42),
-          Offset(10, 26),
-        ], p(const Color(0xFFFFA000)));
-        _poly(c, const <Offset>[
-          Offset(24, 16),
-          Offset(33, 30),
-          Offset(28, 42),
-          Offset(19, 42),
-          Offset(15, 29),
-        ], p(const Color(0xFFFFCA28)));
-        _poly(c, const <Offset>[
-          Offset(24, 27),
-          Offset(29, 35),
-          Offset(26, 42),
-          Offset(21, 42),
-          Offset(19, 34),
-        ], p(const Color(0xFFFFF59D)));
-      case SukoonBrand.figma:
-        _rr(
-          c,
-          const Rect.fromLTWH(13, 5, 11, 12),
-          5.5,
-          p(const Color(0xFFF24E1E)),
-        );
-        _rr(
-          c,
-          const Rect.fromLTWH(24, 5, 11, 12),
-          5.5,
-          p(const Color(0xFFFF7262)),
-        );
-        _rr(
-          c,
-          const Rect.fromLTWH(13, 17, 11, 12),
-          5.5,
-          p(const Color(0xFFA259FF)),
-        );
-        _circle(c, const Offset(29.5, 23), 5.5, p(const Color(0xFF1ABCFE)));
-        _rr(
-          c,
-          const Rect.fromLTWH(13, 29, 11, 13),
-          5.5,
-          p(const Color(0xFF0ACF83)),
-        );
-      case SukoonBrand.vscode:
-        _poly(c, const <Offset>[
-          Offset(34, 5),
-          Offset(14, 20),
-          Offset(34, 35),
-          Offset(34, 43),
-          Offset(42, 38),
-          Offset(42, 10),
-        ], p(const Color(0xFF007ACC)));
-        _poly(c, const <Offset>[
-          Offset(14, 20),
-          Offset(6, 14),
-          Offset(6, 34),
-          Offset(14, 28),
-        ], p(const Color(0xFF1F9CF0)));
-      case SukoonBrand.android:
-        _line(
-          c,
-          const <Offset>[Offset(15, 12), Offset(11, 5)],
-          p(const Color(0xFF3DDC84)),
-          3.4,
-        );
-        _line(
-          c,
-          const <Offset>[Offset(33, 12), Offset(37, 5)],
-          p(const Color(0xFF3DDC84)),
-          3.4,
-        );
-        final Path head = Path()
-          ..moveTo(9, 30)
-          ..arcToPoint(
-            const Offset(39, 30),
-            radius: const Radius.circular(15),
-            clockwise: true,
-          )
-          ..close();
-        c.drawPath(head, _fill(p(const Color(0xFF3DDC84))));
-        _rr(
-          c,
-          const Rect.fromLTWH(11, 32, 26, 11),
-          3,
-          p(const Color(0xFF3DDC84)),
-        );
-        _circle(c, const Offset(18, 23), 2.2, cut(_white));
-        _circle(c, const Offset(30, 23), 2.2, cut(_white));
-      case SukoonBrand.ios:
-        _rr(c, const Rect.fromLTWH(5, 5, 38, 38), 10, p(_black));
-        _appleShape(c, cut(_white), scale: 0.78);
-    }
-  }
-
-  @override
-  bool shouldRepaint(_BrandPainter old) =>
-      old.brand != brand ||
-      old.variant != variant ||
-      old.monoColor != monoColor ||
-      old.surfaceColor != surfaceColor ||
-      old.tileColor != tileColor ||
-      old.seedColor != seedColor;
 }
 
 /// Visual style of a [SukoonConnectButton].
@@ -1215,7 +436,7 @@ class _SukoonConnectButtonState extends State<SukoonConnectButton>
             height: widget.iconSize + 10,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: _BrandPainter._white,
+              color: const Color(0xFFFFFFFF),
               shape: BoxShape.circle,
             ),
             child: SukoonBrandIcon(

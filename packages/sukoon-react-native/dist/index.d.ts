@@ -30,3 +30,4 @@ export { Stepper, type StepperProps } from './components/Stepper';
 export { SeedLoader, type SeedLoaderProps } from './components/SeedLoader';
 export { SectionHeader, type SectionHeaderProps } from './components/SectionHeader';
 export { SettingsRow, type SettingsRowProps } from './components/SettingsRow';
+export { BRAND_SVG, type BrandSvg } from './brand-svg-data';

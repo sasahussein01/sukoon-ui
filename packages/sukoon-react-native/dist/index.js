@@ -5,7 +5,7 @@
  * 10 presets, Seed Bloom motion, zero native dependencies.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.SettingsRow = exports.SectionHeader = exports.SeedLoader = exports.Stepper = exports.OtpInput = exports.SearchBar = exports.Segmented = exports.Badge = exports.Avatar = exports.ProgressRing = exports.ProgressBar = exports.Rating = exports.Sheet = exports.Dialog = exports.SukoonToastHost = exports.Toast = exports.SukoonIslandHost = exports.Island = exports.BottomNav = exports.Chip = exports.TextField = exports.Card = exports.Slider = exports.Toggle = exports.Button = exports.SeedDot = exports.petalRadiusCustom = exports.petalRadius = exports.sukoonBreakpoints = exports.sukoonShadow = exports.sukoonMotion = exports.sukoonTypography = exports.sukoonRadius = exports.sukoonSpacing = exports.mix = exports.blend = exports.sukoonSchemeFromSeed = exports.sukoonPresetList = exports.sukoonPresets = exports.useToast = exports.useIsland = exports.useSukoonTheme = exports.SukoonProvider = void 0;
+exports.BRAND_SVG = exports.SettingsRow = exports.SectionHeader = exports.SeedLoader = exports.Stepper = exports.OtpInput = exports.SearchBar = exports.Segmented = exports.Badge = exports.Avatar = exports.ProgressRing = exports.ProgressBar = exports.Rating = exports.Sheet = exports.Dialog = exports.SukoonToastHost = exports.Toast = exports.SukoonIslandHost = exports.Island = exports.BottomNav = exports.Chip = exports.TextField = exports.Card = exports.Slider = exports.Toggle = exports.Button = exports.SeedDot = exports.petalRadiusCustom = exports.petalRadius = exports.sukoonBreakpoints = exports.sukoonShadow = exports.sukoonMotion = exports.sukoonTypography = exports.sukoonRadius = exports.sukoonSpacing = exports.mix = exports.blend = exports.sukoonSchemeFromSeed = exports.sukoonPresetList = exports.sukoonPresets = exports.useToast = exports.useIsland = exports.useSukoonTheme = exports.SukoonProvider = void 0;
 // Theme
 var SukoonProvider_1 = require("./theme/SukoonProvider");
 Object.defineProperty(exports, "SukoonProvider", { enumerable: true, get: function () { return SukoonProvider_1.SukoonProvider; } });
@@ -78,3 +78,6 @@ var SectionHeader_1 = require("./components/SectionHeader");
 Object.defineProperty(exports, "SectionHeader", { enumerable: true, get: function () { return SectionHeader_1.SectionHeader; } });
 var SettingsRow_1 = require("./components/SettingsRow");
 Object.defineProperty(exports, "SettingsRow", { enumerable: true, get: function () { return SettingsRow_1.SettingsRow; } });
+// Real brand-logo SVG data (v9.1, CC0 sources — render with react-native-svg's SvgXml)
+var brand_svg_data_1 = require("./brand-svg-data");
+Object.defineProperty(exports, "BRAND_SVG", { enumerable: true, get: function () { return brand_svg_data_1.BRAND_SVG; } });
