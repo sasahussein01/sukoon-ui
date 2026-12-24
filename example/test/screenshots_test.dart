@@ -8,6 +8,7 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sukoon_demo/main.dart';
+import 'package:sukoon_demo/v4_screens.dart';
 import 'package:sukoon_ui/sukoon_ui.dart';
 
 Future<void> _loadFonts() async {
@@ -71,9 +72,13 @@ Widget _app(Widget screen, {bool dark = false, int tab = 0, bool nav = true, Suk
                     activeIcon: Icon(Icons.waves_rounded),
                     label: 'الجزيرة'),
                 GlassTab(
-                    icon: Icon(Icons.music_note_outlined),
-                    activeIcon: Icon(Icons.music_note_rounded),
-                    label: 'الموسيقى'),
+                    icon: Icon(Icons.grid_view_outlined),
+                    activeIcon: Icon(Icons.grid_view_rounded),
+                    label: 'الحزم'),
+                GlassTab(
+                    icon: Icon(Icons.palette_outlined),
+                    activeIcon: Icon(Icons.palette_rounded),
+                    label: 'الاستوديو'),
                 GlassTab(
                     icon: Icon(Icons.person_outline_rounded),
                     activeIcon: Icon(Icons.person_rounded),
@@ -156,7 +161,7 @@ void main() {
   testWidgets('07 settings grouped', (tester) async {
     await _shoot(
       tester,
-      _app(ProfileScreen(dark: false, onThemeChanged: (_) {}), tab: 4),
+      _app(ProfileScreen(dark: false, onThemeChanged: (_) {}), tab: 5),
       '07-settings',
     );
   });
@@ -198,5 +203,70 @@ void main() {
         _app(HomeScreen(onOpenComponents: () {}),
             dark: true, preset: SukoonPreset.sunset),
         '13-sunset-dark');
+  });
+
+  testWidgets('14 studio', (tester) async {
+    await _shoot(tester, _app(const StudioScreen(), tab: 4), '14-studio');
+  });
+
+  testWidgets('15 charts', (tester) async {
+    await _shoot(tester, _app(const ChartsScreen(), tab: 3), '15-charts');
+  });
+
+  testWidgets('16 kits hub', (tester) async {
+    await _shoot(tester, _app(const KitsHubScreen(), tab: 3), '16-kits');
+  });
+
+  testWidgets('17 onboarding kit', (tester) async {
+    await _shoot(tester, _app(const OnboardingKitPage(), nav: false),
+        '17-onboarding');
+  });
+
+  testWidgets('18 paywall kit', (tester) async {
+    await _shoot(
+        tester, _app(const PaywallKitPage(), nav: false), '18-paywall');
+  });
+
+  testWidgets('19 chat kit', (tester) async {
+    await _shoot(tester, _app(const ChatKitPage(), nav: false), '19-chatkit');
+  });
+
+  testWidgets('20 shop kit', (tester) async {
+    await _shoot(tester, _app(const ShopKitPage(), nav: false), '20-shop');
+  });
+
+  testWidgets('21 smart home kit', (tester) async {
+    await _shoot(
+        tester, _app(const SmartHomeKitPage(), nav: false), '21-smarthome');
+  });
+
+  testWidgets('22 island split', (tester) async {
+    await _shoot(
+      tester,
+      _app(HomeScreen(onOpenComponents: () {})),
+      '22-island-split',
+      interact: (tester) async {
+        final context = tester.element(find.byType(HomeScreen));
+        SukoonIslandV2.showSplit(
+          context,
+          start: const SukoonSplitActivity(
+              icon: Icons.music_note_rounded, label: 'موسيقى', progress: 0.62),
+          end: const SukoonSplitActivity(
+              icon: Icons.timer_rounded, label: '04:32', progress: 0.4),
+        );
+        await tester.pump(const Duration(milliseconds: 700));
+      },
+    );
+  });
+
+  testWidgets('23 catalog search', (tester) async {
+    await _shoot(tester, _app(const CatalogScreen(), tab: 1), '23-catalog');
+  });
+
+  testWidgets('24 text scale 1.3 home', (tester) async {
+    tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await _shoot(
+        tester, _app(HomeScreen(onOpenComponents: () {})), '24-textscale');
   });
 }

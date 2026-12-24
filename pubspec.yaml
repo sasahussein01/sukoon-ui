@@ -1,6 +1,6 @@
 name: sukoon_ui
 description: "Sukoon UI — a flagship design system for Flutter apps: upgraded Material 3 source, liquid glass, Sukoon Island notifications, 6 theme presets, Lottie, UI sounds, Seed Bloom motion, Arabic RTL first."
-version: 3.0.0
+version: 4.0.0
 homepage: https://github.com/sasahussein01/sukoon-ui
 repository: https://github.com/sasahussein01/sukoon-ui
 issue_tracker: https://github.com/sasahussein01/sukoon-ui/issues
@@ -17,7 +17,7 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   intl: ^0.20.2
-  liquid_glass_widgets: ^1.32.1
+  liquid_glass_widgets: ^1.33.0
   lottie: ^3.8.2
   material_color_utilities: ^0.13.0
   vector_math: ^2.2.0

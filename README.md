@@ -34,7 +34,7 @@
 
 تقنيًا، «سكون» ليست مكتبة ويدجت صغيرة فوق Material — بل **تطوير احترافي لسورس
 Material 3 نفسه** (`material_ui 1.14.0`)، مدمجًا فيه عناصر **الزجاج السائل**
-(`liquid_glass_widgets 1.32.1`) ورسوم **Lottie** أصلية (`lottie 3.8.2`). النتيجة:
+(`liquid_glass_widgets 1.33.0`) ورسوم **Lottie** أصلية (`lottie 3.8.2`). النتيجة:
 كل ويدجت Material 3 التي تعرفها موجودة وتعمل كما هي، لكنها ترتدي هوية «سكون» —
 ألوانها، خطوطها، زواياها، وحركتها — إضافة إلى أكثر من **٤٠ مكوّنًا جديدًا**
 خاصًا بالمكتبة.
@@ -92,7 +92,7 @@ dependencies:
   sukoon_ui:
     git:
       url: https://github.com/sasahussein01/sukoon-ui.git
-      ref: v3.0.0   # اختياري: ثبّت على إصدار محدد
+      ref: v4.0.0   # اختياري: ثبّت على إصدار محدد
 ```
 
 أو من مسار محلي أثناء التطوير:
@@ -511,7 +511,7 @@ Kotlin قصير في [docs/EFFECTS_AND_SOUND.md](docs/EFFECTS_AND_SOUND.md).
   انظر [LICENSE](LICENSE) و[LICENSE-MATERIAL_UI](LICENSE-MATERIAL_UI)
   و[AUTHORS-MATERIAL_UI](AUTHORS-MATERIAL_UI) و[UPSTREAM.md](UPSTREAM.md)
   و[MODIFICATIONS.md](MODIFICATIONS.md).
-- **liquid_glass_widgets 1.32.1**: رخصة MIT، انظر
+- **liquid_glass_widgets 1.33.0**: رخصة MIT، انظر
   [LICENSE-LIQUID_GLASS_WIDGETS](LICENSE-LIQUID_GLASS_WIDGETS)
   و[THIRD_PARTY_NOTICES-LIQUID_GLASS](THIRD_PARTY_NOTICES-LIQUID_GLASS).
 - **lottie 3.8.2**: تبعية خارجية برخصتها الخاصة (MIT).
@@ -531,7 +531,7 @@ Kotlin قصير في [docs/EFFECTS_AND_SOUND.md](docs/EFFECTS_AND_SOUND.md).
 **Sukoon UI** is a calm, distinctive design system for Flutter apps. It is not
 a thin widget pack on top of Material — it is a professional upgrade of the
 **Material 3 source itself** (`material_ui 1.14.0`), with integrated
-**Liquid Glass** elements (`liquid_glass_widgets 1.32.1`) and original
+**Liquid Glass** elements (`liquid_glass_widgets 1.33.0`) and original
 **Lottie** animations (`lottie 3.8.2`). Every Material 3 widget you know works
 exactly as before, wearing Sukoon's identity — colors, typography, petal
 corners (`28 / 28 / 28 / 10`), and **Seed Bloom** motion — plus 40+ new
@@ -554,7 +554,7 @@ dependencies:
   sukoon_ui:
     git:
       url: https://github.com/sasahussein01/sukoon-ui.git
-      ref: v3.0.0
+      ref: v4.0.0
 ```
 
 Or, for local development: `sukoon_ui: { path: ../sukoon-ui-v3 }`.
@@ -644,7 +644,7 @@ issue templates in `.github/ISSUE_TEMPLATE/`.
 Sukoon UI is built by upgrading `material_ui 1.14.0` (BSD-style license; see
 [LICENSE](LICENSE), [LICENSE-MATERIAL_UI](LICENSE-MATERIAL_UI),
 [UPSTREAM.md](UPSTREAM.md), [MODIFICATIONS.md](MODIFICATIONS.md)) and
-integrates `liquid_glass_widgets 1.32.1` (MIT; see
+integrates `liquid_glass_widgets 1.33.0` (MIT; see
 [LICENSE-LIQUID_GLASS_WIDGETS](LICENSE-LIQUID_GLASS_WIDGETS)) and
 `lottie 3.8.2` (MIT). Fonts are SIL OFL 1.1. The bundled Lottie animations and
 UI sounds are original works created for Sukoon UI. Keep all copyright and
@@ -656,3 +656,15 @@ endorsed by Google or Apple.
 **🌿 Sukoon UI — هدوءٌ يُرى، ويُلمَس.**
 
 </div>
+
+
+## الجديد في v4.0.0 🚀
+
+- **استوديو سكون**: صمّم ثيمك حيًّا وانسخ الكود — `SukoonStudio()`
+- **رسوم بيانية** متحركة أصلية + حلقات نشاط وعدّادات
+- **حزم تطبيقات جاهزة**: ترحيب، اشتراك، PIN، قصص، محادثة، متجر، بنك، منزل ذكي، طقس
+- **جزيرة منقسمة** لنشاطين معًا + حالات جديدة وبطاقة نشاط مباشر
+- **حركة وفيزياء**: بطاقة ثلاثية الأبعاد، كومة بطاقات، بارالاكس
+- تقويم عربي، قرص وقت، سلايدر نطاق، معرض صور، لوحة ألوان
+
+التفاصيل الكاملة في [docs/V4.md](docs/V4.md).

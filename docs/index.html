@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sukoon UI — سكون | لغة تصميم فلاتر فاخرة</title>
+<meta name="description" content="Sukoon UI v4 — Material 3 مطوّر + زجاج سائل + جزيرة حية + استوديو ثيمات + رسوم وحزم تطبيقات جاهزة. عربي RTL أولًا.">
+<style>
+  :root{--ink:#17211d;--bg:#f5f2eb;--primary:#0b6552;--deep:#14493c;--gold:#b57e24;--card:#fffef9;--muted:#64736b}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
+  .hero{background:linear-gradient(160deg,var(--deep),var(--primary) 60%,#2e8b74);color:#fff;padding:72px 24px 56px;text-align:center;border-radius:0 0 48px 48px}
+  .seed{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--gold);margin-inline-end:8px}
+  h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.25}
+  .hero p{max-width:720px;margin:16px auto 28px;color:#dff0e7;font-size:1.15rem}
+  .btn{display:inline-block;background:var(--gold);color:#fff;padding:14px 34px;border-radius:28px 28px 28px 10px;text-decoration:none;font-weight:700;margin:4px}
+  .btn.ghost{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4)}
+  .wrap{max-width:1100px;margin:auto;padding:48px 20px}
+  h2{font-size:1.9rem;margin-bottom:8px}
+  .sub{color:var(--muted);margin-bottom:28px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid #e7e0cf;border-radius:28px 28px 28px 10px;padding:24px}
+  .card h3{margin-bottom:6px}
+  .card p{color:var(--muted)}
+  .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+  .shots img{width:100%;border-radius:24px;border:1px solid #e7e0cf}
+  pre{direction:ltr;text-align:left;background:#0d1411;color:#c9ebdd;padding:20px;border-radius:20px;overflow:auto}
+  footer{text-align:center;color:var(--muted);padding:32px}
+  @media (prefers-color-scheme:dark){:root{--ink:#edf3ee;--bg:#0d1411;--card:#16201b;--muted:#a3b4aa}.card{border-color:#2a3830}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <h1><span class="seed"></span>Sukoon UI — سكون</h1>
+  <p>لغة تصميم فاخرة وهادئة لتطبيقات فلاتر: Material 3 الأحدث مطوّرًا،
+     زجاج سائل، جزيرة إشعارات حية، استوديو ثيمات، رسوم بيانية وحزم
+     تطبيقات جاهزة — عربي RTL أولًا.</p>
+  <a class="btn" href="https://github.com/sasahussein01/sukoon-ui">GitHub</a>
+  <a class="btn ghost" href="https://github.com/sasahussein01/sukoon-ui/releases/latest">تحميل APK التجريبي</a>
+</header>
+<section class="wrap">
+  <h2>الجديد في v4</h2>
+  <p class="sub">تحديث ضخم فوق v3 — أقوى وأسهل وأجمل.</p>
+  <div class="grid">
+    <div class="card"><h3>🎨 استوديو سكون</h3><p>صمّم ثيمك حيًّا: ألوان ونصف قطر وحركة وزجاج، مع فحص تباين WCAG وتصدير كود جاهز.</p></div>
+    <div class="card"><h3>📊 رسوم بيانية</h3><p>خطي وأعمدة ودونات وحلقات نشاط ومقياس — متحركة وأصلية بدون تبعيات ثقيلة.</p></div>
+    <div class="card"><h3>🧩 حزم تطبيقات</h3><p>ترحيب واشتراك وPIN وقصص ومحادثة ومتجر وبنك ومنزل ذكي وطقس — شاشات جاهزة بسطور قليلة.</p></div>
+    <div class="card"><h3>🏝️ جزيرة منقسمة</h3><p>نشاطان معًا في كبسولة واحدة، حالات جديدة، وبطاقة نشاط مباشر بستايل شاشة القفل.</p></div>
+    <div class="card"><h3>🌀 حركة وفيزياء</h3><p>بطاقة ثلاثية الأبعاد بلمعة زجاجية، كومة بطاقات قابلة للسحب، بارالاكس وانتقالات بتلية.</p></div>
+    <div class="card"><h3>🌙 6 ثيمات</h3><p>سكون، المحيط، الغروب، البنفسجي، الوردي، الأحادي — فاتح وليلي، أو ثيم من لون واحد.</p></div>
+  </div>
+</section>
+<section class="wrap">
+  <h2>من التطبيق التجريبي</h2>
+  <p class="sub">لقطات من شاشات التطبيق الفعلية.</p>
+  <div class="shots">
+    <img src="assets/01-home.png" alt="الشاشة الرئيسية">
+    <img src="assets/02-components.png" alt="العناصر">
+    <img src="assets/06-island.png" alt="جزيرة سكون">
+    <img src="assets/08-home-dark.png" alt="الوضع الليلي">
+  </div>
+</section>
+<section class="wrap">
+  <h2>ابدأ في دقيقة</h2>
+  <p class="sub">أضف المكتبة إلى مشروعك:</p>
+<pre>dependencies:
+  sukoon_ui:
+    git:
+      url: https://github.com/sasahussein01/sukoon-ui.git
+      ref: v4.0.0</pre>
+  <p class="sub" style="margin-top:16px">ثم سطر واحد:</p>
+<pre>runApp(SukoonApp(island: true, home: HomePage()));</pre>
+</section>
+<footer>Sukoon UI — سكون · مبنية على Material 3 وLiquid Glass المفتوحي المصدر · MIT/BSD notices in repo</footer>
+</body>
+</html>

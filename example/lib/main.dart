@@ -1,5 +1,7 @@
 import 'package:sukoon_ui/sukoon_ui.dart';
 
+import 'v4_screens.dart';
+
 void main() => runApp(const SukoonDemoApp());
 
 class SukoonDemoApp extends StatefulWidget {
@@ -20,7 +22,8 @@ class _SukoonDemoAppState extends State<SukoonDemoApp> {
       HomeScreen(onOpenComponents: () => setState(() => _tab = 1)),
       const ComponentsScreen(),
       const IslandScreen(),
-      const MusicScreen(),
+      const KitsHubScreen(),
+      const StudioScreen(),
       ProfileScreen(
         dark: _mode == ThemeMode.dark,
         preset: _preset,
@@ -57,9 +60,14 @@ class _SukoonDemoAppState extends State<SukoonDemoApp> {
               label: 'الجزيرة',
             ),
             GlassTab(
-              icon: Icon(Icons.music_note_outlined),
-              activeIcon: Icon(Icons.music_note_rounded),
-              label: 'الموسيقى',
+              icon: Icon(Icons.grid_view_outlined),
+              activeIcon: Icon(Icons.grid_view_rounded),
+              label: 'الحزم',
+            ),
+            GlassTab(
+              icon: Icon(Icons.palette_outlined),
+              activeIcon: Icon(Icons.palette_rounded),
+              label: 'الاستوديو',
             ),
             GlassTab(
               icon: Icon(Icons.person_outline_rounded),
@@ -171,7 +179,7 @@ class _SeedArt extends StatelessWidget {
     return ClipRRect(
       borderRadius: SukoonRadius.petalLarge,
       child: Container(
-        height: height,
+        height: height * MediaQuery.textScalerOf(context).scale(1).clamp(1.0, 1.45),
         decoration: const BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topRight,

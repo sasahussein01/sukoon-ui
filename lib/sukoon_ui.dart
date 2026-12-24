@@ -6,7 +6,7 @@
 ///
 /// Built by upgrading the Material 3 source (material_ui 1.14.0) with
 /// Seed Bloom motion, petal shapes, and integrated Liquid Glass elements
-/// (liquid_glass_widgets 1.32.1). See UPSTREAM.md for attribution.
+/// (liquid_glass_widgets 1.33.0). See UPSTREAM.md for attribution.
 ///
 /// Quick start: `runApp(SukoonApp(island: true, home: HomePage()))` —
 /// or set `theme: SukoonTheme.light()`, `darkTheme: SukoonTheme.dark()`.
@@ -218,18 +218,28 @@ export 'src/user_accounts_drawer_header.dart';
 export 'src/sukoon/app/sukoon_app.dart';
 export 'src/sukoon/app/sukoon_ios_pack.dart';
 export 'src/sukoon/feedback/sukoon_effects.dart';
-export 'src/sukoon/feedback/sukoon_feedback.dart';
+export 'src/sukoon/feedback/sukoon_feedback.dart' hide SukoonAnimatedCounter;
 export 'src/sukoon/foundation/sukoon_presets.dart';
 export 'src/sukoon/inputs/sukoon_inputs.dart';
 export 'src/sukoon/island/sukoon_island.dart';
-export 'src/sukoon/layout/sukoon_layout.dart';
+export 'src/sukoon/layout/sukoon_layout.dart' hide SukoonSparkline;
 export 'src/sukoon/media/sukoon_media.dart';
 export 'src/sukoon/sukoon_glass.dart';
 export 'src/sukoon/sukoon_shapes.dart';
 export 'src/sukoon/sukoon_theme.dart';
 export 'src/sukoon/sukoon_tokens.dart';
 
-// Integrated Liquid Glass elements (liquid_glass_widgets 1.32.1, MIT).
+// v4 flagship additions.
+export 'src/sukoon/charts/sukoon_charts.dart';
+export 'src/sukoon/inputs/sukoon_inputs_v4.dart';
+export 'src/sukoon/island/sukoon_island_v2.dart';
+export 'src/sukoon/kits/sukoon_kits_flow.dart';
+export 'src/sukoon/kits/sukoon_kits_life.dart';
+export 'src/sukoon/kits/sukoon_kits_social.dart';
+export 'src/sukoon/motion/sukoon_motion_pack.dart';
+export 'src/sukoon/studio/sukoon_studio.dart';
+
+// Integrated Liquid Glass elements (liquid_glass_widgets 1.33.0, MIT).
 export 'package:liquid_glass_widgets/liquid_glass_widgets.dart'
     show
         AdaptiveGlass,
