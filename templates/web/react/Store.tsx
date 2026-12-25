@@ -1,11 +1,12 @@
 /**
- * Sukoon UI v11 — قالب متجر إلكتروني (React): منتجات + بحث/تصفية + سلة سفلية.
+ * Sukoon UI v15 Glass Island — قالب متجر إلكتروني (React): منتجات + بحث/تصفية + سلة سفلية.
  * غلّف بـ <SukoonProvider preset="pearl"> واستورد '@sukoon/ui-web/css'.
  */
 import { useMemo, useState } from 'react';
 import {
   Badge, BottomSheet, Button, Chip, EarnCard, EmptyState, Hero, ListTile, Logo, Progress,
   Rating, SearchBar, TopNav, useSukoon,
+  SukoonIslandV5,
 } from '@sukoon/ui-web';
 
 interface Product {
@@ -75,6 +76,10 @@ export default function StorePage() {
       />
 
       <main className="sk-container" id="products" style={{ paddingBlock: 56 }}>
+        <div style={{ display: 'flex', justifyContent: 'center', padding: '18px 16px 4px' }}>
+          <SukoonIslandV5 kind="navigation" title="طلبك في الطريق" subtitle="يصل خلال" value="٢٥ دقيقة" />
+        </div>
+
         <div className="sk-row sk-row--between" style={{ marginBottom: 22 }}>
           <h2 className="sk-headline">الأكثر محبةً 🌿</h2>
           <SearchBar placeholder="ابحث عن منتج…" value={query} onChange={setQuery} />

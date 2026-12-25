@@ -1,6 +1,6 @@
 name: sukoon_data
 description: "Sukoon Data — optional data/routing/state/markdown adapters for Sukoon UI: Dio API client, WebSocket live stream, go_router factory, Riverpod providers and Sukoon-styled Markdown, with Arabic-first Island feedback."
-version: 10.0.0
+version: 13.0.0
 homepage: https://github.com/sasahussein01/sukoon-ui
 repository: https://github.com/sasahussein01/sukoon-ui
 issue_tracker: https://github.com/sasahussein01/sukoon-ui/issues
@@ -24,6 +24,10 @@ dependencies:
   # code-block element builder can type against md.Element without
   # importing a transitive package.
   markdown: ^7.4.0
+  flutter_bloc: ^9.1.4
+  easy_localization: ^3.0.8
+  timezone: ^0.11.2
+  intl: ^0.20.2
 
 dev_dependencies:
   flutter_test:

@@ -1,0 +1,37 @@
+name: sukoon_docs
+description: "Sukoon Docs — optional documents adapter for Sukoon UI v12: real Arabic PDF invoices/reports (embedded IBM Plex Sans Arabic), printing/sharing, Excel and CSV export with Arabic support, and zip archives, all guarded."
+version: 13.0.0
+publish_to: none
+homepage: https://github.com/sasahussein01/sukoon-ui
+repository: https://github.com/sasahussein01/sukoon-ui
+issue_tracker: https://github.com/sasahussein01/sukoon-ui/issues
+
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  sukoon_ui:
+    path: ../../
+  pdf: ^3.14.0
+  printing: ^6.0.0
+  # excel_community (maintained fork of `excel`): the original excel
+  # 4.0.6 pins archive ^3.6.1 + xml <7, which cannot co-resolve with
+  # sukoon_ui (lottie -> archive ^4) or pdf >=3.13 (xml ^7).
+  excel_community: ^2.6.2
+  archive: ^4.8.0
+  csv: ^9.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+topics:
+  - ui
+  - pdf
+  - excel
+  - documents
+  - rtl

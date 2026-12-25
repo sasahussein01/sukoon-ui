@@ -617,4 +617,133 @@ object SukoonTokens {
         const val travelMs = 380
         const val quickMs = 180
     }
+    /** Glass v5 (v16 parity): calm frosted matte, no glow. */
+    object Glass {
+        val blurLight = 10.dp
+        val blurStandard = 18.dp
+        val blurStrong = 26.dp
+        const val saturate = 1.3f
+        const val contrastLight = 1.06f
+        const val contrastDark = 1.08f
+        const val brightnessLight = 1.03f
+        const val brightnessDark = 1.08f
+        object Light {
+            val tint = Color(0x9EFFFFFB) // #FFFFFB
+            val tintStrong = Color(0xDBFFFFFB) // #FFFFFB
+            val ink = Color(0xFF15231A) // #15231A
+            val inkSoft = Color(0xFF41543F) // #41543F
+            val edge = Color(0xF2FFFFFF) // #FFFFFF
+            val edgeDim = Color(0x4C344A38) // #344A38
+            val olive = Color(0xFF39513F) // #39513F
+            val oliveDeep = Color(0xFF2C4032) // #2C4032
+            val seed = Color(0xFFC49A52) // #C49A52
+            val tintSoft = Color(0x70FFFFFB) // #FFFFFB
+        }
+        object Dark {
+            val tint = Color(0x85263026) // #263026
+            val tintStrong = Color(0xC72A362A) // #2A362A
+            val ink = Color(0xFFECEADE) // #ECEADE
+            val inkSoft = Color(0xFFA9B3A2) // #A9B3A2
+            val edge = Color(0x52ECEADE) // #ECEADE
+            val edgeDim = Color(0x73000000) // #000000
+            val olive = Color(0xFF46573F) // #46573F
+            val oliveDeep = Color(0xFF39482F) // #39482F
+            val seed = Color(0xFFCFA75F) // #CFA75F
+            val tintSoft = Color(0x5C263026) // #263026
+        }
+        object Midnight {
+            val tint = Color(0x851E262E) // #1E262E
+            val tintStrong = Color(0xC7222B34) // #222B34
+            val ink = Color(0xFFE8E9E2) // #E8E9E2
+            val inkSoft = Color(0xFF9AA39C) // #9AA39C
+            val edge = Color(0x52E8E9E2) // #E8E9E2
+            val edgeDim = Color(0x73000000) // #000000
+            val olive = Color(0xFF3E5142) // #3E5142
+            val oliveDeep = Color(0xFF314134) // #314134
+            val seed = Color(0xFFCFA75F) // #CFA75F
+            val tintSoft = Color(0x5C1E262E) // #1E262E
+        }
+        val seedTintLight = Color(0x24C49A52) // #C49A52
+        val seedTintLightStrong = Color(0x38C49A52) // #C49A52
+        val seedTintDark = Color(0x24CFA75F) // #CFA75F
+        val seedTintDarkStrong = Color(0x38CFA75F) // #CFA75F
+        val petalTopStart = 30.dp
+        val petalTopEnd = 30.dp
+        val petalBottomEnd = 30.dp
+        val petalBottomStart = 12.dp
+        val petalSmallTopStart = 20.dp
+        val petalSmallTopEnd = 20.dp
+        val petalSmallBottomEnd = 20.dp
+        val petalSmallBottomStart = 9.dp
+        object BackdropWash {
+            object Ivory {
+                val top = Color(0xFFEEF0E2) // #EEF0E2
+                val mid = Color(0xFFF4F1E4) // #F4F1E4
+                val bottom = Color(0xFFE9ECDC) // #E9ECDC
+                val sageWash = Color(0x80A8BEA4) // #A8BEA4
+                val sandWash = Color(0x8CE2D6B6) // #E2D6B6
+            }
+            object Sage {
+                val top = Color(0xFFE8EDDA) // #E8EDDA
+                val mid = Color(0xFFEEF0E0) // #EEF0E0
+                val bottom = Color(0xFFDDE5CF) // #DDE5CF
+                val sageWash = Color(0x8C92AF91) // #92AF91
+                val sandWash = Color(0x80DCD3B0) // #DCD3B0
+            }
+            object OnyxOlive {
+                val top = Color(0xFF1A2118) // #1A2118
+                val mid = Color(0xFF141A13) // #141A13
+                val bottom = Color(0xFF10150F) // #10150F
+                val sageWash = Color(0x804A6042) // #4A6042
+                val sandWash = Color(0x57605434) // #605434
+            }
+            object Midnight {
+                val top = Color(0xFF141A20) // #141A20
+                val mid = Color(0xFF0F1319) // #0F1319
+                val bottom = Color(0xFF0B0F13) // #0B0F13
+                val sageWash = Color(0x7A3A4C58) // #3A4C58
+                val sandWash = Color(0x5C465442) // #465442
+            }
+        }
+        object ReducedTransparency {
+            val lightSolid = Color(0xFFFBF9F0) // #FBF9F0
+            val lightSolidSoft = Color(0xFFF4F1E4) // #F4F1E4
+            val darkSolid = Color(0xFF232D21) // #232D21
+            val darkSolidSoft = Color(0xFF1C251B) // #1C251B
+            val midnightSolid = Color(0xFF1B222B) // #1B222B
+            val midnightSolidSoft = Color(0xFF151C24) // #151C24
+        }
+    }
+    /** Island v5 (v16 parity): one black pill, compact/expanded/split. */
+    object Island {
+        val background = Color(0xFF0A0D0A) // #0A0D0A
+        val ink = Color(0xFFF4F2E9) // #F4F2E9
+        val accept = Color(0xFF39513F) // #39513F
+        val decline = Color(0xFF7C352E) // #7C352E
+        val danger = Color(0xFFE0655A) // #E0655A
+        val ok = Color(0xFF8FBF8A) // #8FBF8A
+        val warn = Color(0xFFD9B26A) // #D9B26A
+        val shareMeter = Color(0xFFA9C4A4) // #A9C4A4
+        val compactMinHeight = 48.dp
+        val compactPaddingInline = 18.dp
+        val compactPaddingBlock = 9.dp
+        val gap = 12.dp
+        val expandedWidth = 420.dp
+        val expandedPaddingInline = 22.dp
+        val expandedPaddingBlock = 20.dp
+        val expandedGap = 10.dp
+        val splitGap = 10.dp
+        val splitMinHeight = 40.dp
+        val maxWidth = 560.dp
+        val avatar = 40.dp
+        val action = 42.dp
+        val meterHeight = 6.dp
+        val recDot = 10.dp
+        val check = 34.dp
+        val petalLarge = 30.dp
+        val petalSeed = 12.dp
+        const val motionMs = 380
+        val states = listOf("compact", "expanded", "split")
+        val kinds = listOf("call", "timer", "charging", "face-unlock", "share", "recording", "navigation", "score", "crypto", "agent")
+    }
 }

@@ -1,4 +1,9 @@
 // Sukoon UI v9 — AI-agent app starter (single file).
+// v14 Glass Island: default identity is calm frosted matte glass over a
+// sage/ivory wash + black island + glass dock (docs/IDENTITY_V3.md).
+// Prefer SukoonGlassSurface/Button/Toggle/Slider/Input/Chip/Dock and
+// SukoonIslandV4 (compact/expanded/split); presets: ivory/sage/
+// onyx-olive/midnight glass. No glow, no aurora, no neon.
 //
 // Copy this file to `lib/main.dart` of a Flutter app that depends on
 // sukoon_ui (see AI_AGENT_GUIDE.md for the pubspec snippet), then run

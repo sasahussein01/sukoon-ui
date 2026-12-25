@@ -1,0 +1,30 @@
+name: sukoon_maps
+description: "Sukoon Maps — optional maps adapter for Sukoon UI v12: calm flutter_map tiles (OSM/Carto light+dark), seed pins, route polylines, grid clustering, place cards and camera controls, Arabic RTL first with guarded offline fallbacks."
+version: 13.0.0
+publish_to: none
+homepage: https://github.com/sasahussein01/sukoon-ui
+repository: https://github.com/sasahussein01/sukoon-ui
+issue_tracker: https://github.com/sasahussein01/sukoon-ui/issues
+
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  sukoon_ui:
+    path: ../../
+  flutter_map: ^8.4.0
+  latlong2: ^0.10.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+topics:
+  - ui
+  - maps
+  - flutter-map
+  - rtl

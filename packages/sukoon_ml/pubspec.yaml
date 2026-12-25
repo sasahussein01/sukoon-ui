@@ -1,0 +1,36 @@
+name: sukoon_ml
+description: "Sukoon ML — optional on-device ML adapters for Sukoon UI: ML Kit text/face/barcode/labels (guarded, Arabic errors), palette-from-photo theming and BlurHash placeholders. Arabic RTL first."
+version: 13.0.0
+publish_to: none
+homepage: https://github.com/sasahussein01/sukoon-ui
+repository: https://github.com/sasahussein01/sukoon-ui
+issue_tracker: https://github.com/sasahussein01/sukoon-ui/issues
+
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  sukoon_ui:
+    path: ../../
+  google_mlkit_commons: ^1.0.3
+  google_mlkit_text_recognition: ^1.0.3
+  google_mlkit_face_detection: ^1.0.3
+  google_mlkit_barcode_scanning: ^1.0.3
+  google_mlkit_image_labeling: ^1.0.3
+  palette_generator: ^0.3.3
+  # blurhash_dart 1.2.1 requires sdk <3.0.0 (verified on pub.dev
+  # 2026-12-24); flutter_blurhash provides encode/decode + widget instead.
+  flutter_blurhash: ^0.9.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+topics:
+  - ui
+  - ml
+  - rtl

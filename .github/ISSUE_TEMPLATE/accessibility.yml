@@ -1,0 +1,28 @@
+name: ♿ إمكانية وصول — Accessibility report
+description: مشكلة تباين، قارئ شاشة، هدف لمس، أو تقليل حركة
+title: "[A11y] "
+labels: [accessibility]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: ما المشكلة؟
+      description: المكوّن، وما الذي يصعب على من؟
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: النوع
+      options:
+        - تباين ألوان (contrast)
+        - قارئ شاشة / Semantics
+        - هدف لمس صغير
+        - حركة / تقليل حركة
+        - تكبير خط / text scaling
+        - RTL / اتجاه
+  - type: textarea
+    id: env
+    attributes:
+      label: البيئة
+      description: إصدار Sukoon وFlutter، الجهاز، فاتح/داكن، حجم الخط.

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<!-- Sukoon UI v11 — قالب أسعار SaaS (تبديل شهري/سنوي + مقارنة + أسئلة + تسجيل).
+<!-- Sukoon UI v15 Glass Island — قالب أسعار SaaS (تبديل شهري/سنوي + مقارنة + أسئلة + تسجيل).
      رابط CSS نسبي من داخل المستودع؛ في مشروعك: import '@sukoon/ui-web/css'. -->
-<html lang="ar" dir="rtl" data-preset="violet" data-theme="light">
+<html lang="ar" dir="rtl" data-preset="sageGlass" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="../../packages/sukoon-web/src/sukoon.css">
 <style>body{margin:0}</style>
 </head>
-<body class="sk-root">
+<body class="sk-root sk-glass-backdrop">
 
 <header class="sk-topnav">
   <a class="sk-logo" href="#"><span class="sk-logo__mark">ب</span>بذرة</a>
@@ -43,6 +43,8 @@
 </section>
 
 <main class="sk-container" style="padding-bottom:72px">
+<div style="display:flex;justify-content:center;padding:18px 16px 4px"><div class="sk-island5 sk-island5--timer" data-kind="timer" role="status"><span class="sk-glass-seed"></span><span><span class="sk-island5__title">تجربتك المجانية</span><span class="sk-island5__sub"> · متبقي</span></span><span class="sk-island5__value">١٢ يومًا</span><span class="sk-island5__meter" style="flex-basis:100%"><span class="sk-island5__meter-fill" style="--sk-island-meter:68%"></span></span></div></div>
+
   <div class="sk-grid sk-stagger" style="align-items:start;margin-top:-8px">
     <div class="sk-pricing-card">
       <span class="sk-label" style="font-size:15px">البذرة</span>

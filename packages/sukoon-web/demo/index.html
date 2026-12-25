@@ -24,9 +24,9 @@
 <div class="wrap">
 
   <header>
-    <p class="sk-label sk-muted"><span class="sk-seed-dot"></span> Sukoon UI v11 · Web</p>
+    <p class="sk-label sk-muted"><span class="sk-seed-dot"></span> Sukoon UI v15 · Glass Island Web</p>
     <h1 class="sk-display">هدوء يليق<br>بتجربتك.</h1>
-    <p class="sk-body sk-muted">مكتبة تصميم عربية أولًا: زوايا بتلة 28/28/28/10، نقطة بذرة ذهبية، وحركة Seed Bloom.</p>
+    <p class="sk-body sk-muted">زجاج مطفي هادئ فوق غسلة مريمية/عاجية، جزيرة سوداء، بتلة وبذرة ذهبية بلا توهّج ولا أورورا.</p>
   </header>
 
   <div class="toolbar">
@@ -43,6 +43,10 @@
         <option value="pearl">لؤلؤي</option>
         <option value="midnight">منتصف الليل</option>
         <option value="onyxOlive">زيتوني ليلي</option>
+        <option value="ivoryGlass">زجاج عاجي v15</option>
+        <option value="sageGlass">زجاج مريمي v15</option>
+        <option value="onyxOliveGlass">زجاج زيتوني ليلي v15</option>
+        <option value="midnightGlass">زجاج منتصف الليل v15</option>
       </select>
       <span class="row"><button class="sk-toggle" id="darkToggle" role="switch" aria-checked="false" aria-label="الوضع الليلي"></button>
       <span class="sk-label">ليلي</span></span>
@@ -172,7 +176,7 @@
   </section>
 
   <section>
-    <span class="sk-eyebrow">جديد v11 — تكافؤ الهاتف والموقع</span>
+    <span class="sk-eyebrow">تكافؤ الهاتف والموقع</span>
     <h2 class="sk-headline">محفظة ووكيل ورسوم… بنفس الهوية</h2>
     <div class="sk-balance-hero">
       <div class="sk-balance-hero__label">الرصيد الإجمالي</div>
@@ -223,6 +227,59 @@
       <a href="../../../templates/web/portfolio.html">معرض أعمال</a> ·
       <a href="../../../templates/web/saas-pricing.html">أسعار SaaS</a></p>
   </section>
+
+  <section class="sk-glass-backdrop" style="border-radius:34px;padding:26px 22px">
+    <span class="sk-eyebrow">جديد v15 — Glass Island</span>
+    <h2 class="sk-headline">زجاج هادئ، ببصمة سكون</h2>
+    <div style="display:flex;justify-content:center">
+      <div class="sk-glass-island sk-glass-island--expanded" role="status">
+        <div class="sk-glass-island__row">
+          <span class="sk-glass-island__icon">♪</span>
+          <span><span class="sk-glass-island__title">ليالي السكون</span><br>
+          <span class="sk-glass-island__sub">يُشغَّل الآن · متبقي ٣١ دقيقة</span></span>
+          <span class="sk-glass-island__spacer"></span>
+          <span class="sk-glass-island__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:14px">
+      <span class="sk-glass-island sk-glass-island--compact" role="status"><span class="sk-glass-seed"></span><span class="sk-glass-island__title">تم الاستلام ١٬٢٠٠ ج.م</span></span>
+      <span class="sk-glass-island-split" role="status">
+        <span class="sk-glass-island sk-glass-island--compact"><span class="sk-glass-seed"></span><span class="sk-glass-island__title">موسيقى</span></span>
+        <span class="sk-glass-island sk-glass-island--compact"><span class="sk-glass-island__title">مؤقّت ٠٤:٥٩</span></span>
+      </span>
+    </div>
+    <article class="sk-glass-surface sk-glass-card sk-glass-card--hero">
+      <p class="sk-label sk-muted"><span class="sk-glass-seed"></span> رصيد المحفظة</p>
+      <p class="sk-display" style="margin:8px 0">٤٨٬٢٥٠ ج.م</p>
+      <p class="sk-muted">آخر تحديث الآن · +٢٫٤٪ اليوم</p>
+      <div class="row" style="margin-top:18px">
+        <button class="sk-glass-btn sk-glass-btn--primary">ابدأ الآن</button>
+        <button class="sk-glass-btn">استكشف</button>
+      </div>
+    </article>
+    <article class="sk-glass-surface sk-glass-card">
+      <div class="row" style="justify-content:space-between">
+        <strong>الوضع الهادئ</strong>
+        <button class="sk-glass-toggle" id="glassToggle" role="switch" aria-checked="true" aria-label="الوضع الهادئ"></button>
+      </div>
+      <input class="sk-glass-slider" id="glassSlider" type="range" min="0" max="100" value="62" aria-label="السطوع">
+      <input class="sk-glass-input" type="search" placeholder="ابحث في سكون…" aria-label="بحث">
+      <div class="row" id="glassChips" style="margin-top:14px">
+        <button class="sk-glass-chip sk-glass-chip--selected" aria-pressed="true">الكل</button>
+        <button class="sk-glass-chip" aria-pressed="false">أزرار</button>
+        <button class="sk-glass-chip" aria-pressed="false">زجاج</button>
+        <button class="sk-glass-chip" aria-pressed="false">جزيرة</button>
+      </div>
+    </article>
+    <nav class="sk-glass-dock" id="glassDock" aria-label="تنقّل زجاجي" style="justify-content:center">
+      <button class="sk-glass-dock__item sk-glass-dock__item--active" aria-current="page"><span class="sk-glass-dock__icon">⌂</span><span>الرئيسية</span></button>
+      <button class="sk-glass-dock__item"><span class="sk-glass-dock__icon">▦</span><span>المحفظة</span></button>
+      <button class="sk-glass-dock__item"><span class="sk-glass-dock__icon">✦</span><span>الوكيل</span></button>
+      <button class="sk-glass-dock__item"><span class="sk-glass-dock__icon">☰</span><span>حسابي</span></button>
+    </nav>
+    <p class="sk-caption sk-muted">جرّب preset «زجاج عاجي v14» من الأعلى — وفعّل «تقليل الشفافية» في نظامك لترى السطح الصلب البديل.</p>
+  </section>
 </div>
 
 <div class="nav-dock">
@@ -255,6 +312,34 @@
 
 <div class="sk-toast-stack" id="toasts" aria-live="polite"></div>
 
+<section class="sk-glass-surface sk-glass-card" style="margin:26px auto;max-width:980px">
+  <span class="sk-eyebrow">جديد v15 — Island v5 + زجاج أوضح</span>
+  <h2 class="sk-title">جزيرة حية لكل لحظة</h2>
+  <div style="display:flex;flex-wrap:wrap;gap:12px;margin:18px 0">
+    <span class="sk-island5 sk-island5--call" role="status"><span class="sk-island5__avatar">ن</span><span><span class="sk-island5__title">نورة العتيبي</span><span class="sk-island5__sub"> · مكالمة واردة</span></span><button class="sk-island5__action sk-island5__action--decline" aria-label="رفض">✕</button><button class="sk-island5__action sk-island5__action--accept" aria-label="قبول">✓</button></span>
+    <span class="sk-island5 sk-island5--timer" role="status"><span class="sk-glass-seed"></span><span class="sk-island5__title">المؤقّت</span><span class="sk-island5__value">٠٤:٥٩</span></span>
+    <span class="sk-island5 sk-island5--charging" role="status"><span class="sk-island5__title">الشحن</span><span class="sk-island5__value">٨٢٪</span></span>
+    <span class="sk-island5 sk-island5--face-unlock" role="status"><span class="sk-island5__check">✓</span><span class="sk-island5__title">تم الفتح</span></span>
+    <span class="sk-island5 sk-island5--recording" role="status"><span class="sk-island5__rec-dot"></span><span class="sk-island5__title">تسجيل</span><span class="sk-island5__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></span>
+    <span class="sk-island5 sk-island5--navigation" role="status"><span class="sk-island5__arrow sk-island5__arrow--turn">➤</span><span><span class="sk-island5__title">انعطف يمينًا</span><span class="sk-island5__sub"> · بعد ٢٠٠ م</span></span></span>
+    <span class="sk-island5 sk-island5--score" role="status"><span class="sk-island5__title">الهلال × النصر</span><span class="sk-island5__value">٢ – ١</span></span>
+    <span class="sk-island5 sk-island5--crypto" role="status"><span class="sk-glass-seed"></span><span class="sk-island5__title">بيتكوين</span><span class="sk-island5__delta sk-island5__delta--up">+٢٫٤٪</span></span>
+    <span class="sk-island5 sk-island5--agent" role="status"><span class="sk-island5__avatar">✦</span><span class="sk-island5__title">وكيل سكون يفكّر</span><span class="sk-island5__dots" aria-hidden="true"><i></i><i></i><i></i></span></span>
+    <span class="sk-island5 sk-island5--share" role="status"><span class="sk-island5__title">مشاركة</span><span class="sk-island5__value">٦٨٪</span></span>
+  </div>
+  <div style="display:grid;gap:14px;max-width:560px">
+    <label class="sk-glass-search"><span class="sk-glass-search__icon" aria-hidden="true">⌕</span><input type="search" placeholder="ابحث في سكون…"></label>
+    <div class="sk-glass-segmented" role="tablist" aria-label="الفترة"><button class="sk-glass-segmented__item sk-glass-segmented__item--selected" role="tab" aria-selected="true">يومي</button><button class="sk-glass-segmented__item" role="tab" aria-selected="false">شهري</button><button class="sk-glass-segmented__item" role="tab" aria-selected="false">سنوي</button></div>
+    <div class="sk-glass-list">
+      <div class="sk-glass-tile"><span class="sk-glass-avatar">ن<span class="sk-glass-avatar__status"></span></span><span class="sk-glass-tile__body"><span class="sk-glass-tile__title">نورة العتيبي</span><span class="sk-glass-tile__sub" style="display:block">حوّلت لك قبل ساعة</span></span><span class="sk-glass-badge sk-glass-badge--seed">جديد</span><span class="sk-glass-tile__trailing">+٥٠٠ ر.س</span></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:18px">
+      <span class="sk-glass-ring-wrap"><span class="sk-glass-ring" style="--sk-ring-value:76"></span><span class="sk-glass-ring__label">٧٦٪</span></span>
+      <button class="sk-glass-fab" aria-label="إضافة">+</button>
+      <button class="sk-glass-fab sk-glass-fab--extended">✦ عملية جديدة</button>
+    </div>
+  </div>
+</section>
 <script>
   const root = document.documentElement;
   const $ = (s, el = document) => el.querySelector(s);
@@ -334,6 +419,22 @@
       });
       toast('شكرًا! قيّمت التجربة ' + (i + 1).toLocaleString('ar-EG') + ' من ٥', 'success');
     }));
+
+
+  // v14 glass controls
+  const gt = $('#glassToggle');
+  gt?.addEventListener('click', () => gt.setAttribute('aria-checked', String(gt.getAttribute('aria-checked') !== 'true')));
+  const gs = $('#glassSlider');
+  const syncSlider = () => gs?.style.setProperty('--sk-glass-slider-value', gs.value + '%');
+  gs?.addEventListener('input', syncSlider); syncSlider();
+  $$('#glassChips .sk-glass-chip').forEach((c) => c.addEventListener('click', () => {
+    $$('#glassChips .sk-glass-chip').forEach((x) => { x.classList.remove('sk-glass-chip--selected'); x.setAttribute('aria-pressed', 'false'); });
+    c.classList.add('sk-glass-chip--selected'); c.setAttribute('aria-pressed', 'true');
+  }));
+  $$('#glassDock .sk-glass-dock__item').forEach((c) => c.addEventListener('click', () => {
+    $$('#glassDock .sk-glass-dock__item').forEach((x) => { x.classList.remove('sk-glass-dock__item--active'); x.removeAttribute('aria-current'); });
+    c.classList.add('sk-glass-dock__item--active'); c.setAttribute('aria-current', 'page');
+  }));
 
   // Island expand/collapse
   const island = $('#island');

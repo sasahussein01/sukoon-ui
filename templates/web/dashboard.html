@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<!-- Sukoon UI v11 — قالب لوحة تحكم (شريط جانبي + رسوم + جدول + لوحة أوامر Cmd-K).
+<!-- Sukoon UI v15 Glass Island — قالب لوحة تحكم زجاجية (backdrop + glass cards + black island) (شريط جانبي + رسوم + جدول + لوحة أوامر Cmd-K).
      رابط CSS نسبي من داخل المستودع؛ في مشروعك: import '@sukoon/ui-web/css'. -->
-<html lang="ar" dir="rtl" data-preset="sukoon" data-theme="light">
+<html lang="ar" dir="rtl" data-preset="ivoryGlass" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,10 +11,10 @@
 <link rel="stylesheet" href="../../packages/sukoon-web/src/sukoon.css">
 <style>body{margin:0}</style>
 </head>
-<body class="sk-root">
+<body class="sk-root sk-glass-backdrop">
 <div class="sk-shell">
 
-  <aside class="sk-sidebar">
+  <aside class="sk-sidebar sk-glass-surface sk-glass-surface--soft">
     <a class="sk-logo" href="#"><span class="sk-logo__mark">س</span>سكون</a>
     <div class="sk-sidebar__section">الرئيسية</div>
     <a class="sk-sidebar__item" href="#" aria-current="page">⌂ نظرة عامة</a>
@@ -32,6 +32,8 @@
   </aside>
 
   <main class="sk-page-pad">
+<div style="display:flex;justify-content:center;padding:18px 16px 4px"><div class="sk-island5 sk-island5--crypto" data-kind="crypto" role="status"><span class="sk-glass-seed"></span><span><span class="sk-island5__title">بيتكوين</span><span class="sk-island5__sub"> · المحفظة</span></span><span class="sk-island5__delta sk-island5__delta--up">+٢٫٤٪</span></div></div>
+
     <div class="sk-row sk-row--between" style="margin-bottom:8px">
       <div>
         <nav class="sk-breadcrumb" aria-label="مسار التنقل"><a href="#">الرئيسية</a><span aria-hidden="true">‹</span><span aria-current="page">نظرة عامة</span></nav>
@@ -55,14 +57,14 @@
     </div>
 
     <div class="sk-grid sk-grid--4 sk-stagger" style="margin-top:10px">
-      <div class="sk-stat"><div class="sk-stat__label">◉ الرصيد الإجمالي</div><div class="sk-stat__value">٤٨٬٢٥٠ ر.س</div><div class="sk-stat__delta sk-stat__delta--up">▲ ١٢٫٤٪ هذا الشهر</div></div>
-      <div class="sk-stat"><div class="sk-stat__label">⇄ مصروفات ديسمبر</div><div class="sk-stat__value">٦٬٨٤٠ ر.س</div><div class="sk-stat__delta sk-stat__delta--down">▼ ٣٫١٪ عن نوفمبر</div></div>
-      <div class="sk-stat"><div class="sk-stat__label">✦ نقاط البذرة</div><div class="sk-stat__value">١٢٬٤٨٠</div><div class="sk-stat__delta sk-stat__delta--up">▲ ٨٤٠ هذا الأسبوع</div></div>
-      <div class="sk-stat"><div class="sk-stat__label">◎ هدف اليابان</div><div class="sk-stat__value">٧٦٪</div><div class="sk-stat__delta sk-stat__delta--up">على المسار — أبريل ٢٠٢٧</div></div>
+      <div class="sk-stat sk-glass-surface"><div class="sk-stat__label">◉ الرصيد الإجمالي</div><div class="sk-stat__value">٤٨٬٢٥٠ ر.س</div><div class="sk-stat__delta sk-stat__delta--up">▲ ١٢٫٤٪ هذا الشهر</div></div>
+      <div class="sk-stat sk-glass-surface"><div class="sk-stat__label">⇄ مصروفات ديسمبر</div><div class="sk-stat__value">٦٬٨٤٠ ر.س</div><div class="sk-stat__delta sk-stat__delta--down">▼ ٣٫١٪ عن نوفمبر</div></div>
+      <div class="sk-stat sk-glass-surface"><div class="sk-stat__label">✦ نقاط البذرة</div><div class="sk-stat__value">١٢٬٤٨٠</div><div class="sk-stat__delta sk-stat__delta--up">▲ ٨٤٠ هذا الأسبوع</div></div>
+      <div class="sk-stat sk-glass-surface"><div class="sk-stat__label">◎ هدف اليابان</div><div class="sk-stat__value">٧٦٪</div><div class="sk-stat__delta sk-stat__delta--up">على المسار — أبريل ٢٠٢٧</div></div>
     </div>
 
     <div class="sk-grid" style="grid-template-columns:2fr 1fr;margin-top:20px" id="chartsGrid">
-      <section class="sk-card" style="padding:26px">
+      <section class="sk-card sk-glass-surface" style="padding:26px">
         <div class="sk-row sk-row--between">
           <h2 class="sk-title" style="font-size:18px">التدفق النقدي</h2>
           <div class="sk-segmented" role="tablist" aria-label="الفترة">
@@ -91,7 +93,7 @@
         </div>
       </section>
 
-      <section class="sk-card" style="padding:26px">
+      <section class="sk-card sk-glass-surface" style="padding:26px">
         <h2 class="sk-title" style="font-size:18px;margin-bottom:18px">أين يذهب مالك؟</h2>
         <div style="display:flex;align-items:center;gap:22px;flex-wrap:wrap">
           <span class="sk-ring-progress" style="width:150px;height:150px" role="img" aria-label="السكن ٤٢٪، الطعام ٢٨٪، التنقل ١٨٪، أخرى ١٢٪">

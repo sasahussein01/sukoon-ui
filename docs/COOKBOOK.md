@@ -2022,3 +2022,61 @@ SukoonEmojiText('أحب سكون ❤️🔥');
 
 // موقع فاخر: انسخ templates/web/landing.html واربط sukoon.css
 ```
+
+## v12 — الخطوط والمكتبات الجديدة
+
+```dart
+// منتقي خطوط + تطبيق تنسيق فاخر
+SukoonFontPicker(selectedId: 'cairo', onChanged: (id) {/* احفظ id */});
+final theme = SukoonFontTheme.applyPairing(SukoonTheme.light(), SukoonFonts.luxury);
+// مظهر آيفون: خط النظام على أجهزة آبل، بديل مفتوح غيرها
+final iphone = SukoonFontTheme.applyPairing(SukoonTheme.light(), SukoonFonts.iphoneLike);
+```
+
+حزم اختيارية: `sukoon_maps` (خرائط)، `sukoon_docs` (PDF/Excel/CSV)،
+`sukoon_store` (تخزين/خزنة) — راجع README كل حزمة للإعداد.
+
+## v13 — هوية وLottie وسلاسة
+
+```dart
+SukoonSigButton(label: 'ابدأ الآن', onPressed: () {})
+SukoonSigToggle(value: calm, onChanged: (v) {})
+SukoonSigSlider(value: glow, onChanged: (v) {})
+SukoonSigDock(items: tabs, selectedIndex: i, onSelected: (_) {})
+SukoonLottie.bundled(SukoonLottieGallery.success, speed: 1.2)
+await SukoonSmooth.apply();
+```
+
+## v15 — Glass Island, deeper
+
+```dart
+// Hero glass with refraction depth (no glow)
+SukoonGlassRefraction(
+  petal: true, seedDot: true, depthLevel: 2,
+  padding: const EdgeInsets.all(18),
+  child: const Text('زجاج هادئ بعمق حقيقي'),
+)
+
+// Island v5 recipe
+SukoonIslandV5(
+  data: SukoonIslandRecipes.charging(percent: 82),
+  expanded: true,
+)
+
+// Flagship kit screen
+const SukoonGlassBankingKit()
+```
+
+## v16 glass kits & identity
+```dart
+runApp(const SukoonGlassTravelApp()); // or Food/Camera/Maps one-liners
+SukoonLightGlassAuto(child: SukoonCalmBackdropV16(
+  preset: SukoonCalmBackdropPresetV16.meadow,
+  child: SukoonIslandScrollReactor(
+    scrollController: sc,
+    child: ListView(controller: sc, children: [/* glass cards */]),
+  ),
+))
+const SukoonIslandStudioV5();      // design island, export recipe code
+const SukoonRefractionPreview();   // tune glass, export tokens
+```

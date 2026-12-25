@@ -1,0 +1,32 @@
+// Sukoon + patrol — native integration test template (copy to
+// integration_test/ in your app).
+// pubspec.yaml:
+//   dev_dependencies:
+//     patrol: ^4.12.0
+//     integration_test:
+//       sdk: flutter
+// Run: patrol test -t integration_test/sukoon_smoke_test.dart
+// (needs a real device/emulator; patrol drives native dialogs too.)
+import 'package:flutter_test/flutter_test.dart';
+import 'package:patrol/patrol.dart';
+import 'package:sukoon_ui/sukoon_ui.dart';
+
+void main() {
+  patrolTest('wallet flow: island success + OTP entry', ($) async {
+    await $.pumpWidgetAndSettle(
+      SukoonApp(home: const MyHomePage()),
+    );
+
+    // Tap by Arabic label, like a real user.
+    await $('إرسال').tap();
+    await $.pumpAndSettle();
+
+    // Island confirmation appears.
+    expect($('تم الإرسال بهدوء'), findsOneWidget);
+
+    // Native permission dialog (camera for QR scanner), if shown:
+    if (await $.native.isPermissionDialogVisible()) {
+      await $.native.grantPermissionWhenInUse();
+    }
+  });
+}

@@ -11,7 +11,9 @@ import {
 
 export type SukoonPresetName =
   | 'sukoon' | 'ocean' | 'sunset' | 'violet' | 'rose'
-  | 'mono' | 'aurora' | 'pearl' | 'midnight' | 'onyxOlive';
+  | 'mono' | 'aurora' | 'pearl' | 'midnight' | 'onyxOlive'
+  // v14 Glass Island presets (frosted matte glass, black island).
+  | 'ivoryGlass' | 'sageGlass' | 'onyxOliveGlass' | 'midnightGlass';
 
 export type SukoonMode = 'light' | 'dark' | 'system';
 

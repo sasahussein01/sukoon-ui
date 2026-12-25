@@ -19,10 +19,17 @@
 /// * [SukoonMarkdown] — Markdown in Sukoon typography, RTL-first,
 ///   code blocks with copy, link taps on the Island.
 ///
+/// * SukoonBloc* — flutter_bloc calm states, guarded Cubit, observer.
+/// * SukoonI18n — easy_localization ar/en wiring + sample translations.
+/// * SukoonMoney / sukoonRelativeTime / SukoonTimeZones — intl+timezone.
+///
 /// Everything is guarded graceful and Arabic by default.
 library;
 
 export 'src/sukoon_api_client.dart';
+export 'src/sukoon_bloc.dart';
+export 'src/sukoon_i18n.dart';
+export 'src/sukoon_time.dart';
 export 'src/sukoon_backoff.dart';
 export 'src/sukoon_island_feedback.dart';
 export 'src/sukoon_live_stream.dart';

@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<!-- Sukoon UI v11 — قالب صفحة هبوط فاخرة. انسخ الملف وعدّل المحتوى.
+<!-- Sukoon UI v15 Glass Island — قالب صفحة هبوط زجاجية (backdrop + glass cards + black island + glass dock). انسخ الملف وعدّل المحتوى.
      ملاحظة: رابط CSS نسبي من داخل المستودع؛ في مشروعك استبدله بـ
      <link rel="stylesheet" href="sukoon.css"> أو import '@sukoon/ui-web/css'. -->
-<html lang="ar" dir="rtl" data-preset="sukoon" data-theme="light">
+<html lang="ar" dir="rtl" data-preset="ivoryGlass" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="../../packages/sukoon-web/src/sukoon.css">
 <style>body{margin:0}.phone{width:min(340px,86vw);margin-inline:auto;border-radius:48px;padding:14px;background:#101a15;box-shadow:var(--sk-shadow-float)}.phone__screen{border-radius:38px;overflow:hidden;background:var(--sk-surface);padding:20px 18px 24px}</style>
 </head>
-<body class="sk-root">
+<body class="sk-root sk-glass-backdrop">
 
 <header class="sk-topnav sk-topnav--floating">
   <a class="sk-logo" href="#"><span class="sk-logo__mark">س</span>سكون</a>
@@ -28,10 +28,10 @@
   <a class="sk-btn sk-btn--ghost sk-btn--sm sk-hide-mobile" href="#">تسجيل الدخول</a>
   <a class="sk-btn sk-btn--primary sk-btn--sm" href="#pricing">ابدأ مجانًا</a>
 </header>
+<div style="display:flex;justify-content:center;padding:18px 16px 4px"><div class="sk-island5 sk-island5--share" data-kind="share" role="status"><span class="sk-glass-seed"></span><span><span class="sk-island5__title">مشاركة البطاقة</span><span class="sk-island5__sub"> · جارٍ الإرسال</span></span><span class="sk-island5__value">٦٨٪</span><span class="sk-island5__meter" style="flex-basis:100%"><span class="sk-island5__meter-fill" style="--sk-island-meter:68%"></span></span></div></div>
 
-<section class="sk-hero">
-  <span class="sk-hero__orb" style="width:230px;height:230px;top:36px;inset-inline-end:7%"></span>
-  <span class="sk-hero__orb" style="width:120px;height:120px;bottom:70px;inset-inline-start:5%;animation-delay:1.6s"></span>
+
+<section>
   <div class="sk-container sk-hero__inner" style="text-align:center">
     <div class="sk-stagger">
       <span class="sk-eyebrow" style="justify-content:center">محفظة رقمية فاخرة</span>
@@ -43,7 +43,7 @@
         تجربة عربية واحدة متطابقة على هاتفك ومتصفحك.
       </p>
       <div class="sk-row" style="justify-content:center;margin-top:34px">
-        <a class="sk-btn sk-btn--primary sk-btn--lg" href="#pricing">افتح حسابك</a>
+        <a class="sk-glass-btn sk-glass-btn--primary" href="#pricing">افتح حسابك</a>
         <a class="sk-btn sk-btn--ghost sk-btn--lg" href="#wallet">شاهد المحفظة ↓</a>
       </div>
       <div class="sk-row" style="justify-content:center;margin-top:40px;gap:16px">
@@ -57,7 +57,7 @@
 
     <div class="phone" style="margin-top:56px" aria-hidden="true">
       <div class="phone__screen">
-        <div class="sk-island" style="margin:0 auto 18px"><span class="sk-island__dot"></span><span class="sk-island__compact">تم استلام ١٬٢٠٠ ر.س ✦</span></div>
+        <div class="sk-glass-island sk-glass-island--compact" style="margin:0 auto 18px"><span class="sk-glass-seed"></span><span class="sk-island__compact">تم استلام ١٬٢٠٠ ر.س ✦</span></div>
         <div class="sk-balance-hero" style="padding:24px">
           <div class="sk-balance-hero__label">الرصيد الإجمالي</div>
           <div class="sk-balance-hero__amount" style="font-size:40px">٤٨٬٢٥٠ <small>ر.س</small></div>
@@ -80,9 +80,9 @@
     <h2 class="sk-display" style="margin:14px 0 12px">فخامة هادئة، <span class="sk-gold-text">في كل تفصيلة</span></h2>
     <p class="sk-lead" style="max-width:620px">صُممت سكون كقطعة حرفية: زوايا بتلة ناعمة، نقطة ذهبية ترشدك، وحركة تنبض كالبذرة حين تتفتح.</p>
     <div class="sk-grid sk-stagger" style="margin-top:44px">
-      <div class="sk-feature"><span class="sk-feature__icon">⚡</span><h3 class="sk-title" style="font-size:18px;margin-bottom:8px">تحويل في ثوانٍ</h3><p class="sk-muted" style="margin:0;line-height:1.75">حوّل لأي بنك محلي فورًا، على مدار الساعة، دون رسوم خفية — وتصلك الجزيرة العائمة بتأكيد أنيق.</p></div>
-      <div class="sk-feature"><span class="sk-feature__icon">✦</span><h3 class="sk-title" style="font-size:18px;margin-bottom:8px">مكافآت ذهبية</h3><p class="sk-muted" style="margin:0;line-height:1.75">نقاط «بذرة» على كل عملية، تتحول إلى خصومات وسفر وتجارب — وتتضاعف في عطلات نهاية الأسبوع.</p></div>
-      <div class="sk-feature"><span class="sk-feature__icon">🛡</span><h3 class="sk-title" style="font-size:18px;margin-bottom:8px">أمان بلا قلق</h3><p class="sk-muted" style="margin:0;line-height:1.75">بصمة وجه، بطاقة افتراضية لكل متجر، وتنبيه فوري لكل حركة — حماية مصرفية بلمسة هادئة.</p></div>
+      <div class="sk-glass-surface sk-glass-card"><span class="sk-feature__icon">⚡</span><h3 class="sk-title" style="font-size:18px;margin-bottom:8px">تحويل في ثوانٍ</h3><p class="sk-muted" style="margin:0;line-height:1.75">حوّل لأي بنك محلي فورًا، على مدار الساعة، دون رسوم خفية — وتصلك الجزيرة العائمة بتأكيد أنيق.</p></div>
+      <div class="sk-glass-surface sk-glass-card"><span class="sk-feature__icon">✦</span><h3 class="sk-title" style="font-size:18px;margin-bottom:8px">مكافآت ذهبية</h3><p class="sk-muted" style="margin:0;line-height:1.75">نقاط «بذرة» على كل عملية، تتحول إلى خصومات وسفر وتجارب — وتتضاعف في عطلات نهاية الأسبوع.</p></div>
+      <div class="sk-glass-surface sk-glass-card"><span class="sk-feature__icon">🛡</span><h3 class="sk-title" style="font-size:18px;margin-bottom:8px">أمان بلا قلق</h3><p class="sk-muted" style="margin:0;line-height:1.75">بصمة وجه، بطاقة افتراضية لكل متجر، وتنبيه فوري لكل حركة — حماية مصرفية بلمسة هادئة.</p></div>
     </div>
   </div>
 </section>
@@ -166,6 +166,12 @@
   </div>
 </footer>
 
+<nav class="sk-glass-dock sk-glass-dock--fixed" aria-label="التنقل الرئيسي">
+  <button class="sk-glass-dock__item sk-glass-dock__item--active" aria-current="page"><span class="sk-glass-dock__icon">⌂</span><span>الرئيسية</span></button>
+  <button class="sk-glass-dock__item"><span class="sk-glass-dock__icon">▦</span><span>المحفظة</span></button>
+  <button class="sk-glass-dock__item"><span class="sk-glass-dock__icon">✦</span><span>الوكيل</span></button>
+  <button class="sk-glass-dock__item"><span class="sk-glass-dock__icon">☰</span><span>حسابي</span></button>
+</nav>
 <script>
 // تبديل الوضع الليلي + أكورديون + تبويبات الأسعار (بدون أي مكتبات)
 const root = document.documentElement;

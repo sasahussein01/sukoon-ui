@@ -1,5 +1,5 @@
 /**
- * Sukoon UI v11 — قالب لوحة تحكم (React): شريط جانبي + رسوم + جدول + ⌘K.
+ * Sukoon UI v15 Glass Island — قالب لوحة تحكم (React): شريط جانبي + رسوم + جدول + ⌘K.
  * غلّف بـ <SukoonProvider> واستورد '@sukoon/ui-web/css' مرة واحدة.
  */
 import { useState } from 'react';
@@ -7,6 +7,7 @@ import {
   Alert, Avatar, Badge, BarChart, Breadcrumb, Button, Card, CommandPalette, DataTable,
   DonutChart, EarnCard, Island, Logo, Pagination, SearchBar, Segmented, Sidebar, Sparkline,
   StatCard, useCommandPaletteShortcut, useSukoon,
+  SukoonIslandV5,
 } from '@sukoon/ui-web';
 
 interface Tx { id: number; title: string; sub: string; cat: string; done: boolean; amount: string; incoming: boolean }
@@ -46,6 +47,10 @@ export default function DashboardPage() {
       />
 
       <main className="sk-page-pad">
+        <div style={{ display: 'flex', justifyContent: 'center', padding: '18px 16px 4px' }}>
+          <SukoonIslandV5 kind="crypto" title="بيتكوين" subtitle="المحفظة" delta="+٢٫٤٪" />
+        </div>
+
         <div className="sk-row sk-row--between">
           <div>
             <Breadcrumb items={[{ label: 'الرئيسية', href: '#' }, { label: 'نظرة عامة' }]} />

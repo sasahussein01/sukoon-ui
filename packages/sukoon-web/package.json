@@ -1,7 +1,7 @@
 {
   "name": "@sukoon/ui-web",
-  "version": "11.0.0",
-  "description": "Sukoon UI for the web — luxury design system at parity with the Flutter core: framework-agnostic CSS + React components, 10 presets light/dark, Arabic RTL first-class, website templates.",
+  "version": "20.0.0",
+  "description": "Sukoon UI v20 for the web — calm frosted glass, black learned island (weekly pattern heatmap + proactive card), photo-theme icon pack + synced lock wallpaper, petal/gold-seed, Arabic RTL, no glow: framework-agnostic CSS + React components at parity with the Flutter core.",
   "license": "BSD-3-Clause",
   "type": "module",
   "main": "./src/react/index.ts",
@@ -12,7 +12,8 @@
       "default": "./src/react/index.ts"
     },
     "./css": "./src/sukoon.css",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./fonts.css": "./src/fonts.css"
   },
   "files": [
     "src",
@@ -38,6 +39,9 @@
     "rtl",
     "arabic",
     "react",
-    "css"
+    "css",
+    "glass",
+    "island",
+    "frosted"
   ]
 }

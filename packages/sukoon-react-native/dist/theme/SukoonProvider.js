@@ -50,6 +50,8 @@ function SukoonProvider({ preset = 'sukoon', colorScheme = 'system', fontFamily,
             radius: tokens_1.sukoonRadius,
             typography: tokens_1.sukoonTypography,
             motion: tokens_1.sukoonMotion,
+            glass: tokens_1.sukoonGlass,
+            island: tokens_1.sukoonIsland,
         };
         return { theme, island, toast, showIsland, hideIsland, showToast, hideToast };
     }, [preset, scheme, fontFamily, island, toast, showIsland, hideIsland, showToast, hideToast]);

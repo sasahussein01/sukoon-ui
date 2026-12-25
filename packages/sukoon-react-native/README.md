@@ -1,4 +1,4 @@
-# Sukoon UI for React Native — `@sukoon/ui-react-native`
+# Sukoon UI v16 for React Native — `@sukoon/ui-react-native` (16.0.0)
 
 **سكون** — a calm, professional design system for React Native & Expo, Arabic
 RTL first. The same identity as the Flutter package: **petal corners**
@@ -126,6 +126,10 @@ primary `#0B6552`, primaryContainer `#C9EAD9`, tertiary `#B57E24`.
 | `SectionHeader` | seed marker + optional action |
 | `SettingsRow` | tonal icon tile, chevron mirrors in RTL |
 | `SeedDot` | the signature golden dot, optional pulse |
+| `SukoonGlassSurface` | glass v5 surface: tones default/strong/soft/light (light-glass)/seed/seed-strong, petal 30/12, reduced-transparency solid |
+| `SukoonGlassBackdrop` | backdrop wash ivory/sage/onyxOlive/midnight |
+| `SukoonGlassDock` | floating glass dock, olive active pill + gold seed dot |
+| `SukoonIslandV5` | island v5 black pill: 10 kinds, compact/expanded/split, meter/delta/call actions |
 
 Theme helpers: `petalRadius(size?, isRTL?)`, `petalRadiusCustom(large, small)`,
 `sukoonSpacing`, `sukoonRadius`, `sukoonTypography`, `sukoonMotion`
@@ -146,6 +150,42 @@ toast.show({ message: 'تم الحفظ', variant: 'success', actionLabel: 'تر�
 
 A standalone `<Island ref={...} />` with `show/hide/expand/collapse` is also
 available if you prefer a local, ref-driven pill.
+
+## v16 — Platform parity (glass v5 + island v5)
+
+`sukoonGlass` / `sukoonIsland` tokens (also on the theme as
+`theme.glass` / `theme.island`) mirror sukoon-tokens exactly — same values as
+web CSS, Compose and SwiftUI. Calm frosted glass + black island,
+petal/gold-seed, **no glow**.
+
+```tsx
+import { SukoonGlassBackdrop, SukoonGlassSurface, SukoonGlassDock, SukoonIslandV5 } from '@sukoon/ui-react-native';
+
+<SukoonGlassBackdrop wash="ivory">
+  <SukoonIslandV5 kind="call" title="نورة" subtitle="مكالمة واردة" onAccept={…} onDecline={…} />
+  <SukoonGlassSurface tone="seed">{/* hero card */}</SukoonGlassSurface>
+  <SukoonGlassSurface tone="light">{/* light-glass toolbar */}</SukoonGlassSurface>
+  <SukoonGlassDock items={…} value={tab} onChange={setTab} seedTint />
+</SukoonGlassBackdrop>
+```
+
+Honest limit: React Native core has no backdrop blur, so glass renders the
+translucent token tint + hairline edge. For real frost pass
+`renderBlur={(intensity) => <BlurView intensity={intensity} style={StyleSheet.absoluteFill} />}`
+(e.g. expo-blur) to `SukoonGlassSurface` — it receives the token blur tier
+(light 10 / standard 18 / strong 26). `reducedTransparency` switches any
+glass piece to the solid token fallback. Zero native dependencies.
+
+| v16 parity piece | React Native | Tokens |
+|---|---|---|
+| Glass tones incl. light/seed | `SukoonGlassSurface tone` | `glass.blur/alpha/seedTint` |
+| Backdrop wash | `SukoonGlassBackdrop wash` | `glass.backdropWash` |
+| Seed dock | `SukoonGlassDock seedTint` | `glass.colors.*.seed/olive` |
+| Island states + 10 kinds | `SukoonIslandV5 state kind` | `island.states/kinds/sizes` |
+| Reduced transparency | `reducedTransparency` prop | `glass.reducedTransparency` |
+
+Verification: strict `tsc --noEmit` (see Development); not run on a device in
+the build environment.
 
 ## RTL notes — العربية
 

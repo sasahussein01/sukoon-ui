@@ -6,7 +6,8 @@
     "noEmit": false,
     "outDir": "dist",
     "rootDir": "src",
-    "sourceMap": false
+    "sourceMap": false,
+    "moduleResolution": "node10"
   },
   "exclude": [
     "node_modules",

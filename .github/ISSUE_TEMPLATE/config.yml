@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 📖 التوثيق — Documentation
+    url: https://github.com/sasahussein01/sukoon-ui/tree/main/docs
+    about: راجع الأدلة أولًا، خاصة GETTING_STARTED وCOMPONENTS.
+  - name: 🔒 ثغرة أمنية — Security vulnerability
+    url: https://github.com/sasahussein01/sukoon-ui/security/advisories/new
+    about: لا تنشر الثغرات علنًا — استخدم الإبلاغ الخاص (راجع SECURITY.md).

@@ -13,6 +13,8 @@ import {
 } from './context';
 import { sukoonPresets, type SukoonPresetName } from './presets';
 import {
+  sukoonGlass,
+  sukoonIsland,
   sukoonMotion,
   sukoonRadius,
   sukoonSpacing,
@@ -85,6 +87,8 @@ export function SukoonProvider({
       radius: sukoonRadius,
       typography: sukoonTypography,
       motion: sukoonMotion,
+      glass: sukoonGlass,
+      island: sukoonIsland,
     };
     return { theme, island, toast, showIsland, hideIsland, showToast, hideToast };
   }, [preset, scheme, fontFamily, island, toast, showIsland, hideIsland, showToast, hideToast]);

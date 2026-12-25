@@ -71,3 +71,11 @@ SukoonAuthGate(home: HomeScreen());
   مثبتة كما هي وتعمل، والهجرة موثقة في README الحزمة.
 - التطبيق التجريبي لا يضمّن الإضافات الأصلية (تجميع يدوي)؛ شاشة
   «التكاملات» كتالوج ومحاكاة صادقة.
+
+## v12 — حزم إضافية
+- `sukoon_maps`: flutter_map + latlong2 (خرائط هادئة وتجميع).
+- `sukoon_docs`: pdf/printing/excel_community/csv/archive.
+- `sukoon_store`: hive_ce + flutter_secure_storage + get_it.
+- `sukoon_data`+: flutter_bloc + easy_localization + timezone.
+- `sukoon_media`+: photo_view + table_calendar + fl_chart + pinput
+  + image_cropper.

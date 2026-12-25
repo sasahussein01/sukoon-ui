@@ -613,4 +613,133 @@ public enum SukoonTokens {
         public static let travel: TimeInterval = 0.380
         public static let quick: TimeInterval = 0.180
     }
+    /// Glass v5 (v16 parity): calm frosted matte, no glow.
+    public enum Glass {
+        public static let blurLight: CGFloat = 10
+        public static let blurStandard: CGFloat = 18
+        public static let blurStrong: CGFloat = 26
+        public static let saturate: Double = 1.3
+        public static let contrastLight: Double = 1.06
+        public static let contrastDark: Double = 1.08
+        public static let brightnessLight: Double = 1.03
+        public static let brightnessDark: Double = 1.08
+        public enum Light {
+            public static let tint = Color(red: 1.0000, green: 1.0000, blue: 0.9843, opacity: 0.62) // #FFFFFB
+            public static let tintStrong = Color(red: 1.0000, green: 1.0000, blue: 0.9843, opacity: 0.86) // #FFFFFB
+            public static let ink = Color(red: 0.0824, green: 0.1373, blue: 0.1020) // #15231A
+            public static let inkSoft = Color(red: 0.2549, green: 0.3294, blue: 0.2471) // #41543F
+            public static let edge = Color(red: 1.0000, green: 1.0000, blue: 1.0000, opacity: 0.95) // #FFFFFF
+            public static let edgeDim = Color(red: 0.2039, green: 0.2902, blue: 0.2196, opacity: 0.3) // #344A38
+            public static let olive = Color(red: 0.2235, green: 0.3176, blue: 0.2471) // #39513F
+            public static let oliveDeep = Color(red: 0.1725, green: 0.2510, blue: 0.1961) // #2C4032
+            public static let seed = Color(red: 0.7686, green: 0.6039, blue: 0.3216) // #C49A52
+            public static let tintSoft = Color(red: 1.0000, green: 1.0000, blue: 0.9843, opacity: 0.44) // #FFFFFB
+        }
+        public enum Dark {
+            public static let tint = Color(red: 0.1490, green: 0.1882, blue: 0.1490, opacity: 0.52) // #263026
+            public static let tintStrong = Color(red: 0.1647, green: 0.2118, blue: 0.1647, opacity: 0.78) // #2A362A
+            public static let ink = Color(red: 0.9255, green: 0.9176, blue: 0.8706) // #ECEADE
+            public static let inkSoft = Color(red: 0.6627, green: 0.7020, blue: 0.6353) // #A9B3A2
+            public static let edge = Color(red: 0.9255, green: 0.9176, blue: 0.8706, opacity: 0.32) // #ECEADE
+            public static let edgeDim = Color(red: 0.0000, green: 0.0000, blue: 0.0000, opacity: 0.45) // #000000
+            public static let olive = Color(red: 0.2745, green: 0.3412, blue: 0.2471) // #46573F
+            public static let oliveDeep = Color(red: 0.2235, green: 0.2824, blue: 0.1843) // #39482F
+            public static let seed = Color(red: 0.8118, green: 0.6549, blue: 0.3725) // #CFA75F
+            public static let tintSoft = Color(red: 0.1490, green: 0.1882, blue: 0.1490, opacity: 0.36) // #263026
+        }
+        public enum Midnight {
+            public static let tint = Color(red: 0.1176, green: 0.1490, blue: 0.1804, opacity: 0.52) // #1E262E
+            public static let tintStrong = Color(red: 0.1333, green: 0.1686, blue: 0.2039, opacity: 0.78) // #222B34
+            public static let ink = Color(red: 0.9098, green: 0.9137, blue: 0.8863) // #E8E9E2
+            public static let inkSoft = Color(red: 0.6039, green: 0.6392, blue: 0.6118) // #9AA39C
+            public static let edge = Color(red: 0.9098, green: 0.9137, blue: 0.8863, opacity: 0.32) // #E8E9E2
+            public static let edgeDim = Color(red: 0.0000, green: 0.0000, blue: 0.0000, opacity: 0.45) // #000000
+            public static let olive = Color(red: 0.2431, green: 0.3176, blue: 0.2588) // #3E5142
+            public static let oliveDeep = Color(red: 0.1922, green: 0.2549, blue: 0.2039) // #314134
+            public static let seed = Color(red: 0.8118, green: 0.6549, blue: 0.3725) // #CFA75F
+            public static let tintSoft = Color(red: 0.1176, green: 0.1490, blue: 0.1804, opacity: 0.36) // #1E262E
+        }
+        public static let seedTintLight = Color(red: 0.7686, green: 0.6039, blue: 0.3216, opacity: 0.14) // #C49A52
+        public static let seedTintLightStrong = Color(red: 0.7686, green: 0.6039, blue: 0.3216, opacity: 0.22) // #C49A52
+        public static let seedTintDark = Color(red: 0.8118, green: 0.6549, blue: 0.3725, opacity: 0.14) // #CFA75F
+        public static let seedTintDarkStrong = Color(red: 0.8118, green: 0.6549, blue: 0.3725, opacity: 0.22) // #CFA75F
+        public static let petalTopStart: CGFloat = 30
+        public static let petalTopEnd: CGFloat = 30
+        public static let petalBottomEnd: CGFloat = 30
+        public static let petalBottomStart: CGFloat = 12
+        public static let petalSmallTopStart: CGFloat = 20
+        public static let petalSmallTopEnd: CGFloat = 20
+        public static let petalSmallBottomEnd: CGFloat = 20
+        public static let petalSmallBottomStart: CGFloat = 9
+        public enum BackdropWash {
+            public enum Ivory {
+                public static let top = Color(red: 0.9333, green: 0.9412, blue: 0.8863) // #EEF0E2
+                public static let mid = Color(red: 0.9569, green: 0.9451, blue: 0.8941) // #F4F1E4
+                public static let bottom = Color(red: 0.9137, green: 0.9255, blue: 0.8627) // #E9ECDC
+                public static let sageWash = Color(red: 0.6588, green: 0.7451, blue: 0.6431, opacity: 0.5) // #A8BEA4
+                public static let sandWash = Color(red: 0.8863, green: 0.8392, blue: 0.7137, opacity: 0.55) // #E2D6B6
+            }
+            public enum Sage {
+                public static let top = Color(red: 0.9098, green: 0.9294, blue: 0.8549) // #E8EDDA
+                public static let mid = Color(red: 0.9333, green: 0.9412, blue: 0.8784) // #EEF0E0
+                public static let bottom = Color(red: 0.8667, green: 0.8980, blue: 0.8118) // #DDE5CF
+                public static let sageWash = Color(red: 0.5725, green: 0.6863, blue: 0.5686, opacity: 0.55) // #92AF91
+                public static let sandWash = Color(red: 0.8627, green: 0.8275, blue: 0.6902, opacity: 0.5) // #DCD3B0
+            }
+            public enum OnyxOlive {
+                public static let top = Color(red: 0.1020, green: 0.1294, blue: 0.0941) // #1A2118
+                public static let mid = Color(red: 0.0784, green: 0.1020, blue: 0.0745) // #141A13
+                public static let bottom = Color(red: 0.0627, green: 0.0824, blue: 0.0588) // #10150F
+                public static let sageWash = Color(red: 0.2902, green: 0.3765, blue: 0.2588, opacity: 0.5) // #4A6042
+                public static let sandWash = Color(red: 0.3765, green: 0.3294, blue: 0.2039, opacity: 0.34) // #605434
+            }
+            public enum Midnight {
+                public static let top = Color(red: 0.0784, green: 0.1020, blue: 0.1255) // #141A20
+                public static let mid = Color(red: 0.0588, green: 0.0745, blue: 0.0980) // #0F1319
+                public static let bottom = Color(red: 0.0431, green: 0.0588, blue: 0.0745) // #0B0F13
+                public static let sageWash = Color(red: 0.2275, green: 0.2980, blue: 0.3451, opacity: 0.48) // #3A4C58
+                public static let sandWash = Color(red: 0.2745, green: 0.3294, blue: 0.2588, opacity: 0.36) // #465442
+            }
+        }
+        public enum ReducedTransparency {
+            public static let lightSolid = Color(red: 0.9843, green: 0.9765, blue: 0.9412) // #FBF9F0
+            public static let lightSolidSoft = Color(red: 0.9569, green: 0.9451, blue: 0.8941) // #F4F1E4
+            public static let darkSolid = Color(red: 0.1373, green: 0.1765, blue: 0.1294) // #232D21
+            public static let darkSolidSoft = Color(red: 0.1098, green: 0.1451, blue: 0.1059) // #1C251B
+            public static let midnightSolid = Color(red: 0.1059, green: 0.1333, blue: 0.1686) // #1B222B
+            public static let midnightSolidSoft = Color(red: 0.0824, green: 0.1098, blue: 0.1412) // #151C24
+        }
+    }
+    /// Island v5 (v16 parity): one black pill, compact/expanded/split.
+    public enum Island {
+        public static let background = Color(red: 0.0392, green: 0.0510, blue: 0.0392) // #0A0D0A
+        public static let ink = Color(red: 0.9569, green: 0.9490, blue: 0.9137) // #F4F2E9
+        public static let accept = Color(red: 0.2235, green: 0.3176, blue: 0.2471) // #39513F
+        public static let decline = Color(red: 0.4863, green: 0.2078, blue: 0.1804) // #7C352E
+        public static let danger = Color(red: 0.8784, green: 0.3961, blue: 0.3529) // #E0655A
+        public static let ok = Color(red: 0.5608, green: 0.7490, blue: 0.5412) // #8FBF8A
+        public static let warn = Color(red: 0.8510, green: 0.6980, blue: 0.4157) // #D9B26A
+        public static let shareMeter = Color(red: 0.6627, green: 0.7686, blue: 0.6431) // #A9C4A4
+        public static let compactMinHeight: CGFloat = 48
+        public static let compactPaddingInline: CGFloat = 18
+        public static let compactPaddingBlock: CGFloat = 9
+        public static let gap: CGFloat = 12
+        public static let expandedWidth: CGFloat = 420
+        public static let expandedPaddingInline: CGFloat = 22
+        public static let expandedPaddingBlock: CGFloat = 20
+        public static let expandedGap: CGFloat = 10
+        public static let splitGap: CGFloat = 10
+        public static let splitMinHeight: CGFloat = 40
+        public static let maxWidth: CGFloat = 560
+        public static let avatar: CGFloat = 40
+        public static let action: CGFloat = 42
+        public static let meterHeight: CGFloat = 6
+        public static let recDot: CGFloat = 10
+        public static let check: CGFloat = 34
+        public static let petalLarge: CGFloat = 30
+        public static let petalSeed: CGFloat = 12
+        public static let motion: TimeInterval = 0.380
+        public static let states = ["compact", "expanded", "split"]
+        public static let kinds = ["call", "timer", "charging", "face-unlock", "share", "recording", "navigation", "score", "crypto", "agent"]
+    }
 }

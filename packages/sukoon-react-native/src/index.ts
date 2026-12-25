@@ -1,7 +1,7 @@
 /**
- * @sukoon/ui-react-native — Sukoon UI for React Native.
- * Calm, professional, Arabic RTL first. Petal corners, golden seed dot,
- * 10 presets, Seed Bloom motion, zero native dependencies.
+ * @sukoon/ui-react-native — Sukoon UI v16 for React Native.
+ * Calm frosted glass v5 + black island v5, petal/gold-seed, no glow.
+ * Arabic RTL first, 10 presets, Seed Bloom motion, zero native dependencies.
  */
 
 // Theme
@@ -33,12 +33,30 @@ export {
   sukoonMotion,
   sukoonShadow,
   sukoonBreakpoints,
+  sukoonGlass,
+  sukoonIsland,
   type SukoonTypeStyle,
+  type SukoonGlassMode,
+  type SukoonGlassTone,
+  type SukoonGlassWash,
+  type SukoonIslandKind,
+  type SukoonIslandStateName,
 } from './theme/tokens';
 export { petalRadius, petalRadiusCustom, type PetalSize } from './theme/petal';
 
 // Components
 export { SeedDot, type SeedDotProps } from './components/SeedDot';
+export {
+  SukoonGlassSurface,
+  SukoonGlassBackdrop,
+  SukoonGlassDock,
+  SukoonIslandV5,
+  type SukoonGlassSurfaceProps,
+  type SukoonGlassBackdropProps,
+  type SukoonGlassDockItem,
+  type SukoonGlassDockProps,
+  type SukoonIslandV5Props,
+} from './components/Glass';
 export { Button, type ButtonProps, type ButtonVariant, type ButtonSize } from './components/Button';
 export { Toggle, type ToggleProps } from './components/Toggle';
 export { Slider, type SliderProps } from './components/Slider';

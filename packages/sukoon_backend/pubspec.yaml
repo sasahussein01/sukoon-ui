@@ -1,6 +1,6 @@
 name: sukoon_backend
 description: "Sukoon Backend — optional Supabase + Firebase adapters for Sukoon UI: guarded init with graceful demo mode, unified auth user + SukoonAuthGate, realtime/Firestore streams, storage upload with Island progress, and FCM push into the Sukoon Island + notification center. Arabic errors, RTL first."
-version: 10.0.0
+version: 13.0.0
 # Monorepo package: depends on sukoon_ui by path (../../). Remove
 # this line and switch to a hosted sukoon_ui constraint to publish.
 publish_to: none

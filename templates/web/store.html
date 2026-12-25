@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<!-- Sukoon UI v11 — قالب متجر إلكتروني فاخر (منتجات + سلة سفلية + دفع).
+<!-- Sukoon UI v15 Glass Island — قالب متجر إلكتروني فاخر (منتجات + سلة سفلية + دفع).
      رابط CSS نسبي من داخل المستودع؛ في مشروعك: import '@sukoon/ui-web/css'. -->
-<html lang="ar" dir="rtl" data-preset="pearl" data-theme="light">
+<html lang="ar" dir="rtl" data-preset="ivoryGlass" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="../../packages/sukoon-web/src/sukoon.css">
 <style>body{margin:0}</style>
 </head>
-<body class="sk-root">
+<body class="sk-root sk-glass-backdrop">
 
 <header class="sk-topnav">
   <a class="sk-logo" href="#"><span class="sk-logo__mark">ب</span>بذرة</a>
@@ -40,6 +40,8 @@
 </section>
 
 <main class="sk-container" id="products" style="padding-block:56px">
+<div style="display:flex;justify-content:center;padding:18px 16px 4px"><div class="sk-island5 sk-island5--navigation" data-kind="navigation" role="status"><span class="sk-glass-seed"></span><span><span class="sk-island5__title">طلبك في الطريق</span><span class="sk-island5__sub"> · يصل خلال</span></span><span class="sk-island5__value">٢٥ دقيقة</span></div></div>
+
   <div class="sk-row sk-row--between" style="margin-bottom:22px">
     <h2 class="sk-headline">الأكثر محبةً 🌿</h2>
     <div class="sk-search" style="width:min(300px,58vw)"><span class="sk-search__icon">⌕</span><input type="search" id="search" placeholder="ابحث عن منتج…" aria-label="ابحث عن منتج"></div>

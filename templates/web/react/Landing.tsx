@@ -1,16 +1,21 @@
 /**
- * Sukoon UI v11 — قالب صفحة هبوط (React).
+ * Sukoon UI v15 Glass Island — قالب صفحة هبوط (React).
  * الاستخدام: غلّف التطبيق بـ <SukoonProvider> واستورد '@sukoon/ui-web/css' مرة واحدة،
  * ثم اعرض <LandingPage />. في مشروعك استبدل الاستيراد النسبي بـ '@sukoon/ui-web'.
  */
 import {
-  Accordion, AvatarStack, Badge, Button, Feature, Hero, Logo, PricingCard, TopNav, useSukoon,
+  Accordion, AvatarStack, Badge, Button, Feature, Hero, Logo, PricingCard, SukoonGlassButton, TopNav, useSukoon,
+  SukoonIslandV5,
 } from '@sukoon/ui-web';
 
 export default function LandingPage() {
   const { mode, setMode } = useSukoon();
   return (
     <>
+
+        <div style={{ display: 'flex', justifyContent: 'center', padding: '18px 16px 4px' }}>
+          <SukoonIslandV5 kind="share" title="مشاركة البطاقة" subtitle="جارٍ الإرسال" meter={68} value="٦٨٪" />
+        </div>
       <TopNav
         floating
         logo={<Logo href="#" />}
@@ -28,7 +33,7 @@ export default function LandingPage() {
             >
               {mode === 'dark' ? '☀️' : '🌙'}
             </button>
-            <Button size="sm">ابدأ مجانًا</Button>
+            <SukoonGlassButton size="sm">ابدأ مجانًا</SukoonGlassButton>
           </>
         }
       />

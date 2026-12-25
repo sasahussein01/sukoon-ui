@@ -1,0 +1,37 @@
+# Melos — monorepo scripts for Sukoon UI.
+# Install once:  dart pub global activate melos
+# Then:          melos bootstrap && melos run analyze && melos run test
+name: sukoon_ui
+repository: https://github.com/sasahussein01/sukoon-ui
+
+packages:
+  - .
+  - example
+  - packages/sukoon_data
+  - packages/sukoon_media
+  - packages/sukoon_backend
+  - packages/sukoon_device
+
+command:
+  bootstrap:
+    usePubspecOverrides: true
+
+scripts:
+  analyze:
+    description: Analyze core + every Flutter package
+    run: melos exec --concurrency=1 -- "flutter analyze"
+  test:
+    description: Test core + every Flutter package
+    run: melos exec --concurrency=1 -- "flutter test"
+  format:
+    description: Format all Dart sources
+    run: melos exec -- "dart format lib test"
+  outdated:
+    description: Show outdated dependencies per package
+    run: melos exec -- "flutter pub outdated"
+  bundle:
+    description: Bundle-size report (assets/fonts/packages)
+    run: python3 tool/bundle_report.py
+  web:tsc:
+    description: Typecheck sukoon-web
+    run: cd packages/sukoon-web && npm install --no-audit --no-fund && npx tsc --noEmit

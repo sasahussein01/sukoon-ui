@@ -1,0 +1,29 @@
+// Sukoon + device_preview — copy into your app (dev only).
+// pubspec.yaml:
+//   dev_dependencies:
+//     device_preview: ^3.0.0
+// Run: flutter run   (toggle the preview panel from the app bar button;
+// disable in release automatically via kReleaseMode check below).
+import 'package:device_preview/device_preview.dart';
+import 'package:flutter/foundation.dart';
+import 'package:sukoon_ui/sukoon_ui.dart';
+
+void main() {
+  runApp(
+    DevicePreview(
+      enabled: !kReleaseMode,
+      // Arabic-first defaults: preview RTL + dark quickly.
+      defaultDevice: Devices.android.samsungGalaxyS20,
+      builder: (context) => SukoonApp(
+        // Let device_preview drive locale + text direction:
+        locale: DevicePreview.locale(context),
+        builder: DevicePreview.appBuilder,
+        home: const MyHomePage(),
+      ),
+    ),
+  );
+}
+
+// Checklist while previewing:
+//  [ ] RTL (ar) + LTR (en)   [ ] light + dark   [ ] text scale 1.0/1.3/2.0
+//  [ ] small phone + tablet  [ ] each SukoonPreset you ship

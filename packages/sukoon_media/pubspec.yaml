@@ -1,6 +1,6 @@
 name: sukoon_media
-description: "Sukoon Media — optional media adapters for Sukoon UI v10: Rive, flutter_animate Seed Bloom presets, confetti, cached images, audio, video, attachments, QR scanner and QR codes. Arabic RTL first."
-version: 10.0.0
+description: "Sukoon Media — optional media adapters for Sukoon UI v12: Rive, flutter_animate Seed Bloom presets, confetti, cached images, audio, video, attachments, QR scanner and QR codes. Arabic RTL first."
+version: 13.0.0
 # Monorepo package: depends on sukoon_ui by path. Remove this and pin a
 # hosted sukoon_ui version when publishing to pub.dev.
 publish_to: none
@@ -27,6 +27,21 @@ dependencies:
   file_picker: ^13.6.3
   mobile_scanner: ^7.5.1
   qr_flutter: ^4.1.0
+  photo_view: ^0.15.0
+  table_calendar: ^3.3.0
+  fl_chart: ^1.3.2
+  pinput: ^7.0.0
+  image_cropper: ^14.1.0
+  intl: ^0.20.2
+  # pinput 7 builds on material_ui; its Material ancestor check needs
+  # that package's Material widget (see sukoon_otp_country.dart).
+  material_ui: ^1.0.0
+  # v13 additions: voice-note waveforms, real recording, image
+  # compression and save-to-gallery (all guarded, see README).
+  audio_waveforms: ^3.0.1
+  record: ^7.2.0
+  flutter_image_compress: ^2.5.1
+  gal: ^3.0.2
 
 dev_dependencies:
   flutter_test:

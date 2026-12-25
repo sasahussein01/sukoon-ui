@@ -1,11 +1,12 @@
 /**
- * Sukoon UI v11 — قالب أسعار SaaS (React): تبديل شهري/سنوي + مقارنة + تسجيل.
+ * Sukoon UI v15 Glass Island — قالب أسعار SaaS (React): تبديل شهري/سنوي + مقارنة + تسجيل.
  * غلّف بـ <SukoonProvider preset="violet"> واستورد '@sukoon/ui-web/css'.
  */
 import { useState, type FormEvent } from 'react';
 import {
   Accordion, Badge, Button, Checkbox, ConnectButton, DataTable, Dialog, Hero,
   Logo, PricingCard, TextField, Toggle, TopNav, useSukoon, type SukoonBrand,
+  SukoonIslandV5,
 } from '@sukoon/ui-web';
 
 const CONNECT: { brand: SukoonBrand; label: string }[] = [
@@ -58,6 +59,10 @@ export default function SaasPricingPage() {
       />
 
       <main className="sk-container" style={{ paddingBottom: 72 }}>
+        <div style={{ display: 'flex', justifyContent: 'center', padding: '18px 16px 4px' }}>
+          <SukoonIslandV5 kind="timer" title="تجربتك المجانية" subtitle="متبقي" value="١٢ يومًا" meter={40} />
+        </div>
+
         <div className="sk-grid sk-stagger" style={{ alignItems: 'start' }}>
           <PricingCard name="البذرة" price={price('٠', '٠')} period="ر.س / شهر" ctaLabel="ابدأ مجانًا"
             onCta={openSignup}

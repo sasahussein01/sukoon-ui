@@ -231,3 +231,35 @@ Island. Images load over http(s) with a graceful placeholder.
   (see above); the cross-platform default cannot set headers.
 - Island feedback needs a mounted context — without one it silently
   no-ops by design.
+
+## v12 additions — Bloc, i18n, time/money
+
+```dart
+// Bloc (flutter_bloc): guarded Cubit + calm builder + observer
+void main() { SukoonBlocObserver.install(); runApp(...); }
+
+class OrdersCubit extends SukoonCubit<List<Order>> {
+  Future<void> load() => run(() => api.fetchOrders());
+}
+// In UI: skeleton → empty → data → error+retry, automatically
+SukoonAsyncBlocBuilder<OrdersCubit, List<Order>>(
+  onRetry: () => context.read<OrdersCubit>().load(),
+  builder: (context, orders) => OrdersList(orders),
+);
+
+// i18n (easy_localization — runtime JSON, no codegen; slang rejected
+// for its build step): assets/translations/ar.json + en.json
+await SukoonI18n.ensureInitialized();
+runApp(SukoonI18n.wrap(child: MyApp()));   // Arabic start + fallback
+Text('wallet.balance'.tr());
+const SukoonLocaleToggle();               // عربي / EN
+
+// Time & money (intl + timezone)
+sukoonRelativeTime(post.createdAt);       // «منذ ٥ دقائق»
+SukoonMoney.format(1250.5, 'EGP');        // ١٬٢٥٠٫٥٠ ج.م
+SukoonMoney.format(99, 'SAR');            // ر.س
+SukoonTimeZones.inZone(DateTime.now().toUtc(), SukoonTimeZones.cairo);
+```
+
+Sample translations: `SukoonI18n.sampleTranslationsJson('ar')` prints a
+ready `ar.json` (key parity with `en` is unit-tested).

@@ -1,11 +1,12 @@
 /**
- * Sukoon UI v11 — قالب معرض أعمال شخصي (React).
+ * Sukoon UI v15 Glass Island — قالب معرض أعمال شخصي (React).
  * غلّف بـ <SukoonProvider preset="onyxOlive" defaultMode="dark"> واستورد CSS.
  */
 import { useState, type FormEvent } from 'react';
 import {
   Avatar, Badge, Button, Card, Chip, Hero, Logo, Progress, Select, Tabs, TextField,
   Textarea, TopNav, useSukoon,
+  SukoonIslandV5,
 } from '@sukoon/ui-web';
 
 interface Work { title: string; cat: string; emoji: string; year: string; desc: string; tags: string[]; bg: string }
@@ -70,6 +71,10 @@ export default function PortfolioPage() {
       />
 
       <main className="sk-container" id="work" style={{ paddingBlock: 64 }}>
+        <div style={{ display: 'flex', justifyContent: 'center', padding: '18px 16px 4px' }}>
+          <SukoonIslandV5 kind="score" title="تقييم العملاء" subtitle="آخر مشروع" value="٤٫٩ ★" />
+        </div>
+
         <div className="sk-row sk-row--between" style={{ marginBottom: 30 }}>
           <div>
             <span className="sk-eyebrow">معرض الأعمال</span>

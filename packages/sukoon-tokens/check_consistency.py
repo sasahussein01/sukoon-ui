@@ -6,7 +6,8 @@ hex appears in each generated artifact in that platform's encoding:
   CSS    #RRGGBB          Kotlin  0xFFRRGGBB
   Swift  // #RRGGBB       TS      "#RRGGBB"
   Dart   0xFFRRGGBB
-Also spot-checks the flagship identity values and motion/radius numbers.
+Also checks every glass v5 / island v5 hex (v16 parity) across outputs and
+spot-checks the flagship identity values and motion/radius numbers.
 Exit code 0 = consistent, 1 = mismatch (details on stdout).
 """
 import json
@@ -63,6 +64,35 @@ def main() -> int:
                    "--sk-motion-bloom: 280ms",
                    "--sk-curve-bloom: cubic-bezier(0.22, 1.36, 0.36, 1)"):
         expect("css", needle, "identity")
+
+    # Glass v5 + Island v5 (v16): every hex must appear in every output.
+    def hexes(node):
+        if isinstance(node, str) and node.startswith("#") and len(node) == 7:
+            yield node.upper()
+        elif isinstance(node, dict):
+            for v in node.values():
+                yield from hexes(v)
+        elif isinstance(node, list):
+            for v in node:
+                yield from hexes(v)
+
+    for value in sorted(set(hexes(tokens["glass"])) | set(hexes(tokens["island"]))):
+        expect("css", value, "glass/island")
+        expect("ts", f'"{value}"', "glass/island")
+        expect("swift", f"// {value}", "glass/island")
+        expect("kotlin", value[1:], "glass/island")
+        expect("dart", value[1:], "glass/island")
+    assert tokens["version"] == "16.0.0", tokens["version"]
+    assert tokens["glass"]["blur"] == {"light": 10, "standard": 18, "strong": 26}
+    assert tokens["glass"]["seedTint"]["alpha"] == 0.14
+    assert tokens["island"]["states"] == ["compact", "expanded", "split"]
+    assert len(tokens["island"]["kinds"]) == 10
+    assert tokens["island"]["colors"]["background"] == "#0A0D0A"
+    for needle in ("--sk-glass-blur-light: 10px", "--sk-glass-blur-strong: 26px",
+                   "--sk-island-compact-min-height: 48px",
+                   "--sk-island-expanded-width: 420px",
+                   "prefers-reduced-transparency"):
+        expect("css", needle, "glass/island identity")
 
     if failures:
         print(f"FAIL: {len(failures)} mismatch(es) out of {checked} checks")

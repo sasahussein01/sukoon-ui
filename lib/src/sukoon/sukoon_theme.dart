@@ -188,10 +188,10 @@ abstract final class SukoonTheme {
             ? null
             : WidgetStatePropertyAll<Color>(foreground.withValues(alpha: 0.08)),
         shadowColor: WidgetStatePropertyAll<Color>(
-          scheme.shadow.withValues(alpha: dark ? 0.35 : 0.16),
+          scheme.shadow.withValues(alpha: dark ? 0.18 : 0.08),
         ),
         elevation: WidgetStateProperty.resolveWith(
-          (states) => states.contains(WidgetState.pressed) ? 0.0 : 1.0,
+          (states) => states.contains(WidgetState.pressed) ? 0.0 : 0.5,
         ),
         padding: const WidgetStatePropertyAll<EdgeInsetsGeometry>(
           EdgeInsets.symmetric(horizontal: 22, vertical: 13),
@@ -280,18 +280,18 @@ abstract final class SukoonTheme {
       floatingActionButtonTheme: FloatingActionButtonThemeData(
         backgroundColor: scheme.primary,
         foregroundColor: scheme.onPrimary,
-        elevation: 3,
-        focusElevation: 4,
-        hoverElevation: 4,
-        highlightElevation: 1,
+        elevation: 1,
+        focusElevation: 1,
+        hoverElevation: 1,
+        highlightElevation: 0,
         shape: const SukoonPetalBorder(radius: 22, seedRadius: 10),
         iconSize: 26,
       ),
       cardTheme: CardThemeData(
         color: surfaceCard,
-        shadowColor: scheme.shadow.withValues(alpha: dark ? 0.30 : 0.10),
+        shadowColor: scheme.shadow.withValues(alpha: dark ? 0.16 : 0.06),
         surfaceTintColor: Colors.transparent,
-        elevation: 0.6,
+        elevation: 0.3,
         margin: EdgeInsets.zero,
         shape: cardShape,
         clipBehavior: Clip.antiAlias,
@@ -310,7 +310,7 @@ abstract final class SukoonTheme {
         shape: const SukoonPetalBorder(radius: 18, seedRadius: 8),
         showCheckmark: true,
         elevation: 0,
-        pressElevation: 1,
+        pressElevation: 0,
       ),
       switchTheme: SwitchThemeData(
         thumbColor: WidgetStateProperty.resolveWith((states) {
@@ -519,8 +519,8 @@ abstract final class SukoonTheme {
       ),
       dialogTheme: DialogThemeData(
         backgroundColor: surfaceCard,
-        elevation: 2,
-        shadowColor: scheme.shadow.withValues(alpha: 0.22),
+        elevation: 1,
+        shadowColor: scheme.shadow.withValues(alpha: 0.12),
         surfaceTintColor: Colors.transparent,
         shape: const SukoonPetalBorder(radius: 32, seedRadius: 14),
         titleTextStyle: text.headlineSmall,
@@ -533,9 +533,9 @@ abstract final class SukoonTheme {
         backgroundColor: surfaceCard,
         modalBackgroundColor: surfaceCard,
         surfaceTintColor: Colors.transparent,
-        elevation: 2,
-        modalElevation: 2,
-        shadowColor: scheme.shadow.withValues(alpha: 0.22),
+        elevation: 1,
+        modalElevation: 1,
+        shadowColor: scheme.shadow.withValues(alpha: 0.12),
         modalBarrierColor: scheme.scrim.withValues(alpha: 0.38),
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(top: Radius.circular(34)),
@@ -551,7 +551,7 @@ abstract final class SukoonTheme {
           color: scheme.onInverseSurface,
         ),
         actionTextColor: scheme.inversePrimary,
-        elevation: 3,
+        elevation: 1,
         shape: const SukoonPetalBorder(radius: 22, seedRadius: 10),
         behavior: SnackBarBehavior.floating,
         insetPadding: const EdgeInsets.fromLTRB(16, 8, 16, 18),

@@ -772,6 +772,211 @@ export const sukoonTokens = {
     "floating": 4,
     "overlay": 8
   },
+  "glass": {
+    "version": 5,
+    "note": "Calm frosted matte glass. No glow/aurora/neon: depth = blur + tint + hairline edge + soft neutral shadow. Values mirror the v15 web glass layer, now canonical for every platform in v16.",
+    "blur": {
+      "light": 10,
+      "standard": 18,
+      "strong": 26
+    },
+    "saturate": 1.3,
+    "contrast": {
+      "light": 1.06,
+      "dark": 1.08
+    },
+    "brightness": {
+      "light": 1.03,
+      "dark": 1.08
+    },
+    "alpha": {
+      "light": {
+        "tintSoft": 0.44,
+        "tint": 0.62,
+        "tintStrong": 0.86,
+        "edge": 0.95,
+        "edgeDim": 0.3
+      },
+      "dark": {
+        "tintSoft": 0.36,
+        "tint": 0.52,
+        "tintStrong": 0.78,
+        "edge": 0.32,
+        "edgeDim": 0.45
+      }
+    },
+    "colors": {
+      "light": {
+        "tint": "#FFFFFB",
+        "tintStrong": "#FFFFFB",
+        "ink": "#15231A",
+        "inkSoft": "#41543F",
+        "edge": "#FFFFFF",
+        "edgeDim": "#344A38",
+        "olive": "#39513F",
+        "oliveDeep": "#2C4032",
+        "seed": "#C49A52"
+      },
+      "dark": {
+        "tint": "#263026",
+        "tintStrong": "#2A362A",
+        "ink": "#ECEADE",
+        "inkSoft": "#A9B3A2",
+        "edge": "#ECEADE",
+        "edgeDim": "#000000",
+        "olive": "#46573F",
+        "oliveDeep": "#39482F",
+        "seed": "#CFA75F"
+      },
+      "midnight": {
+        "tint": "#1E262E",
+        "tintStrong": "#222B34",
+        "ink": "#E8E9E2",
+        "inkSoft": "#9AA39C",
+        "edge": "#E8E9E2",
+        "edgeDim": "#000000",
+        "olive": "#3E5142",
+        "oliveDeep": "#314134",
+        "seed": "#CFA75F"
+      }
+    },
+    "seedTint": {
+      "light": "#C49A52",
+      "dark": "#CFA75F",
+      "alpha": 0.14,
+      "alphaStrong": 0.22,
+      "note": "Gold seed washed into glass at low alpha; functional accent only, never a halo."
+    },
+    "petal": {
+      "topStart": 30,
+      "topEnd": 30,
+      "bottomEnd": 30,
+      "bottomStart": 12
+    },
+    "petalSmall": {
+      "topStart": 20,
+      "topEnd": 20,
+      "bottomEnd": 20,
+      "bottomStart": 9
+    },
+    "backdropWash": {
+      "ivory": {
+        "top": "#EEF0E2",
+        "mid": "#F4F1E4",
+        "bottom": "#E9ECDC",
+        "sageWash": "#A8BEA4",
+        "sageWashAlpha": 0.5,
+        "sandWash": "#E2D6B6",
+        "sandWashAlpha": 0.55
+      },
+      "sage": {
+        "top": "#E8EDDA",
+        "mid": "#EEF0E0",
+        "bottom": "#DDE5CF",
+        "sageWash": "#92AF91",
+        "sageWashAlpha": 0.55,
+        "sandWash": "#DCD3B0",
+        "sandWashAlpha": 0.5
+      },
+      "onyxOlive": {
+        "top": "#1A2118",
+        "mid": "#141A13",
+        "bottom": "#10150F",
+        "sageWash": "#4A6042",
+        "sageWashAlpha": 0.5,
+        "sandWash": "#605434",
+        "sandWashAlpha": 0.34
+      },
+      "midnight": {
+        "top": "#141A20",
+        "mid": "#0F1319",
+        "bottom": "#0B0F13",
+        "sageWash": "#3A4C58",
+        "sageWashAlpha": 0.48,
+        "sandWash": "#465442",
+        "sandWashAlpha": 0.36
+      }
+    },
+    "reducedTransparency": {
+      "light": {
+        "solid": "#FBF9F0",
+        "solidSoft": "#F4F1E4"
+      },
+      "dark": {
+        "solid": "#232D21",
+        "solidSoft": "#1C251B"
+      },
+      "midnight": {
+        "solid": "#1B222B",
+        "solidSoft": "#151C24"
+      },
+      "note": "prefers-reduced-transparency / no backdrop blur: glass degrades to these solid tints, edge stays legible."
+    },
+    "depth": {
+      "resting": 1,
+      "floating": 2,
+      "overlay": 3
+    }
+  },
+  "island": {
+    "version": 5,
+    "note": "One black pill, calm settle motion, petal radius when expanded, gold seed functional only. No glow.",
+    "colors": {
+      "background": "#0A0D0A",
+      "ink": "#F4F2E9",
+      "accept": "#39513F",
+      "decline": "#7C352E",
+      "danger": "#E0655A",
+      "ok": "#8FBF8A",
+      "warn": "#D9B26A",
+      "shareMeter": "#A9C4A4"
+    },
+    "alpha": {
+      "sub": 0.66,
+      "meterTrack": 0.18,
+      "action": 0.14,
+      "edge": 0.1
+    },
+    "sizes": {
+      "compactMinHeight": 48,
+      "compactPaddingInline": 18,
+      "compactPaddingBlock": 9,
+      "gap": 12,
+      "expandedWidth": 420,
+      "expandedPaddingInline": 22,
+      "expandedPaddingBlock": 20,
+      "expandedGap": 10,
+      "splitGap": 10,
+      "splitMinHeight": 40,
+      "maxWidth": 560,
+      "avatar": 40,
+      "action": 42,
+      "meterHeight": 6,
+      "recDot": 10,
+      "check": 34,
+      "petalLarge": 30,
+      "petalSeed": 12
+    },
+    "states": [
+      "compact",
+      "expanded",
+      "split"
+    ],
+    "kinds": [
+      "call",
+      "timer",
+      "charging",
+      "face-unlock",
+      "share",
+      "recording",
+      "navigation",
+      "score",
+      "crypto",
+      "agent"
+    ],
+    "motionMs": 380,
+    "motionCurve": "cubic-bezier(0.32, 0.72, 0.24, 1)"
+  },
   "breakpoints": {
     "compact": 600,
     "medium": 1024,
@@ -786,3 +991,6 @@ export type SukoonColorRole =
 export const sukoonPresetNames = Object.keys(
   sukoonTokens.presets,
 ) as SukoonPresetName[];
+export type SukoonGlassMode = keyof typeof sukoonTokens.glass.colors;
+export type SukoonIslandState = (typeof sukoonTokens.island.states)[number];
+export type SukoonIslandKind = (typeof sukoonTokens.island.kinds)[number];

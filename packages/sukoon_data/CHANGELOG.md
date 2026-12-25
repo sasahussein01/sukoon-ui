@@ -1,5 +1,24 @@
 # Changelog
 
+## 12.0.0
+
+- **Bloc integration** (flutter_bloc ^9.1.4): `SukoonBlocState<T>` async
+  phases, guarded `SukoonCubit.run` (loading→success/empty/Arabic
+  failure, never throws), `SukoonBlocBuilder` / `SukoonAsyncBlocBuilder`
+  with calm skeleton/empty/error+retry defaults,
+  `SukoonBlocIslandListener` (failures on the Island), and
+  `SukoonBlocObserver` Sukoon-styled logging (`🌿 [Cubit] → state`,
+  debug-only by default, custom sink supported).
+- **i18n** (easy_localization ^3.0.8 — chosen over slang: runtime JSON,
+  zero codegen): `SukoonI18n.wrap/ensureInitialized`, ar/en sample
+  translations with tested key parity (`sampleTranslationsJson`),
+  `context.sukoonTr`, `SukoonLocaleToggle` (عربي/EN, guarded).
+- **Time/money** (intl ^0.20.2, timezone ^0.11.2): Arabic relative time
+  with correct plurals («منذ ٥ دقائق»، «منذ ساعتين»، «بعد ساعة»),
+  Arabic-Indic ⇄ Latin digits, `SukoonMoney` EGP/SAR/USD (+compact),
+  number/compact/percent formatting, `SukoonTimeZones` IANA conversion
+  (Cairo/Riyadh/Dubai…, UTC fallback on unknown zones).
+
 ## 10.0.0
 
 First release of `sukoon_data`, the optional adapter package for

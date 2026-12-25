@@ -97,3 +97,17 @@ flutter run          # جرّب التطبيق التجريبي
 لا للأشخاص. أي إساءة أو تمييز غير مقبولين.
 
 شكرًا لأنك تجعل «سكون» أهدأ وأجمل. 🌿
+
+## الاحترافية والأدوات — Professional workflow (v12)
+
+- **Monorepo**: استخدم Melos — `dart pub global activate melos` ثم
+  `melos bootstrap`، و`melos run analyze` / `melos run test` لكل الحزم
+  (راجع `melos.yaml`). CI يشغّل نفس الفحوصات + `tsc` للويب/React Native.
+- **حجم الحزمة**: `python3 tool/bundle_report.py` قبل أي PR يضيف assets؛
+  الميزانية والحدود في [docs/PROFESSIONAL.md](docs/PROFESSIONAL.md).
+- **قوالب تطوير**: device_preview / patrol / golden في
+  [`templates/dev/`](templates/dev/README.md) — مقتطفات للنسخ، ليست تبعيات.
+- **أمان**: ثغرات عبر الإبلاغ الخاص فقط ([SECURITY.md](SECURITY.md))،
+  وقائمة OWASP في docs/PROFESSIONAL.md.
+- **سلوك**: [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) يسري على كل المساحات.
+- **إصدارات**: semver صارم؛ الحزم الفرعية تطابق إصدار core الرئيسي.

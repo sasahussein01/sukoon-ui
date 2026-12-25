@@ -1,11 +1,11 @@
 "use strict";
 /**
- * @sukoon/ui-react-native — Sukoon UI for React Native.
- * Calm, professional, Arabic RTL first. Petal corners, golden seed dot,
- * 10 presets, Seed Bloom motion, zero native dependencies.
+ * @sukoon/ui-react-native — Sukoon UI v16 for React Native.
+ * Calm frosted glass v5 + black island v5, petal/gold-seed, no glow.
+ * Arabic RTL first, 10 presets, Seed Bloom motion, zero native dependencies.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.BRAND_SVG = exports.SettingsRow = exports.SectionHeader = exports.SeedLoader = exports.Stepper = exports.OtpInput = exports.SearchBar = exports.Segmented = exports.Badge = exports.Avatar = exports.ProgressRing = exports.ProgressBar = exports.Rating = exports.Sheet = exports.Dialog = exports.SukoonToastHost = exports.Toast = exports.SukoonIslandHost = exports.Island = exports.BottomNav = exports.Chip = exports.TextField = exports.Card = exports.Slider = exports.Toggle = exports.Button = exports.SeedDot = exports.petalRadiusCustom = exports.petalRadius = exports.sukoonBreakpoints = exports.sukoonShadow = exports.sukoonMotion = exports.sukoonTypography = exports.sukoonRadius = exports.sukoonSpacing = exports.mix = exports.blend = exports.sukoonSchemeFromSeed = exports.sukoonPresetList = exports.sukoonPresets = exports.useToast = exports.useIsland = exports.useSukoonTheme = exports.SukoonProvider = void 0;
+exports.BRAND_SVG = exports.SettingsRow = exports.SectionHeader = exports.SeedLoader = exports.Stepper = exports.OtpInput = exports.SearchBar = exports.Segmented = exports.Badge = exports.Avatar = exports.ProgressRing = exports.ProgressBar = exports.Rating = exports.Sheet = exports.Dialog = exports.SukoonToastHost = exports.Toast = exports.SukoonIslandHost = exports.Island = exports.BottomNav = exports.Chip = exports.TextField = exports.Card = exports.Slider = exports.Toggle = exports.Button = exports.SukoonIslandV5 = exports.SukoonGlassDock = exports.SukoonGlassBackdrop = exports.SukoonGlassSurface = exports.SeedDot = exports.petalRadiusCustom = exports.petalRadius = exports.sukoonIsland = exports.sukoonGlass = exports.sukoonBreakpoints = exports.sukoonShadow = exports.sukoonMotion = exports.sukoonTypography = exports.sukoonRadius = exports.sukoonSpacing = exports.mix = exports.blend = exports.sukoonSchemeFromSeed = exports.sukoonPresetList = exports.sukoonPresets = exports.useToast = exports.useIsland = exports.useSukoonTheme = exports.SukoonProvider = void 0;
 // Theme
 var SukoonProvider_1 = require("./theme/SukoonProvider");
 Object.defineProperty(exports, "SukoonProvider", { enumerable: true, get: function () { return SukoonProvider_1.SukoonProvider; } });
@@ -26,12 +26,19 @@ Object.defineProperty(exports, "sukoonTypography", { enumerable: true, get: func
 Object.defineProperty(exports, "sukoonMotion", { enumerable: true, get: function () { return tokens_1.sukoonMotion; } });
 Object.defineProperty(exports, "sukoonShadow", { enumerable: true, get: function () { return tokens_1.sukoonShadow; } });
 Object.defineProperty(exports, "sukoonBreakpoints", { enumerable: true, get: function () { return tokens_1.sukoonBreakpoints; } });
+Object.defineProperty(exports, "sukoonGlass", { enumerable: true, get: function () { return tokens_1.sukoonGlass; } });
+Object.defineProperty(exports, "sukoonIsland", { enumerable: true, get: function () { return tokens_1.sukoonIsland; } });
 var petal_1 = require("./theme/petal");
 Object.defineProperty(exports, "petalRadius", { enumerable: true, get: function () { return petal_1.petalRadius; } });
 Object.defineProperty(exports, "petalRadiusCustom", { enumerable: true, get: function () { return petal_1.petalRadiusCustom; } });
 // Components
 var SeedDot_1 = require("./components/SeedDot");
 Object.defineProperty(exports, "SeedDot", { enumerable: true, get: function () { return SeedDot_1.SeedDot; } });
+var Glass_1 = require("./components/Glass");
+Object.defineProperty(exports, "SukoonGlassSurface", { enumerable: true, get: function () { return Glass_1.SukoonGlassSurface; } });
+Object.defineProperty(exports, "SukoonGlassBackdrop", { enumerable: true, get: function () { return Glass_1.SukoonGlassBackdrop; } });
+Object.defineProperty(exports, "SukoonGlassDock", { enumerable: true, get: function () { return Glass_1.SukoonGlassDock; } });
+Object.defineProperty(exports, "SukoonIslandV5", { enumerable: true, get: function () { return Glass_1.SukoonIslandV5; } });
 var Button_1 = require("./components/Button");
 Object.defineProperty(exports, "Button", { enumerable: true, get: function () { return Button_1.Button; } });
 var Toggle_1 = require("./components/Toggle");

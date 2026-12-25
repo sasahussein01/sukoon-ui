@@ -1,0 +1,45 @@
+// Sukoon golden (screenshot) test template — copy to test/ in your app.
+// No extra dependency: flutter_test only.
+//   flutter test --update-goldens   # first run / intentional changes
+//   flutter test                    # compare in CI
+//
+// Goldens are font/platform sensitive: generate and compare on the
+// same OS (CI ubuntu), and load Sukoon fonts in flutter_test_config.
+import 'package:flutter_test/flutter_test.dart';
+import 'package:sukoon_ui/sukoon_ui.dart';
+
+Widget _frame({required bool dark, required bool rtl, required Widget child}) {
+  return MaterialApp(
+    theme: dark ? SukoonTheme.dark() : SukoonTheme.light(),
+    home: Directionality(
+      textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
+      child: Scaffold(body: Center(child: child)),
+    ),
+  );
+}
+
+void main() {
+  for (final dark in [false, true]) {
+    for (final rtl in [true, false]) {
+      final name =
+          'wallet_card_${dark ? 'dark' : 'light'}_${rtl ? 'rtl' : 'ltr'}';
+      testWidgets(name, (tester) async {
+        tester.view.physicalSize = const Size(800, 600);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.reset);
+        await tester.pumpWidget(
+          _frame(
+            dark: dark,
+            rtl: rtl,
+            child: const SukoonWalletCard(/* your props */),
+          ),
+        );
+        await tester.pumpAndSettle();
+        await expectLater(
+          find.byType(SukoonWalletCard),
+          matchesGoldenFile('goldens/$name.png'),
+        );
+      });
+    }
+  }
+}

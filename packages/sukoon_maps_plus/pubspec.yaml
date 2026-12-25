@@ -1,0 +1,30 @@
+name: sukoon_maps_plus
+description: "Sukoon Maps Plus — optional Google Maps bridge for Sukoon UI: guarded API-key setup, Sukoon-styled map + seed markers, clustering, and routing/directions UI with a mockable REST abstraction. Arabic RTL first."
+version: 13.0.0
+publish_to: none
+homepage: https://github.com/sasahussein01/sukoon-ui
+repository: https://github.com/sasahussein01/sukoon-ui/tree/main/packages/sukoon_maps_plus
+issue_tracker: https://github.com/sasahussein01/sukoon-ui/issues
+
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  sukoon_ui:
+    path: ../../
+  google_maps_flutter: ^2.20.1
+  http: ^1.7.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+topics:
+  - ui
+  - maps
+  - google-maps
+  - rtl

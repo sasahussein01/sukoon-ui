@@ -6,6 +6,8 @@ import type {
   SukoonPresetName,
 } from './presets';
 import {
+  sukoonGlass,
+  sukoonIsland,
   sukoonMotion,
   sukoonRadius,
   sukoonSpacing,
@@ -26,6 +28,10 @@ export interface SukoonTheme {
   radius: typeof sukoonRadius;
   typography: typeof sukoonTypography;
   motion: typeof sukoonMotion;
+  /** Glass v5 tokens (v16 parity). */
+  glass: typeof sukoonGlass;
+  /** Island v5 tokens (v16 parity). */
+  island: typeof sukoonIsland;
 }
 
 export interface IslandOptions {

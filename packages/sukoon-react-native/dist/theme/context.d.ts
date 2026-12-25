@@ -1,6 +1,6 @@
 import { type ReactNode } from 'react';
 import type { SukoonColors, SukoonColorSchemeName, SukoonPreset, SukoonPresetName } from './presets';
-import { sukoonMotion, sukoonRadius, sukoonSpacing, sukoonTypography } from './tokens';
+import { sukoonGlass, sukoonIsland, sukoonMotion, sukoonRadius, sukoonSpacing, sukoonTypography } from './tokens';
 export interface SukoonTheme {
     presetName: SukoonPresetName;
     preset: SukoonPreset;
@@ -15,6 +15,10 @@ export interface SukoonTheme {
     radius: typeof sukoonRadius;
     typography: typeof sukoonTypography;
     motion: typeof sukoonMotion;
+    /** Glass v5 tokens (v16 parity). */
+    glass: typeof sukoonGlass;
+    /** Island v5 tokens (v16 parity). */
+    island: typeof sukoonIsland;
 }
 export interface IslandOptions {
     title: string;

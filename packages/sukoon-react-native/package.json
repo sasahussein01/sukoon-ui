@@ -1,7 +1,7 @@
 {
   "name": "@sukoon/ui-react-native",
-  "version": "9.1.0",
-  "description": "Sukoon UI for React Native \u2014 calm, professional design system with petal corners, golden seed dot, 10 presets, Arabic RTL first. Zero native dependencies.",
+  "version": "17.0.0",
+  "description": "Sukoon UI v16 for React Native — calm frosted glass v5 + black island v5, petal corners, golden seed dot, 10 presets, Arabic RTL first. Zero native dependencies.",
   "main": "dist/index.js",
   "module": "dist/index.js",
   "types": "dist/index.d.ts",

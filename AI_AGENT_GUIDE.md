@@ -74,7 +74,7 @@ they are **not** ports of the full Flutter catalog. Full matrix:
 
 | User's stack | Use | Path | Install | Verification level |
 |---|---|---|---|---|
-| Flutter app | Flutter flagship (this guide) | repo root | git dependency `ref: v11.0.0` (§2) | analyze + tests + 65 goldens + demo APK |
+| Flutter app | Flutter flagship (this guide) | repo root | git dependency `ref: v18.0.0` (§2) | analyze + tests + 65 goldens + demo APK |
 | Native iOS/macOS (SwiftUI) | `SukoonUI` Swift package | `packages/sukoon-swiftui` | local SPM package (SPM cannot point at a monorepo subdir) | code review only here — build in Xcode before claiming it runs |
 | React Native / Expo | `@sukoon/ui-react-native` | `packages/sukoon-react-native` | `npm install file:…/packages/sukoon-react-native` (not on npm yet; GitHub install of a subdir does not work) | `tsc` strict passes, `dist/` built; no device run here |
 | Web (any framework / React) | `@sukoon/ui-web` | `packages/sukoon-web` | link `src/sukoon.css`, or React wrappers from the repo (not on npm yet) | `tsc --noEmit` passes + static demo |
@@ -108,7 +108,7 @@ dependencies:
   sukoon_ui:
     git:
       url: https://github.com/sasahussein01/sukoon-ui.git
-      ref: v11.0.0
+      ref: v18.0.0
 ```
 
 Then `flutter pub get`. No other setup is required for the UI itself:
@@ -1397,7 +1397,7 @@ docs/COOKBOOK.md for copy-paste snippets. Start from the closest file in
 templates/ (ai_chat_app.dart, wallet_app.dart, shop_app.dart).
 
 Rules:
-- Add the git dependency (ref: v11.0.0) exactly as in AI_AGENT_GUIDE.md §2.
+- Add the git dependency (ref: v18.0.0) exactly as in AI_AGENT_GUIDE.md §2.
 - Import ONLY package:sukoon_ui/sukoon_ui.dart — never material.dart.
 - Wrap the app in SukoonApp(island: true, preset: …, locale: Locale('ar')).
 - Use Sukoon components/kits and themed Material 3 widgets; use
@@ -1420,7 +1420,7 @@ Material 3 نفسه + زجاج سائل + جزيرة عائمة للإشعارا
 `import 'package:sukoon_ui/sukoon_ui.dart';` — ولا تستورد
 `material.dart` بجانبه أبدًا.
 
-- **التثبيت**: تبعية git على `ref: v11.0.0` (§2)، ثم
+- **التثبيت**: تبعية git على `ref: v18.0.0` (§2)، ثم
   `SukoonApp(island: true, preset: SukoonPreset.sukoon, locale: Locale('ar'), home: …)`.
 - **الثيمات**: `sukoon` الافتراضي، `onyxOlive` الداكن للمحافظ والمال،
   و٨ غيرها (§3) — كلٌّ منها فاتح وداكن، ويُبدَّل حيًّا بـ
@@ -1550,7 +1550,7 @@ APIs so the result looks like a global-company product automatically.
 Never hand-roll buttons/cards/colors; never copy demo screens.
 
 ### 18.1 Luxury phone app in 6 steps
-1. Depend on sukoon_ui `ref: v11.0.0` (§2). One import only.
+1. Depend on sukoon_ui `ref: v18.0.0` (§2). One import only.
 2. Shell: `SukoonLuxuryApp(title: ..., home: ...)` — island, ⌘K
    palette (pass `commands:`), DevTools in debug come free.
 3. Navigation: `SukoonAdaptiveShell`/`SukoonDashboardShell` with
@@ -1593,3 +1593,188 @@ Sync `SukoonSyncQueueManager`/`SukoonConflictSheet` ·
 Emoji `SukoonEmojiPicker`/`SukoonEmojiText`/`SukoonStickerPack`
 (docs/EMOJI.md — Fluent Emoji MIT; user Telegram packs are imported
 by their owners via `SukoonStickerPack.fromAssets/fromUrls`).
+
+## 19. v12 — Fonts, more libraries, professional
+
+### 19.1 Fonts (use these, never bundle SF Pro)
+- Registry: `SukoonFonts.all` (20 OFL families), picker:
+  `SukoonFontPicker(selectedId:, onChanged:)`, apply:
+  `SukoonFontTheme.applyPairing(theme, SukoonFonts.luxury)` or
+  `.apply(theme, fontId)`. Pairings: luxury/editorial/tech/soft/
+  royal/iphoneLike. Arabic letter-spacing must stay 0.
+- iPhone look: `SukoonFonts.iphoneLike` names the Apple *system*
+  font first (real SF on iOS/macOS, legally from the OS) and falls
+  back to Inter + IBM Plex Sans Arabic elsewhere. NEVER download,
+  bundle, or redistribute SF Pro/SF Arabic (Apple proprietary).
+  Web stack: `-apple-system,'SF Pro Text','SF Arabic',Inter,sans-serif`.
+  SwiftUI: `.system` design. See docs/FONTS.md.
+- Web fonts: `packages/sukoon-web/src/fonts.css` (`--sk-font-*`)
+  + React `SukoonFontPicker`.
+
+### 19.2 New adapter packages (add only what you need)
+- Maps: `packages/sukoon_maps` — `SukoonMap`, seed pins, routes,
+  `SukoonClusterer`, `SukoonPlaceCard`. Tiles need network.
+- Documents: `packages/sukoon_docs` — real Arabic PDF invoice/report
+  (embedded font), Excel/CSV/Zip export, guarded print/share.
+- Storage: `packages/sukoon_store` — `SukoonStore`, `SukoonSecureVault`,
+  `SukoonDI.setupStorage()`, TTL cache, settings.
+- Data+: Bloc calm states, easy_localization ar/en, Arabic relative
+  time/money/timezones in `sukoon_data`.
+- Media+: photo gallery, Arabic calendar, fl_chart, OTP, country
+  picker, skeletons, guarded cropper in `sukoon_media`.
+- Read each package README for platform setup before wiring.
+
+### 19.3 Professional
+- CI: `.github/workflows/ci.yml`; monorepo: `melos.yaml`;
+  budgets/checklists: `docs/PROFESSIONAL.md`;
+  size: `python3 tool/bundle_report.py`.
+- Mega adapters: `packages/sukoon_plus` — streaming AI providers
+  (OpenAI/Anthropic/Gemini, mock mode, keys via secure callback),
+  IAP/Stripe/AdMob/Sentry/analytics, Arabic TTS/STT, in-app browser,
+  device info, NFC, Chewie video, home widget/quick actions.
+  Guarded + mock by default; read its README for account setup.
+
+## §20 v13 — الهوية أولًا (إلزامي)
+
+قبل أي شاشة اقرأ `docs/IDENTITY_V2.md` وطبّق قائمة ضد-العام:
+لا مستطيلات بيضاء مسطّحة، لا بطاقات Material عامة، لا تنقّل سفلي
+قياسي. استخدم عناصر التوقيع `SukoonSig*` (زر بقلب بذرة، مفتاح
+قطرة، سلايدر ساق، قاعدة بذرة، بطاقة بشقّ بذرة وحافة شفقية) حتى
+تُعرف الشاشة كسكون من صورتها المصغّرة. Lottie: `SukoonLottie`
+و`SukoonLottieGallery` (docs/LOTTIE.md). السلاسة: `SukoonSmooth.apply()`
+وفيزياء التمرير وانتقالات البتلة (docs/PERFORMANCE.md). الحزم
+الاختيارية الجديدة: sukoon_motion_plus / sukoon_ml /
+sukoon_backend_plus / sukoon_maps_plus — أضف ما تحتاجه فقط.
+
+
+## §21 v14 — Glass Island identity (mandatory for new screens)
+
+Read `docs/IDENTITY_V3.md` + `docs/V14.md` before any new screen.
+Identity V3 replaces the v13 glow/aurora material (user rejected glow:
+"too much glow looks ugly, drop glow entirely").
+
+**Anti-glow rules:** no coloured halos/glow shadows, no aurora gradient
+borders/pools, no neon, no orbs, no gradient text on identity surfaces.
+Depth = frosted matte glass (blur ≈18, saturate ≈1.12, white tint,
+1px hairline edge) + one soft neutral-olive shadow over a quiet
+sage/ivory wash backdrop. One deep-olive fill per zone (primary action
+or selected dock item); black fill only for the island (and selected
+chip); gold seed is a small functional half-dot, never decoration.
+Petal radius 30/30/30/12 (small 20/20/20/9), seed corner bottom-start,
+RTL-flipped; pills for island/dock/input/toggle. Motion settles
+(~380ms ease-out), never bounces or shimmers. Blur budget: backdrop +
+dock + island + visible cards + one sheet/dialog; never per-item blur
+in lists; skip blur over flat colour (use strong tint). Accessibility:
+contrast over the worst-case backdrop, solid-surface fallback under
+reduce-transparency, ≥48dp targets, gold focus outline.
+
+**Flutter API:** `SukoonGlassTokens`, `SukoonGlassSurface`,
+`SukoonGlassButton`, `SukoonGlassToggle`, `SukoonGlassSlider`,
+`SukoonGlassInput`, `SukoonGlassChip`, `SukoonGlassDock`,
+`SukoonIslandV4` (states compact/expanded/split), `SukoonGlassStudio`,
+`SukoonIslandStudio`, `SukoonBackdropGallery`. Presets: ivory glass,
+sage glass, onyx-olive glass, midnight glass.
+
+**Web API:** CSS `sk-glass-backdrop/surface/card/seed/island/dock/btn/
+toggle/slider/input/chip/sheet/dialog/toast`, tokens `--sk-glass-*`,
+presets `data-preset="ivoryGlass|sageGlass|onyxOliveGlass|midnightGlass"`;
+React `SukoonGlassSurface/Backdrop/Seed/Button/Toggle/Slider/Input/
+Chip/Dock/Sheet/Toast` + `SukoonIsland` (+`SukoonIslandBars`).
+
+**Recipes:**
+- Home: glass backdrop → black island (compact, or expanded for
+  now-playing) → hero `SukoonGlassSurface` (balance + seed + olive
+  primary button) → glass action tiles → glass dock (olive selection).
+- Controls/settings: glass surface rows, `SukoonGlassToggle` (seed in
+  thumb), `SukoonGlassSlider`, frosted pill `SukoonGlassInput`, chips
+  with black selected state.
+- Two live activities: island **split** (two mini-pills), never two
+  stacked islands. Confirmation: compact island or glass toast.
+- Dark: onyx-olive/midnight glass preset; island stays black; glass
+  tint turns dark, edge stays a faint hairline.
+- Legacy `SukoonSig*` glow surfaces / web `.sukoon-sig` aurora classes:
+  compile-compat only — never in new screens.
+
+
+## v15 — Glass Island, deeper (ref: v18.0.0)
+
+- Prefer `SukoonGlassRefraction` for hero glass surfaces; depth via
+  `depthLevel` 1–3, `petal: true`, `seedDot: true`. Never add glow.
+- Island: `SukoonIslandV5(data: SukoonIslandRecipes.call(name: 'سارة'), expanded: true)`
+  or drive with `SukoonIslandV5Controller`. Recipes: call, timer,
+  charging, faceUnlock, share, recording, navigation, sports, crypto,
+  agentWorking, music, compact.
+- Completed glass set: SukoonGlassSearchField, SukoonGlassSegmented,
+  SukoonGlassProgress(.ring), SukoonGlassAvatar, SukoonGlassListTile,
+  SukoonGlassBadge, SukoonGlassFab, SukoonGlassBottomSheetContent,
+  SukoonGlassAlertDialogContent, SukoonGlassDateChip, SukoonGlassStepper.
+- Flagship kits (full calm screens, simulated data + callbacks):
+  SukoonGlassMusicKit, SukoonGlassHealthKit, SukoonGlassHomeKit,
+  SukoonGlassBankingKit, SukoonGlassSocialKit, SukoonGlassLearningKit.
+- Motion: SukoonGlassShared, SukoonGlassPageRoute, SukoonGlassStagger,
+  SukoonGlassMagnifyDock, SukoonGlassPressable; reduced motion = fades.
+- A11y/perf: SukoonGlassA11yContrast.minAlphaForAA before placing text
+  on busy backdrops; SukoonGlassPerfRegistry for blur budget.
+- Web: `.sk-island5[data-kind=...]`, `<SukoonIslandV5>`, glass search/
+  segmented/ring/avatar/tile/badge/fab in @sukoon/ui-web 15.0.0.
+
+## v16 — Build a glass app in an hour (ref: v18.0.0)
+
+1. Depend on `ref: v18.0.0`; one import `package:sukoon_ui/sukoon_ui.dart`.
+2. Pick a one-liner shell: `SukoonGlassTravelApp`, `SukoonGlassFoodApp`,
+   `SukoonGlassCameraApp`, `SukoonGlassMapsApp`, wallet/agent templates in
+   `templates/` (travel/food/camera/maps/wallet/agent/shop/social/health).
+3. Wrap screens in `SukoonCalmBackdropV16` (meadow/dawn/oliveNight/ivory)
+   + `SukoonLightGlassAuto` for perf; glass surfaces via
+   `SukoonSeedGlassSurface` / `SukoonGlassRefraction`.
+4. Island: `SukoonIslandScrollReactor` for scroll, `SukoonIslandStudioV5`
+   to design states and export recipe code; food/travel/maps kits already
+   drive island live states — wire callbacks to your provider.
+5. Tune glass in `SukoonRefractionPreview`, paste exported tokens.
+6. Rules: calm frosted glass, black island, petal + gold seed, NO glow/
+   aurora/neon, Arabic RTL first, simulated data stays labeled.
+
+
+## v17 — Bigger calm (ref: v18.0.0)
+
+Photo-wash backdrop (`SukoonPhotoBackdrop` + `SukoonCalmWashExtractor`),
+audio-reactive island (`SukoonIslandAudio` fed by a level stream),
+glass shared transitions (`SukoonGlassSharedV17` + `SukoonGlassNavV17`),
+flagship kits v2 (`SukoonBankingKitV17`, `SukoonWalletKitV17`,
+`SukoonHealthKitV17`, `SukoonSleepKitV17`, `SukoonLearningKitV17`,
+`SukoonSocialKitV17`), theme studio export to all platforms
+(`SukoonThemeStudioV17` / `SukoonThemeExporter`), shareable recipes
+(`SukoonRecipeGallery` / `SukoonShareableRecipe`), optional refraction
+shader with fallback (`SukoonRefractionGlass`). Calm glass, black
+island, petal + gold seed, no glow. Details: docs/V17.md.
+
+
+## v18 — Island multi, smart backdrop, photo theme, recipe studio
+
+Use `ref: v18.0.0`. Calm frosted glass, black island, petal + gold
+seed, NO glow. Key APIs: `SukoonIslandQueueController` +
+`SukoonIslandMulti` (priority queue live activities, split mode),
+`SukoonPhotoAnalyzer` + `SukoonSmartBackdrop` (calm crop +
+time-of-day wash), `SukoonPhotoThemeEngine.fromPixels/fromPalette`
+(full preset, WCAG guard, export Dart/CSS/Kotlin/Swift/RN/JSON),
+kits v3 `SukoonTravelKitV18/SukoonFoodKitV18/SukoonCameraKitV18/
+SukoonMapsKitV18`, `SukoonRecipeStudio` + `SukoonCommunityRecipe`
+JSON files, widgets `SukoonHomeWidget/SukoonLockLiveActivityCard/
+SukoonStandByWidget/SukoonWidgetGallery`. Web twins in
+`@sukoon/ui-web` 18.0.0. Honest limits: procedural photos/map,
+camera chrome only, simulated audio levels, clipboard recipe IO.
+See docs/V18.md.
+
+## v19 — Island learns, photo theme+, recipe codegen, kits v4
+
+Use `ref: v20.0.0`. Calm frosted glass, black island, petal + gold
+seed, no glow. `SukoonIslandScheduler.withQuietHours(profile:)`
+scores live activities from learned usage + context + schedule with
+Arabic explanations (`applyToQueue`); `SukoonTravelingGlassElement` /
+`SukoonIslandWidgetLockMorph` morph one element island->widget->lock;
+photo preset extensions `preset.iconTheme()/widgetThemes()/
+harmonyVariants()` + `SukoonAnimatedCalmBackdrop`; kits
+`SukoonBankKitV19/SukoonHealthKitV19/SukoonLearningKitV19`;
+`SukoonRecipeCodeGenerator.generate(recipe)` returns real Flutter
+Dart + web TSX/CSS, `SukoonRecipePlatformPreview` previews
+phone/tablet/web. See docs/V19.md.

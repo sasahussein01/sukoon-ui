@@ -9,6 +9,13 @@ import 'v8_screens.dart';
 import 'v9_screens.dart';
 import 'v10_screens.dart';
 import 'v11_screens.dart';
+import 'v12_screens.dart';
+import 'v13_screens.dart';
+import 'v14_screens.dart';
+import 'v15_screens.dart';
+import 'v16_screens.dart';
+import 'v17_screens.dart';
+import 'v20_screens.dart';
 
 void main() => runApp(const SukoonDemoApp());
 
@@ -27,10 +34,8 @@ class _SukoonDemoAppState extends State<SukoonDemoApp> {
   @override
   Widget build(BuildContext context) {
     final screens = <Widget>[
-      HomeScreen(
-        onOpenComponents: () => setState(() => _tab = 3),
-        onOpenNotifications: () => setState(() => _tab = 4),
-      ),
+      // v20 leads: weekly-learning island hub first seen.
+      const V20HubScreen(),
       const WalletFlagshipTab(),
       const AIChatTab(),
       const ComponentsScreen(),
@@ -424,6 +429,37 @@ class HomeScreen extends StatelessWidget {
             runSpacing: 10,
             children: [
               for (final item in <(IconData, String, Widget)>[
+                (Icons.auto_awesome_rounded, 'هدوء أكبر v17', const V17HubScreen()),
+                (Icons.photo_library_rounded, 'خلفية من صورتك', const V17PhotoBackdropScreen()),
+                (Icons.account_balance_rounded, 'بنك v2', const SukoonBankingKitV17()),
+                (Icons.account_balance_wallet_rounded, 'محفظة v2', const SukoonWalletKitV17()),
+                (Icons.favorite_rounded, 'صحة v2', const SukoonHealthKitV17()),
+                (Icons.bedtime_rounded, 'نوم هادئ', const SukoonSleepKitV17()),
+                (Icons.school_rounded, 'تعلّم v2', const SukoonLearningKitV17()),
+                (Icons.people_rounded, 'اجتماعي v2', const SukoonSocialKitV17()),
+                (Icons.palette_rounded, 'استوديو ثيمات v17', const V17ThemeStudioScreen()),
+                (Icons.share_rounded, 'معرض الوصفات', const V17RecipeGalleryScreen()),
+                (Icons.blur_on_rounded, 'انكسار الشيدر', const V17RefractionScreen()),
+                (Icons.spa_rounded, 'هدوء أعمق v16', const V16HubScreen()),
+                (Icons.eco_rounded, 'هوية وجزيرة تمرير', const V16IdentityScreen()),
+                (Icons.flight_takeoff_rounded, 'سفر وحجز زجاجي', const V16TravelScreen()),
+                (Icons.delivery_dining_rounded, 'توصيل طعام زجاجي', const V16FoodScreen()),
+                (Icons.photo_camera_rounded, 'كاميرا زجاجية', const V16CameraScreen()),
+                (Icons.map_rounded, 'خرائط زجاجية', const V16MapsScreen()),
+                (Icons.tune_rounded, 'استوديو الجزيرة v5', const V16StudioScreen()),
+                (Icons.blur_on_rounded, 'زجاج أعمق v15', const V15HubScreen()),
+                (Icons.call_rounded, 'جزيرة v5', const V15IslandGalleryScreen()),
+                (Icons.widgets_rounded, 'عناصر زجاجية v15', const V15ComponentsScreen()),
+                (Icons.music_note_rounded, 'موسيقى زجاجية', const V15MusicScreen()),
+                (Icons.favorite_rounded, 'صحة زجاجية', const V15HealthScreen()),
+                (Icons.home_rounded, 'منزل ذكي زجاجي', const V15HomeKitScreen()),
+                (Icons.account_balance_rounded, 'بنك زجاجي', const V15BankingScreen()),
+                (Icons.people_rounded, 'اجتماعي زجاجي', const V15SocialScreen()),
+                (Icons.school_rounded, 'تعلّم زجاجي', const V15LearningScreen()),
+                (Icons.blur_on_rounded, 'زجاج سكون v14', const V14HubScreen()),
+                (Icons.auto_awesome_rounded, 'هوية v13', const V13HubScreen()),
+                (Icons.font_download_rounded, 'خطوط ومكتبات v12', const V12HubScreen()),
+                (Icons.text_fields_rounded, 'استوديو الخطوط', const FontsScreenV12()),
                 (Icons.auto_awesome_rounded, 'فخامة v11', const V11HubScreen()),
                 (Icons.extension_outlined, 'التكاملات', const IntegrationsScreenV10()),
                 (Icons.fingerprint_rounded, 'تكاملات حية', const IntegrationsShowcaseV10()),

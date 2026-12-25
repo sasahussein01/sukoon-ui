@@ -1,6 +1,6 @@
 # Sukoon UI
 
-> Sukoon UI v11.0.0 is a multi-platform design system (Arabic RTL first).
+> Sukoon UI v15.0.0 "Glass Island, deeper" is a multi-platform design system (Arabic RTL first): calm frosted matte glass over a sage/ivory wash, black island pill (compact/expanded/split), glass dock, petal + small gold seed, NO glow/aurora/neon (docs/IDENTITY_V3.md, docs/V14.md).
 > Flutter is the flagship at the repo root: a complete Flutter design system
 > a professional fork/upgrade of the Material 3 source with integrated
 > Liquid Glass elements, a floating "Sukoon Island" for notifications and
@@ -20,7 +20,7 @@
 >   sukoon_ui:
 >     git:
 >       url: https://github.com/sasahussein01/sukoon-ui.git
->       ref: v11.0.0
+>       ref: v20.0.0
 > ```
 > Minimal app: `SukoonApp(island: true, preset: SukoonPreset.sukoon,
 > locale: Locale('ar'), home: HomeScreen())`.
@@ -42,7 +42,9 @@
   flagship (root), SwiftUI / React Native / Web / Tokens under
   `packages/` (SwiftUI, Jetpack Compose, React Native, Web, Tokens);
   components, verification level, and install per platform.
-- [docs/V8.md](docs/V8.md): v11.0.0 multi-platform release notes.
+- [docs/V14.md](docs/V14.md): v14 Glass Island release notes + API list.
+- [docs/IDENTITY_V3.md](docs/IDENTITY_V3.md): Identity V3 anti-glow rules, glass tokens, island states, blur budget, accessibility over blur.
+- [docs/V8.md](docs/V8.md): v8 multi-platform release notes.
 - [docs/V7.md](docs/V7.md): The 14 v7 mega modules overview.
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): File map with line counts.
 - [docs/COOKBOOK.md](docs/COOKBOOK.md): Copy-paste, compile-checked
@@ -185,7 +187,7 @@
 
 ## Key facts for agents
 
-- Version: 10.0.0 (`ref: v11.0.0`). Dart SDK ^3.13.0, Flutter >=3.47.0.
+- Version: 20.0.0 (`ref: v20.0.0`). Dart SDK ^3.13.0, Flutter >=3.47.0.
 - Presets: sukoon, ocean, sunset, violet, rose, mono, aurora, pearl,
   midnight, onyxOlive (fintech dark). Each has light + dark schemes.
 - `SukoonApp(island: true)` is required for island/live activities.
@@ -209,3 +211,27 @@
 - lib/src/sukoon/v11/ — studio pro, devtools, palette, collaboration,
   adaptive shell, growth, content, spatial, voice/a11y, sync, emoji,
   luxury shells (SukoonLuxuryApp, SukoonAgentAppV2)
+
+## v12 (fonts + more libraries + professional)
+- docs/V12.md, docs/FONTS.md, docs/PROFESSIONAL.md
+- SukoonFonts (20 OFL families) + SukoonFontPicker + pairings incl.
+  iphoneLike (system SF on Apple devices; SF never bundled)
+- packages/sukoon_maps, sukoon_docs, sukoon_store (new adapters)
+- sukoon_data: Bloc/i18n/Arabic time; sukoon_media: gallery/calendar/
+  fl_chart/OTP/countries/skeletons/cropper
+- CI + Dependabot + melos.yaml + bundle_report tool
+- packages/sukoon_plus — AI providers/payments/ads/crash/analytics/voice/browser/device/NFC/video
+
+## v14 (Glass Island identity)
+- docs/IDENTITY_V3.md — anti-glow rules, glass tokens, island states,
+  do/don't, blur budget, accessibility over blur
+- docs/V14.md — what's new + Flutter/Web API list
+- Flutter: SukoonGlassTokens/Surface/Button/Toggle/Slider/Input/Chip/
+  Dock, SukoonIslandV4 (compact/expanded/split), SukoonGlassStudio,
+  SukoonIslandStudio, SukoonBackdropGallery; presets ivory/sage/
+  onyx-olive/midnight glass
+- Web: sk-glass-* CSS + React SukoonGlass*/SukoonIsland, glass presets,
+  prefers-reduced-transparency solid fallback
+- AI_AGENT_GUIDE.md §21 — glass rules + recipes for agents
+
+- [docs/V15.md](docs/V15.md): v15 glass refraction, Island v5, flagship glass kits, motion/a11y/perf.

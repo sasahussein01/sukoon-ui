@@ -1,0 +1,36 @@
+name: sukoon_motion_plus
+description: "Sukoon Motion Plus — optional motion adapters for Sukoon UI: Material motion transitions, staggered lists, timeline animation, mesh gradients, shader effects and vector graphics. Arabic RTL first."
+version: 13.0.0
+publish_to: none
+homepage: https://github.com/sasahussein01/sukoon-ui
+repository: https://github.com/sasahussein01/sukoon-ui
+issue_tracker: https://github.com/sasahussein01/sukoon-ui/issues
+
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  sukoon_ui:
+    path: ../../
+  animations: ^3.0.0
+  # flutter_staggered_animations 1.1.1 requires sdk <3.0.0 (verified on
+  # pub.dev 2026-12-24) and cannot resolve on Dart 3.13; auto_animated
+  # provides the staggered list/grid helpers instead.
+  auto_animated: ^3.2.0
+  simple_animations: ^5.3.0
+  mesh: ^0.5.4
+  flutter_shaders: ^0.1.5
+  vector_graphics: ^1.3.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+topics:
+  - ui
+  - animation
+  - rtl

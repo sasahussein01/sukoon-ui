@@ -1358,3 +1358,56 @@ Top-level constants: `sukoonWalletDemoAssets`, `sukoonWalletDemoTxs`.
 - `SukoonVoiceOrb`
 - `SukoonVoiceState`
 - `SukoonWhatsNewSheet`
+
+## v12 — Fonts
+- `SukoonFonts` — registry: `all`, `byId`, `pairings`, `luxury`,
+  `editorial`, `tech`, `soft`, `royal`, `iphoneLike`, `iphoneId`.
+- `SukoonFontInfo`, `SukoonFontPairing`, `SukoonFontCategory`.
+- `SukoonFontPicker(selectedId, onChanged)` — بحث وتصنيفات ومعاينة.
+- `SukoonFontTheme.apply/applyPairing/monoStyle`, `SukoonFontExport`.
+- Adapters: `packages/sukoon_maps`, `sukoon_docs`, `sukoon_store`
+  (راجع README كل حزمة لواجهاتها).
+
+## v13 additions
+Identity: SukoonPetal, SukoonSigStone, SukoonSigBackdrop, SukoonSigSeed,
+SukoonSigIcon, SukoonSigButton, SukoonSigToggle, SukoonSigSlider,
+SukoonSigChip, SukoonSigInput, SukoonSigCheckbox, SukoonSigRadio,
+SukoonSigProgress, SukoonSigLoader, SukoonSigCard, SukoonSigTile,
+SukoonSigSegmented, SukoonSigDock, SukoonSigFab, SukoonSigSectionHeader,
+SukoonSigPetalRoute, SukoonSigIslandMorph.
+Lottie: SukoonLottie, SukoonLottieGallery, SukoonLottieControls,
+SukoonLottieGalleryGrid, SukoonLottiePlaybackController.
+Smooth: SukoonSmooth, SukoonRepaintBoundary, SukoonBounceScrollPhysics,
+SukoonCalmScrollPhysics, SukoonPageTransitions, SukoonSkeletonMorph,
+SukoonDeferred, SukoonVirtualList, SukoonJankOverlay.
+Studio v2: SukoonColorHarmony, SukoonHarmonyStudio, SukoonGradientStudio,
+SukoonShadowStudio, SukoonShapeStudio, SukoonSpacingRhythm, SukoonOptical,
+SukoonStudioV2.
+Packages: sukoon_motion_plus, sukoon_ml, sukoon_backend_plus,
+sukoon_maps_plus (see each README).
+
+## v15 additions
+
+SukoonGlassRefraction, SukoonGlassRefractionTokens, SukoonIslandV5,
+SukoonIslandV5Controller, SukoonIslandV5Data, SukoonIslandV5Kind,
+SukoonIslandRecipes, SukoonGlassSearchField, SukoonGlassSegmented,
+SukoonGlassProgress, SukoonGlassAvatar, SukoonGlassListTile,
+SukoonGlassBadge, SukoonGlassDivider, SukoonGlassFab,
+SukoonGlassBottomSheetContent, SukoonGlassAlertDialogContent,
+SukoonGlassDateChip, SukoonGlassStepper, SukoonGlassMotion,
+SukoonGlassShared, SukoonGlassPageRoute, SukoonGlassStagger,
+SukoonGlassMagnifyDock, SukoonGlassPressable, SukoonGlassA11yContrast,
+SukoonGlassPerfRegistry, SukoonGlassTouchTarget, SukoonGlassMusicKit,
+SukoonGlassHealthKit, SukoonGlassHomeKit, SukoonGlassBankingKit,
+SukoonGlassSocialKit, SukoonGlassLearningKit.
+
+## v16 additions
+Identity: SukoonCalmBackdropV16, SukoonCalmBackdropPresetV16,
+SukoonSeedGlassSurface, SukoonSeedGlassTokensV16,
+SukoonIslandScrollReactor, SukoonIslandScrollLogicV16,
+SukoonLightGlassAuto, SukoonLightGlassPolicyV16,
+SukoonAdaptiveGlassSurfaceV16.
+Kits: SukoonGlassTravelKit/App, SukoonGlassFoodKit/App,
+SukoonGlassCameraKit/App, SukoonGlassMapsKit/App (+ models).
+Studio: SukoonIslandStudioV5, SukoonIslandRecipe,
+SukoonRefractionPreview, SukoonRefractionRecipe, SukoonStudioV16.

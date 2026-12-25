@@ -6,3 +6,8 @@ analyzer:
     deprecated_member_use: ignore
   exclude:
     - build/**
+# NOTE (v12): stricter linting via very_good_analysis (^11.1.0) is a
+# documented *optional* dev choice for apps/contributors — see
+# docs/PROFESSIONAL.md §7. It is intentionally NOT enabled here: the
+# forked Material source violates many VGA rules by design (upstream
+# compatibility), so enabling it on core would drown real signal.

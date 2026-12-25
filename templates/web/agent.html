@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<!-- Sukoon UI v11 — قالب واجهة وكيل ذكاء اصطناعي (محادثة + أدوات + كود + مؤلّف).
+<!-- Sukoon UI v15 Glass Island — قالب واجهة وكيل ذكاء اصطناعي (محادثة + أدوات + كود + مؤلّف).
      رابط CSS نسبي من داخل المستودع؛ في مشروعك: import '@sukoon/ui-web/css'. -->
-<html lang="ar" dir="rtl" data-preset="midnight" data-theme="dark">
+<html lang="ar" dir="rtl" data-preset="midnightGlass" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="../../packages/sukoon-web/src/sukoon.css">
 <style>body{margin:0}.thread{max-width:820px;margin-inline:auto;padding:28px 20px 150px}.composer-dock{position:fixed;inset-inline:0;bottom:0;padding:14px 16px 20px;background:linear-gradient(transparent,var(--sk-surface) 38%)}.composer-dock>div{max-width:820px;margin-inline:auto}</style>
 </head>
-<body class="sk-root">
+<body class="sk-root sk-glass-backdrop">
 <div class="sk-shell">
 
   <aside class="sk-sidebar">
@@ -34,6 +34,8 @@
   </aside>
 
   <main>
+<div style="display:flex;justify-content:center;padding:18px 16px 4px"><div class="sk-island5 sk-island5--agent" data-kind="agent" role="status"><span class="sk-glass-seed"></span><span><span class="sk-island5__title">وكيل سكون</span><span class="sk-island5__sub"> · يفكّر الآن</span></span><span class="sk-island5__dots" aria-hidden="true"><i></i><i></i><i></i></span></div></div>
+
     <header class="sk-topnav">
       <div>
         <strong>بناء شاشة محفظة</strong>

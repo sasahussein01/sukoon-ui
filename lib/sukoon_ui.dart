@@ -163,7 +163,8 @@ export 'src/range_slider.dart';
 export 'src/range_slider_parts.dart';
 export 'src/refresh_indicator.dart';
 export 'src/reorderable_list.dart';
-export 'src/scaffold.dart' hide scaffoldDrawerExpandedOf, scaffoldEndDrawerExpandedOf;
+export 'src/scaffold.dart'
+    hide scaffoldDrawerExpandedOf, scaffoldEndDrawerExpandedOf;
 export 'src/scrollbar.dart';
 export 'src/scrollbar_theme.dart';
 export 'src/search.dart';
@@ -221,10 +222,11 @@ export 'src/sukoon/feedback/sukoon_effects.dart';
 export 'src/sukoon/feedback/sukoon_feedback.dart' hide SukoonAnimatedCounter;
 export 'src/sukoon/foundation/sukoon_presets.dart';
 export 'src/sukoon/inputs/sukoon_inputs.dart';
-export 'src/sukoon/island/sukoon_island.dart';
+export 'src/sukoon/island/sukoon_island.dart' hide SukoonLiveActivity;
 export 'src/sukoon/layout/sukoon_layout.dart' hide SukoonSparkline;
-export 'src/sukoon/media/sukoon_media.dart';
-export 'src/sukoon/sukoon_glass.dart';
+export 'src/sukoon/media/sukoon_media.dart' hide SukoonLottie;
+export 'src/sukoon/sukoon_glass.dart'
+    hide SukoonGlassButton, SukoonGlassCard, SukoonGlassSurface;
 export 'src/sukoon/sukoon_shapes.dart';
 export 'src/sukoon/sukoon_theme.dart';
 export 'src/sukoon/sukoon_tokens.dart';
@@ -255,7 +257,8 @@ export 'src/sukoon/kits/sukoon_kits_v5.dart';
 export 'src/sukoon/foundation/sukoon_icons.dart';
 export 'src/sukoon/foundation/sukoon_materials.dart';
 export 'src/sukoon/island/sukoon_island_v3.dart';
-export 'src/sukoon/kits/sukoon_kits_v6a.dart' hide SukoonHourForecast;
+export 'src/sukoon/kits/sukoon_kits_v6a.dart'
+    hide SukoonHourForecast, SukoonHomeWidget;
 export 'src/sukoon/kits/sukoon_kits_v6b.dart';
 
 // Sukoon UI v6.1: Wallet Flagship kit.
@@ -299,6 +302,23 @@ export 'src/sukoon/v11/sukoon_studio_pro.dart';
 export 'src/sukoon/v11/sukoon_sync.dart';
 export 'src/sukoon/v11/sukoon_voice_a11y.dart';
 
+// Sukoon Fonts: bundled open-licensed (OFL) Arabic/Latin/display/mono
+// families, curated pairings, iPhone system-font pairing (SF never
+// bundled), font picker and theme applier. See docs/FONTS.md.
+export 'src/sukoon/fonts/sukoon_font_picker.dart';
+export 'src/sukoon/fonts/sukoon_fonts.dart';
+
+// Sukoon UI v13: full Lottie system (12 original bundled animations,
+// gallery registry, editor controls), Sukoon Smooth performance
+// system (repaint isolation, scroll physics, page transitions, jank
+// overlay), and Studio Pro v2 (harmony/gradient/shadow/shape studios,
+// spacing rhythm, optical alignment). See docs/LOTTIE.md and
+// docs/PERFORMANCE.md.
+export 'src/sukoon/lottie/sukoon_lottie.dart';
+export 'src/sukoon/lottie/sukoon_lottie_controls.dart';
+export 'src/sukoon/smooth/sukoon_smooth.dart';
+export 'src/sukoon/studio/studio_v2.dart';
+
 // Integrated Liquid Glass elements (liquid_glass_widgets 1.33.0, MIT).
 export 'package:liquid_glass_widgets/liquid_glass_widgets.dart'
     show
@@ -325,3 +345,86 @@ export 'package:liquid_glass_widgets/liquid_glass_widgets.dart'
         GlassToast,
         LiquidGlassSettings,
         LiquidRoundedSuperellipse;
+
+// Sukoon Identity V2: petal asymmetry system, Living Stone material,
+// functional seed, signature controls/surfaces/icons/motion. The
+// anti-generic layer — see docs/IDENTITY_V2.md.
+export 'src/sukoon/identity/sukoon_identity.dart';
+export 'src/sukoon/identity/sukoon_sig_controls.dart';
+export 'src/sukoon/identity/sukoon_sig_surfaces.dart';
+
+// Sukoon UI v14: Glass Island identity — calm frosted matte glass, black
+// island v4, droplet/leaf controls, glass studio. No glow/aurora defaults.
+// The v14 SukoonGlassSurface/Card/Button supersede the pre-v14 liquid-glass
+// widgets of the same name (hidden above; constructor-compatible).
+export 'src/sukoon/glass/sukoon_glass_controls.dart';
+export 'src/sukoon/glass/sukoon_glass_studio.dart';
+export 'src/sukoon/glass/sukoon_glass_surface.dart';
+export 'src/sukoon/glass/sukoon_glass_tokens.dart';
+export 'src/sukoon/glass/sukoon_island_v4.dart';
+// Sukoon UI v15: glass refraction/contrast, Island v5, completed glass
+// component set, motion polish, a11y/perf hardening, flagship glass kits.
+export 'src/sukoon/glass/sukoon_glass_refraction.dart';
+export 'src/sukoon/glass/sukoon_island_v5.dart';
+export 'src/sukoon/glass/sukoon_glass_components_v15.dart' hide GlassListTile;
+export 'src/sukoon/glass/sukoon_glass_motion_v15.dart';
+export 'src/sukoon/glass/sukoon_glass_a11y_perf_v15.dart';
+export 'src/sukoon/kits/sukoon_glass_kits_v15.dart';
+// Sukoon UI v16: deeper calm identity (procedural sage-wash backdrops,
+// seed-tinted glass, island scroll reactor, light-glass auto perf),
+// flagship travel/food/camera/maps kits, Island Studio v5 + refraction
+// live preview. Calm glass, black island, no glow.
+export 'src/sukoon/glass/sukoon_glass_identity_v16.dart';
+export 'src/sukoon/kits/sukoon_glass_kits_v16.dart'
+    hide SukoonTravelDestinationCard;
+export 'src/sukoon/studio/sukoon_island_studio_v16.dart';
+
+// Sukoon UI v17: photo-wash backdrop, audio-reactive island, glass
+// shared transitions, flagship kits v2 (banking/wallet/health/sleep/
+// learning/social), full theme studio export to all platforms,
+// shareable island/glass recipe gallery, optional refraction shader
+// with fallback. Calm glass, black island, no glow.
+export 'src/sukoon/v17/sukoon_flagship_kits_v17.dart';
+export 'src/sukoon/v17/sukoon_glass_transitions_v17.dart';
+export 'src/sukoon/v17/sukoon_island_audio_v17.dart';
+export 'src/sukoon/v17/sukoon_photo_backdrop_v17.dart';
+export 'src/sukoon/v17/sukoon_recipe_gallery_v17.dart';
+export 'src/sukoon/v17/sukoon_refraction_shader_v17.dart';
+export 'src/sukoon/v17/sukoon_theme_studio_v17.dart';
+
+// Sukoon UI v18: island multi live activities with priority queue,
+// smart photo backdrop (calm crop + time-of-day wash), theme engine
+// from one photo (full preset, all-platform export), kits v3
+// travel/food/camera/maps, visual recipe studio with community recipe
+// files, deeper home/lock/standby widgets. Calm glass, no glow.
+export 'src/sukoon/v18/sukoon_island_multi_v18.dart';
+export 'src/sukoon/v18/sukoon_widgets_live_v18.dart';
+export 'src/sukoon/v18/sukoon_smart_backdrop_v18.dart';
+export 'src/sukoon/v18/sukoon_photo_theme_v18.dart';
+export 'src/sukoon/v18/sukoon_kits_v18.dart';
+export 'src/sukoon/v18/sukoon_recipe_studio_v18.dart';
+
+// Sukoon UI v19: island learns priorities (usage + context +
+// schedule, explainable Arabic scores), glass motion engine v2 (one
+// traveling element island->widget->lock), photo theme extended to
+// icons/widgets/animated calm backdrops, kits v4 bank/health/
+// learning, recipe studio generating real Flutter/web code with
+// platform previews. Calm glass, black island, no glow.
+export 'src/sukoon/v19/sukoon_island_learning_v19.dart';
+export 'src/sukoon/v19/sukoon_glass_motion_v19.dart';
+export 'src/sukoon/v19/sukoon_photo_theme_ext_v19.dart';
+export 'src/sukoon/v19/sukoon_kits_v19.dart';
+export 'src/sukoon/v19/sukoon_recipe_codegen_v19.dart';
+
+// Sukoon UI v20: island learns your week (kind x weekday x phase
+// pattern + calm proactive scheduling), photo theme full app icon
+// pack + synced lock/home wallpapers with JSON manifest, recipe
+// studio live preview with editable generated code round-trip,
+// traveling element island->card->page across screens, kits v5
+// social/travel with learned island. Calm glass, no glow.
+export 'src/sukoon/v20/sukoon_island_weekly_v20.dart';
+export 'src/sukoon/v20/sukoon_photo_pack_v20.dart';
+export 'src/sukoon/v20/sukoon_recipe_studio_v20.dart';
+export 'src/sukoon/v20/sukoon_traveling_v20.dart';
+export 'src/sukoon/v20/sukoon_kits_v20.dart';
+export 'src/sukoon/v20/sukoon_media_playback_v20.dart';

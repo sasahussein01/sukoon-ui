@@ -41,11 +41,16 @@ public enum SukoonElevation {
     public static let overlay: CGFloat = 36
 }
 
-/// Type scale. Uses the system font (SF Pro on Apple platforms, with automatic
-/// Arabic fallback) at Sukoon's weights and tracking, so Dynamic Type and
-/// Arabic shaping work out of the box. To use bundled Inter / IBM Plex Sans
-/// Arabic instead, register the fonts in your app and pass their names to
-/// ``font(_:family:)``.
+/// Type scale. Uses the Apple *system* font via `.system(..., design:)`
+/// (SF Pro / SF Arabic, provided by the OS itself — legally, since nothing
+/// proprietary is bundled or redistributed) at Sukoon's weights and
+/// tracking, so Dynamic Type and Arabic shaping work out of the box. This
+/// is the SwiftUI twin of Flutter's `SukoonFonts.iphoneLike` pairing and
+/// the web `--sk-font-iphone` stack: SF is Apple-proprietary and Sukoon
+/// never ships it; on non-Apple platforms the open Inter + IBM Plex Sans
+/// Arabic stack takes over. To use a bundled OFL family (Cairo, Tajawal,
+/// Readex Pro, … — see docs/FONTS.md) instead, register the font in your
+/// app and pass its name to ``font(_:family:)``.
 public enum SukoonTypography {
     public enum Style: Sendable {
         case display, headline, title, subtitle, body, bodySmall, label, caption, overline
@@ -78,9 +83,26 @@ public enum SukoonTypography {
         var tracking: CGFloat { self == .overline ? 1.2 : 0 }
     }
 
-    /// System-font Sukoon style, scaling with Dynamic Type.
-    public static func font(_ style: Style) -> Font {
-        .system(style.textStyle, design: .default, weight: style.weight)
+    /// System-font design variants, mirroring the Flutter pairings:
+    /// `.default` = iPhone-like, `.rounded` ≈ soft, `.serif` ≈
+    /// editorial/royal, `.monospaced` = code/tabular (SF Mono system-side).
+    public enum Design: Sendable {
+        case `default`, rounded, serif, monospaced
+
+        var fontDesign: Font.Design {
+            switch self {
+            case .default: return .default
+            case .rounded: return .rounded
+            case .serif: return .serif
+            case .monospaced: return .monospaced
+            }
+        }
+    }
+
+    /// System-font Sukoon style, scaling with Dynamic Type. The default
+    /// design is the iPhone look: the OS supplies SF Pro / SF Arabic.
+    public static func font(_ style: Style, design: Design = .default) -> Font {
+        .system(style.textStyle, design: design.fontDesign, weight: style.weight)
     }
 
     /// Custom-family Sukoon style (e.g. "Inter", "IBMPlexSansArabic"),
@@ -105,8 +127,13 @@ public enum SukoonTypography {
 }
 
 public extension View {
-    /// Applies a Sukoon type style (font + its tracking).
-    func sukoonFont(_ style: SukoonTypography.Style) -> some View {
-        font(SukoonTypography.font(style)).tracking(style.tracking)
+    /// Applies a Sukoon type style (system font + its tracking).
+    /// Pass `design: .rounded` / `.serif` / `.monospaced` for the soft,
+    /// editorial/royal and code variants.
+    func sukoonFont(
+        _ style: SukoonTypography.Style,
+        design: SukoonTypography.Design = .default
+    ) -> some View {
+        font(SukoonTypography.font(style, design: design)).tracking(style.tracking)
     }
 }

@@ -20,20 +20,20 @@ import 'sukoon_tokens.dart';
 /// Calm Sukoon-tuned liquid glass settings.
 lg.LiquidGlassSettings sukoonGlassSettings(
   BuildContext context, {
-  double blur = 14,
-  double thickness = 26,
+  double blur = 20,
+  double thickness = 18,
 }) {
   final bool dark = MediaQuery.platformBrightnessOf(context) == Brightness.dark;
   return lg.LiquidGlassSettings(
     blur: blur,
     thickness: thickness,
-    glassColor: dark ? const Color(0x2E9FD8C4) : const Color(0x33FFFFFF),
-    chromaticAberration: 0.006,
-    lightIntensity: dark ? 0.65 : 0.5,
-    saturation: 1.25,
-    refractiveIndex: 1.18,
-    glowIntensity: 0.35,
-    shadowElevation: 0.6,
+    glassColor: dark ? const Color(0x1AFFFFFF) : const Color(0x40FFFFFF),
+    chromaticAberration: 0.002,
+    lightIntensity: dark ? 0.32 : 0.28,
+    saturation: 1.05,
+    refractiveIndex: 1.1,
+    glowIntensity: 0.0, // v14: glow removed from defaults
+    shadowElevation: 0.25,
   );
 }
 
@@ -45,7 +45,7 @@ class SukoonGlassSurface extends StatelessWidget {
     required this.child,
     this.radius = SukoonRadius.xl,
     this.padding,
-    this.blur = 14,
+    this.blur = 20,
   });
 
   final Widget child;

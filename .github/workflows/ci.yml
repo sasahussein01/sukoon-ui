@@ -5,35 +5,91 @@ on:
     branches: [main, master]
   pull_request:
     branches: [main, master]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  analyze-and-test:
-    name: Analyze & Test
+  flutter-core:
+    name: Flutter core (analyze + test)
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Set up Flutter (stable)
-        uses: subosito/flutter-action@v2
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
         with:
           channel: stable
           cache: true
-
-      - name: Flutter version
-        run: flutter --version
-
-      - name: Install dependencies
+      - run: flutter --version
+      - name: Core dependencies
         run: flutter pub get
-
-      - name: Analyze
+      - name: Analyze core
         run: flutter analyze
-
-      - name: Test
+      - name: Test core
         run: flutter test
-
       - name: Analyze example app
         working-directory: example
         run: |
           flutter pub get
           flutter analyze
+
+  flutter-packages:
+    name: Flutter packages (analyze + test)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      # Discovers every Flutter package under packages/ (sukoon_data,
+      # sukoon_media, sukoon_backend, sukoon_device, ...) so new adapter
+      # packages are covered without editing this workflow.
+      - name: Analyze + test each package
+        shell: bash
+        run: |
+          set -u
+          failed=0
+          for pubspec in packages/*/pubspec.yaml; do
+            dir="$(dirname "$pubspec")"
+            echo "::group::$dir"
+            if (cd "$dir" && flutter pub get && flutter analyze && flutter test); then
+              echo "OK: $dir"
+            else
+              echo "::error::Failed: $dir"
+              failed=1
+            fi
+            echo "::endgroup::"
+          done
+          exit $failed
+
+  web-typescript:
+    name: Web + React Native (tsc)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: sukoon-web typecheck
+        working-directory: packages/sukoon-web
+        run: |
+          npm install --no-audit --no-fund
+          npx tsc --noEmit
+      - name: sukoon-react-native typecheck
+        working-directory: packages/sukoon-react-native
+        run: |
+          npm install --no-audit --no-fund || true
+          npx tsc --noEmit -p tsconfig.json || npx tsc --noEmit
+
+  bundle-report:
+    name: Bundle-size report
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Report asset/font/package sizes
+        run: python3 tool/bundle_report.py --markdown >> "$GITHUB_STEP_SUMMARY"

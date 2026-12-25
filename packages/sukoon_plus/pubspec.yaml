@@ -1,0 +1,55 @@
+name: sukoon_plus
+description: "Sukoon Plus — mega adapter for Sukoon UI v12: AI providers (OpenAI/Anthropic/Gemini streaming), payments, ads, crash/analytics, voice, device, browser, BLE/NFC, video/audio, widgets, shortcuts and directions UI. Arabic RTL first, guarded mock/demo mode by default."
+version: 13.0.0
+publish_to: none
+homepage: https://github.com/sasahussein01/sukoon-ui
+repository: https://github.com/sasahussein01/sukoon-ui
+issue_tracker: https://github.com/sasahussein01/sukoon-ui/issues
+
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  sukoon_ui:
+    path: ../../
+  http: ^1.7.0
+  in_app_purchase: ^3.3.2
+  flutter_stripe: ^17.0.0
+  google_mobile_ads: ^9.3.0
+  sentry_flutter: ^10.10.0
+  firebase_analytics: ^13.2.0
+  flutter_tts: ^4.2.5
+  speech_to_text: ^7.5.0
+  device_info_plus: ^13.3.0
+  package_info_plus: ^10.2.2
+  url_launcher: ^6.3.3
+  webview_flutter: ^4.14.1
+  geocoding: ^5.1.0
+  network_info_plus: ^8.2.2
+  nfc_manager: ^4.4.0
+  # flutter_blue_plus intentionally absent: 2.3.17 cannot resolve with
+  # network_info_plus 8.2.2 (bluez->dbus ^0.6/^0.7 vs nm->dbus ^0.8).
+  # BLE ships as interface + mock; see README for drop-in wiring.
+  chewie: ^1.18.1
+  video_player: ^2.14.1
+  audio_service: ^0.18.19
+  home_widget: ^0.11.0
+  quick_actions: ^1.1.1
+  flutter_background_service: ^5.1.0
+  # Direct dep: chewie/flutter_stripe build on material_ui; SukoonVideoPlayer
+  # wraps Chewie in a material_ui Theme derived from the Sukoon scheme.
+  material_ui: ^1.14.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+topics:
+  - ui
+  - ai
+  - payments
+  - rtl

@@ -1,11 +1,12 @@
 /**
- * Sukoon UI v11 — قالب واجهة وكيل ذكاء اصطناعي (React).
+ * Sukoon UI v15 Glass Island — قالب واجهة وكيل ذكاء اصطناعي (React).
  * غلّف بـ <SukoonProvider preset="midnight" defaultMode="dark"> واستورد CSS.
  */
 import { useState } from 'react';
 import {
   AgentMessage, Avatar, Badge, Button, Chip, CodeBlock, Composer, Logo, ReasoningBlock,
   Sidebar, ToolCall, TopNav, TypingIndicator, useSukoon,
+  SukoonIslandV5,
 } from '@sukoon/ui-web';
 
 interface Message { id: number; role: 'user' | 'agent'; text: string }
@@ -71,6 +72,10 @@ export default function AgentPage() {
       />
 
       <main>
+        <div style={{ display: 'flex', justifyContent: 'center', padding: '18px 16px 4px' }}>
+          <SukoonIslandV5 kind="agent" title="وكيل سكون" subtitle="يفكّر الآن" />
+        </div>
+
         <TopNav
           logo={
             <div>

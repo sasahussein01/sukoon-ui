@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.sukoonBreakpoints = exports.sukoonTypography = exports.sukoonMotion = exports.sukoonRadius = exports.sukoonSpacing = void 0;
+exports.sukoonIsland = exports.sukoonGlass = exports.sukoonBreakpoints = exports.sukoonTypography = exports.sukoonMotion = exports.sukoonRadius = exports.sukoonSpacing = void 0;
 exports.sukoonShadow = sukoonShadow;
 /**
  * Sukoon design tokens — one coordinated system for shape, spacing, type and
@@ -113,4 +113,128 @@ exports.sukoonBreakpoints = {
     compact: 600,
     medium: 1024,
     expanded: 1440,
+};
+/**
+ * Glass v5 + Island v5 (v16 parity) — exact values from
+ * `packages/sukoon-tokens/tokens.json` (`glass` / `island` groups), shared
+ * with web CSS, Compose and SwiftUI. Calm frosted glass + black island,
+ * petal/gold-seed, no glow.
+ *
+ * Honest RN note: React Native core has no backdrop blur. The glass
+ * components render the translucent tint + hairline edge from these tokens;
+ * `blur` tiers are the intensities to pass to a blur view you supply
+ * (e.g. expo-blur's BlurView via SukoonGlassSurface's `renderBlur` slot).
+ */
+exports.sukoonGlass = {
+    version: 5,
+    blur: { light: 10, standard: 18, strong: 26 },
+    saturate: 1.3,
+    contrast: { light: 1.06, dark: 1.08 },
+    brightness: { light: 1.03, dark: 1.08 },
+    alpha: {
+        light: { tintSoft: 0.44, tint: 0.62, tintStrong: 0.86, edge: 0.95, edgeDim: 0.3 },
+        dark: { tintSoft: 0.36, tint: 0.52, tintStrong: 0.78, edge: 0.32, edgeDim: 0.45 },
+    },
+    colors: {
+        light: {
+            tint: 'rgba(255,255,251,0.62)',
+            tintSoft: 'rgba(255,255,251,0.44)',
+            tintStrong: 'rgba(255,255,251,0.86)',
+            ink: '#15231A',
+            inkSoft: '#41543F',
+            edge: 'rgba(255,255,255,0.95)',
+            edgeDim: 'rgba(52,74,56,0.3)',
+            olive: '#39513F',
+            oliveDeep: '#2C4032',
+            seed: '#C49A52',
+            solid: '#FBF9F0',
+            solidSoft: '#F4F1E4',
+        },
+        dark: {
+            tint: 'rgba(38,48,38,0.52)',
+            tintSoft: 'rgba(38,48,38,0.36)',
+            tintStrong: 'rgba(42,54,42,0.78)',
+            ink: '#ECEADE',
+            inkSoft: '#A9B3A2',
+            edge: 'rgba(236,234,222,0.32)',
+            edgeDim: 'rgba(0,0,0,0.45)',
+            olive: '#46573F',
+            oliveDeep: '#39482F',
+            seed: '#CFA75F',
+            solid: '#232D21',
+            solidSoft: '#1C251B',
+        },
+        midnight: {
+            tint: 'rgba(30,38,46,0.52)',
+            tintSoft: 'rgba(30,38,46,0.36)',
+            tintStrong: 'rgba(34,43,52,0.78)',
+            ink: '#E8E9E2',
+            inkSoft: '#9AA39C',
+            edge: 'rgba(232,233,226,0.32)',
+            edgeDim: 'rgba(0,0,0,0.45)',
+            olive: '#3E5142',
+            oliveDeep: '#314134',
+            seed: '#CFA75F',
+            solid: '#1B222B',
+            solidSoft: '#151C24',
+        },
+    },
+    seedTint: {
+        light: 'rgba(196,154,82,0.14)',
+        lightStrong: 'rgba(196,154,82,0.22)',
+        dark: 'rgba(207,167,95,0.14)',
+        darkStrong: 'rgba(207,167,95,0.22)',
+    },
+    petal: { large: 30, seed: 12 },
+    petalSmall: { large: 20, seed: 9 },
+    backdropWash: {
+        ivory: { top: '#EEF0E2', mid: '#F4F1E4', bottom: '#E9ECDC', sageWash: 'rgba(168,190,164,0.5)', sandWash: 'rgba(226,214,182,0.55)' },
+        sage: { top: '#E8EDDA', mid: '#EEF0E0', bottom: '#DDE5CF', sageWash: 'rgba(146,175,145,0.55)', sandWash: 'rgba(220,211,176,0.5)' },
+        onyxOlive: { top: '#1A2118', mid: '#141A13', bottom: '#10150F', sageWash: 'rgba(74,96,66,0.5)', sandWash: 'rgba(96,84,52,0.34)' },
+        midnight: { top: '#141A20', mid: '#0F1319', bottom: '#0B0F13', sageWash: 'rgba(58,76,88,0.48)', sandWash: 'rgba(70,84,66,0.36)' },
+    },
+};
+/** Island v5 tokens (v16): one black pill, compact/expanded/split, 10 kinds. */
+exports.sukoonIsland = {
+    version: 5,
+    colors: {
+        background: '#0A0D0A',
+        ink: '#F4F2E9',
+        sub: 'rgba(244,242,233,0.66)',
+        accept: '#39513F',
+        decline: '#7C352E',
+        danger: '#E0655A',
+        ok: '#8FBF8A',
+        warn: '#D9B26A',
+        shareMeter: '#A9C4A4',
+        meterTrack: 'rgba(244,242,233,0.18)',
+        action: 'rgba(244,242,233,0.14)',
+        edge: 'rgba(255,255,255,0.1)',
+    },
+    sizes: {
+        compactMinHeight: 48,
+        compactPaddingInline: 18,
+        compactPaddingBlock: 9,
+        gap: 12,
+        expandedWidth: 420,
+        expandedPaddingInline: 22,
+        expandedPaddingBlock: 20,
+        expandedGap: 10,
+        splitGap: 10,
+        splitMinHeight: 40,
+        maxWidth: 560,
+        avatar: 40,
+        action: 42,
+        meterHeight: 6,
+        recDot: 10,
+        check: 34,
+        petalLarge: 30,
+        petalSeed: 12,
+    },
+    states: ['compact', 'expanded', 'split'],
+    kinds: [
+        'call', 'timer', 'charging', 'face-unlock', 'share',
+        'recording', 'navigation', 'score', 'crypto', 'agent',
+    ],
+    motionMs: 380,
 };

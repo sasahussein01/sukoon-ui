@@ -147,3 +147,95 @@ Full runnable demo: [`example/example.dart`](example/example.dart).
 - Plugin APIs target the versions above (notably file_picker 13's static
   `FilePicker.pickFiles() → List<PlatformFile>` and rive 0.14's
   `FileLoader`/`RiveWidgetBuilder` runtime — both differ from older majors).
+
+## v12 additions
+
+```dart
+// Gallery (photo_view): swipe + pinch zoom, Arabic counter
+SukoonPhotoGalleryViewer.show(context, items: [
+  SukoonGalleryItem.network(url, caption: 'الواجهة'),
+]);
+
+// Calendar (table_calendar): Arabic, Fri/Sat weekend, seed markers
+await SukoonCalendar.ensureLocale();
+SukoonCalendar(events: {DateTime(2026,12,25): ['اجتماع']},
+    onDaySelected: (day, events) => print(events));
+
+// Charts (fl_chart) from plain values
+SukoonFlLine(values: [10, 40, 25, 80], labels: ['سبت','أحد','اثنين','ثلاثاء']);
+SukoonFlBar(values: [5, 15, 9]);
+
+// OTP (pinput) + built-in country picker (52 countries, Arab first)
+SukoonOtpField(length: 6, onCompleted: verify);
+SukoonCountryPickerField(country: SukoonCountries.egypt, onChanged: (c) {});
+
+// Skeletonizer-style bones (own implementation, no extra dep)
+SukoonSkeletonize(loading: isLoading, child: WalletCard());
+
+// Guarded cropper (image_cropper) — never throws
+final result = await SukoonImageCropper().crop(path,
+    context: context, aspect: SukoonCropAspect.square);
+if (result.isSuccess) use(result.path!);
+```
+
+**Cropper native setup (host app, once):** Android — add
+`com.yalantis.ucrop.UCropActivity` to `AndroidManifest.xml`
+(portrait, AppCompat NoActionBar theme; exact snippet in
+`lib/src/sukoon_skeleton_cropper.dart`). iOS — none. Web — pass
+`webUiSettings: WebUiSettings(context: context)`; without it `crop()`
+returns a calm Arabic error result instead of crashing.
+
+**Name note:** core also exports a lightweight `SukoonGalleryViewer`;
+this package's photo_view version is `SukoonPhotoGalleryViewer`
+(alias `SukoonGalleryViewer` — `hide` one when importing both).
+
+## v13 additions
+
+Voice notes, compression, gallery save and cached video — all
+guarded (Arabic error seeds/results, never throw):
+
+```dart
+// Voice-note waveform recorder + player (audio_waveforms ^3.0.1)
+SukoonVoiceWaveformRecorder(onRecorded: (r) => send(r.path, r.duration))
+SukoonVoiceWaveformPlayer(path: notePath, waveform: note.waveform)
+SukoonWaveformBars(bars: sukoonDemoWaveform(), progress: 0.4) // pure
+
+// Real recording (record ^7.2.0) with live amplitude bars
+SukoonVoiceNoteBar(
+  pathProvider: () async => '$docsDir/note-${ts()}.m4a',
+  onRecorded: (r) => send(r.path),
+)
+// or the controller: SukoonVoiceRecorder() start/pause/resume/stop
+
+// Image compression (flutter_image_compress ^2.5.1)
+final result = await SukoonImageCompressor.compressBytes(bytes,
+    preset: SukoonCompressPreset.chat);
+if (result.isSuccess) upload(result.bytes!); // result.summaryAr for UI
+
+// Save to gallery (gal ^3.0.2)
+final saved = await SukoonGallerySaver.saveImageBytes(bytes, album: 'Sukoon');
+SukoonSaveToGalleryButton(onSave: () =>
+    SukoonGallerySaver.saveVideoFile(path))
+
+// Cached video (video_player + cache abstraction, no new dep)
+final cache = SukoonFileVideoCache(directory: cacheDir); // host dir
+SukoonCachedVideo(url: Uri.parse(url), cache: cache, title: 'درس اليوم')
+// SukoonMemoryVideoCache for small clips/tests; failures stream.
+```
+
+**Native setup (host app, once):**
+
+- Microphone (voice notes): Android
+  `<uses-permission android:name="android.permission.RECORD_AUDIO"/>`;
+  iOS `NSMicrophoneUsageDescription` in `Info.plist`.
+- Gallery save: iOS `NSPhotoLibraryAddUsageDescription` (plus
+  `NSPhotoLibraryUsageDescription` when saving into a named album).
+  Android API 29+ needs nothing for MediaStore inserts; API ≤28
+  needs `WRITE_EXTERNAL_STORAGE` (gal requests it at runtime).
+- Image compression / cached video: no setup. The file video cache
+  takes a host-provided directory (e.g. path_provider's cache dir)
+  so this package adds no path_provider dependency.
+
+Resolved v13 versions (verified on pub.dev, 2026-12-24):
+`audio_waveforms` 3.0.1, `record` 7.2.0,
+`flutter_image_compress` 2.5.1, `gal` 3.0.2.

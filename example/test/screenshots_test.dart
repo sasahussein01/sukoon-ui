@@ -18,6 +18,15 @@ import 'package:sukoon_demo/v8_screens.dart';
 import 'package:sukoon_demo/v9_screens.dart';
 import 'package:sukoon_demo/v10_screens.dart';
 import 'package:sukoon_demo/v11_screens.dart';
+import 'package:sukoon_demo/v12_screens.dart';
+import 'package:sukoon_demo/v13_screens.dart';
+import 'package:sukoon_demo/v14_screens.dart';
+import 'package:sukoon_demo/v15_screens.dart';
+import 'package:sukoon_demo/v16_screens.dart';
+import 'package:sukoon_demo/v17_screens.dart';
+import 'package:sukoon_demo/v18_screens.dart';
+import 'package:sukoon_demo/v19_screens.dart';
+import 'package:sukoon_demo/v20_screens.dart';
 import 'package:sukoon_ui/sukoon_ui.dart';
 
 Future<void> _loadFonts() async {
@@ -30,6 +39,27 @@ Future<void> _loadFonts() async {
     );
   }
   await arabic.load();
+
+  for (final e in <String, String>{
+    'packages/sukoon_ui/SukoonCairo': 'Cairo-Variable.ttf',
+    'packages/sukoon_ui/SukoonTajawal': 'Tajawal-Regular.ttf',
+    'packages/sukoon_ui/SukoonAlmarai': 'Almarai-Regular.ttf',
+    'packages/sukoon_ui/SukoonReadexPro': 'ReadexPro-Variable.ttf',
+    'packages/sukoon_ui/SukoonAmiri': 'Amiri-Regular.ttf',
+    'packages/sukoon_ui/SukoonPlayfairDisplay': 'PlayfairDisplay-Variable.ttf',
+    'packages/sukoon_ui/SukoonJetBrainsMono': 'JetBrainsMono-Variable.ttf',
+  }.entries) {
+    final loader = FontLoader(e.key);
+    loader.addFont(asset('packages/sukoon_ui/assets/fonts/${e.value}'));
+    await loader.load();
+  }
+
+  final pkgArabic = FontLoader('packages/sukoon_ui/SukoonArabic');
+  pkgArabic.addFont(asset('packages/sukoon_ui/assets/fonts/IBMPlexSansArabic-Regular.ttf'));
+  await pkgArabic.load();
+  final pkgLatin = FontLoader('packages/sukoon_ui/SukoonSans');
+  pkgLatin.addFont(asset('packages/sukoon_ui/assets/fonts/Inter-Variable.ttf'));
+  await pkgLatin.load();
 
   final latin = FontLoader('SukoonSans');
   latin.addFont(asset('packages/sukoon_ui/assets/fonts/Inter-Variable.ttf'));
@@ -849,5 +879,259 @@ void main() {
   });
   testWidgets('85 v11 hub', (tester) async {
     await _shoot(tester, _app(const V11HubScreen(), tab: 0), '85-v11-hub');
+  });
+
+  // ---- v12 fonts + libraries + professional ----
+  testWidgets('86 fonts studio', (tester) async {
+    await _shoot(tester, _app(const FontsScreenV12(), tab: 3), '86-fonts-studio');
+  });
+  testWidgets('87 libraries v12', (tester) async {
+    await _shoot(tester, _app(const LibrariesScreenV12(), tab: 3), '87-libraries-v12');
+  });
+  testWidgets('88 maps docs', (tester) async {
+    await _shoot(tester, _app(const MapsDocsScreenV12(), tab: 3), '88-maps-docs');
+  });
+  testWidgets('89 calendar otp', (tester) async {
+    await _shoot(tester, _app(const CalendarOtpScreenV12(), tab: 3), '89-calendar-otp');
+  });
+  testWidgets('90 storage vault', (tester) async {
+    await _shoot(tester, _app(const StorageScreenV12(), tab: 4, dark: true), '90-storage-vault');
+  });
+  testWidgets('91 professional', (tester) async {
+    await _shoot(tester, _app(const ProfessionalScreenV12(), tab: 3), '91-professional');
+  });
+  testWidgets('92 v12 hub', (tester) async {
+    await _shoot(tester, _app(const V12HubScreen(), tab: 0), '92-v12-hub');
+  });
+
+  testWidgets('93 ai providers', (tester) async {
+    await _shoot(tester, _app(const AiProvidersScreenV12(), tab: 2, dark: true), '93-ai-providers');
+  });
+  testWidgets('94 payments ads', (tester) async {
+    await _shoot(tester, _app(const PaymentsScreenV12(), tab: 1), '94-payments-ads');
+  });
+  testWidgets('95 voice plus', (tester) async {
+    await _shoot(tester, _app(const VoicePlusScreenV12(), tab: 2), '95-voice-plus');
+  });
+  testWidgets('96 browser device', (tester) async {
+    await _shoot(tester, _app(const BrowserDeviceScreenV12(), tab: 3), '96-browser-device');
+  });
+  testWidgets('97 analytics crash', (tester) async {
+    await _shoot(tester, _app(const AnalyticsScreenV12(), tab: 3, dark: true), '97-analytics-crash');
+  });
+
+  // ---- v13 Identity V2 signature screens (own seed dock, no glass nav) ----
+  testWidgets('98 signature controls', (tester) async {
+    await _shoot(tester, _app(const SignatureControlsScreen(), nav: false), '98-signature-controls');
+  });
+  testWidgets('99 signature home dark', (tester) async {
+    await _shoot(tester, _app(const SignatureHomeScreen(dark: true), nav: false, dark: true), '99-signature-home-dark');
+  });
+  testWidgets('100 signature home light', (tester) async {
+    await _shoot(tester, _app(const SignatureHomeScreen(dark: false), nav: false), '100-signature-home-light');
+  });
+  testWidgets('101 signature wallet', (tester) async {
+    await _shoot(tester, _app(const SignatureWalletScreen(), nav: false, dark: true), '101-signature-wallet');
+  });
+  testWidgets('102 signature agent', (tester) async {
+    await _shoot(tester, _app(const SignatureAgentScreen(), nav: false, dark: true), '102-signature-agent');
+  });
+  testWidgets('103 lottie gallery', (tester) async {
+    await _shoot(tester, _app(const LottieGalleryScreenV13(), nav: false, dark: true), '103-lottie-gallery');
+  });
+  testWidgets('104 v13 hub', (tester) async {
+    await _shoot(tester, _app(const V13HubScreen(), nav: false, dark: true), '104-v13-hub');
+  });
+
+  // ---- v14 Sukoon Glass flagship (own backdrop + island + dock) ----
+  testWidgets('105 v14 hub', (tester) async {
+    await _shoot(tester, _app(const V14HubScreen(), nav: false), '105-v14-hub');
+  });
+  testWidgets('106 glass controls', (tester) async {
+    await _shoot(tester, _app(const V14GlassControlsScreen(), nav: false), '106-glass-controls');
+  });
+  testWidgets('107 glass home', (tester) async {
+    await _shoot(tester, _app(const V14HomeGlassScreen(), nav: false), '107-glass-home');
+  });
+  testWidgets('108 glass lock', (tester) async {
+    await _shoot(tester, _app(const V14LockGlassScreen(), nav: false, dark: true), '108-glass-lock');
+  });
+  testWidgets('109 glass wallet', (tester) async {
+    await _shoot(tester, _app(const V14WalletGlassScreen(), nav: false, dark: true), '109-glass-wallet');
+  });
+  testWidgets('110 glass agent', (tester) async {
+    await _shoot(tester, _app(const V14AgentGlassScreen(), nav: false), '110-glass-agent');
+  });
+  testWidgets('111 glass settings', (tester) async {
+    await _shoot(tester, _app(const V14SettingsGlassScreen(), nav: false), '111-glass-settings');
+  });
+  testWidgets('112 glass studio', (tester) async {
+    await _shoot(tester, _app(const V14StudioScreen(), nav: false), '112-glass-studio');
+  });
+
+  // ---- v15 Glass Island deeper ----
+  testWidgets('113 v15 hub', (tester) async {
+    await _shoot(tester, _app(const V15HubScreen(), nav: false), '113-v15-hub');
+  });
+  testWidgets('114 island v5 gallery', (tester) async {
+    await _shoot(tester, _app(const V15IslandGalleryScreen(), nav: false), '114-island-v5');
+  });
+  testWidgets('115 glass components v15', (tester) async {
+    await _shoot(tester, _app(const V15ComponentsScreen(), nav: false), '115-glass-components');
+  });
+  testWidgets('116 glass music kit', (tester) async {
+    await _shoot(tester, _app(const V15MusicScreen(), nav: false, dark: true), '116-glass-music');
+  });
+  testWidgets('117 glass health kit', (tester) async {
+    await _shoot(tester, _app(const V15HealthScreen(), nav: false), '117-glass-health');
+  });
+  testWidgets('118 glass home kit', (tester) async {
+    await _shoot(tester, _app(const V15HomeKitScreen(), nav: false), '118-glass-home-kit');
+  });
+  testWidgets('119 glass banking kit', (tester) async {
+    await _shoot(tester, _app(const V15BankingScreen(), nav: false, dark: true), '119-glass-banking');
+  });
+  testWidgets('120 glass social kit', (tester) async {
+    await _shoot(tester, _app(const V15SocialScreen(), nav: false), '120-glass-social');
+  });
+  testWidgets('121 glass learning kit', (tester) async {
+    await _shoot(tester, _app(const V15LearningScreen(), nav: false), '121-glass-learning');
+    await _shoot(tester, _app(const V16HubScreen(), nav: false), '122-v16-hub');
+    await _shoot(tester, _app(const V16IdentityScreen(), nav: false), '123-v16-identity');
+    await _shoot(tester, _app(const V16TravelScreen(), nav: false), '124-glass-travel');
+    await _shoot(tester, _app(const V16FoodScreen(), nav: false), '125-glass-food');
+    await _shoot(tester, _app(const V16CameraScreen(), nav: false), '126-glass-camera');
+    await _shoot(tester, _app(const V16MapsScreen(), nav: false), '127-glass-maps');
+    await _shoot(tester, _app(const V16StudioScreen(), nav: false), '128-island-studio-v5');
+    await _shoot(tester, _app(const V16RefractionScreen(), nav: false), '129-refraction-preview');
+  });
+
+  // ---- v17 photo wash, audio island, flagship kits v2 ----
+  testWidgets('130 v17 hub', (tester) async {
+    await _shoot(tester, _app(const V17HubScreen(), nav: false), '130-v17-hub');
+  });
+  testWidgets('131 photo backdrop', (tester) async {
+    await _shoot(tester, _app(const V17PhotoBackdropScreen(), nav: false), '131-photo-backdrop');
+  });
+  testWidgets('132 banking v2', (tester) async {
+    await _shoot(tester, _app(const SukoonBankingKitV17(), nav: false, dark: true), '132-banking-v2');
+  });
+  testWidgets('133 wallet v2', (tester) async {
+    await _shoot(tester, _app(const SukoonWalletKitV17(), nav: false, dark: true), '133-wallet-v2');
+  });
+  testWidgets('134 health v2', (tester) async {
+    await _shoot(tester, _app(const SukoonHealthKitV17(), nav: false), '134-health-v2');
+  });
+  testWidgets('135 sleep kit', (tester) async {
+    await _shoot(tester, _app(const SukoonSleepKitV17(), nav: false, dark: true), '135-sleep-kit');
+  });
+  testWidgets('136 learning v2', (tester) async {
+    await _shoot(tester, _app(const SukoonLearningKitV17(), nav: false), '136-learning-v2');
+  });
+  testWidgets('137 social v2', (tester) async {
+    await _shoot(tester, _app(const SukoonSocialKitV17(), nav: false), '137-social-v2');
+  });
+  testWidgets('138 theme studio v17', (tester) async {
+    await _shoot(tester, _app(const V17ThemeStudioScreen(), nav: false), '138-theme-studio-v17');
+  });
+  testWidgets('139 recipe gallery', (tester) async {
+    await _shoot(tester, _app(const V17RecipeGalleryScreen(), nav: false), '139-recipe-gallery');
+  });
+  testWidgets('140 refraction shader', (tester) async {
+    await _shoot(tester, _app(const V17RefractionScreen(), nav: false), '140-refraction-shader');
+  });
+
+  // ---- v18 island multi, smart backdrop, photo theme, kits v3 ----
+  testWidgets('141 v18 hub', (tester) async {
+    await _shoot(tester, _app(const V18HubScreen(), nav: false), '141-v18-hub');
+  });
+  testWidgets('142 island multi', (tester) async {
+    await _shoot(tester, _app(const V18IslandMultiScreen(), nav: false), '142-island-multi');
+  });
+  testWidgets('143 smart backdrop', (tester) async {
+    await _shoot(tester, _app(const V18SmartBackdropScreen(), nav: false), '143-smart-backdrop');
+  });
+  testWidgets('144 photo theme', (tester) async {
+    await _shoot(tester, _app(const V18PhotoThemeScreen(), nav: false), '144-photo-theme');
+  });
+  testWidgets('145 travel v3', (tester) async {
+    await _shoot(tester, _app(const SukoonTravelKitV18(), nav: false), '145-travel-v3');
+  });
+  testWidgets('146 food v3', (tester) async {
+    await _shoot(tester, _app(const SukoonFoodKitV18(), nav: false), '146-food-v3');
+  });
+  testWidgets('147 camera v3', (tester) async {
+    await _shoot(tester, _app(const SukoonCameraKitV18(), nav: false, dark: true), '147-camera-v3');
+  });
+  testWidgets('148 maps v3', (tester) async {
+    await _shoot(tester, _app(const SukoonMapsKitV18(), nav: false), '148-maps-v3');
+  });
+  testWidgets('149 recipe studio', (tester) async {
+    await _shoot(tester, _app(const SukoonRecipeStudio(), nav: false), '149-recipe-studio');
+  });
+  testWidgets('150 widgets live', (tester) async {
+    await _shoot(tester, _app(const V18WidgetsScreen(), nav: false), '150-widgets-live');
+  });
+
+  // ---- v19 learning island, traveling glass, photo ext, kits v4 ----
+  testWidgets('151 v19 hub', (tester) async {
+    await _shoot(tester, _app(const V19HubScreen(), nav: false), '151-v19-hub');
+  });
+  testWidgets('152 island learns', (tester) async {
+    await _shoot(tester, _app(const V19IslandLearningScreen(), nav: false), '152-island-learns');
+  });
+  testWidgets('153 traveling morph', (tester) async {
+    await _shoot(tester, _app(const SukoonIslandWidgetLockMorph(), nav: false), '153-traveling-morph');
+  });
+  testWidgets('154 photo theme ext', (tester) async {
+    await _shoot(tester, _app(const V19PhotoExtScreen(), nav: false), '154-photo-theme-ext');
+  });
+  testWidgets('155 bank v4', (tester) async {
+    await _shoot(tester, _app(const SukoonBankKitV19(), nav: false), '155-bank-v4');
+  });
+  testWidgets('156 health v4', (tester) async {
+    await _shoot(tester, _app(const SukoonHealthKitV19(), nav: false), '156-health-v4');
+  });
+  testWidgets('157 learning v4', (tester) async {
+    await _shoot(tester, _app(const SukoonLearningKitV19(), nav: false), '157-learning-v4');
+  });
+  testWidgets('158 recipe codegen', (tester) async {
+    await _shoot(tester, _app(const V19RecipeCodegenScreen(), nav: false), '158-recipe-codegen');
+  });
+
+  // ---- v20 weekly island, photo pack, recipe studio, kits v5 ----
+  testWidgets('159 v20 hub', (tester) async {
+    await _shoot(tester, _app(const V20HubScreen(), nav: false), '159-v20-hub');
+  });
+  testWidgets('160 island weekly', (tester) async {
+    await _shoot(tester, _app(const V20WeeklyScreen(), nav: false), '160-island-weekly');
+  });
+  testWidgets('161 photo icon pack', (tester) async {
+    await _shoot(tester, _app(const V20PhotoPackScreen(), nav: false), '161-photo-icon-pack');
+  });
+  testWidgets('162 lock wallpaper', (tester) async {
+    await _shoot(tester, _app(const V20LockWallpaperScreen(), nav: false), '162-lock-wallpaper');
+  });
+  testWidgets('163 recipe studio live', (tester) async {
+    await _shoot(tester, _app(const V20RecipeStudioScreen(), nav: false), '163-recipe-studio-live');
+  });
+  testWidgets('164 traveling screens', (tester) async {
+    await _shoot(tester, _app(const V20TravelingScreen(), nav: false), '164-traveling-screens');
+  });
+  testWidgets('165 social v5', (tester) async {
+    await _shoot(tester, _app(const SukoonSocialKitV20(animateBackdrop: false), nav: false), '165-social-v5');
+  });
+  testWidgets('166 travel v5', (tester) async {
+    await _shoot(tester, _app(const SukoonTravelKitV20(animateBackdrop: false), nav: false), '166-travel-v5');
+  });
+
+  testWidgets('167 lock music square', (tester) async {
+    await _shoot(tester, _app(const V20LockMusicScreen(), nav: false), '167-lock-music-square');
+  });
+  testWidgets('168 media notification', (tester) async {
+    await _shoot(tester, _app(const V20MediaNotificationScreen(), nav: false), '168-media-notification');
+  });
+  testWidgets('169 rich notifications', (tester) async {
+    await _shoot(tester, _app(const V20RichNotificationsScreen(), nav: false), '169-rich-notifications');
   });
 }

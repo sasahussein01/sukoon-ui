@@ -59,3 +59,4 @@ export 'package:permission_handler/permission_handler.dart'
     show Permission, PermissionStatus, PermissionStatusGetters;
 export 'package:share_plus/share_plus.dart'
     show ShareResult, ShareResultStatus, XFile;
+export 'src/media_session.dart';

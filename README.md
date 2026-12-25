@@ -2,12 +2,12 @@
 
 # 🌿 Sukoon UI — سكون
 
-### لغة تصميم هادئة ومميزة — Flutter رائدة، وSwiftUI وReact Native وWeb بنفس الهوية
+### Glass Island v15 — زجاج مطفي هادئ وجزيرة سوداء، Flutter رائدة وWeb بنفس الهوية
 
-**Material 3 كاملة + زجاج سائل + حركة «إزهار البذرة» + عربي أولًا — في مكتبة واحدة، بسطر واحد.**
+**زجاج مطفي هادئ فوق غسلة مريمية/عاجية + جزيرة سوداء + بتلة وبذرة ذهبية — بلا توهّج ولا أورورا — وعربي أولًا، بسطر واحد.**
 
 [![Flutter](https://img.shields.io/badge/Flutter-stable-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
-[![Version](https://img.shields.io/badge/version-11.0.0-0E6B5C)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-15.0.0-0E6B5C)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/license-BSD--style%20%2B%20MIT-6B7C6B)](LICENSE)
 [![RTL](https://img.shields.io/badge/RTL-Arabic--first-C9A24B)](#العربية-واتجاه-rtl)
 [![pub.dev](https://img.shields.io/badge/pub.dev-قريبًا-lightgrey)](#التثبيت)
@@ -22,6 +22,37 @@
 
 </div>
 
+
+## 🫧 الجديد في v14 — Glass Island (هوية v3)
+
+بعد رفض توهّج/أورورا v13: المادة الآن **زجاج مطفي هادئ** — بطاقات
+ضبابية بحافة شعرية وظل ناعم واحد فوق غسلة مريمية/عاجية، **جزيرة
+سوداء** بحالات compact/expanded/split، قاعدة زجاجية عائمة، زيتوني
+غامق للإجراء الواحد، وبذرة ذهبية صغيرة وظيفية. **بلا توهّج، بلا
+أورورا، بلا نيون.** Flutter: `SukoonGlassTokens/Surface/Button/
+Toggle/Slider/Input/Chip/Dock` + `SukoonIslandV4` +
+`SukoonGlassStudio/IslandStudio/BackdropGallery`، وpresets زجاجية:
+ivory/sage/onyx-olive/midnight glass. الويب بتماثل كامل: أصناف
+`sk-glass-*` ومكونات React (`SukoonGlassSurface/Button/Island/Dock…`)
+مع بديل صلب عند تقليل الشفافية. القواعد: [docs/IDENTITY_V3.md](docs/IDENTITY_V3.md)
+· التفاصيل: [docs/V14.md](docs/V14.md). الاستخدام: `ref: v20.0.0`.
+
+## 🔤 الجديد في v12 — خطوط كثيرة ومكتبات أكثر واحترافية
+
+**20 عائلة خط حقيقية** مرخّصة OFL مضمّنة (عربي: Cairo، Tajawal،
+Almarai، Rubik، Readex Pro، El Messiri، Changa، Lemonada، Amiri،
+Aref Ruqaa، IBM Plex Sans Arabic — لاتيني/عرض/أحادي: Inter، Manrope،
+Plus Jakarta Sans، Space Grotesk، Poppins، Montserrat، Playfair
+Display، JetBrains Mono، Fira Code) مع `SukoonFonts` و
+`SukoonFontPicker` وتنسيقات جاهزة (فاخر/تحريري/تقني/ناعم/ملكي) و
+**«آيفون (نظامي/مشابه)»**: خط SF ملكية آبل فلا يُضمّن أبدًا؛ على
+أجهزة آبل يظهر خط النظام الحقيقي قانونيًا، وغيرها أقرب بديل مفتوح.
+حزم جديدة: **`sukoon_maps`** (خرائط)، **`sukoon_docs`** (PDF/Excel/
+CSV/Zip)، **`sukoon_store`** (تخزين/خزنة/DI)، وتوسيع
+`sukoon_data` (Bloc/ترجمة/وقت عربي) و`sukoon_media` (معرض/تقويم/
+fl_chart/OTP/دول). احترافية: CI وDependabot وقوالب وMelos وميزانيات
+أداء وقوائم أمان ووصول. التفاصيل: [docs/V12.md](docs/V12.md) ·
+[docs/FONTS.md](docs/FONTS.md) · [docs/PROFESSIONAL.md](docs/PROFESSIONAL.md).
 
 ## 🌿 الجديد في v11 — مكتبة فاخرة للهاتف والموقع
 
@@ -82,7 +113,7 @@ app with Sukoon UI.** Start here:
 (وفيه ملخص عربي وبرومبت جاهز للنسخ).
 
 ```text
-Build me a complete Flutter app using Sukoon UI v9, a design-system
+Build me a complete Flutter app using Sukoon UI v14, a design-system
 library (Material 3 fork + liquid glass + floating island, Arabic RTL
 first). Repository: https://github.com/sasahussein01/sukoon-ui
 
@@ -92,7 +123,7 @@ docs/COOKBOOK.md for copy-paste snippets. Start from the closest file in
 templates/ (ai_chat_app.dart, wallet_app.dart, shop_app.dart).
 
 Rules:
-- Add the git dependency (ref: v11.0.0) exactly as in AI_AGENT_GUIDE.md §2.
+- Add the git dependency (ref: v20.0.0) exactly as in AI_AGENT_GUIDE.md §2.
 - Import ONLY package:sukoon_ui/sukoon_ui.dart — never material.dart.
 - Wrap the app in SukoonApp(island: true, preset: …, locale: Locale('ar')).
 - Use Sukoon components/kits and themed Material 3 widgets; use
@@ -113,7 +144,7 @@ My app: <DESCRIBE YOUR APP, SCREENS, AND FEATURES HERE>
 
 هوية سكون الواحدة أصبحت عائلة متعددة المنصات: **Flutter هي
 الرائدة** في جذر المستودع (758 نوعًا + 14 موديولًا، نفس تبعية git
-بـ `ref: v11.0.0`)، وحزم أساس بنفس الهوية في `packages/` —
+بـ `ref: v20.0.0`)، وحزم أساس بنفس الهوية في `packages/` —
 SwiftUI وJetpack Compose وReact Native وWeb ورموز تصميم
 موحّدة — أندرويد الأصلي مشمول بحزمة Compose كاملة
 (`packages/sukoon-compose`، 22 مكوّنًا + ثيمات عشر + جزيرة). المصفوفة الكاملة ومستوى تحقق كل منصة في
@@ -122,7 +153,7 @@ SwiftUI وJetpack Compose وReact Native وWeb ورموز تصميم
 
 | المنصة | المسار | التثبيت |
 |---|---|---|
-| **Flutter** (رائدة) | جذر المستودع | تبعية git `ref: v11.0.0` |
+| **Flutter** (رائدة) | جذر المستودع | تبعية git `ref: v20.0.0` |
 | SwiftUI | `packages/sukoon-swiftui` | حزمة SPM محلية |
 | React Native | `packages/sukoon-react-native` | `npm install file:…/packages/sukoon-react-native` |
 | Web (CSS + React) | `packages/sukoon-web` | ربط `src/sukoon.css` أو React |
@@ -135,7 +166,7 @@ dependencies:
   sukoon_ui:
     git:
       url: https://github.com/sasahussein01/sukoon-ui.git
-      ref: v11.0.0
+      ref: v20.0.0
 ```
 
 ```swift
@@ -255,7 +286,7 @@ dependencies:
   sukoon_ui:
     git:
       url: https://github.com/sasahussein01/sukoon-ui.git
-      ref: v11.0.0   # اختياري: ثبّت على إصدار محدد
+      ref: v20.0.0   # اختياري: ثبّت على إصدار محدد
 ```
 
 أو من مسار محلي أثناء التطوير:
@@ -727,7 +758,7 @@ dependencies:
   sukoon_ui:
     git:
       url: https://github.com/sasahussein01/sukoon-ui.git
-      ref: v11.0.0
+      ref: v20.0.0
 ```
 
 Or, for local development: `sukoon_ui: { path: ../sukoon-ui-v3 }`.
@@ -920,3 +951,12 @@ endorsed by Google or Apple.
 - تقويم عربي، قرص وقت، سلايدر نطاق، معرض صور، لوحة ألوان
 
 التفاصيل الكاملة في [docs/V4.md](docs/V4.md).
+
+## v13 — هوية لا تُشبه أحدًا 🌿
+
+هوية بصرية مميزة لا تُخطأ: بتلة غير متماثلة، حجر حي، بذرة ذهبية
+عاملة في كل عنصر (`SukoonSigButton/Toggle/Slider/Dock/Card/Input`).
+انظر `docs/IDENTITY_V2.md` و`docs/V13.md`. Lottie موسّع بـ12
+أنيميشن أصلية ومحرّر (`docs/LOTTIE.md`)، سلاسة `SukoonSmooth`
+(`docs/PERFORMANCE.md`)، وحزم جديدة: motion_plus، ml،
+backend_plus، maps_plus. الاستخدام: `ref: v20.0.0`.
