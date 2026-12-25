@@ -712,7 +712,7 @@ packages:
       path: "../.."
       relative: true
     source: path
-    version: "11.0.0"
+    version: "20.0.0"
   supabase:
     dependency: transitive
     description:
