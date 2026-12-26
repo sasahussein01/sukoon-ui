@@ -3,6 +3,37 @@
 كل التغييرات المهمة في Sukoon UI موثقة هنا.
 يتبع المشروع [Semantic Versioning](https://semver.org/lang/ar/).
 
+## [68.0.0] — 2026-12-26
+
+إصدار «عناصر تحكم جيل تاسع وعشرين» — أكبر من v67، بلا توهج،
+ومهارة design-director-pro المدمجة كما هي.
+
+### أُضيف
+- أربعة عناصر تحكم جيل تاسع وعشرين: `SukoonNineteenRoomLiveIslandV68`
+  (جزيرة تسع عشرة غرفة في صفين ١٠+٩؛ خلايا عشر عبرًا ≈٣٩px عرضًا
+  على هاتف ٣٩٠px موثّقة بصدق)،
+  `SukoonRangeCompareBundleMigrationV68` (حزمة ثمانية عشر ملفًا
+  بـREADME وCHANGELOG وCONTRIBUTING وSECURITY وCODE_OF_CONDUCT
+  وSUPPORT وGOVERNANCE وFUNDING.yml قالب معلّق بلا حسابات
+  مخترعة وCITATION.cff قالب بلا DOI مخترع وAUTHORS.md قالب
+  بلا أسماء مخترعة وNOTICE.md قالب بلا أسماء ولا تراخيص مخترعة
+  وTHIRD_PARTY.md قالب سجل مكونات خارجية بلا مكونات ولا تراخيص
+  مخترعة وROADMAP.md قالب خارطة طريق بلا تواريخ ولا مراحل ولا
+  وعود مخترعة وARCHITECTURE.md قالب بنية بلا بنية مخترعة
+  وMIGRATION.md قالب دليل ترحيل بلا إصدارات ولا تواريخ ولا
+  خطوات مخترعة وبيان بصمات + تحقق `sukoonVerifyBundleManifestV68`)،
+  `SukoonRoomScheduleMergeLearnPerRoomSlotDaySeasonWeatherTimePresenceLightingActivityMoodEnergyFocusNoiseHumidityV68`
+  (دمج يتعلّم لكل غرفة وخانة ويوم وموسم وطقس وفترة وقت وحضور
+  وإضاءة ونشاط ومزاج وطاقة وتركيز وضوضاء ورطوبة ويفسّر قراره،
+  `SukoonHumidityV68`)،
+  `SukoonUndoSwipePreview21V68` (سحب مصغّر يعاين واحدًا وعشرين
+  مرحلة بعدّاد دائم ونقاط بذور مصغّرة).
+- مراكز ورشة سيارات ومحل أسماك ومسبح ليلي (داكنة) معاد
+  تركيبها بالكنترولز؛ لقطات ٥٢٠–٥٢٦ في اختبار goldens.
+- مهارة design-director-pro المدمجة كما هي (802 ملفًا بتراخيصها،
+  نقاط دخول إلزامية للوكلاء).
+- ref: v68.0.0 (لسه مش مرفوع على GitHub وقت الكتابة).
+
 ## [67.0.0] — 2026-12-26
 
 إصدار «عناصر تحكم جيل ثامن وعشرين» — أكبر من v66، بلا توهج،

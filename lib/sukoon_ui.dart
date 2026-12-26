@@ -851,3 +851,28 @@ export 'src/sukoon/v66/sukoon_controls_v66.dart';
 // mini seed-dots). Anti-slop skill embedded complete at
 // skills/design-director-pro/ — read it before any UI.
 export 'src/sukoon/v67/sukoon_controls_v67.dart';
+
+// Sukoon UI v68: controls generation 29 (nineteen-room live
+// scene island rows ١٠+٩, eighteen-file export bundle with Arabic
+// README.md + CHANGELOG.md + CONTRIBUTING.md + SECURITY.md +
+// CODE_OF_CONDUCT.md + SUPPORT.md + GOVERNANCE.md + FUNDING.yml
+// commented funding template + CITATION.cff commented citation
+// template (no invented authors/DOI/ORCID) + AUTHORS.md Arabic
+// authors template (commented placeholders, no invented
+// authors/emails) + NOTICE.md Arabic attribution template +
+// THIRD_PARTY.md Arabic third-party components template
+// (commented placeholders, no invented components or licenses) +
+// ROADMAP.md Arabic roadmap template (commented placeholders, no
+// invented dates/milestones/promises) + ARCHITECTURE.md Arabic
+// architecture template (commented placeholders, no invented
+// components/layers/decisions) + MIGRATION.md Arabic migration
+// template (commented placeholders, no invented
+// versions/dates/steps/commands) + data.csv + report.md +
+// manifest fingerprints covering MIGRATION.md, schedule merge
+// learning per room + slot + weekday + season + weather + time
+// bucket + presence + lighting + activity + mood + energy +
+// focus + noise + humidity, twenty-one-stage compact undo swipe
+// preview with always-visible counter naming the current stage
+// above twenty-one mini seed-dots). Anti-slop skill embedded
+// complete at skills/design-director-pro/ — read it before any UI.
+export 'src/sukoon/v68/sukoon_controls_v68.dart';
