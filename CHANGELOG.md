@@ -3,6 +3,65 @@
 كل التغييرات المهمة في Sukoon UI موثقة هنا.
 يتبع المشروع [Semantic Versioning](https://semver.org/lang/ar/).
 
+## [67.0.0] — 2026-12-26
+
+إصدار «عناصر تحكم جيل ثامن وعشرين» — أكبر من v66، بلا توهج،
+ومهارة design-director-pro المدمجة كما هي.
+
+### أُضيف
+- أربعة عناصر تحكم جيل ثامن وعشرين: `SukoonEighteenRoomLiveIslandV67`
+  (جزيرة ثماني عشرة غرفة في صفين ٩+٩؛ خلايا تسع عبرًا ≈٤٣px عرضًا
+  على هاتف ٣٩٠px موثّقة بصدق)،
+  `SukoonRangeCompareBundleArchitectureV67` (حزمة سبعة عشر ملفًا
+  بـREADME وCHANGELOG وCONTRIBUTING وSECURITY وCODE_OF_CONDUCT
+  وSUPPORT وGOVERNANCE وFUNDING.yml قالب معلّق بلا حسابات
+  مخترعة وCITATION.cff قالب بلا DOI مخترع وAUTHORS.md قالب
+  بلا أسماء مخترعة وNOTICE.md قالب بلا أسماء ولا تراخيص مخترعة
+  وTHIRD_PARTY.md قالب سجل مكونات خارجية بلا مكونات ولا تراخيص
+  مخترعة وROADMAP.md قالب خارطة طريق بلا تواريخ ولا مراحل ولا
+  وعود مخترعة وARCHITECTURE.md قالب بنية بلا بنية مخترعة وبيان
+  بصمات + تحقق `sukoonVerifyBundleManifestV67`)،
+  `SukoonRoomScheduleMergeLearnPerRoomSlotDaySeasonWeatherTimePresenceLightingActivityMoodEnergyFocusNoiseV67`
+  (دمج يتعلّم لكل غرفة وخانة ويوم وموسم وطقس وفترة وقت وحضور
+  وإضاءة ونشاط ومزاج وطاقة وتركيز وضوضاء ويفسّر قراره، `SukoonNoiseV67`)،
+  `SukoonUndoSwipePreview20V67` (سحب مصغّر يعاين عشرين
+  مرحلة بعدّاد دائم ونقاط بذور مصغّرة).
+- مراكز محل حلويات ومعرض أثاث وحديقة ليلية (داكنة) معاد
+  تركيبها بالكنترولز؛ لقطات ٥١٣–٥١٩ مولّدة ومفحوصة بصريًا.
+- مهارة design-director-pro المدمجة كما هي (802 ملفًا بتراخيصها،
+  نقاط دخول إلزامية للوكلاء).
+- ref: v67.0.0 (لسه مش مرفوع على GitHub وقت الكتابة).
+- فاحص السلوب على الجديدة 513–519: 6/7 ناجحة (518 تصنيف مختلط موثّق).
+
+## [66.0.0] — 2026-12-26
+
+إصدار «عناصر تحكم جيل سابع وعشرين» — أكبر من v65، بلا توهج،
+ومهارة design-director-pro المدمجة كما هي.
+
+### أُضيف
+- أربعة عناصر تحكم جيل سابع وعشرين: `SukoonSeventeenRoomLiveIslandV66`
+  (جزيرة سبع عشرة غرفة في صفين ٩+٨؛ خلايا تسع عبرًا ≈٤٣px عرضًا
+  على هاتف ٣٩٠px موثّقة بصدق)،
+  `SukoonRangeCompareBundleRoadmapV66` (حزمة ستة عشر ملفًا
+  بـREADME وCHANGELOG وCONTRIBUTING وSECURITY وCODE_OF_CONDUCT
+  وSUPPORT وGOVERNANCE وFUNDING.yml قالب معلّق بلا حسابات
+  مخترعة وCITATION.cff قالب بلا DOI مخترع وAUTHORS.md قالب
+  بلا أسماء مخترعة وNOTICE.md قالب بلا أسماء ولا تراخيص مخترعة
+  وTHIRD_PARTY.md قالب سجل مكونات خارجية بلا مكونات ولا تراخيص
+  مخترعة وROADMAP.md قالب خارطة طريق بلا تواريخ ولا مراحل ولا
+  وعود مخترعة وبيان بصمات + تحقق `sukoonVerifyBundleManifestV66`)،
+  `SukoonRoomScheduleMergeLearnPerRoomSlotDaySeasonWeatherTimePresenceLightingActivityMoodEnergyFocusV66`
+  (دمج يتعلّم لكل غرفة وخانة ويوم وموسم وطقس وفترة وقت وحضور
+  وإضاءة ونشاط ومزاج وطاقة وتركيز ويفسّر قراره، `SukoonFocusV66`)،
+  `SukoonUndoSwipePreview19V66` (سحب مصغّر يعاين تسع عشرة
+  مرحلة بعدّاد دائم ونقاط بذور مصغّرة).
+- مراكز عيادة بيطرية ومتجر عطور ومكتبة ليلية (داكنة) معاد
+  تركيبها بالكنترولز؛ لقطات ٥٠٦–٥١٢ مولّدة ومفحوصة بصريًا.
+- مهارة design-director-pro المدمجة كما هي (802 ملفًا بتراخيصها،
+  نقاط دخول إلزامية للوكلاء).
+- ref: v66.0.0 (لسه مش مرفوع على GitHub وقت الكتابة).
+- فاحص السلوب على الجديدة 506–512: 6/7 ناجحة (511 تصنيف مختلط موثّق).
+
 ## [65.0.0] — 2026-12-26
 
 إصدار «عناصر تحكم جيل سادس وعشرين» — أكبر من v64، بلا توهج،

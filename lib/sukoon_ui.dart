@@ -807,3 +807,47 @@ export 'src/sukoon/v64/sukoon_controls_v64.dart';
 // embedded complete at skills/design-director-pro/ — read it
 // before any UI.
 export 'src/sukoon/v65/sukoon_controls_v65.dart';
+
+// Sukoon UI v66: controls generation 27 (seventeen-room live
+// scene island rows ٩+٨, sixteen-file export bundle with Arabic
+// README.md + CHANGELOG.md + CONTRIBUTING.md + SECURITY.md +
+// CODE_OF_CONDUCT.md + SUPPORT.md + GOVERNANCE.md + FUNDING.yml
+// commented funding template + CITATION.cff commented citation
+// template (no invented authors/DOI/ORCID) + AUTHORS.md Arabic
+// authors template (commented placeholders, no invented
+// authors/emails) + NOTICE.md Arabic attribution template +
+// THIRD_PARTY.md Arabic third-party components template
+// (commented placeholders, no invented components or licenses) +
+// ROADMAP.md Arabic roadmap template (commented placeholders, no
+// invented dates/milestones/promises) + data.csv + report.md +
+// manifest fingerprints covering ROADMAP.md, schedule merge
+// learning per room + slot + weekday + season + weather + time
+// bucket + presence + lighting + activity + mood + energy +
+// focus, nineteen-stage compact undo swipe preview with
+// always-visible counter naming the current stage above nineteen
+// mini seed-dots). Anti-slop skill embedded complete at
+// skills/design-director-pro/ — read it before any UI.
+export 'src/sukoon/v66/sukoon_controls_v66.dart';
+
+// Sukoon UI v67: controls generation 28 (eighteen-room live
+// scene island rows ٩+٩, seventeen-file export bundle with Arabic
+// README.md + CHANGELOG.md + CONTRIBUTING.md + SECURITY.md +
+// CODE_OF_CONDUCT.md + SUPPORT.md + GOVERNANCE.md + FUNDING.yml
+// commented funding template + CITATION.cff commented citation
+// template (no invented authors/DOI/ORCID) + AUTHORS.md Arabic
+// authors template (commented placeholders, no invented
+// authors/emails) + NOTICE.md Arabic attribution template +
+// THIRD_PARTY.md Arabic third-party components template
+// (commented placeholders, no invented components or licenses) +
+// ROADMAP.md Arabic roadmap template (commented placeholders, no
+// invented dates/milestones/promises) + ARCHITECTURE.md Arabic
+// architecture template (commented placeholders, no invented
+// components/layers/decisions) + data.csv + report.md +
+// manifest fingerprints covering ARCHITECTURE.md, schedule merge
+// learning per room + slot + weekday + season + weather + time
+// bucket + presence + lighting + activity + mood + energy +
+// focus + noise, twenty-stage compact undo swipe preview with
+// always-visible counter naming the current stage above twenty
+// mini seed-dots). Anti-slop skill embedded complete at
+// skills/design-director-pro/ — read it before any UI.
+export 'src/sukoon/v67/sukoon_controls_v67.dart';
