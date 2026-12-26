@@ -1767,7 +1767,7 @@ See docs/V18.md.
 
 ## v19 — Island learns, photo theme+, recipe codegen, kits v4
 
-Use `ref: v31.0.0`. Calm frosted glass, black island, petal + gold
+Use `ref: v32.0.0`. Calm frosted glass, black island, petal + gold
 seed, no glow. `SukoonIslandScheduler.withQuietHours(profile:)`
 scores live activities from learned usage + context + schedule with
 Arabic explanations (`applyToQueue`); `SukoonTravelingGlassElement` /
@@ -1781,7 +1781,7 @@ phone/tablet/web. See docs/V19.md.
 
 ## v21 — Media + system notifications completion
 
-Use `ref: v31.0.0`. Calm frosted glass, black island, petal + gold
+Use `ref: v32.0.0`. Calm frosted glass, black island, petal + gold
 seed, no glow. Headline: notification designer studio (live preview
 across shade/lock/island, saved recipes), notification center v21
 (grouping by channel/app, search, quick actions), full channel
@@ -1804,7 +1804,7 @@ absent. See docs/V21.md and docs/MEDIA_NOTIFICATIONS.md.
 
 ## v24 — delivery prediction, evening, duet, live bundle
 
-Use `ref: v31.0.0`. Calm frosted glass, black island, petal + gold
+Use `ref: v32.0.0`. Calm frosted glass, black island, petal + gold
 seed, no glow. `SukoonDeliveryPredictor` learns open-hours per
 channel and decides deliver-now/hold/digest (urgent never held);
 `SukoonEveningSummaryCard` closes the day; `SukoonUnlockReadSession`
@@ -1820,7 +1820,7 @@ platform services are app adapters. See docs/V24.md.
 
 ## v25 — explainable delivery, connected night, deeper music/live
 
-Use `ref: v31.0.0`. Calm frosted glass, black island, petal + gold
+Use `ref: v32.0.0`. Calm frosted glass, black island, petal + gold
 seed, no glow. `SukoonDeliveryExplanation` + `SukoonDeliveryExplainCard`
 show why a notification delivered/held (factor weights sum to 1);
 `SukoonDeliveryCorrectionLearner` learns user overrides per
@@ -1841,7 +1841,7 @@ services are app adapters. See docs/V25.md.
 
 ## v26 anti-slop gate (read before building any screen)
 
-Use `ref: v31.0.0`. Before shipping a screen, score it with
+Use `ref: v32.0.0`. Before shipping a screen, score it with
 `SukoonSlopAudit` (15 items, 0/1/2; total >= 6 = redesign,
 ship gate <= 5) and follow docs/ANTI_SLOP.md. Glass is
 functional only (island/dock/sheets/media over real content);
@@ -1855,7 +1855,7 @@ numbers/names beats vague praise copy every time.
 
 ## v27 anti-slop everywhere (read before building any screen)
 
-Use `ref: v31.0.0`. Every legacy hub v11-v26 is rebuilt as an
+Use `ref: v32.0.0`. Every legacy hub v11-v26 is rebuilt as an
 editorial ledger (`sukoonArchiveHubsV27`, scores 127 -> 33/480 in
 docs/ANTI_SLOP.md v27 section). Before shipping a screen: score it
 with the 15-item audit (ship gate <=5/30), then run
@@ -1873,7 +1873,7 @@ SukoonProjectBuildCheck. See docs/V27.md.
 
 ## v31 kits, personal morning, duet segments, audience tickets
 
-Use `ref: v31.0.0`. Education/finance/productivity interactive
+Use `ref: v32.0.0`. Education/finance/productivity interactive
 ledger kits (`SukoonEducationKitV31`, `SukoonFinanceKitV31`,
 `SukoonProductivityKitV31`, exact permille/piastre math,
 `auditInput` slop-clean); health/travel/food templates
@@ -1888,3 +1888,19 @@ QR-H tickets (`SukoonAudienceTicket`, checksum is not a
 signature) + live clap island (`SukoonLiveClapIsland`). Slop diff
 runs in CI (`.github/workflows/slop-diff.yml`) with shaded diff
 images and an updating PR comment. See docs/V31.md.
+
+## v33 — news/sports/real-estate kits, morning cap, karaoke, seat map, slop history
+
+Use `ref: v33.0.0`. Calm solid surfaces, glass functional only
+(island/dock/sheets/media), one sage accent + gold seed micro, no
+glow/blobs/gradient headlines/emoji icons/cards-in-cards. News,
+sports and real-estate kits (`SukoonNewsKitV33`,
+`SukoonSportsKitV33`, `SukoonRealEstateKitV33`) complete the
+12-kit map (`SukoonKitMapV33`); matching full project templates
+pin `v33.0.0`. Morning delay learning suggests a personal cap
+from the user's reaction to delay itself; urgent always delivers.
+Karaoke word timing is a labelled estimate; DAW export uses host
+samples only. Seat map prices are exact piastres; camera scanning
+is a host adapter. Slop scores are recorded per version in
+`tool/slop_history.json`; baseline estimates never enter trend
+math. Details: docs/V33.md.

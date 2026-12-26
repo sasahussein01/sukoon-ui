@@ -20,7 +20,7 @@
 >   sukoon_ui:
 >     git:
 >       url: https://github.com/sasahussein01/sukoon-ui.git
->       ref: v31.0.0
+>       ref: v32.0.0
 > ```
 > Minimal app: `SukoonApp(island: true, preset: SukoonPreset.sukoon,
 > locale: Locale('ar'), home: HomeScreen())`.
@@ -189,7 +189,7 @@
 
 ## Key facts for agents
 
-- Version: 31.0.0 (`ref: v31.0.0`). Dart SDK ^3.13.0, Flutter >=3.47.0.
+- Version: 32.0.0 (`ref: v32.0.0`). Dart SDK ^3.13.0, Flutter >=3.47.0.
 - Presets: sukoon, ocean, sunset, violet, rose, mono, aurora, pearl,
   midnight, onyxOlive (fintech dark). Each has light + dark schemes.
 - `SukoonApp(island: true)` is required for island/live activities.
@@ -255,8 +255,10 @@
   restyled; native Kotlin/Swift templates are review-only, not compiled
   in the build environment; Dart side no-ops gracefully without them
 
-- v23: learning notifications with suggested channel rules, morning summary voice/island scheduling adapters, synced lyrics/smart playlists/share card, contextual live activities, full system bundle studio. See docs/V23.md. ref: v31.0.0
-- v24: delivery-time prediction + evening summary, morning unlock-read + island quick replies, lyrics translation/duet + skip learning, delivery/workout/cooking live activities + share links, bundle PNG icons + manifest merge check. See docs/V24.md. ref: v31.0.0
-- v25: explainable delivery decisions + correction learning, evening->sleep->morning continuity, private conversation-context replies, lyrics alignment editor, remote duet + weekly taste, map ETA confidence / heart-rate / cooking-voice live activities, bundle studio downloadable project ZIP + manifest patcher, interactive web demo. See docs/V25.md. ref: v31.0.0
-- v26: anti-slop design-director audit (15-item scoring, functional-glass adaptation, docs/ANTI_SLOP.md), rejection learning + what-if timeline, sleep debt adaptive bedtime, reply template packs, duet rooms + weekly share playlist, multimodal ETA + parallel cooking timers, full Flutter project generation from recipe + pre-publish check. See docs/V26.md. ref: v31.0.0
-- v27: anti-slop applied to all legacy hubs v11-v26 (rebuilt archive ledgers, 127->33/480), automated slop checker tool (image+code heuristics), notification rejection prediction + voice explanation adapter, sleep debt linked to morning summary + island, duet scheduling + live adapters, weekly playlist deep link share/open, project generator actual ZIP + PNG icons + structural build check (generated project dart-analyze verified). See docs/V27.md and docs/ANTI_SLOP.md. ref: v31.0.0
+- v23: learning notifications with suggested channel rules, morning summary voice/island scheduling adapters, synced lyrics/smart playlists/share card, contextual live activities, full system bundle studio. See docs/V23.md. ref: v32.0.0
+- v24: delivery-time prediction + evening summary, morning unlock-read + island quick replies, lyrics translation/duet + skip learning, delivery/workout/cooking live activities + share links, bundle PNG icons + manifest merge check. See docs/V24.md. ref: v32.0.0
+- v25: explainable delivery decisions + correction learning, evening->sleep->morning continuity, private conversation-context replies, lyrics alignment editor, remote duet + weekly taste, map ETA confidence / heart-rate / cooking-voice live activities, bundle studio downloadable project ZIP + manifest patcher, interactive web demo. See docs/V25.md. ref: v32.0.0
+- v26: anti-slop design-director audit (15-item scoring, functional-glass adaptation, docs/ANTI_SLOP.md), rejection learning + what-if timeline, sleep debt adaptive bedtime, reply template packs, duet rooms + weekly share playlist, multimodal ETA + parallel cooking timers, full Flutter project generation from recipe + pre-publish check. See docs/V26.md. ref: v32.0.0
+- v27: anti-slop applied to all legacy hubs v11-v26 (rebuilt archive ledgers, 127->33/480), automated slop checker tool (image+code heuristics), notification rejection prediction + voice explanation adapter, sleep debt linked to morning summary + island, duet scheduling + live adapters, weekly playlist deep link share/open, project generator actual ZIP + PNG icons + structural build check (generated project dart-analyze verified). See docs/V27.md and docs/ANTI_SLOP.md. ref: v32.0.0
+
+> v33.0.0: news/sports/real-estate interactive ledger kits + complete 12-kit map, matching templates, morning delay learning with personal cap + island/voice schedule, duet karaoke + DAW export, audience seat map + camera-scan adapter, slop score history with degradation alerts. Use ref: v33.0.0. Details docs/V33.md.

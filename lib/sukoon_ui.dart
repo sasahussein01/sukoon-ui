@@ -526,3 +526,20 @@ export 'src/sukoon/v30/sukoon_templates_v30.dart';
 export 'src/sukoon/v31/sukoon_kits_v31.dart';
 export 'src/sukoon/v31/sukoon_smart_v31.dart';
 export 'src/sukoon/v31/sukoon_templates_v31.dart';
+
+// Sukoon UI v32: social/commerce/media interactive ledger kits,
+// social/commerce/media project templates, sleep-debt-linked
+// morning summary + voice + month rule simulation, duet auto
+// section alignment from lyrics + multitrack export, audience
+// seat tickets + offline check-in ledger. Anti-slop, no glow.
+export 'src/sukoon/v32/sukoon_kits_v32.dart';
+export 'src/sukoon/v32/sukoon_smart_v32.dart';
+export 'src/sukoon/v32/sukoon_templates_v32.dart';
+
+// Sukoon UI v33: news/sports/real-estate kits + complete kit map,
+// morning delay learning + island voice schedule, duet karaoke +
+// DAW export, audience seat map + camera scan, slop history.
+export 'src/sukoon/v33/sukoon_kits_v33.dart';
+export 'src/sukoon/v33/sukoon_smart_v33.dart';
+export 'src/sukoon/v33/sukoon_templates_v33.dart';
+export 'src/sukoon/v33/sukoon_slop_history_v33.dart';

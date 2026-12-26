@@ -1,0 +1,185 @@
+name: Slop history
+
+# Historical slop scores (tool/slop_history.py, v33): the ledger
+# in tool/slop_history.json records every screenshot's severity
+# score per release; this workflow gates on DEGRADATION — a file
+# whose score worsened by >= threshold (5) across the last 3
+# recorded versions, or whose trend slope over that window is
+# positive (slow creep). The gate (slop-gate.yml) judges the
+# present, the diff (slop-diff.yml) judges the PR; this judges
+# the trajectory.
+#
+# Two checks:
+#   1. The committed ledger itself must show no alerts.
+#   2. If screenshots are committed (screenshots/ or
+#      docs/screenshots/), they are recorded into a SCRATCH copy
+#      of the ledger as SLOP_HISTORY_VERSION (replace mode) and
+#      analysed — so a degrading screenshot fails the PR before
+#      anyone commits the new history entry. Recording the real
+#      entry stays a deliberate release step:
+#        python3 tool/slop_history.py --record screenshots \
+#            --version vNN   # then commit tool/slop_history.json
+#
+# Baseline-seeded estimate points never feed the maths (see the
+# tool docstring); files with <2 measured versions report
+# "insufficient" and cannot alert yet — a green run early in the
+# ledger's life is not proof nothing is degrading.
+#
+# Bump SLOP_HISTORY_VERSION each release.
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - "screenshots/**"
+      - "docs/screenshots/**"
+      - "tool/slop_history.py"
+      - "tool/slop_history.json"
+      - "tool/slop_baseline.json"
+      - "tool/slop_report.py"
+      - "tool/slop_checker.py"
+      - "tool/test_slop_history.py"
+      - ".github/workflows/slop-history.yml"
+  pull_request:
+    branches: [main, master]
+    paths:
+      - "screenshots/**"
+      - "docs/screenshots/**"
+      - "tool/slop_history.py"
+      - "tool/slop_history.json"
+      - "tool/slop_baseline.json"
+      - "tool/slop_report.py"
+      - "tool/slop_checker.py"
+      - "tool/test_slop_history.py"
+      - ".github/workflows/slop-history.yml"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version label to record current screenshots as"
+        required: false
+        default: "v33"
+
+concurrency:
+  group: slop-history-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: write
+
+env:
+  # Release being built; bump per release. workflow_dispatch can
+  # override via its version input.
+  SLOP_HISTORY_VERSION: ${{ inputs.version || 'v33' }}
+
+jobs:
+  slop-history:
+    name: Slop history (degradation alerts)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Optional fast PNG decode for the checker; the stdlib
+      # decoder is the fallback, so a failed install is not fatal.
+      - name: Install Pillow (optional checker fast path)
+        continue-on-error: true
+        run: python3 -m pip install --quiet pillow
+      - name: History unit tests (generated fixtures)
+        run: python3 tool/test_slop_history.py
+      # continue-on-error so the artifact + PR comment always
+      # land; the gate verdict is enforced in the final step.
+      - name: Analyse ledger (+ current screenshots if committed)
+        id: slop-history
+        shell: bash
+        continue-on-error: true
+        run: |
+          set -u
+          if [ ! -f tool/slop_history.json ]; then
+            echo "::error::tool/slop_history.json missing — seed it:" \
+              "python3 tool/slop_history.py" \
+              "--seed-baseline tool/slop_baseline.json" \
+              "--record screenshots --version $SLOP_HISTORY_VERSION"
+            exit 2
+          fi
+          screenshots_dir=""
+          for dir in screenshots docs/screenshots; do
+            if [ -d "$dir" ] && \
+               [ -n "$(find "$dir" -name '*.png' -print -quit)" ]; then
+              screenshots_dir="$dir"
+              break
+            fi
+          done
+          set +e
+          if [ -n "$screenshots_dir" ]; then
+            echo "recording $screenshots_dir as" \
+              "$SLOP_HISTORY_VERSION into a scratch ledger"
+            cp tool/slop_history.json slop-history-scratch.json
+            python3 tool/slop_history.py \
+              --history slop-history-scratch.json \
+              --record "$screenshots_dir" \
+              --version "$SLOP_HISTORY_VERSION" --replace \
+              --md slop-history.md --json slop-history.json \
+              | tee slop-history.txt
+          else
+            echo "::warning::no screenshots committed — analysing" \
+              "the committed ledger only"
+            python3 tool/slop_history.py \
+              --md slop-history.md --json slop-history.json \
+              | tee slop-history.txt
+          fi
+          status=$?
+          if [ -f slop-history.md ]; then
+            cat slop-history.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+          exit $status
+      - name: Upload slop history artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: slop-history
+          path: |
+            slop-history.md
+            slop-history.json
+            slop-history.txt
+          if-no-files-found: warn
+      - name: Comment slop history on PR
+        if: >-
+          always() && github.event_name == 'pull_request' &&
+          hashFiles('slop-history.md') != ''
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const marker = '<!-- sukoon-slop-history -->';
+            let body = fs.readFileSync('slop-history.md', 'utf8');
+            // GitHub comments cap at 65536 chars; keep the head
+            // (summary + alerts), drop the full-table tail.
+            if (body.length > 60000) {
+              body = body.slice(0, 60000) +
+                '\n\n_Report truncated; full table in the ' +
+                'slop-history artifact._\n';
+            }
+            body = marker + '\n' + body;
+            const { owner, repo } = context.repo;
+            const issue_number = context.payload.pull_request.number;
+            const comments = await github.paginate(
+              github.rest.issues.listComments,
+              { owner, repo, issue_number });
+            const existing = comments.find(
+              c => c.body && c.body.includes(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner, repo, comment_id: existing.id, body });
+            } else {
+              await github.rest.issues.createComment({
+                owner, repo, issue_number, body });
+            }
+      - name: Fail on degradation alerts
+        if: steps.slop-history.outcome == 'failure'
+        run: |
+          echo "::error::slop history: degradation alerts (see" \
+            "slop-history.md / PR comment). A file worsened past" \
+            "the threshold or is creeping up version over version."
+          exit 1

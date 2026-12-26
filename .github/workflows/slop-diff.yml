@@ -17,9 +17,20 @@ name: Slop visual diff
 # screenshots, the comment says nothing was compared; a green
 # check here is never presented as proof the UI is clean.
 #
-# GitHub cannot embed artifact images in a PR comment, so the
-# comment lists diff paths inside the artifact and links the run;
-# download the artifact to view the shaded PNGs.
+# Embedded images (v32, tool/slop_pr_images.py): GitHub cannot
+# embed artifact images in a PR comment, so on same-repo PRs the
+# before/after/diff PNGs are force-pushed as one generated orphan
+# commit to branch slop-images/pr-<n> and the comment embeds them
+# via immutable raw.githubusercontent.com commit-SHA URLs (same
+# marker, updated in place). The branch is disposable, never
+# merged, and deleted by the cleanup job when the PR closes.
+# Fork PRs get a read-only token: publishing/commenting is
+# skipped there and the comment falls back to listing diff paths
+# inside the artifact (download it to view the shaded PNGs). If
+# publishing fails, that artifact comment is kept — a comment
+# with 404 embeds is never posted as evidence.
+# See docs/SLOP_PR_IMAGES.md. Not yet exercised on real GitHub
+# from the dev environment; first same-repo PR is the live test.
 #
 # Scope: PRs touching screenshots or the diff tooling itself.
 # Code-only UI changes without screenshot updates are the slop
@@ -27,13 +38,18 @@ name: Slop visual diff
 
 on:
   pull_request:
+    # closed only drives the images-branch cleanup job below.
+    types: [opened, synchronize, reopened, closed]
     branches: [main, master]
     paths:
       - "screenshots/**"
       - "docs/screenshots/**"
       - "tool/slop_diff.py"
       - "tool/slop_checker.py"
+      - "tool/slop_pr_images.py"
       - "tool/test_slop_diff.py"
+      - "tool/test_slop_pr_images.py"
+      - "docs/SLOP_PR_IMAGES.md"
       - ".github/workflows/slop-diff.yml"
   workflow_dispatch:
 
@@ -42,15 +58,21 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  contents: read
+  # contents: write only to force-push the disposable orphan
+  # slop-images/pr-<n> branch (and delete it on PR close);
+  # pull-requests: write for the marker-tagged comment upsert.
+  contents: write
   pull-requests: write
 
 jobs:
   slop-diff:
     name: Slop visual diff (baseline vs PR screenshots)
+    if: >-
+      github.event_name != 'pull_request' ||
+      github.event.action != 'closed'
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write
       pull-requests: write
     steps:
       - name: Checkout PR head
@@ -75,8 +97,10 @@ jobs:
       - name: Install Pillow (optional checker fast path)
         continue-on-error: true
         run: python3 -m pip install --quiet pillow
-      - name: Slop diff unit tests (generated fixtures)
-        run: python3 tool/test_slop_diff.py
+      - name: Slop diff + PR images unit tests (generated fixtures)
+        run: |
+          python3 tool/test_slop_diff.py
+          python3 tool/test_slop_pr_images.py
       - name: Resolve baseline / current screenshot dirs
         id: dirs
         shell: bash
@@ -122,6 +146,24 @@ jobs:
             echo "current_dir=$current_dir"
             echo "baseline_missing=$baseline_missing"
           } >> "$GITHUB_OUTPUT"
+      # Checker scores for the current screenshots on their own
+      # (informational: the diff below gates on NEW categories
+      # vs baseline, so a legacy screen failing here alone does
+      # not fail the PR — baseline-known, see the comment).
+      - name: Slop checker on current screenshots (scores)
+        shell: bash
+        continue-on-error: true
+        env:
+          CURRENT_DIR: ${{ steps.dirs.outputs.current_dir }}
+        run: |
+          set -u
+          mapfile -d '' pngs < <(find "$CURRENT_DIR" -name '*.png' -print0)
+          if [ "${#pngs[@]}" -eq 0 ]; then
+            echo "no current screenshots to score" | tee slop-checker.txt
+          else
+            python3 tool/slop_checker.py "${pngs[@]}" \
+              | tee slop-checker.txt
+          fi
       # continue-on-error so artifact + comment always land; the
       # gate verdict is enforced in the final step.
       - name: Run slop diff (shaded images + PR comment Markdown)
@@ -160,6 +202,81 @@ jobs:
             | tee slop-diff.txt
           cat slop-diff-comment.md >> "$GITHUB_STEP_SUMMARY"
           exit $status
+      # Publish before/after/diff to the orphan images branch
+      # and swap the artifact-only comment for the embedded one.
+      # Exit 0/1 = published (1 is the gate verdict, already
+      # enforced by the final step); exit 2/3 = bad input /
+      # publish failed, keep the artifact comment instead.
+      # Same-repo PRs only: fork tokens are read-only.
+      - name: Publish embedded PR images (orphan branch)
+        # No always(): if unit tests / dir resolution failed,
+        # do not publish evidence from a broken run. (The diff
+        # gate step is continue-on-error, so a new-slop verdict
+        # still reaches here and publishes its evidence.)
+        if: >-
+          github.event_name == 'pull_request' &&
+          github.event.pull_request.head.repo.full_name ==
+          github.repository
+        shell: bash
+        continue-on-error: true
+        env:
+          # Token reaches git via env extraheader inside the
+          # tool; it is never printed or written to disk.
+          SLOP_IMAGES_TOKEN: ${{ github.token }}
+          BASELINE_DIR: ${{ steps.dirs.outputs.baseline_dir }}
+          CURRENT_DIR: ${{ steps.dirs.outputs.current_dir }}
+          BASELINE_MISSING: ${{ steps.dirs.outputs.baseline_missing }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -u
+          extra=()
+          if [ "$BASELINE_MISSING" = "true" ]; then
+            extra+=(--allow-missing-before)
+          fi
+          python3 tool/slop_pr_images.py "$BASELINE_DIR" "$CURRENT_DIR" \
+            --pr "$PR_NUMBER" --repo "$GH_REPO" --publish \
+            --token-env SLOP_IMAGES_TOKEN \
+            --out-dir slop-pr-images \
+            --manifest slop-pr-images-manifest.json \
+            --comment slop-pr-images-comment.md \
+            --run-url "$RUN_URL" \
+            "${extra[@]}"
+          status=$?
+          if { [ "$status" -eq 0 ] || [ "$status" -eq 1 ]; } && \
+             [ -f slop-pr-images-comment.md ]; then
+            echo "embedded-images comment replaces artifact comment"
+            cp slop-pr-images-comment.md slop-diff-comment.md
+          else
+            echo "::warning::publishing PR images failed" \
+              "(exit $status) — keeping the artifact-path comment;" \
+              "see docs/SLOP_PR_IMAGES.md"
+          fi
+          exit 0
+      # Manual runs have no PR to publish for: dry-run preview
+      # only (stages the tree + manifest, pushes nothing).
+      - name: PR images dry-run preview (workflow_dispatch)
+        if: github.event_name == 'workflow_dispatch'
+        shell: bash
+        continue-on-error: true
+        env:
+          BASELINE_DIR: ${{ steps.dirs.outputs.baseline_dir }}
+          CURRENT_DIR: ${{ steps.dirs.outputs.current_dir }}
+          BASELINE_MISSING: ${{ steps.dirs.outputs.baseline_missing }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -u
+          extra=()
+          if [ "$BASELINE_MISSING" = "true" ]; then
+            extra+=(--allow-missing-before)
+          fi
+          python3 tool/slop_pr_images.py "$BASELINE_DIR" "$CURRENT_DIR" \
+            --pr 0 --repo "$GH_REPO" --dry-run \
+            --out-dir slop-pr-images \
+            --manifest slop-pr-images-manifest.json \
+            --comment slop-pr-images-comment.md \
+            "${extra[@]}" || true
       - name: Upload slop diff artifact (images + reports)
         if: always()
         uses: actions/upload-artifact@v4
@@ -167,10 +284,14 @@ jobs:
           name: slop-diff
           path: |
             slop-diff-images/
+            slop-pr-images/
+            slop-pr-images-comment.md
+            slop-pr-images-manifest.json
             slop-diff-comment.md
             slop-diff.md
             slop-diff.json
             slop-diff.txt
+            slop-checker.txt
           if-no-files-found: warn
           retention-days: 14
       # Post or update the single marker-tagged comment via gh.
@@ -221,3 +342,37 @@ jobs:
             "slop-diff artifact). Baseline-known files do not" \
             "fail this gate."
           exit 1
+
+  # Delete the disposable orphan images branch when its PR
+  # closes (merged or not). Tolerates a missing branch (fork PR,
+  # publish failure, or screenshots never touched). If the paths
+  # filter kept this workflow from triggering on close, delete
+  # slop-images/pr-<n> by hand — it is generated content only.
+  slop-images-cleanup:
+    name: Delete slop images branch (PR closed)
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.event.action == 'closed' &&
+      github.event.pull_request.head.repo.full_name ==
+      github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Delete slop-images/pr-<n> via gh
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          set -u
+          branch="slop-images/pr-$PR_NUMBER"
+          if gh api -X DELETE \
+              "repos/$GH_REPO/git/refs/heads/slop-images%2Fpr-$PR_NUMBER" \
+              > /dev/null 2>&1; then
+            echo "deleted orphan images branch $branch"
+          else
+            echo "no images branch $branch to delete (already gone" \
+              "or never published)"
+          fi
