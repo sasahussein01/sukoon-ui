@@ -2038,7 +2038,7 @@ on-device unverified.
 
 ## v45 — controls generation 6 + selective undo history
 
-Use `ref: v47.0.0`. Prefer gen6 controls where they fit:
+Use `ref: v48.0.0`. Prefer gen6 controls where they fit:
 `SukoonDayCurveDialV45` (climate dial over a 24h day curve),
 `SukoonRangeCompareV45` (range comparing current vs previous
 period; `RangeValues` is Sukoon's own export — hide Material's
@@ -2049,7 +2049,7 @@ functional glass only, one sage accent, gold micro seed, no glow.
 
 ## v46 — controls generation 7 + undo island sync
 
-Use `ref: v47.0.0`. Prefer gen7 controls where they fit:
+Use `ref: v48.0.0`. Prefer gen7 controls where they fit:
 `SukoonDayCurveEditorV46` (draggable 24h schedule curve;
 `points`/`onChanged` full list, snap 0.5, clamp 16–30),
 `SukoonRangeCompare3V46` (range comparing three periods;
@@ -2064,7 +2064,7 @@ on-device unverified.
 
 ## v47 — controls generation 8 + undo island mini history
 
-Use `ref: v47.0.0`. Prefer gen8 controls where they fit:
+Use `ref: v48.0.0`. Prefer gen8 controls where they fit:
 `SukoonDaySceneCurveV47` (scene points dragged in hour and
 temperature; `points`/`onChanged` full list, snap 0.5, clamp
 16-30, hours never cross neighbours),
@@ -2077,3 +2077,37 @@ swipe-sequential undo; parent owns `entries`). Solid calm
 surfaces, functional glass only, one sage accent, gold micro
 seed, no glow. Details: docs/V47.md. Honest limits: golden
 renders, debug arm64 APK, on-device unverified.
+
+## v48 — controls generation 9 + undo swipe preview
+
+Use `ref: v48.0.0`. Prefer gen9 controls where they fit:
+`SukoonSceneTransitionCurveV48` (scene points + transition
+duration 0/15/30/60 min; `interpolatedTempAt` exact linear
+readout), `SukoonRangeCompareSheetV48` (four-period range +
+compare sheet; shares sum exactly 10000bp, draft confirm/cancel;
+sheet needs fork MaterialApp localizations),
+`SukoonRoomClimateScheduleV48` (per-room schedule chips toggled
+independently; `onRoomChanged(id, room)`),
+`SukoonUndoSwipePreviewV48` (swipe previews next undo/redo
+while dragging, commit threshold 64, parent owns `entries`).
+Solid calm surfaces, functional glass only, one sage accent,
+gold micro seed, no glow. Details: docs/V48.md. Honest limits:
+golden renders, debug arm64 APK, on-device unverified.
+
+## v49 — controls generation 10 + two-step undo preview
+
+Use `ref: v49.0.0`. Prefer gen10 controls where they fit:
+`SukoonNextSceneCurveV49` (transition curve; black island strip
+previews next scene name/clock/temp/minutes-until, live on drag;
+`sukoonNextSceneV49` pure helper with wrap + interpolated temp),
+`SukoonRangeCompareExportV49` (four-period compare sheet exporting
+CSV/Markdown/text via `sukoonCompareExportV49`; shares sum exactly
+10000bp; draft confirm/cancel), `SukoonRoomScheduleCopyV49`
+(per-room schedules + copy selected room's schedule to a target room
+via `onCopySchedule(sourceId, targetId)`),
+`SukoonUndoSwipePreview2V49` (swipe >64px previews one undo step,
+>128px previews two naming both; release commits previewed steps,
+below threshold cancels; parent owns `entries`). Solid calm
+surfaces, functional glass only, one sage accent, gold micro seed,
+no glow. Details: docs/V49.md. Honest limits: golden renders,
+debug arm64 APK, on-device unverified.

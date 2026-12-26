@@ -622,3 +622,13 @@ export 'src/sukoon/v46/sukoon_controls_v46.dart';
 // scene points, four-period range compare, room climate map with
 // sound and temperature, undo island with mini history and swipe).
 export 'src/sukoon/v47/sukoon_controls_v47.dart';
+// Sukoon UI v48: controls generation 9 (scene transition curve with
+// duration bands and interpolated readout, four-period range compare
+// with exact-share sheet, room climate map with per-room schedules,
+// undo island with swipe preview).
+export 'src/sukoon/v48/sukoon_controls_v48.dart';
+// Sukoon UI v49: controls generation 10 (transition curve with
+// next-scene island preview, four-period compare sheet with table
+// export, room schedule copy to another room, undo swipe previewing
+// two steps).
+export 'src/sukoon/v49/sukoon_controls_v49.dart';
