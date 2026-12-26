@@ -1891,13 +1891,13 @@ images and an updating PR comment. See docs/V31.md.
 
 ## v33 — news/sports/real-estate kits, morning cap, karaoke, seat map, slop history
 
-Use `ref: v35.0.0`. Calm solid surfaces, glass functional only
+Use `ref: v37.0.0`. Calm solid surfaces, glass functional only
 (island/dock/sheets/media), one sage accent + gold seed micro, no
 glow/blobs/gradient headlines/emoji icons/cards-in-cards. News,
 sports and real-estate kits (`SukoonNewsKitV33`,
 `SukoonSportsKitV33`, `SukoonRealEstateKitV33`) complete the
 12-kit map (`SukoonKitMapV33`); matching full project templates
-pin `v35.0.0`. Morning delay learning suggests a personal cap
+pin `v37.0.0`. Morning delay learning suggests a personal cap
 from the user's reaction to delay itself; urgent always delivers.
 Karaoke word timing is a labelled estimate; DAW export uses host
 samples only. Seat map prices are exact piastres; camera scanning
@@ -1908,7 +1908,7 @@ math. Details: docs/V33.md.
 
 ## v34 — finance/productivity templates 12/12, morning simulation, measured karaoke, seat zones, slop run
 
-Use `ref: v35.0.0`. Finance and productivity full project
+Use `ref: v37.0.0`. Finance and productivity full project
 templates (`SukoonTemplatesV34.generateAll()`, 22 files each,
 exact basis-point/weighted-permille domain math) complete the
 kit map 12/12 (`SukoonKitMapV34`, cross-checked against the real
@@ -1923,3 +1923,26 @@ expire) and batch entry scanning with Arabic rejection reasons.
 Slop history records real measurement runs
 (`tool/slop_history.py --record-run`); estimates never enter
 trend math. Details: docs/V34.md.
+
+## v37 — social-travel/language/kitchen kits 21/21, morning voice island plan, group karaoke roles, collective consent
+
+Use `ref: v37.0.0`. Kits `SukoonSocialTravelKitV37` (exact
+piastre settlement summing to zero; computes only, moves no
+money, shares no location), `SukoonLanguageLearningKitV37`
+(Leitner boxes, permille retention; not a certified level),
+`SukoonKitchenKitV37` (whole grams, declared shortfalls; does
+not judge food safety), each state+controller+ledger widget
+with `auditInput`. Templates `SukoonTemplatesV37.generateAll()`
+(22 files each) complete kit map 21/21 (`SukoonKitMapV37`).
+Morning: `SukoonMorningVoiceIslandPlannerV37` builds ONE plan
+for live island + voice summary from the same items; unapplied
+plans are refused whole by the dispatcher, quiet hours are
+rechecked at read time and never spoken inside, urgent always
+passes. Group karaoke `SukoonGroupKaraokeRoleDistributorV37`
+assigns lead/harmony/unison by least load with per-singer
+synced LRC (estimated timing labelled). Pricing
+`SukoonCollectiveConsentPricingV37`: declared permille
+threshold, everyone at base until it completes, clamp last,
+anonymous fairness report. Legacy emoji picker recomposed
+`SukoonLegacyEmojiPickerV37` (18 glyphs/page, glyphs are
+content not icons). Details: docs/V37.md.

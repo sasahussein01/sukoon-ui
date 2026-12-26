@@ -560,3 +560,19 @@ export 'src/sukoon/v35/sukoon_kits_v35.dart';
 export 'src/sukoon/v35/sukoon_templates_v35.dart';
 export 'src/sukoon/v35/sukoon_smart_v35.dart';
 export 'src/sukoon/v35/sukoon_slop_v35.dart';
+
+// Sukoon UI v36: mental-health/habits/journal kits+templates
+// (kit map 18/18), morning voice-delay learning, multi-singer
+// karaoke alignment, consented dynamic pricing, legacy recompose.
+export 'src/sukoon/v36/sukoon_kits_v36.dart';
+export 'src/sukoon/v36/sukoon_templates_v36.dart';
+export 'src/sukoon/v36/sukoon_smart_v36.dart';
+export 'src/sukoon/v36/sukoon_legacy_v36.dart';
+
+// Sukoon UI v37: social-travel/language/kitchen kits+templates
+// (kit map 21/21), morning voice island plan, group karaoke
+// roles, collective-consent pricing fairness, emoji recompose.
+export 'src/sukoon/v37/sukoon_kits_v37.dart';
+export 'src/sukoon/v37/sukoon_templates_v37.dart';
+export 'src/sukoon/v37/sukoon_smart_v37.dart';
+export 'src/sukoon/v37/sukoon_legacy_v37.dart';
