@@ -1,3 +1,17 @@
+## ⛔ v69 Skills Pack — اقرأ قبل أي بناء / READ BEFORE BUILDING ANY APP
+
+قبل بناء أي برنامج بسكون، اقرأ بالترتيب: `skills/SUKOON_AGENT_PLAYBOOK.md` ثم
+`skills/README.md` (كتالوج أقوى مهارات الوكلاء المدمجة بتراخيصها: superpowers،
+mattpocock، addyosmani، hallmark، design-director-pro، flutter/dart الرسمية،
+google DESIGN.md) ثم `DESIGN.md`. سير العمل إلزامي: خطة ← تصميم ← بناء ←
+تحقق ← بوابة ضد السلوب (درجة ≤ ٥/٣٠). لا تعدّل ملفات المهارات المدمجة؛
+التكييف في الـ playbook فقط.
+
+Before building any app with Sukoon, read in order:
+`skills/SUKOON_AGENT_PLAYBOOK.md`, `skills/README.md`, `DESIGN.md`.
+Workflow: plan -> design -> build -> verify -> anti-slop gate (<=5/30).
+
+---
 # GEMINI.md — Sukoon UI
 
 ## ⛔ إلزامي لأي وكيل ذكاء اصطناعي — اقرأ قبل أي واجهة / MANDATORY FOR ANY AI AGENT

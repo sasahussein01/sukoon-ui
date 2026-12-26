@@ -3,6 +3,13 @@
 كل التغييرات المهمة في Sukoon UI موثقة هنا.
 يتبع المشروع [Semantic Versioning](https://semver.org/lang/ar/).
 
+## [69.0.0] — 2026-12-26
+
+إصدار «حزمة مهارات الوكلاء»: أقوى مهارات مشهورة مدمجة بتراخيصها
+(superpowers وmattpocock وaddyosmani وhallmark وflutter/dart الرسمية
+وgoogle DESIGN.md) بجانب design-director-pro، مع كتالوج ودليل وكيل
+وDESIGN.md لسكون ونقاط دخول إلزامية في ١١ مكانًا. التفاصيل docs/V69.md.
+
 ## [68.0.0] — 2026-12-26
 
 إصدار «عناصر تحكم جيل تاسع وعشرين» — أكبر من v67، بلا توهج،

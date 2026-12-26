@@ -1,0 +1,50 @@
+# Sukoon Agent Playbook — دليل الوكيل لبناء برنامج بسكون
+
+You are an AI agent building an app with **Sukoon UI**. Read this first,
+then `skills/README.md` in its stated order. This playbook wins on conflicts
+about visual identity; the embedded skills win on process.
+
+## Identity (non-negotiable)
+
+- Calm, solid, matte surfaces. Warm ivory / deep olive. **No glow, no aurora,
+  no purple/blue gradients, no gradient text, no emoji as icons.**
+- Functional glass ONLY for island / dock / sheets / media over real content.
+- One sage accent; gold only as a micro seed dot. Petal corner + seed signature.
+- Black island/notch for live activities and notifications.
+- Arabic RTL first-class: no letter-spacing on Arabic, body line-height ≥ 1.8,
+  full RTL mirroring, tap targets ≥ 48px.
+- Controls visible and tactile: buttons sink, toggles droplet, sliders sculpted
+  with value bubble. Never bury controls in text-ledger screens.
+- Real content and real states (loading/empty/error/disabled). No fake metrics,
+  no identical card trios, no cards inside cards, no hype copy.
+- Distinct from iPhone and Material: borrow ideas, never copy the look.
+
+## Workflow (plan → design → build → verify → gate)
+
+1. **Understand**: superpowers/brainstorming + mattpocock/grilling.
+   Ask until the app's job, audience, and screens are unambiguous.
+2. **Spec & plan**: mattpocock/to-spec + domain-modeling; superpowers/writing-plans.
+   Small verifiable tasks, exact files.
+3. **Design direction**: DESIGN.md tokens first; design-director-pro brief-first,
+   tokens before components; hallmark anti-slop floor. One accent, real type scale.
+4. **Build**: Sukoon components first (check AI_AGENT_GUIDE + docs/COOKBOOK before
+   inventing widgets); flutter-official architecture/responsive/layout skills;
+   addyosmani/frontend-ui-engineering + accessibility-engineering.
+5. **Test**: superpowers/test-driven-development; flutter widget/integration tests;
+   dart-run-static-analysis clean.
+6. **Debug**: superpowers/systematic-debugging — root cause before fixes.
+7. **Review**: addyosmani/code-review-and-quality + mattpocock/code-review.
+8. **Anti-slop gate**: design-director-pro audit ≤ 5/30, screenshot critique of
+   every screen (light + dark, RTL), hallmark checks. Above gate = redesign, not ship.
+9. **Verify before claiming done**: superpowers/verification-before-completion —
+   run it, screenshot it, state limits honestly (simulated data, platform limits).
+10. **Ship**: addyosmani/shipping-and-launch checklist.
+
+## Platform honesty
+
+- Android cannot restyle the whole notification shade; use MediaSession,
+  rich notifications, channels, RemoteViews within limits. iOS: Live Activity /
+  Dynamic Island / Now Playing. Never claim otherwise.
+- Simulated/demo data must be labeled. Checksums are not signatures.
+- Preserve upstream licenses in skills/; never edit embedded skill files —
+  adapt here in the playbook instead.
