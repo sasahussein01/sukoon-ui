@@ -614,3 +614,11 @@ export 'src/sukoon/v44/sukoon_controls_v44.dart';
 // two-period range compare with in-range counts, multi-room floor-plan
 // map, selective undo history sheet).
 export 'src/sukoon/v45/sukoon_controls_v45.dart';
+// Sukoon UI v46: controls generation 7 (draggable day-curve schedule
+// editor, three-period range compare, room map with direct light and
+// warmth control, undo island synced with redo).
+export 'src/sukoon/v46/sukoon_controls_v46.dart';
+// Sukoon UI v47: controls generation 8 (day scene curve with movable
+// scene points, four-period range compare, room climate map with
+// sound and temperature, undo island with mini history and swipe).
+export 'src/sukoon/v47/sukoon_controls_v47.dart';

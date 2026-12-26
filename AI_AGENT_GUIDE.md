@@ -2038,7 +2038,7 @@ on-device unverified.
 
 ## v45 — controls generation 6 + selective undo history
 
-Use `ref: v45.0.0`. Prefer gen6 controls where they fit:
+Use `ref: v47.0.0`. Prefer gen6 controls where they fit:
 `SukoonDayCurveDialV45` (climate dial over a 24h day curve),
 `SukoonRangeCompareV45` (range comparing current vs previous
 period; `RangeValues` is Sukoon's own export — hide Material's
@@ -2046,3 +2046,34 @@ if both are imported), `SukoonMultiRoomMapV45` (pick a room by
 its light), `SukoonUndoHistorySheetV45` (undo any single past
 action without unwinding later ones). Solid calm surfaces,
 functional glass only, one sage accent, gold micro seed, no glow.
+
+## v46 — controls generation 7 + undo island sync
+
+Use `ref: v47.0.0`. Prefer gen7 controls where they fit:
+`SukoonDayCurveEditorV46` (draggable 24h schedule curve;
+`points`/`onChanged` full list, snap 0.5, clamp 16–30),
+`SukoonRangeCompare3V46` (range comparing three periods;
+`RangeValues` is Sukoon's own export — hide Material's if both
+are imported), `SukoonRoomLightMapV46` (direct light/warmth
+control from the map; `onRoomChanged(id, light, warmth)`),
+`SukoonUndoIslandV46` (undo island synced with redo; parent
+owns `entries`). Solid calm surfaces, functional glass only,
+one sage accent, gold micro seed, no glow. Details:
+docs/V46.md. Honest limits: golden renders, debug arm64 APK,
+on-device unverified.
+
+## v47 — controls generation 8 + undo island mini history
+
+Use `ref: v47.0.0`. Prefer gen8 controls where they fit:
+`SukoonDaySceneCurveV47` (scene points dragged in hour and
+temperature; `points`/`onChanged` full list, snap 0.5, clamp
+16-30, hours never cross neighbours),
+`SukoonRangeCompare4V47` (range comparing four periods;
+`RangeValues` is Sukoon's own export — hide Material's if both
+are imported), `SukoonRoomClimateMapV47` (light/warmth drag +
+sound/temperature steppers; `onRoomChanged(id, room)`),
+`SukoonUndoIslandHistoryV47` (undo island with mini history and
+swipe-sequential undo; parent owns `entries`). Solid calm
+surfaces, functional glass only, one sage accent, gold micro
+seed, no glow. Details: docs/V47.md. Honest limits: golden
+renders, debug arm64 APK, on-device unverified.
