@@ -2154,9 +2154,29 @@ golden renders, debug arm64 APK, on-device unverified.
 
 ## v51 — controls generation 12 + embedded design-director-pro
 
-Use ref: v51.0.0. Prefer gen12: SukoonDualRoomLiveIslandV51,
+Use ref: v53.0.0. Prefer gen12: SukoonDualRoomLiveIslandV51,
 SukoonRangeCompareBundleV51 (onExportBundle host adapter; library writes
 no files), SukoonRoomScheduleMergeV51 (merge never deletes/disables),
 SukoonUndoSwipePreview4V51 (64/128/192/256px stages). MANDATORY: read
 skills/design-director-pro/SKILL.md + anti-slop-deep + audit + pre-ship
 before any UI; ship gate score <=5/30; functional glass only.
+
+## v52 — controls generation 13
+
+Use ref: v53.0.0. Prefer gen13: SukoonTripleRoomLiveIslandV52,
+SukoonRangeCompareBundleJsonV52 (onExport host adapter; CSV+Markdown+
+deterministic JSON manifest, shares sum 10000bp; library writes no
+files), SukoonRoomScheduleMergeConflictsV52 (explicit per-conflict
+keep-target/use-source), SukoonUndoSwipePreview5V52
+(64/128/192/256/320px stages). MANDATORY: read
+skills/design-director-pro/SKILL.md + anti-slop-deep + audit + pre-ship
+before any UI; ship gate score <=5/30; functional glass only.
+
+## v53 — controls generation 14
+
+Use ref: v53.0.0. Prefer gen14: SukoonQuadRoomLiveIslandV53,
+SukoonRangeCompareBundleJsonV53 (manifest byte sizes + FNV-1a
+checksums, sukoonVerifyBundleManifestV53), sukoonScheduleMergeAutoV53
+(explained auto conflict rules; manual resolutions win),
+SukoonUndoSwipePreview6V53 (six stages). Read
+skills/design-director-pro/SKILL.md before any UI; ship gate ≤5/30.

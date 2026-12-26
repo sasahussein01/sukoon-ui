@@ -643,3 +643,15 @@ export 'src/sukoon/v50/sukoon_controls_v50.dart';
 // merge — union of slots — with diff preview sheet, undo swipe
 // previewing four steps).
 export 'src/sukoon/v51/sukoon_controls_v51.dart';
+// Sukoon UI v52: controls generation 13 (triple-room live scene
+// island with three simultaneous transitions, four-period compare
+// exporting a CSV + Markdown + JSON-manifest bundle via one host
+// adapter call, room schedule merge with per-conflict resolution
+// sheet, undo swipe previewing five steps).
+export 'src/sukoon/v52/sukoon_controls_v52.dart';
+// Sukoon UI v53: controls generation 14 (quad-room live scene
+// island, export bundle manifest with byte sizes + checksums +
+// verify, schedule merge with explained automatic conflict rules,
+// undo swipe previewing six steps). Anti-slop skill embedded at
+// skills/design-director-pro/ — read it before any UI.
+export 'src/sukoon/v53/sukoon_controls_v53.dart';
