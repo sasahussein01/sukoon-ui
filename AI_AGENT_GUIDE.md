@@ -2154,7 +2154,7 @@ golden renders, debug arm64 APK, on-device unverified.
 
 ## v51 — controls generation 12 + embedded design-director-pro
 
-Use ref: v59.0.0. Prefer gen12: SukoonDualRoomLiveIslandV51,
+Use ref: v61.0.0. Prefer gen12: SukoonDualRoomLiveIslandV51,
 SukoonRangeCompareBundleV51 (onExportBundle host adapter; library writes
 no files), SukoonRoomScheduleMergeV51 (merge never deletes/disables),
 SukoonUndoSwipePreview4V51 (64/128/192/256px stages). MANDATORY: read
@@ -2163,7 +2163,7 @@ before any UI; ship gate score <=5/30; functional glass only.
 
 ## v52 — controls generation 13
 
-Use ref: v59.0.0. Prefer gen13: SukoonTripleRoomLiveIslandV52,
+Use ref: v61.0.0. Prefer gen13: SukoonTripleRoomLiveIslandV52,
 SukoonRangeCompareBundleJsonV52 (onExport host adapter; CSV+Markdown+
 deterministic JSON manifest, shares sum 10000bp; library writes no
 files), SukoonRoomScheduleMergeConflictsV52 (explicit per-conflict
@@ -2174,7 +2174,7 @@ before any UI; ship gate score <=5/30; functional glass only.
 
 ## v53 — controls generation 14
 
-Use ref: v59.0.0. Prefer gen14: SukoonQuadRoomLiveIslandV53,
+Use ref: v61.0.0. Prefer gen14: SukoonQuadRoomLiveIslandV53,
 SukoonRangeCompareBundleJsonV53 (manifest byte sizes + FNV-1a
 checksums, sukoonVerifyBundleManifestV53), sukoonScheduleMergeAutoV53
 (explained auto conflict rules; manual resolutions win),
@@ -2183,7 +2183,7 @@ skills/design-director-pro/SKILL.md before any UI; ship gate ≤5/30.
 
 ## v54 — controls generation 15
 
-Use ref: v59.0.0. Prefer gen15: SukoonFiveRoomLiveIslandV54,
+Use ref: v61.0.0. Prefer gen15: SukoonFiveRoomLiveIslandV54,
 SukoonRangeCompareBundleReadmeV54 (bundle with Arabic README +
 manifest checksums, sukoonVerifyBundleManifestV54; onExport host
 adapter, library writes no files), SukoonRoomScheduleMergeLearnV54
@@ -2194,7 +2194,7 @@ skills/design-director-pro/SKILL.md before any UI; ship gate ≤5/30.
 
 ## v55 — controls generation 16
 
-Use ref: v59.0.0. Prefer gen16: SukoonSixRoomLiveIslandV55
+Use ref: v61.0.0. Prefer gen16: SukoonSixRoomLiveIslandV55
 (six-room live scene island), SukoonRangeCompareBundleReadmeChangelogV55
 (export bundle README+CHANGELOG+manifest with checksums + verify;
 onExport host adapter, library writes no files),
@@ -2210,7 +2210,7 @@ unverified, slop measure pending screenshots.
 
 ## v56 — controls generation 17
 
-Use ref: v59.0.0. Prefer gen17: SukoonSevenRoomLiveIslandV56
+Use ref: v61.0.0. Prefer gen17: SukoonSevenRoomLiveIslandV56
 (seven-room live scene island, two rows 4+3),
 SukoonRangeCompareBundleContributingV56 (export bundle
 README+CHANGELOG+CONTRIBUTING+manifest with checksums + verify;
@@ -2228,7 +2228,7 @@ measure pending screenshots.
 
 ## v57 — controls generation 18
 
-Use ref: v59.0.0. Prefer gen18: SukoonEightRoomLiveIslandV57
+Use ref: v61.0.0. Prefer gen18: SukoonEightRoomLiveIslandV57
 (eight-room live scene island, balanced rows 4+4),
 SukoonRangeCompareBundleSecurityV57 (seven-file export bundle
 README+CHANGELOG+CONTRIBUTING+SECURITY+data.csv+report.md+
@@ -2249,7 +2249,7 @@ golden renders, debug arm64 APK, on-device unverified.
 
 ## v58 — controls generation 19
 
-Use ref: v59.0.0. Prefer gen19: SukoonNineRoomLiveIslandV58
+Use ref: v61.0.0. Prefer gen19: SukoonNineRoomLiveIslandV58
 (nine rooms rows 5+4), SukoonRangeCompareBundleCodeOfConductV58
 (eight-file bundle incl. CODE_OF_CONDUCT, manifest checksums),
 SukoonRoomScheduleMergeLearnPerRoomSlotDaySeasonV58 (learns per
@@ -2259,7 +2259,7 @@ Read skills/design-director-pro/ before any UI; gate ≤5/30.
 
 ## v59 — controls generation 20
 
-Use ref: v59.0.0. Prefer gen20: SukoonTenRoomLiveIslandV59
+Use ref: v61.0.0. Prefer gen20: SukoonTenRoomLiveIslandV59
 (ten rooms rows 5+5), SukoonRangeCompareBundleSupportV59
 (nine-file bundle incl. SUPPORT, manifest checksums +
 sukoonVerifyBundleManifestV59), SukoonRoomScheduleMergeLearnPerRoomSlotDaySeasonWeatherV59
@@ -2272,3 +2272,42 @@ anti-slop-deep + audit + pre-ship before any UI; ship gate
 score <=5/30; functional glass only, no glow. Details:
 docs/V59.md. Honest limits: golden renders, debug arm64 APK,
 on-device unverified; slop numbers pending measurement.
+
+## v60 — controls generation 21
+
+Use ref: v61.0.0. Prefer gen21: SukoonElevenRoomLiveIslandV60
+(eleven rooms rows 6+5), SukoonRangeCompareBundleGovernanceV60
+(ten-file bundle incl. GOVERNANCE, manifest checksums +
+sukoonVerifyBundleManifestV60), SukoonRoomScheduleMergeLearnPerRoomSlotDaySeasonWeatherTimeV60
+(learns per room+slot+weekday+season+weather+time bucket,
+SukoonWeatherV60 {clear, cloudy, rain, heat, cold},
+SukoonTimeBucketV60 {dawn, morning, noon, afternoon, evening,
+night}), SukoonUndoSwipePreview13V60 (thirteen-stage counter +
+mini dots). Clinic/bakery/cinema-night (dark) hubs recomposed
+with controls; screenshots 464-470. MANDATORY: read
+skills/design-director-pro/SKILL.md + anti-slop-deep + audit +
+pre-ship before any UI; ship gate score <=5/30; functional
+glass only, no glow. Details: docs/V60.md. Honest limits:
+golden renders, debug arm64 APK, on-device unverified; slop
+checker new 471-477 6/7 (476 mixed sat 0.26), full history
+477 screenshots 470 stable 7 new zero degradation mean 4.30
+PASS.
+
+## v61 — controls generation 22
+
+Use ref: v61.0.0. Prefer gen22: SukoonTwelveRoomLiveIslandV61
+(twelve rooms rows 6+6), SukoonRangeCompareBundleFundingV61
+(eleven-file bundle incl. FUNDING.yml commented template with
+no invented accounts, manifest checksums +
+sukoonVerifyBundleManifestV61),
+SukoonRoomScheduleMergeLearnPerRoomSlotDaySeasonWeatherTimePresenceV61
+(learns per room+slot+weekday+season+weather+time bucket+presence,
+SukoonPresenceV61 {home, away, guests, sleeping}),
+SukoonUndoSwipePreview14V61 (fourteen-stage counter + mini
+dots). Optics/laundry/observatory (dark) hubs recomposed with
+controls; screenshots 471-477. MANDATORY: read
+skills/design-director-pro/SKILL.md + anti-slop-deep + audit +
+pre-ship before any UI; ship gate score <=5/30; functional
+glass only, no glow. Details: docs/V61.md. Honest limits:
+golden renders, debug arm64 APK, on-device unverified; slop
+numbers pending measurement.

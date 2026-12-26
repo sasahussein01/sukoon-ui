@@ -3,6 +3,56 @@
 كل التغييرات المهمة في Sukoon UI موثقة هنا.
 يتبع المشروع [Semantic Versioning](https://semver.org/lang/ar/).
 
+## [61.0.0] — 2026-12-26
+
+إصدار «عناصر تحكم جيل ثاني وعشرين» — أكبر من v60، بلا توهج،
+ومهارة design-director-pro المدمجة كما هي.
+
+### أُضيف
+- أربعة عناصر تحكم جيل ثاني وعشرين: `SukoonTwelveRoomLiveIslandV61`
+  (جزيرة اثنتي عشرة غرفة في صفين ٦+٦)،
+  `SukoonRangeCompareBundleFundingV61` (حزمة أحد عشر ملفًا
+  بـREADME وCHANGELOG وCONTRIBUTING وSECURITY وCODE_OF_CONDUCT
+  وSUPPORT وGOVERNANCE وFUNDING.yml قالب معلّق بلا حسابات
+  مخترعة وبيان بصمات + تحقق)،
+  `SukoonRoomScheduleMergeLearnPerRoomSlotDaySeasonWeatherTimePresenceV61`
+  (دمج يتعلّم لكل غرفة وخانة ويوم وموسم وطقس وفترة وقت وحضور
+  ويفسّر قراره، `SukoonPresenceV61`)،
+  `SukoonUndoSwipePreview14V61` (سحب مصغّر يعاين أربع عشرة
+  مرحلة بعدّاد دائم ونقاط بذور مصغّرة).
+- مراكز بصريات ومغسلة ومرصد ليلي (داكنة) معاد تركيبها
+  بالكنترولز؛ لقطات ٤٧١–٤٧٧.
+- مهارة design-director-pro المدمجة كما هي (802 ملفًا بتراخيصها،
+  نقاط دخول إلزامية للوكلاء).
+- ref: v61.0.0 (لسه مش مرفوع على GitHub وقت الكتابة).
+- أرقام السلوب: فاحص الجديدة 471–477: 6/7 ناجحة؛ 476 قسم داكن
+  على فاتح تصنيف مختلط موثّق (تشبع 0.26). قياس التاريخ الكامل
+  (--jobs 16): 477 لقطة، 470 مستمرة ثابتة، 7 جديدة، صفر
+  تدهور، متوسط Δ +0.00 (متوسط الدرجة 4.30) — PASS.
+
+## [60.0.0] — 2026-12-26
+
+إصدار «عناصر تحكم جيل حادي وعشرين» — أكبر من v59، بلا توهج،
+ومهارة design-director-pro المدمجة كما هي.
+
+### أُضيف
+- أربعة عناصر تحكم جيل حادي وعشرين: `SukoonElevenRoomLiveIslandV60`
+  (جزيرة إحدى عشرة غرفة في صفين ٦+٥)،
+  `SukoonRangeCompareBundleGovernanceV60` (حزمة عشرة ملفات
+  بـREADME وCHANGELOG وCONTRIBUTING وSECURITY وCODE_OF_CONDUCT
+  وSUPPORT وGOVERNANCE وبيان بصمات + تحقق)،
+  `SukoonRoomScheduleMergeLearnPerRoomSlotDaySeasonWeatherTimeV60`
+  (دمج يتعلّم لكل غرفة وخانة ويوم وموسم وطقس وفترة وقت
+  ويفسّر قراره، `SukoonWeatherV60` و`SukoonTimeBucketV60`)،
+  `SukoonUndoSwipePreview13V60` (سحب مصغّر يعاين ثلاث عشرة
+  مرحلة بعدّاد دائم ونقاط بذور مصغّرة).
+- مراكز عيادة ومخبز وسينما ليل (داكنة) معاد تركيبها
+  بالكنترولز؛ لقطات ٤٦٤–٤٧٠.
+- مهارة design-director-pro المدمجة كما هي (802 ملفًا بتراخيصها،
+  نقاط دخول إلزامية للوكلاء).
+- ref: v60.0.0 (لسه مش مرفوع على GitHub وقت الكتابة).
+- أرقام السلوب: pending measurement — لا أرقام مخترعة.
+
 ## [59.0.0] — 2026-12-26
 
 إصدار «عناصر تحكم جيل عشرين» — أكبر من v58، بلا توهج،

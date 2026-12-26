@@ -26,7 +26,7 @@ Before writing or editing ANY UI with Sukoon UI, you MUST read and execute the b
 **زجاج مطفي هادئ فوق غسلة مريمية/عاجية + جزيرة سوداء + بتلة وبذرة ذهبية — بلا توهّج ولا أورورا — وعربي أولًا، بسطر واحد.**
 
 [![Flutter](https://img.shields.io/badge/Flutter-stable-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
-[![Version](https://img.shields.io/badge/version-59.0.0-0E6B5C)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-61.0.0-0E6B5C)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/license-BSD--style%20%2B%20MIT-6B7C6B)](LICENSE)
 [![RTL](https://img.shields.io/badge/RTL-Arabic--first-C9A24B)](#العربية-واتجاه-rtl)
 [![pub.dev](https://img.shields.io/badge/pub.dev-قريبًا-lightgrey)](#التثبيت)
@@ -41,6 +41,42 @@ Before writing or editing ANY UI with Sukoon UI, you MUST read and execute the b
 
 </div>
 
+
+## 🌿 الجديد في v61 — عناصر تحكم جيل ثاني وعشرين
+
+جزيرة حية لاثنتي عشرة غرفة معًا في صفين ٦+٦
+(`SukoonTwelveRoomLiveIslandV61`)، مقارنة أربع فترات بحزمة
+أحد عشر ملفًا تشرح نفسها بـREADME وCHANGELOG وCONTRIBUTING
+وSECURITY وCODE_OF_CONDUCT وSUPPORT وGOVERNANCE وFUNDING.yml
+(قالب معلّق بلا حسابات مخترعة) وبيان بصمات يشمل FUNDING.yml
+(`SukoonRangeCompareBundleFundingV61`)، دمج جداول يتعلّم لكل
+غرفة وخانة ويوم وموسم وطقس وفترة وقت وحضور
+(`SukoonRoomScheduleMergeLearnPerRoomSlotDaySeasonWeatherTimePresenceV61`،
+`SukoonPresenceV61`)، وتراجع مصغّر يعاين أربع عشرة مرحلة
+بعدّاد دائم ونقاط بذور (`SukoonUndoSwipePreview14V61`).
+ومراكز بصريات ومغسلة ومرصد ليلي (داكنة) معاد تركيبها
+بالكنترولز، ومهارة **design-director-pro** كاملة مدمجة في
+`skills/design-director-pro/` بنقاط دخول إلزامية لأي وكيل.
+لقطات ٤٧١–٤٧٧. فاحص السلوب على الجديدة 6/7؛ 476 تصنيف مختلط موثّق (تشبع 0.26). قياس التاريخ الكامل: 477 لقطة، 470 مستمرة ثابتة، 7 جديدة، صفر تدهور، متوسط الدرجة 4.30 — PASS.
+التفاصيل: docs/V61.md — ref: v61.0.0
+
+## 🌿 الجديد في v60 — عناصر تحكم جيل حادي وعشرين
+
+جزيرة حية لإحدى عشرة غرفة معًا في صفين ٦+٥
+(`SukoonElevenRoomLiveIslandV60`)، مقارنة أربع فترات بحزمة
+عشرة ملفات تشرح نفسها بـREADME وCHANGELOG وCONTRIBUTING
+وSECURITY وCODE_OF_CONDUCT وSUPPORT وGOVERNANCE وبيان بصمات
+يشمل GOVERNANCE (`SukoonRangeCompareBundleGovernanceV60`)،
+دمج جداول يتعلّم لكل غرفة وخانة ويوم وموسم وطقس وفترة وقت
+(`SukoonRoomScheduleMergeLearnPerRoomSlotDaySeasonWeatherTimeV60`،
+`SukoonWeatherV60`، `SukoonTimeBucketV60`)، وتراجع مصغّر
+يعاين ثلاث عشرة مرحلة بعدّاد دائم ونقاط بذور
+(`SukoonUndoSwipePreview13V60`). ومراكز عيادة ومخبز وسينما
+ليل (داكنة) معاد تركيبها بالكنترولز، ومهارة
+**design-director-pro** كاملة مدمجة في
+`skills/design-director-pro/` بنقاط دخول إلزامية لأي وكيل.
+لقطات ٤٦٤–٤٧٠ (pending measurement للسلوب).
+التفاصيل: docs/V60.md — ref: v61.0.0
 
 ## 🌿 الجديد في v59 — عناصر تحكم جيل عشرين
 
@@ -57,7 +93,7 @@ Before writing or editing ANY UI with Sukoon UI, you MUST read and execute the b
 بالكنترولز، ومهارة **design-director-pro** كاملة مدمجة في
 `skills/design-director-pro/` بنقاط دخول إلزامية لأي وكيل.
 لقطات ٤٥٧–٤٦٣ (pending measurement للسلوب).
-التفاصيل: docs/V59.md — ref: v59.0.0
+التفاصيل: docs/V59.md — ref: v61.0.0
 
 ## 🌿 الجديد في v58 — عناصر تحكم جيل تاسع عشر
 
@@ -74,7 +110,7 @@ Before writing or editing ANY UI with Sukoon UI, you MUST read and execute the b
 **design-director-pro** كاملة مدمجة في
 `skills/design-director-pro/` بنقاط دخول إلزامية لأي وكيل.
 لقطات ٤٥٠–٤٥٦.
-التفاصيل: docs/V58.md — ref: v59.0.0
+التفاصيل: docs/V58.md — ref: v61.0.0
 
 ## 🌿 الجديد في v57 — عناصر تحكم جيل ثامن عشر
 
@@ -91,7 +127,7 @@ Before writing or editing ANY UI with Sukoon UI, you MUST read and execute the b
 ومهارة **design-director-pro** كاملة مدمجة في
 `skills/design-director-pro/` بنقاط دخول إلزامية لأي وكيل.
 لقطات ٤٤٣–٤٤٩.
-التفاصيل: docs/V57.md — ref: v59.0.0
+التفاصيل: docs/V57.md — ref: v61.0.0
 
 ## 🌿 الجديد في v56 — عناصر تحكم جيل سابع عشر
 
@@ -105,7 +141,7 @@ Before writing or editing ANY UI with Sukoon UI, you MUST read and execute the b
 ومهارة **design-director-pro** كاملة مدمجة في
 `skills/design-director-pro/` بنقاط دخول إلزامية لأي وكيل.
 لقطات ٤٣٦–٤٤٢ مخططة.
-التفاصيل: docs/V56.md — ref: v59.0.0
+التفاصيل: docs/V56.md — ref: v61.0.0
 
 ## 🌿 الجديد في v55 — عناصر تحكم جيل سادس عشر
 
@@ -117,7 +153,7 @@ Before writing or editing ANY UI with Sukoon UI, you MUST read and execute the b
 ومراكز معاد تركيبها بالكنترولز، ومهارة **design-director-pro**
 كاملة مدمجة في `skills/design-director-pro/` بنقاط دخول إلزامية
 لأي وكيل. لقطات ٤٢٩–٤٣٥ مخططة.
-التفاصيل: docs/V55.md — ref: v59.0.0
+التفاصيل: docs/V55.md — ref: v61.0.0
 
 ## 🌿 الجديد في v54 — عناصر تحكم جيل خامس عشر
 
@@ -128,7 +164,7 @@ Before writing or editing ANY UI with Sukoon UI, you MUST read and execute the b
 سبع مراحل (`SukoonUndoSwipePreview7V54`). ومهارة
 **design-director-pro** كاملة مدمجة في `skills/design-director-pro/`
 بنقاط دخول إلزامية لأي وكيل.
-التفاصيل: docs/V54.md — ref: v59.0.0
+التفاصيل: docs/V54.md — ref: v61.0.0
 
 ## 🌿 الجديد في v53 — عناصر تحكم جيل رابع عشر
 
@@ -138,7 +174,7 @@ Before writing or editing ANY UI with Sukoon UI, you MUST read and execute the b
 معلنة (`sukoonScheduleMergeAutoV53`)، وتراجع يعاين ست مراحل
 (`SukoonUndoSwipePreview6V53`). ومهارة **design-director-pro** كاملة
 مدمجة في `skills/design-director-pro/` بنقاط دخول إلزامية لأي وكيل.
-التفاصيل: docs/V53.md — ref: v59.0.0
+التفاصيل: docs/V53.md — ref: v61.0.0
 
 ## 🌿 الجديد في v52 — عناصر تحكم جيل ثالث عشر
 
@@ -148,7 +184,7 @@ Before writing or editing ANY UI with Sukoon UI, you MUST read and execute the b
 (`SukoonRoomScheduleMergeConflictsV52`)، وتراجع يعاين خمس مراحل
 (`SukoonUndoSwipePreview5V52`). ومهارة **design-director-pro** كاملة
 مدمجة في `skills/design-director-pro/` بنقاط دخول إلزامية لأي وكيل.
-التفاصيل: docs/V52.md — ref: v59.0.0
+التفاصيل: docs/V52.md — ref: v61.0.0
 
 ## 🌿 الجديد في v51 — عناصر تحكم جيل ثاني عشر + مهارة مدمجة
 
@@ -157,7 +193,7 @@ Before writing or editing ANY UI with Sukoon UI, you MUST read and execute the b
 (`SukoonRoomScheduleMergeV51`)، وتراجع يعاين أربع مراحل
 (`SukoonUndoSwipePreview4V51`). ومهارة **design-director-pro** كاملة
 مدمجة في `skills/design-director-pro/` (٨٠٢ ملفًا) بنقاط دخول إلزامية
-لأي وكيل ذكاء اصطناعي. التفاصيل: docs/V51.md — ref: v59.0.0
+لأي وكيل ذكاء اصطناعي. التفاصيل: docs/V51.md — ref: v61.0.0
 
 ## 🌿 الجديد في v50 — عناصر تحكم جيل حادي عشر
 
@@ -169,7 +205,7 @@ Before writing or editing ANY UI with Sukoon UI, you MUST read and execute the b
 وجزيرة رجوع سحبها يعاين ثلاث مراحل
 (`SukoonUndoSwipePreview3V50`). ومراكز السفر الجماعي
 واللغة والمطبخ اتعاد تركيبها بالكنترولز.
-التفاصيل: [docs/V50.md](docs/V50.md). الاستخدام: `ref: v59.0.0`.
+التفاصيل: [docs/V50.md](docs/V50.md). الاستخدام: `ref: v61.0.0`.
 
 ## 🌿 الجديد في v49 — عناصر تحكم جيل عاشر
 
@@ -180,7 +216,7 @@ Before writing or editing ANY UI with Sukoon UI, you MUST read and execute the b
 (`SukoonRoomScheduleCopyV49`)، وجزيرة رجوع سحبها يعاين
 خطوتين لقدام (`SukoonUndoSwipePreview2V49`). ومراكز الذكاء
 المحلي والخصوصية والأوفلاين اتعاد تركيبها بالكنترولز.
-التفاصيل: [docs/V49.md](docs/V49.md). الاستخدام: `ref: v59.0.0`.
+التفاصيل: [docs/V49.md](docs/V49.md). الاستخدام: `ref: v61.0.0`.
 
 ## 🌿 الجديد في v48 — عناصر تحكم جيل تاسع
 
@@ -192,7 +228,7 @@ Before writing or editing ANY UI with Sukoon UI, you MUST read and execute the b
 الإجراء الجاي قبل التأكيد (`SukoonUndoSwipePreviewV48`).
 ومراكز الصحة النفسية والعادات واليوميات اتعاد تركيبها
 بالكنترولز.
-التفاصيل: [docs/V48.md](docs/V48.md). الاستخدام: `ref: v59.0.0`.
+التفاصيل: [docs/V48.md](docs/V48.md). الاستخدام: `ref: v61.0.0`.
 
 ## 🌿 الجديد في v47 — عناصر تحكم جيل ثامن
 
@@ -203,7 +239,7 @@ Before writing or editing ANY UI with Sukoon UI, you MUST read and execute the b
 وجزيرة رجوع بسجل مصغر وسحب متسلسل
 (`SukoonUndoIslandHistoryV47`). ومراكز الحدائق والحيوانات
 الأليفة والتطوع اتعاد تركيبها بالكنترولز.
-التفاصيل: [docs/V47.md](docs/V47.md). الاستخدام: `ref: v59.0.0`.
+التفاصيل: [docs/V47.md](docs/V47.md). الاستخدام: `ref: v61.0.0`.
 
 ## 🌿 الجديد في v46 — عناصر تحكم جيل سابع
 
@@ -213,7 +249,7 @@ Before writing or editing ANY UI with Sukoon UI, you MUST read and execute the b
 داخلها (`SukoonRoomLightMapV46`)، وجزيرة رجوع متزامنة مع
 الإعادة (`SukoonUndoIslandV46`). ومراكز الألعاب والبودكاست
 والخرائط الاجتماعية اتعاد تركيبها بالكنترولز.
-التفاصيل: [docs/V46.md](docs/V46.md). الاستخدام: `ref: v59.0.0`.
+التفاصيل: [docs/V46.md](docs/V46.md). الاستخدام: `ref: v61.0.0`.
 
 ## 🌿 الجديد في v45 — عناصر تحكم جيل سادس
 
@@ -223,7 +259,7 @@ Before writing or editing ANY UI with Sukoon UI, you MUST read and execute the b
 بالنور (`SukoonMultiRoomMapV45`)، وسجل تراجع انتقائي في
 شيت (`SukoonUndoHistorySheetV45`). ومراكز السينما والكتب
 والمتاحف اتعاد تركيبها بالكنترولز.
-التفاصيل: [docs/V45.md](docs/V45.md). الاستخدام: `ref: v59.0.0`.
+التفاصيل: [docs/V45.md](docs/V45.md). الاستخدام: `ref: v61.0.0`.
 
 ## 🌿 الجديد في v44 — عناصر تحكم جيل خامس
 
@@ -233,7 +269,7 @@ Before writing or editing ANY UI with Sukoon UI, you MUST read and execute the b
 بمعاينة خريطة غرفة (`SukoonQuadSceneRoomV44`)، وسلسلة تراجع
 متعددة جزيرتها تعرض آخر إجراء (`SukoonSeedUndoStackV44`).
 ومراكز الأخبار والرياضة والعقارات اتعاد تركيبها بالكنترولز.
-التفاصيل: [docs/V44.md](docs/V44.md). الاستخدام: `ref: v59.0.0`.
+التفاصيل: [docs/V44.md](docs/V44.md). الاستخدام: `ref: v61.0.0`.
 
 ## 🌿 الجديد في v43 — عناصر تحكم جيل رابع وبذرة ترجع
 
@@ -245,7 +281,7 @@ Before writing or editing ANY UI with Sukoon UI, you MUST read and execute the b
 (`SukoonSeedUndoV43` — reverse seed flight undo). ومراكز
 التعليم والمالية والاجتماعي اتعاد تركيبها بالكنترولز،
 ولقطات v42 المؤجلة 336–343 اتولدت أخيرًا.
-التفاصيل: [docs/V43.md](docs/V43.md). الاستخدام: `ref: v59.0.0`.
+التفاصيل: [docs/V43.md](docs/V43.md). الاستخدام: `ref: v61.0.0`.
 
 ## 🌿 الجديد في v42 — عناصر تحكم جيل تالت وطيران البذرة للجزيرة
 
@@ -257,7 +293,7 @@ Before writing or editing ANY UI with Sukoon UI, you MUST read and execute the b
 الكنترول للجزيرة (`SukoonSeedConfirmV42` — shared-element
 flight). ومراكز الصحة والسفر والأكل اتعاد تركيبها
 بالكنترولز بدل سطور الدفتر بس.
-التفاصيل: [docs/V42.md](docs/V42.md). الاستخدام: `ref: v59.0.0`.
+التفاصيل: [docs/V42.md](docs/V42.md). الاستخدام: `ref: v61.0.0`.
 
 ## 🌿 الجديد في v41 — عناصر تحكم جيل تاني وحركة بذرة موحدة
 
@@ -268,7 +304,7 @@ flight). ومراكز الصحة والسفر والأكل اتعاد تركيب
 والجزيرة (`SukoonSeedMotionV41` و`SukoonSeedIslandV41`).
 ومراكز المحفظة والموسيقى والإعدادات اتعاد تركيبها بالكنترولز
 اللمسية بدل سطور الدفتر بس.
-التفاصيل: [docs/V41.md](docs/V41.md). الاستخدام: `ref: v59.0.0`.
+التفاصيل: [docs/V41.md](docs/V41.md). الاستخدام: `ref: v61.0.0`.
 
 ## 🌿 الجديد في v40 — عناصر تحكم لمسية وإصلاح قصّ الجزيرة
 
@@ -280,7 +316,7 @@ flight). ومراكز الصحة والسفر والأكل اتعاد تركيب
 `SukoonPressCardV40`) — بذرة وبتلة وسطح صلب، من غير توهج.
 وكمان إصلاح قصّ نص حبة الجزيرة: عرض ٠٫٩٢ وسطرين بدل
 ٠٫٧٢ وسطر واحد، في كل حبوب الجزيرة.
-التفاصيل: [docs/V40.md](docs/V40.md). الاستخدام: `ref: v59.0.0`.
+التفاصيل: [docs/V40.md](docs/V40.md). الاستخدام: `ref: v61.0.0`.
 
 ## 🌿 الجديد في v39 — سينما وكتب ومتاحف وخريطة ٢٧/٢٧
 
@@ -288,7 +324,7 @@ flight). ومراكز الصحة والسفر والأكل اتعاد تركيب
 متاحف بتذاكر دخول بموعد) وقوالبها وخريطة ٢٧/٢٧، توقيت صبح
 لكل قناة، تصويت جمهور كاراوكي حي، عتبة تسعير تتعلم من
 عدالة الماضي، وإعادة تكوين بيت التوقيع الداكن القديم.
-التفاصيل: [docs/V39.md](docs/V39.md). الاستخدام: `ref: v59.0.0`.
+التفاصيل: [docs/V39.md](docs/V39.md). الاستخدام: `ref: v61.0.0`.
 
 ## 🌿 الجديد في v38 — ألعاب وبودكاست وخرائط اجتماعية وخريطة ٢٤/٢٤
 
@@ -297,7 +333,7 @@ flight). ومراكز الصحة والسفر والأكل اتعاد تركيب
 وقوالبها وخريطة ٢٤/٢٤، قناة صبح تتعلم جزيرة ضد صوت،
 كاراوكي حي بتبديل أدوار، عتبة تسعير تتكيف مع الجمهور
 ومقارنة عدالة، وإعادة تكوين الغروب الداكن القديم.
-التفاصيل: [docs/V38.md](docs/V38.md). الاستخدام: `ref: v59.0.0`.
+التفاصيل: [docs/V38.md](docs/V38.md). الاستخدام: `ref: v61.0.0`.
 
 ## 🌿 الجديد في v37 — سفر جماعي ولغة ومطبخ وخريطة ٢١/٢١
 
@@ -305,7 +341,7 @@ flight). ومراكز الصحة والسفر والأكل اتعاد تركيب
 لايتنر، مطبخ بالجرام) وقوالبها وخريطة ٢١/٢١، خطة صبح واحدة
 للجزيرة والصوت، أدوار كاراوكي جماعي عادلة، تسعير بموافقة
 جماعية وتقرير عدالة، وإعادة تكوين منتقي الإيموجي القديم.
-التفاصيل: [docs/V37.md](docs/V37.md). الاستخدام: `ref: v59.0.0`.
+التفاصيل: [docs/V37.md](docs/V37.md). الاستخدام: `ref: v61.0.0`.
 
 ## 🌿 الجديد في v36 — صحة نفسية وعادات ويوميات وخريطة ١٨/١٨
 
@@ -313,7 +349,7 @@ flight). ومراكز الصحة والسفر والأكل اتعاد تركيب
 بسلاسل، يوميات بكلمات محسوبة) وقوالبها وخريطة ١٨/١٨، تعلّم
 تأجيل صوت الصبح، كاراوكي متعدد المغنيين، تسعير بموافقة
 جمهور وسجل تدقيق، وإعادة تكوين أسوأ قفل ومحفظة قديمين.
-التفاصيل: [docs/V36.md](docs/V36.md). الاستخدام: `ref: v59.0.0`.
+التفاصيل: [docs/V36.md](docs/V36.md). الاستخدام: `ref: v61.0.0`.
 
 ## 🌿 الجديد في v35 — ذكاء محلي وخصوصية وأوفلاين وخريطة ١٥/١٥
 
@@ -322,7 +358,7 @@ flight). ومراكز الصحة والسفر والأكل اتعاد تركيب
 تخزين) وقوالبها الكاملة وخريطة كيتس ١٥/١٥، خطة صبح صوت وجزيرة،
 محاذاة كاراوكي تلقائية وDAW بعلامات كلمات، تسعير ديناميكي
 بحدود معلنة وانتظار متجاور، ودرجات سلوب لكل كيت.
-التفاصيل: [docs/V35.md](docs/V35.md). الاستخدام: `ref: v59.0.0`.
+التفاصيل: [docs/V35.md](docs/V35.md). الاستخدام: `ref: v61.0.0`.
 
 ## 🌿 الجديد في v34 — قوالب مالية وإنتاجية وخريطة ١٢/١٢
 
@@ -330,7 +366,7 @@ flight). ومراكز الصحة والسفر والأكل اتعاد تركيب
 مربوط بوقت ملخصك الفعلي مع محاكاة أسبوع (توقع معلن)، كاراوكي
 بتوقيت كلمات مقاس وDAW بملفات مربوطة، مناطق أسعار مقاعد وقائمة
 انتظار عادلة ومسح دخول جماعي، وقياس سلوب v34 باتجاهات حقيقية.
-التفاصيل: [docs/V34.md](docs/V34.md). الاستخدام: `ref: v59.0.0`.
+التفاصيل: [docs/V34.md](docs/V34.md). الاستخدام: `ref: v61.0.0`.
 
 ## 🌿 الجديد في v33 — كيتس أخبار ورياضة وعقارات وصبح يتعلم من التأخير
 
@@ -339,7 +375,7 @@ flight). ومراكز الصحة والسفر والأكل اتعاد تركيب
 فعلك على التأخير ويقترح سقفًا شخصيًا مع جدولة جزيرة وصوت،
 كاراوكي من محاذاة الدويتو وتصدير DAW، خريطة مقاعد ومسح كاميرا
 بمحوّل، وسجل درجات سلوب تاريخي بتنبيه تدهور. التفاصيل:
-[docs/V33.md](docs/V33.md). الاستخدام: `ref: v59.0.0`.
+[docs/V33.md](docs/V33.md). الاستخدام: `ref: v61.0.0`.
 
 ## 🌿 الجديد في v32 — كيتس اجتماعي وتجارة وإعلام وصبح مرتبط بالنوم
 
@@ -348,7 +384,7 @@ flight). ومراكز الصحة والسفر والأكل اتعاد تركيب
 صوتي ومحاكاة شهر للقاعدة، محاذاة دويتو تلقائية من الكلمات
 ومسارات متعددة، تذاكر مقاعد ودفتر دخول أوفلاين، وتعليق PR
 للسلوب بصور مضمّنة عبر فرع صور. التفاصيل: [docs/V32.md](docs/V32.md).
-الاستخدام: `ref: v59.0.0`.
+الاستخدام: `ref: v61.0.0`.
 
 ## 🌿 الجديد في v31 — كيتس تعليم ومالية وإنتاجية وصبح شخصي
 
@@ -357,7 +393,7 @@ flight). ومراكز الصحة والسفر والأكل اتعاد تركيب
 للقاعدة قبل تطبيقها، محاذاة دويتو بالأجزاء وتصدير WAV، تذاكر
 جمهور QR-H وجزيرة تصفيق حية، وفرق سلوب في CI بصور مظللة
 وتعليق PR. التفاصيل: [docs/V31.md](docs/V31.md).
-الاستخدام: `ref: v59.0.0`.
+الاستخدام: `ref: v61.0.0`.
 
 ## 🌿 الجديد في v30 — كيتس دفتر تفاعلية وبذرة تسمع الصبح
 
@@ -365,7 +401,7 @@ flight). ومراكز الصحة والسفر والأكل اتعاد تركيب
 لطلبات السحب، تعلّم من ملخص الصبح يقترح قواعد قنوات، محاذاة
 تسجيل دويتو وغرفة جمهور صامت، وقوالب متجر/تعليم/وكيل كاملة مع
 فحص نشر ودخان APK صريح. التفاصيل: [docs/V30.md](docs/V30.md).
-الاستخدام: `ref: v59.0.0`.
+الاستخدام: `ref: v61.0.0`.
 
 ## 🌿 الجديد في v29 — صفر تكوين قديم وبذرة في قلب الكود
 
@@ -375,13 +411,13 @@ flight). ومراكز الصحة والسفر والأكل اتعاد تركيب
 بروفة دويتو بمزامنة مرئية وحزمة WebSocket اختيارية، QR بتصحيح
 H وبذرة ذهبية في النص وفحص استضافة روابط التطبيق، وقالبا تطبيق
 موسيقى ومحفظة كاملان مع فحص ما قبل نشر آلي. التفاصيل:
-[docs/V29.md](docs/V29.md). الاستخدام: `ref: v59.0.0`.
+[docs/V29.md](docs/V29.md). الاستخدام: `ref: v61.0.0`.
 
 **v28:** ١٢ شاشة فرعية (محفظة/وكيل/كيتس) دفترًا (٩٦ ← ٢٢ من
 ٣٦٠)، أرشيف داكن بتباين مقاس، بوابة CI ضد السلوب بكشف أكوام
 متساوية، تعلم من كلام المستخدم، مزامنة ساعة دويتو، QR وروابط
 تطبيق، وZIP مضغوط. التفاصيل: [docs/V28.md](docs/V28.md).
-الاستخدام: `ref: v59.0.0`.
+الاستخدام: `ref: v61.0.0`.
 
 ## 🌿 الجديد في v27 — ضد السلوب في كل شاشة
 
@@ -393,7 +429,7 @@ H وبذرة ذهبية في النص وفحص استضافة روابط الت�
 حقيقية وفحص بناء (والمشروع المولّد اتحلل فعليًا بـ
 `dart analyze`). زجاج وظيفي فقط وأسطح صلبة، بلا توهج.
 التفاصيل: [docs/V27.md](docs/V27.md) و[docs/ANTI_SLOP.md](docs/ANTI_SLOP.md).
-الاستخدام: `ref: v59.0.0`.
+الاستخدام: `ref: v61.0.0`.
 
 ## 🌿 الجديد في v25 — قرارات مفسّرة وليل متصل
 
@@ -403,9 +439,9 @@ H وبذرة ذهبية في النص وفحص استضافة روابط الت�
 محاذاة ترجمة كلمات ودويتو عن بُعد وملف ذوق أسبوعي، أنشطة
 حية وصول بثقة ونبض وطبخ بالصوت، واستوديو يولّد حزمة مشروع
 ZIP كاملة بأيقونات وباتشات مانيفست. التفاصيل:
-[docs/V25.md](docs/V25.md). الاستخدام: `ref: v59.0.0`.
+[docs/V25.md](docs/V25.md). الاستخدام: `ref: v61.0.0`.
 
-**v26:** تدقيق ضد السلوب بمنهج design-director (١٥ بندًا، زجاج وظيفي فقط)، تعلم من الرفض وخط «ماذا لو»، دين نوم، غرف دويتو، وصول متعدد الوسائط، ومشروع Flutter كامل من وصفة مع فحص ما قبل النشر. التفاصيل: [docs/V26.md](docs/V26.md) و[docs/ANTI_SLOP.md](docs/ANTI_SLOP.md). الاستخدام: `ref: v59.0.0`.
+**v26:** تدقيق ضد السلوب بمنهج design-director (١٥ بندًا، زجاج وظيفي فقط)، تعلم من الرفض وخط «ماذا لو»، دين نوم، غرف دويتو، وصول متعدد الوسائط، ومشروع Flutter كامل من وصفة مع فحص ما قبل النشر. التفاصيل: [docs/V26.md](docs/V26.md) و[docs/ANTI_SLOP.md](docs/ANTI_SLOP.md). الاستخدام: `ref: v61.0.0`.
 
 ## 🌙 الجديد في v24 — الإشعار في وقته ومساء هادئ
 
@@ -414,7 +450,7 @@ ZIP كاملة بأيقونات وباتشات مانيفست. التفاصيل:
 سريعة جزيرة تتعلّم، كلمات بترجمة ودويتو وقوائم تتعلّم التخطي،
 أنشطة حية توصيل/تمرين/طبخ برابط مشاركة، واستوديو يولّد
 أيقونات PNG حقيقية ويفحص دمج المانيفست. التفاصيل:
-[docs/V24.md](docs/V24.md). الاستخدام: `ref: v59.0.0`.
+[docs/V24.md](docs/V24.md). الاستخدام: `ref: v61.0.0`.
 
 ## 🎧 الجديد في v21 — وسائط وإشعارات نظام مكتملة
 
@@ -428,7 +464,7 @@ ZIP كاملة بأيقونات وباتشات مانيفست. التفاصيل:
 (النظام مالكه)، والقوالب الأصلية مراجعة فقط غير مترجمة هنا،
 وبيانات الأطقم محاكاة. التفاصيل: [docs/V21.md](docs/V21.md) ·
 [docs/MEDIA_NOTIFICATIONS.md](docs/MEDIA_NOTIFICATIONS.md).
-الاستخدام: `ref: v59.0.0`.
+الاستخدام: `ref: v61.0.0`.
 
 ## 🫧 الجديد في v14 — Glass Island (هوية v3)
 
@@ -442,7 +478,7 @@ Toggle/Slider/Input/Chip/Dock` + `SukoonIslandV4` +
 ivory/sage/onyx-olive/midnight glass. الويب بتماثل كامل: أصناف
 `sk-glass-*` ومكونات React (`SukoonGlassSurface/Button/Island/Dock…`)
 مع بديل صلب عند تقليل الشفافية. القواعد: [docs/IDENTITY_V3.md](docs/IDENTITY_V3.md)
-· التفاصيل: [docs/V14.md](docs/V14.md). الاستخدام: `ref: v59.0.0`.
+· التفاصيل: [docs/V14.md](docs/V14.md). الاستخدام: `ref: v61.0.0`.
 
 ## 🔤 الجديد في v12 — خطوط كثيرة ومكتبات أكثر واحترافية
 
@@ -1366,4 +1402,4 @@ endorsed by Google or Apple.
 انظر `docs/IDENTITY_V2.md` و`docs/V13.md`. Lottie موسّع بـ12
 أنيميشن أصلية ومحرّر (`docs/LOTTIE.md`)، سلاسة `SukoonSmooth`
 (`docs/PERFORMANCE.md`)، وحزم جديدة: motion_plus، ml،
-backend_plus، maps_plus. الاستخدام: `ref: v59.0.0`.
+backend_plus، maps_plus. الاستخدام: `ref: v61.0.0`.

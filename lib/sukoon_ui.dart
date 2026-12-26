@@ -712,3 +712,28 @@ export 'src/sukoon/v58/sukoon_controls_v58.dart';
 // seed-dots). Anti-slop skill embedded complete at
 // skills/design-director-pro/ — read it before any UI.
 export 'src/sukoon/v59/sukoon_controls_v59.dart';
+
+// Sukoon UI v60: controls generation 21 (eleven-room live
+// scene island rows ٦+٥, ten-file export bundle with Arabic
+// README.md + CHANGELOG.md + CONTRIBUTING.md + SECURITY.md +
+// CODE_OF_CONDUCT.md + SUPPORT.md + GOVERNANCE.md + data.csv +
+// report.md + manifest fingerprints covering GOVERNANCE,
+// schedule merge learning per room + slot + weekday + season +
+// weather + time bucket, thirteen-stage compact undo swipe
+// preview with always-visible counter naming the current stage
+// above thirteen mini seed-dots). Anti-slop skill embedded
+// complete at skills/design-director-pro/ — read it before any UI.
+export 'src/sukoon/v60/sukoon_controls_v60.dart';
+
+// Sukoon UI v61: controls generation 22 (twelve-room live
+// scene island rows ٦+٦, eleven-file export bundle with Arabic
+// README.md + CHANGELOG.md + CONTRIBUTING.md + SECURITY.md +
+// CODE_OF_CONDUCT.md + SUPPORT.md + GOVERNANCE.md + FUNDING.yml
+// commented funding template + data.csv + report.md + manifest
+// fingerprints covering FUNDING.yml, schedule merge learning
+// per room + slot + weekday + season + weather + time bucket +
+// presence, fourteen-stage compact undo swipe preview with
+// always-visible counter naming the current stage above
+// fourteen mini seed-dots). Anti-slop skill embedded complete
+// at skills/design-director-pro/ — read it before any UI.
+export 'src/sukoon/v61/sukoon_controls_v61.dart';
