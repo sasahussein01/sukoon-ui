@@ -1,0 +1,223 @@
+name: Slop visual diff
+
+# PR screenshot diff (tool/slop_diff.py): compares the PR head's
+# screenshots against the base branch's, generates shaded diff
+# PNGs (sage = changed, red = new slop / removed, unchanged
+# dimmed), uploads them as the slop-diff artifact, and posts /
+# updates one marker-tagged PR comment via the gh CLI.
+#
+# Baseline-known slop (already failing on the base branch, no new
+# finding category) is listed in the comment but does not fail
+# the gate; only new slop / added-slop / removed / errors do.
+#
+# Honest no-baseline behaviour: if the base branch has no
+# screenshots yet, there is no pixel diff to show — current
+# screenshots are judged as newly added (must pass the checker
+# alone) and the comment says exactly that. If neither side has
+# screenshots, the comment says nothing was compared; a green
+# check here is never presented as proof the UI is clean.
+#
+# GitHub cannot embed artifact images in a PR comment, so the
+# comment lists diff paths inside the artifact and links the run;
+# download the artifact to view the shaded PNGs.
+#
+# Scope: PRs touching screenshots or the diff tooling itself.
+# Code-only UI changes without screenshot updates are the slop
+# gate's job (.github/workflows/slop-gate.yml).
+
+on:
+  pull_request:
+    branches: [main, master]
+    paths:
+      - "screenshots/**"
+      - "docs/screenshots/**"
+      - "tool/slop_diff.py"
+      - "tool/slop_checker.py"
+      - "tool/test_slop_diff.py"
+      - ".github/workflows/slop-diff.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: slop-diff-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  slop-diff:
+    name: Slop visual diff (baseline vs PR screenshots)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Checkout PR head
+        uses: actions/checkout@v4
+      # Base-branch screenshots only (sparse): the baseline half
+      # of the diff. Missing dirs on the base are fine — the
+      # resolve step below detects that and runs honestly.
+      - name: Checkout base screenshots (baseline)
+        if: github.event_name == 'pull_request'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: _slop_base
+          sparse-checkout: |
+            screenshots
+            docs/screenshots
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Optional fast PNG decode; stdlib decoder is the fallback.
+      - name: Install Pillow (optional checker fast path)
+        continue-on-error: true
+        run: python3 -m pip install --quiet pillow
+      - name: Slop diff unit tests (generated fixtures)
+        run: python3 tool/test_slop_diff.py
+      - name: Resolve baseline / current screenshot dirs
+        id: dirs
+        shell: bash
+        run: |
+          set -u
+          pick_dir() {
+            # $1 = root prefix ("" for head, "_slop_base/" for base)
+            for dir in screenshots docs/screenshots; do
+              if [ -d "$1$dir" ] && \
+                 [ -n "$(find "$1$dir" -name '*.png' -print -quit)" ]; then
+                echo "$1$dir"
+                return
+              fi
+            done
+            echo ""
+          }
+          current_dir="$(pick_dir "")"
+          baseline_dir="$(pick_dir "_slop_base/")"
+          baseline_missing=false
+          if [ -z "$baseline_dir" ]; then
+            baseline_missing=true
+            baseline_dir="_slop_empty_baseline"
+            mkdir -p "$baseline_dir"
+            echo "::warning::no baseline screenshots on the base" \
+              "branch — current screenshots will be judged as" \
+              "added; no pixel diff is possible yet"
+          fi
+          if [ -z "$current_dir" ]; then
+            current_dir="_slop_empty_current"
+            mkdir -p "$current_dir"
+            if [ "$baseline_missing" = "true" ]; then
+              echo "::warning::no screenshots on either side —" \
+                "nothing to compare (not a clean bill of health)"
+            else
+              echo "::warning::PR removed every screenshot —" \
+                "baseline files will report as removed"
+            fi
+          fi
+          echo "baseline: $baseline_dir (missing=$baseline_missing)"
+          echo "current:  $current_dir"
+          {
+            echo "baseline_dir=$baseline_dir"
+            echo "current_dir=$current_dir"
+            echo "baseline_missing=$baseline_missing"
+          } >> "$GITHUB_OUTPUT"
+      # continue-on-error so artifact + comment always land; the
+      # gate verdict is enforced in the final step.
+      - name: Run slop diff (shaded images + PR comment Markdown)
+        id: slop-diff
+        shell: bash
+        continue-on-error: true
+        env:
+          BASELINE_DIR: ${{ steps.dirs.outputs.baseline_dir }}
+          CURRENT_DIR: ${{ steps.dirs.outputs.current_dir }}
+          BASELINE_MISSING: ${{ steps.dirs.outputs.baseline_missing }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -u
+          extra=()
+          if [ "$BASELINE_MISSING" = "true" ]; then
+            extra+=(--allow-missing-baseline --baseline-missing)
+          fi
+          # One run produces JSON + comment + Markdown + images;
+          # the human summary is rendered back from the JSON so
+          # screenshots are only decoded/analysed once.
+          python3 tool/slop_diff.py "$BASELINE_DIR" "$CURRENT_DIR" \
+            --json \
+            --diff-dir slop-diff-images \
+            --diff-mode side-by-side \
+            --diff-max-width 1600 \
+            --pr-comment slop-diff-comment.md \
+            --md slop-diff.md \
+            --artifact-name slop-diff \
+            --run-url "$RUN_URL" \
+            "${extra[@]}" > slop-diff.json
+          status=$?
+          python3 -c "import json, sys; sys.path.insert(0, 'tool'); \
+            import slop_diff as sd; \
+            d = json.load(open('slop-diff.json')); \
+            print(sd.human_report(d['results'], d['summary']))" \
+            | tee slop-diff.txt
+          cat slop-diff-comment.md >> "$GITHUB_STEP_SUMMARY"
+          exit $status
+      - name: Upload slop diff artifact (images + reports)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: slop-diff
+          path: |
+            slop-diff-images/
+            slop-diff-comment.md
+            slop-diff.md
+            slop-diff.json
+            slop-diff.txt
+          if-no-files-found: warn
+          retention-days: 14
+      # Post or update the single marker-tagged comment via gh.
+      # Fork PRs get a read-only token, so commenting is skipped
+      # there (artifact + step summary still carry the report).
+      - name: Post / update PR comment (gh CLI)
+        if: >-
+          always() && github.event_name == 'pull_request' &&
+          github.event.pull_request.head.repo.full_name ==
+          github.repository &&
+          hashFiles('slop-diff-comment.md') != ''
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          set -eu
+          marker='<!-- sukoon-slop-diff -->'
+          comment_id="$(gh api \
+            "repos/$GH_REPO/issues/$PR_NUMBER/comments" \
+            --paginate \
+            --jq "[.[] | select(.body | contains(\"$marker\"))][0].id // empty")"
+          if [ -n "$comment_id" ]; then
+            echo "updating existing slop-diff comment $comment_id"
+            gh api -X PATCH \
+              "repos/$GH_REPO/issues/comments/$comment_id" \
+              -F body=@slop-diff-comment.md > /dev/null
+          else
+            echo "posting new slop-diff comment"
+            gh pr comment "$PR_NUMBER" \
+              --body-file slop-diff-comment.md
+          fi
+      - name: Note fork PR (comment skipped, artifact only)
+        if: >-
+          always() && github.event_name == 'pull_request' &&
+          github.event.pull_request.head.repo.full_name !=
+          github.repository
+        run: |
+          echo "::warning::fork PR: token is read-only, so no PR" \
+            "comment was posted — see the slop-diff artifact and" \
+            "the step summary for the diff report"
+      - name: Fail on new slop
+        if: steps.slop-diff.outcome == 'failure'
+        run: |
+          echo "::error::slop visual diff: new slop / added-slop /" \
+            "removed / error (see the PR comment and the" \
+            "slop-diff artifact). Baseline-known files do not" \
+            "fail this gate."
+          exit 1

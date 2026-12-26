@@ -15,10 +15,9 @@ import 'v14_screens.dart';
 import 'v15_screens.dart';
 import 'v16_screens.dart';
 import 'v17_screens.dart';
-import 'v28_screens.dart';
-import 'v29_project_screens.dart';
 import 'v29_screens.dart';
-import 'v29_smart_screens.dart';
+import 'v30_kits_screens.dart';
+import 'v31_screens.dart';
 
 void main() => runApp(const SukoonDemoApp());
 
@@ -45,7 +44,6 @@ Widget _v29Row(
   );
 }
 
-
 class SukoonDemoApp extends StatefulWidget {
   const SukoonDemoApp({super.key});
 
@@ -61,34 +59,25 @@ class _SukoonDemoAppState extends State<SukoonDemoApp> {
   @override
   Widget build(BuildContext context) {
     final screens = <Widget>[
-      // v29 leads: zero legacy composition + voice scheduling,
-      // rehearsal sync, QR-H seed, templates. v28 hub stays
-      // reachable from the archive rows inside earlier hubs.
-      V29HubScreen(
+      // v31 leads: education/finance/productivity kits, personal
+      // summary time, duet segments, audience tickets, templates.
+      V31HubScreen(
         extraTiles: [
           _v29Row(
             context,
-            '07',
-            'صوت وجدولة وبروفة وQR ببذرة',
-            '٤ شاشات',
-            'كلامك يجدول الإشعارات ويلخص الصبح، ومزامنة بروفة مرئية',
-            const SukoonV29SmartHubScreen(),
-          ),
-          _v29Row(
-            context,
             '08',
-            'قوالب موسيقى ومحفظة وفحص نشر',
-            '٢٠ ملفًا',
-            'مشروع كامل من قالب، وفحص ما قبل نشر بدرجة من ١٠٠',
-            const SukoonV29ProjectHubScreen(),
+            'مركز v30 — كيتس صحة وسفر وطعام',
+            'v30',
+            'دفاتر تفاعلية وفرق سلوب وقوالب متجر وتعليم ووكيل',
+            const V30KitsHubScreen(),
           ),
           _v29Row(
             context,
             '09',
-            'مركز v28 — الشاشات الفرعية والأرشيف الداكن',
-            'v28',
-            'محفظة ووكيل وكيتس بدفتر تحريري',
-            const V28HubScreen(),
+            'مركز v29 — صفر تكوين قديم',
+            'v29',
+            'إعدادات وملف وبحث ومتجر بدفتر تحريري',
+            const V29HubScreen(),
           ),
         ],
       ),
@@ -485,45 +474,153 @@ class HomeScreen extends StatelessWidget {
             runSpacing: 10,
             children: [
               for (final item in <(IconData, String, Widget)>[
-                (Icons.auto_awesome_rounded, 'هدوء أكبر v17', const V17HubScreen()),
-                (Icons.photo_library_rounded, 'خلفية من صورتك', const V17PhotoBackdropScreen()),
-                (Icons.account_balance_rounded, 'بنك v2', const SukoonBankingKitV17()),
-                (Icons.account_balance_wallet_rounded, 'محفظة v2', const SukoonWalletKitV17()),
+                (
+                  Icons.auto_awesome_rounded,
+                  'هدوء أكبر v17',
+                  const V17HubScreen(),
+                ),
+                (
+                  Icons.photo_library_rounded,
+                  'خلفية من صورتك',
+                  const V17PhotoBackdropScreen(),
+                ),
+                (
+                  Icons.account_balance_rounded,
+                  'بنك v2',
+                  const SukoonBankingKitV17(),
+                ),
+                (
+                  Icons.account_balance_wallet_rounded,
+                  'محفظة v2',
+                  const SukoonWalletKitV17(),
+                ),
                 (Icons.favorite_rounded, 'صحة v2', const SukoonHealthKitV17()),
                 (Icons.bedtime_rounded, 'نوم هادئ', const SukoonSleepKitV17()),
-                (Icons.school_rounded, 'تعلّم v2', const SukoonLearningKitV17()),
-                (Icons.people_rounded, 'اجتماعي v2', const SukoonSocialKitV17()),
-                (Icons.palette_rounded, 'استوديو ثيمات v17', const V17ThemeStudioScreen()),
-                (Icons.share_rounded, 'معرض الوصفات', const V17RecipeGalleryScreen()),
-                (Icons.blur_on_rounded, 'انكسار الشيدر', const V17RefractionScreen()),
+                (
+                  Icons.school_rounded,
+                  'تعلّم v2',
+                  const SukoonLearningKitV17(),
+                ),
+                (
+                  Icons.people_rounded,
+                  'اجتماعي v2',
+                  const SukoonSocialKitV17(),
+                ),
+                (
+                  Icons.palette_rounded,
+                  'استوديو ثيمات v17',
+                  const V17ThemeStudioScreen(),
+                ),
+                (
+                  Icons.share_rounded,
+                  'معرض الوصفات',
+                  const V17RecipeGalleryScreen(),
+                ),
+                (
+                  Icons.blur_on_rounded,
+                  'انكسار الشيدر',
+                  const V17RefractionScreen(),
+                ),
                 (Icons.spa_rounded, 'هدوء أعمق v16', const V16HubScreen()),
-                (Icons.eco_rounded, 'هوية وجزيرة تمرير', const V16IdentityScreen()),
-                (Icons.flight_takeoff_rounded, 'سفر وحجز زجاجي', const V16TravelScreen()),
-                (Icons.delivery_dining_rounded, 'توصيل طعام زجاجي', const V16FoodScreen()),
-                (Icons.photo_camera_rounded, 'كاميرا زجاجية', const V16CameraScreen()),
+                (
+                  Icons.eco_rounded,
+                  'هوية وجزيرة تمرير',
+                  const V16IdentityScreen(),
+                ),
+                (
+                  Icons.flight_takeoff_rounded,
+                  'سفر وحجز زجاجي',
+                  const V16TravelScreen(),
+                ),
+                (
+                  Icons.delivery_dining_rounded,
+                  'توصيل طعام زجاجي',
+                  const V16FoodScreen(),
+                ),
+                (
+                  Icons.photo_camera_rounded,
+                  'كاميرا زجاجية',
+                  const V16CameraScreen(),
+                ),
                 (Icons.map_rounded, 'خرائط زجاجية', const V16MapsScreen()),
-                (Icons.tune_rounded, 'استوديو الجزيرة v5', const V16StudioScreen()),
+                (
+                  Icons.tune_rounded,
+                  'استوديو الجزيرة v5',
+                  const V16StudioScreen(),
+                ),
                 (Icons.blur_on_rounded, 'زجاج أعمق v15', const V15HubScreen()),
-                (Icons.call_rounded, 'جزيرة v5', const V15IslandGalleryScreen()),
-                (Icons.widgets_rounded, 'عناصر زجاجية v15', const V15ComponentsScreen()),
-                (Icons.music_note_rounded, 'موسيقى زجاجية', const V15MusicScreen()),
+                (
+                  Icons.call_rounded,
+                  'جزيرة v5',
+                  const V15IslandGalleryScreen(),
+                ),
+                (
+                  Icons.widgets_rounded,
+                  'عناصر زجاجية v15',
+                  const V15ComponentsScreen(),
+                ),
+                (
+                  Icons.music_note_rounded,
+                  'موسيقى زجاجية',
+                  const V15MusicScreen(),
+                ),
                 (Icons.favorite_rounded, 'صحة زجاجية', const V15HealthScreen()),
-                (Icons.home_rounded, 'منزل ذكي زجاجي', const V15HomeKitScreen()),
-                (Icons.account_balance_rounded, 'بنك زجاجي', const V15BankingScreen()),
-                (Icons.people_rounded, 'اجتماعي زجاجي', const V15SocialScreen()),
-                (Icons.school_rounded, 'تعلّم زجاجي', const V15LearningScreen()),
+                (
+                  Icons.home_rounded,
+                  'منزل ذكي زجاجي',
+                  const V15HomeKitScreen(),
+                ),
+                (
+                  Icons.account_balance_rounded,
+                  'بنك زجاجي',
+                  const V15BankingScreen(),
+                ),
+                (
+                  Icons.people_rounded,
+                  'اجتماعي زجاجي',
+                  const V15SocialScreen(),
+                ),
+                (
+                  Icons.school_rounded,
+                  'تعلّم زجاجي',
+                  const V15LearningScreen(),
+                ),
                 (Icons.blur_on_rounded, 'زجاج سكون v14', const V14HubScreen()),
                 (Icons.auto_awesome_rounded, 'هوية v13', const V13HubScreen()),
-                (Icons.font_download_rounded, 'خطوط ومكتبات v12', const V12HubScreen()),
-                (Icons.text_fields_rounded, 'استوديو الخطوط', const FontsScreenV12()),
+                (
+                  Icons.font_download_rounded,
+                  'خطوط ومكتبات v12',
+                  const V12HubScreen(),
+                ),
+                (
+                  Icons.text_fields_rounded,
+                  'استوديو الخطوط',
+                  const FontsScreenV12(),
+                ),
                 (Icons.auto_awesome_rounded, 'فخامة v11', const V11HubScreen()),
-                (Icons.extension_outlined, 'التكاملات', const IntegrationsScreenV10()),
-                (Icons.fingerprint_rounded, 'تكاملات حية', const IntegrationsShowcaseV10()),
+                (
+                  Icons.extension_outlined,
+                  'التكاملات',
+                  const IntegrationsScreenV10(),
+                ),
+                (
+                  Icons.fingerprint_rounded,
+                  'تكاملات حية',
+                  const IntegrationsShowcaseV10(),
+                ),
                 (Icons.smart_toy_outlined, 'الوكيل', const AgentScreenV9()),
-                (Icons.interests_outlined, 'العلامات', const BrandIconsScreenV9()),
+                (
+                  Icons.interests_outlined,
+                  'العلامات',
+                  const BrandIconsScreenV9(),
+                ),
                 (Icons.link_rounded, 'ربط الحسابات', const ConnectScreenV9()),
                 (Icons.grid_view_rounded, 'اكتشف', const MasonryScreenV9()),
-                (Icons.notifications_active_outlined, 'جزيرة الشعارات', const IslandLogosScreenV9()),
+                (
+                  Icons.notifications_active_outlined,
+                  'جزيرة الشعارات',
+                  const IslandLogosScreenV9(),
+                ),
                 (Icons.devices_rounded, 'المنصات', const PlatformsScreen()),
                 (Icons.hub_outlined, 'وحدات v7', const V7HubScreen()),
                 (Icons.waves_rounded, 'الجزيرة', const IslandScreen()),
@@ -1675,10 +1772,7 @@ class WalletCard extends StatelessWidget {
               children: [
                 const Text(
                   '•••• 4281',
-                  style: TextStyle(
-                    color: Colors.white70,
-                    fontSize: 15,
-                  ),
+                  style: TextStyle(color: Colors.white70, fontSize: 15),
                 ),
                 const Spacer(),
                 SukoonPressable(

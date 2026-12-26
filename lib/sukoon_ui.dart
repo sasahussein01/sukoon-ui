@@ -508,3 +508,21 @@ export 'src/sukoon/v28/sukoon_project_deflate_v28.dart';
 export 'src/sukoon/v29/sukoon_remaining_subscreens_v29.dart';
 export 'src/sukoon/v29/sukoon_smart_v29.dart';
 export 'src/sukoon/v29/sukoon_project_templates_v29.dart';
+
+// Sukoon UI v30: deeper health/travel/food kits as interactive
+// ledgers with exact money, slop visual diff for PR screenshots,
+// voice scheduling that learns from morning open/ignore, duet
+// recording alignment + silent audience room, store/education/
+// AI-agent project templates + pre-publish APK smoke model.
+// Anti-slop, no glow.
+export 'src/sukoon/v30/sukoon_kits_v30.dart';
+export 'src/sukoon/v30/sukoon_smart_v30.dart';
+export 'src/sukoon/v30/sukoon_templates_v30.dart';
+
+// Sukoon UI v31: education/finance/productivity interactive ledger
+// kits, health/travel/food project templates, personal summary time
+// + rule week simulation, duet segment alignment + WAV adapter,
+// audience QR-H tickets + live clap island. Anti-slop, no glow.
+export 'src/sukoon/v31/sukoon_kits_v31.dart';
+export 'src/sukoon/v31/sukoon_smart_v31.dart';
+export 'src/sukoon/v31/sukoon_templates_v31.dart';

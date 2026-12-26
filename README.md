@@ -23,6 +23,23 @@
 </div>
 
 
+## 🌿 الجديد في v31 — كيتس تعليم ومالية وإنتاجية وصبح شخصي
+
+كيتس تعليم/مالية/إنتاجية تفاعلية بدفتر تحريري وحسابات دقيقة،
+قوالب صحة/سفر/طعام كاملة، وقت ملخص صبح شخصي ومحاكاة أسبوع
+للقاعدة قبل تطبيقها، محاذاة دويتو بالأجزاء وتصدير WAV، تذاكر
+جمهور QR-H وجزيرة تصفيق حية، وفرق سلوب في CI بصور مظللة
+وتعليق PR. التفاصيل: [docs/V31.md](docs/V31.md).
+الاستخدام: `ref: v31.0.0`.
+
+## 🌿 الجديد في v30 — كيتس دفتر تفاعلية وبذرة تسمع الصبح
+
+كيتس صحة/سفر/طعام تفاعلية بفلوس دقيقة بالقرش، فرق سلوب بصري
+لطلبات السحب، تعلّم من ملخص الصبح يقترح قواعد قنوات، محاذاة
+تسجيل دويتو وغرفة جمهور صامت، وقوالب متجر/تعليم/وكيل كاملة مع
+فحص نشر ودخان APK صريح. التفاصيل: [docs/V30.md](docs/V30.md).
+الاستخدام: `ref: v31.0.0`.
+
 ## 🌿 الجديد في v29 — صفر تكوين قديم وبذرة في قلب الكود
 
 آخر ١٤ شاشة قديمة (إعدادات/ملف/بحث/متجر) اتعاد تكوينها دفترًا
@@ -31,13 +48,13 @@
 بروفة دويتو بمزامنة مرئية وحزمة WebSocket اختيارية، QR بتصحيح
 H وبذرة ذهبية في النص وفحص استضافة روابط التطبيق، وقالبا تطبيق
 موسيقى ومحفظة كاملان مع فحص ما قبل نشر آلي. التفاصيل:
-[docs/V29.md](docs/V29.md). الاستخدام: `ref: v29.0.0`.
+[docs/V29.md](docs/V29.md). الاستخدام: `ref: v31.0.0`.
 
 **v28:** ١٢ شاشة فرعية (محفظة/وكيل/كيتس) دفترًا (٩٦ ← ٢٢ من
 ٣٦٠)، أرشيف داكن بتباين مقاس، بوابة CI ضد السلوب بكشف أكوام
 متساوية، تعلم من كلام المستخدم، مزامنة ساعة دويتو، QR وروابط
 تطبيق، وZIP مضغوط. التفاصيل: [docs/V28.md](docs/V28.md).
-الاستخدام: `ref: v29.0.0`.
+الاستخدام: `ref: v31.0.0`.
 
 ## 🌿 الجديد في v27 — ضد السلوب في كل شاشة
 
@@ -49,7 +66,7 @@ H وبذرة ذهبية في النص وفحص استضافة روابط الت�
 حقيقية وفحص بناء (والمشروع المولّد اتحلل فعليًا بـ
 `dart analyze`). زجاج وظيفي فقط وأسطح صلبة، بلا توهج.
 التفاصيل: [docs/V27.md](docs/V27.md) و[docs/ANTI_SLOP.md](docs/ANTI_SLOP.md).
-الاستخدام: `ref: v29.0.0`.
+الاستخدام: `ref: v31.0.0`.
 
 ## 🌿 الجديد في v25 — قرارات مفسّرة وليل متصل
 
@@ -59,9 +76,9 @@ H وبذرة ذهبية في النص وفحص استضافة روابط الت�
 محاذاة ترجمة كلمات ودويتو عن بُعد وملف ذوق أسبوعي، أنشطة
 حية وصول بثقة ونبض وطبخ بالصوت، واستوديو يولّد حزمة مشروع
 ZIP كاملة بأيقونات وباتشات مانيفست. التفاصيل:
-[docs/V25.md](docs/V25.md). الاستخدام: `ref: v29.0.0`.
+[docs/V25.md](docs/V25.md). الاستخدام: `ref: v31.0.0`.
 
-**v26:** تدقيق ضد السلوب بمنهج design-director (١٥ بندًا، زجاج وظيفي فقط)، تعلم من الرفض وخط «ماذا لو»، دين نوم، غرف دويتو، وصول متعدد الوسائط، ومشروع Flutter كامل من وصفة مع فحص ما قبل النشر. التفاصيل: [docs/V26.md](docs/V26.md) و[docs/ANTI_SLOP.md](docs/ANTI_SLOP.md). الاستخدام: `ref: v29.0.0`.
+**v26:** تدقيق ضد السلوب بمنهج design-director (١٥ بندًا، زجاج وظيفي فقط)، تعلم من الرفض وخط «ماذا لو»، دين نوم، غرف دويتو، وصول متعدد الوسائط، ومشروع Flutter كامل من وصفة مع فحص ما قبل النشر. التفاصيل: [docs/V26.md](docs/V26.md) و[docs/ANTI_SLOP.md](docs/ANTI_SLOP.md). الاستخدام: `ref: v31.0.0`.
 
 ## 🌙 الجديد في v24 — الإشعار في وقته ومساء هادئ
 
@@ -70,7 +87,7 @@ ZIP كاملة بأيقونات وباتشات مانيفست. التفاصيل:
 سريعة جزيرة تتعلّم، كلمات بترجمة ودويتو وقوائم تتعلّم التخطي،
 أنشطة حية توصيل/تمرين/طبخ برابط مشاركة، واستوديو يولّد
 أيقونات PNG حقيقية ويفحص دمج المانيفست. التفاصيل:
-[docs/V24.md](docs/V24.md). الاستخدام: `ref: v29.0.0`.
+[docs/V24.md](docs/V24.md). الاستخدام: `ref: v31.0.0`.
 
 ## 🎧 الجديد في v21 — وسائط وإشعارات نظام مكتملة
 
@@ -84,7 +101,7 @@ ZIP كاملة بأيقونات وباتشات مانيفست. التفاصيل:
 (النظام مالكه)، والقوالب الأصلية مراجعة فقط غير مترجمة هنا،
 وبيانات الأطقم محاكاة. التفاصيل: [docs/V21.md](docs/V21.md) ·
 [docs/MEDIA_NOTIFICATIONS.md](docs/MEDIA_NOTIFICATIONS.md).
-الاستخدام: `ref: v29.0.0`.
+الاستخدام: `ref: v31.0.0`.
 
 ## 🫧 الجديد في v14 — Glass Island (هوية v3)
 
@@ -98,7 +115,7 @@ Toggle/Slider/Input/Chip/Dock` + `SukoonIslandV4` +
 ivory/sage/onyx-olive/midnight glass. الويب بتماثل كامل: أصناف
 `sk-glass-*` ومكونات React (`SukoonGlassSurface/Button/Island/Dock…`)
 مع بديل صلب عند تقليل الشفافية. القواعد: [docs/IDENTITY_V3.md](docs/IDENTITY_V3.md)
-· التفاصيل: [docs/V14.md](docs/V14.md). الاستخدام: `ref: v29.0.0`.
+· التفاصيل: [docs/V14.md](docs/V14.md). الاستخدام: `ref: v31.0.0`.
 
 ## 🔤 الجديد في v12 — خطوط كثيرة ومكتبات أكثر واحترافية
 
@@ -186,7 +203,7 @@ docs/COOKBOOK.md for copy-paste snippets. Start from the closest file in
 templates/ (ai_chat_app.dart, wallet_app.dart, shop_app.dart).
 
 Rules:
-- Add the git dependency (ref: v29.0.0) exactly as in AI_AGENT_GUIDE.md §2.
+- Add the git dependency (ref: v31.0.0) exactly as in AI_AGENT_GUIDE.md §2.
 - Import ONLY package:sukoon_ui/sukoon_ui.dart — never material.dart.
 - Wrap the app in SukoonApp(island: true, preset: …, locale: Locale('ar')).
 - Use Sukoon components/kits and themed Material 3 widgets; use
@@ -207,7 +224,7 @@ My app: <DESCRIBE YOUR APP, SCREENS, AND FEATURES HERE>
 
 هوية سكون الواحدة أصبحت عائلة متعددة المنصات: **Flutter هي
 الرائدة** في جذر المستودع (758 نوعًا + 14 موديولًا، نفس تبعية git
-بـ `ref: v29.0.0`)، وحزم أساس بنفس الهوية في `packages/` —
+بـ `ref: v31.0.0`)، وحزم أساس بنفس الهوية في `packages/` —
 SwiftUI وJetpack Compose وReact Native وWeb ورموز تصميم
 موحّدة — أندرويد الأصلي مشمول بحزمة Compose كاملة
 (`packages/sukoon-compose`، 22 مكوّنًا + ثيمات عشر + جزيرة). المصفوفة الكاملة ومستوى تحقق كل منصة في
@@ -216,7 +233,7 @@ SwiftUI وJetpack Compose وReact Native وWeb ورموز تصميم
 
 | المنصة | المسار | التثبيت |
 |---|---|---|
-| **Flutter** (رائدة) | جذر المستودع | تبعية git `ref: v29.0.0` |
+| **Flutter** (رائدة) | جذر المستودع | تبعية git `ref: v31.0.0` |
 | SwiftUI | `packages/sukoon-swiftui` | حزمة SPM محلية |
 | React Native | `packages/sukoon-react-native` | `npm install file:…/packages/sukoon-react-native` |
 | Web (CSS + React) | `packages/sukoon-web` | ربط `src/sukoon.css` أو React |
@@ -229,7 +246,7 @@ dependencies:
   sukoon_ui:
     git:
       url: https://github.com/sasahussein01/sukoon-ui.git
-      ref: v29.0.0
+      ref: v31.0.0
 ```
 
 ```swift
@@ -349,7 +366,7 @@ dependencies:
   sukoon_ui:
     git:
       url: https://github.com/sasahussein01/sukoon-ui.git
-      ref: v29.0.0   # اختياري: ثبّت على إصدار محدد
+      ref: v31.0.0   # اختياري: ثبّت على إصدار محدد
 ```
 
 أو من مسار محلي أثناء التطوير:
@@ -821,7 +838,7 @@ dependencies:
   sukoon_ui:
     git:
       url: https://github.com/sasahussein01/sukoon-ui.git
-      ref: v29.0.0
+      ref: v31.0.0
 ```
 
 Or, for local development: `sukoon_ui: { path: ../sukoon-ui-v3 }`.
@@ -1022,4 +1039,4 @@ endorsed by Google or Apple.
 انظر `docs/IDENTITY_V2.md` و`docs/V13.md`. Lottie موسّع بـ12
 أنيميشن أصلية ومحرّر (`docs/LOTTIE.md`)، سلاسة `SukoonSmooth`
 (`docs/PERFORMANCE.md`)، وحزم جديدة: motion_plus، ml،
-backend_plus، maps_plus. الاستخدام: `ref: v29.0.0`.
+backend_plus، maps_plus. الاستخدام: `ref: v31.0.0`.
