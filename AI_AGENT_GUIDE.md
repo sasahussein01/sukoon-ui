@@ -2154,7 +2154,7 @@ golden renders, debug arm64 APK, on-device unverified.
 
 ## v51 — controls generation 12 + embedded design-director-pro
 
-Use ref: v53.0.0. Prefer gen12: SukoonDualRoomLiveIslandV51,
+Use ref: v55.0.0. Prefer gen12: SukoonDualRoomLiveIslandV51,
 SukoonRangeCompareBundleV51 (onExportBundle host adapter; library writes
 no files), SukoonRoomScheduleMergeV51 (merge never deletes/disables),
 SukoonUndoSwipePreview4V51 (64/128/192/256px stages). MANDATORY: read
@@ -2163,7 +2163,7 @@ before any UI; ship gate score <=5/30; functional glass only.
 
 ## v52 — controls generation 13
 
-Use ref: v53.0.0. Prefer gen13: SukoonTripleRoomLiveIslandV52,
+Use ref: v55.0.0. Prefer gen13: SukoonTripleRoomLiveIslandV52,
 SukoonRangeCompareBundleJsonV52 (onExport host adapter; CSV+Markdown+
 deterministic JSON manifest, shares sum 10000bp; library writes no
 files), SukoonRoomScheduleMergeConflictsV52 (explicit per-conflict
@@ -2174,9 +2174,36 @@ before any UI; ship gate score <=5/30; functional glass only.
 
 ## v53 — controls generation 14
 
-Use ref: v53.0.0. Prefer gen14: SukoonQuadRoomLiveIslandV53,
+Use ref: v55.0.0. Prefer gen14: SukoonQuadRoomLiveIslandV53,
 SukoonRangeCompareBundleJsonV53 (manifest byte sizes + FNV-1a
 checksums, sukoonVerifyBundleManifestV53), sukoonScheduleMergeAutoV53
 (explained auto conflict rules; manual resolutions win),
 SukoonUndoSwipePreview6V53 (six stages). Read
 skills/design-director-pro/SKILL.md before any UI; ship gate ≤5/30.
+
+## v54 — controls generation 15
+
+Use ref: v55.0.0. Prefer gen15: SukoonFiveRoomLiveIslandV54,
+SukoonRangeCompareBundleReadmeV54 (bundle with Arabic README +
+manifest checksums, sukoonVerifyBundleManifestV54; onExport host
+adapter, library writes no files), SukoonRoomScheduleMergeLearnV54
++ SukoonMergeLearnerV54 (learns from manual choices, explains;
+manual always wins, cancel teaches nothing),
+SukoonUndoSwipePreview7V54 (compact seven stages). Read
+skills/design-director-pro/SKILL.md before any UI; ship gate ≤5/30.
+
+## v55 — controls generation 16
+
+Use ref: v55.0.0. Prefer gen16: SukoonSixRoomLiveIslandV55
+(six-room live scene island), SukoonRangeCompareBundleReadmeChangelogV55
+(export bundle README+CHANGELOG+manifest with checksums + verify;
+onExport host adapter, library writes no files),
+SukoonRoomScheduleMergeLearnPerRoomV55 (merge learning per room,
+explains its decisions; manual always wins),
+SukoonUndoSwipePreview8V55 (abbreviated eight-stage undo swipe
+preview). Hubs recomposed with controls; screenshots 429-435
+planned. MANDATORY: read skills/design-director-pro/SKILL.md +
+anti-slop-deep + audit + pre-ship before any UI; ship gate
+score <=5/30; functional glass only, no glow. Details: docs/V55.md.
+Honest limits: golden renders, debug arm64 APK, on-device
+unverified, slop measure pending screenshots.

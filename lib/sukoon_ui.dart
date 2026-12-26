@@ -655,3 +655,18 @@ export 'src/sukoon/v52/sukoon_controls_v52.dart';
 // undo swipe previewing six steps). Anti-slop skill embedded at
 // skills/design-director-pro/ — read it before any UI.
 export 'src/sukoon/v53/sukoon_controls_v53.dart';
+
+// Sukoon UI v54: controls generation 15 (five-room live scene
+// island, export bundle with README.md + manifest checksums,
+// schedule merge that learns manual choices, seven-stage compact
+// undo swipe preview). Anti-slop skill embedded complete at
+// skills/design-director-pro/ — read it before any UI.
+export 'src/sukoon/v54/sukoon_controls_v54.dart';
+
+// Sukoon UI v55: controls generation 16 (six-room live scene
+// island with abbreviated room labels, export bundle with Arabic
+// README.md + CHANGELOG.md + manifest checksums, schedule merge
+// learning per room, eight-stage compact undo swipe preview with
+// abbreviated action labels). Anti-slop skill embedded complete
+// at skills/design-director-pro/ — read it before any UI.
+export 'src/sukoon/v55/sukoon_controls_v55.dart';
