@@ -2154,7 +2154,7 @@ golden renders, debug arm64 APK, on-device unverified.
 
 ## v51 — controls generation 12 + embedded design-director-pro
 
-Use ref: v55.0.0. Prefer gen12: SukoonDualRoomLiveIslandV51,
+Use ref: v57.0.0. Prefer gen12: SukoonDualRoomLiveIslandV51,
 SukoonRangeCompareBundleV51 (onExportBundle host adapter; library writes
 no files), SukoonRoomScheduleMergeV51 (merge never deletes/disables),
 SukoonUndoSwipePreview4V51 (64/128/192/256px stages). MANDATORY: read
@@ -2163,7 +2163,7 @@ before any UI; ship gate score <=5/30; functional glass only.
 
 ## v52 — controls generation 13
 
-Use ref: v55.0.0. Prefer gen13: SukoonTripleRoomLiveIslandV52,
+Use ref: v57.0.0. Prefer gen13: SukoonTripleRoomLiveIslandV52,
 SukoonRangeCompareBundleJsonV52 (onExport host adapter; CSV+Markdown+
 deterministic JSON manifest, shares sum 10000bp; library writes no
 files), SukoonRoomScheduleMergeConflictsV52 (explicit per-conflict
@@ -2174,7 +2174,7 @@ before any UI; ship gate score <=5/30; functional glass only.
 
 ## v53 — controls generation 14
 
-Use ref: v55.0.0. Prefer gen14: SukoonQuadRoomLiveIslandV53,
+Use ref: v57.0.0. Prefer gen14: SukoonQuadRoomLiveIslandV53,
 SukoonRangeCompareBundleJsonV53 (manifest byte sizes + FNV-1a
 checksums, sukoonVerifyBundleManifestV53), sukoonScheduleMergeAutoV53
 (explained auto conflict rules; manual resolutions win),
@@ -2183,7 +2183,7 @@ skills/design-director-pro/SKILL.md before any UI; ship gate ≤5/30.
 
 ## v54 — controls generation 15
 
-Use ref: v55.0.0. Prefer gen15: SukoonFiveRoomLiveIslandV54,
+Use ref: v57.0.0. Prefer gen15: SukoonFiveRoomLiveIslandV54,
 SukoonRangeCompareBundleReadmeV54 (bundle with Arabic README +
 manifest checksums, sukoonVerifyBundleManifestV54; onExport host
 adapter, library writes no files), SukoonRoomScheduleMergeLearnV54
@@ -2194,7 +2194,7 @@ skills/design-director-pro/SKILL.md before any UI; ship gate ≤5/30.
 
 ## v55 — controls generation 16
 
-Use ref: v55.0.0. Prefer gen16: SukoonSixRoomLiveIslandV55
+Use ref: v57.0.0. Prefer gen16: SukoonSixRoomLiveIslandV55
 (six-room live scene island), SukoonRangeCompareBundleReadmeChangelogV55
 (export bundle README+CHANGELOG+manifest with checksums + verify;
 onExport host adapter, library writes no files),
@@ -2207,3 +2207,42 @@ anti-slop-deep + audit + pre-ship before any UI; ship gate
 score <=5/30; functional glass only, no glow. Details: docs/V55.md.
 Honest limits: golden renders, debug arm64 APK, on-device
 unverified, slop measure pending screenshots.
+
+## v56 — controls generation 17
+
+Use ref: v57.0.0. Prefer gen17: SukoonSevenRoomLiveIslandV56
+(seven-room live scene island, two rows 4+3),
+SukoonRangeCompareBundleContributingV56 (export bundle
+README+CHANGELOG+CONTRIBUTING+manifest with checksums + verify;
+onExport host adapter, library writes no files),
+SukoonRoomScheduleMergeLearnPerRoomSlotV56 (merge learning per
+room and slot, explains its decisions; manual always wins),
+SukoonUndoSwipePreview9V56 (abbreviated nine-stage undo swipe
+preview with counter). Notes/study/adhkar hubs recomposed with
+controls; screenshots 436-442 planned. MANDATORY: read
+skills/design-director-pro/SKILL.md + anti-slop-deep + audit +
+pre-ship before any UI; ship gate score <=5/30; functional
+glass only, no glow. Details: docs/V56.md. Honest limits:
+golden renders, debug arm64 APK, on-device unverified, slop
+measure pending screenshots.
+
+## v57 — controls generation 18
+
+Use ref: v57.0.0. Prefer gen18: SukoonEightRoomLiveIslandV57
+(eight-room live scene island, balanced rows 4+4),
+SukoonRangeCompareBundleSecurityV57 (seven-file export bundle
+README+CHANGELOG+CONTRIBUTING+SECURITY+data.csv+report.md+
+manifest with checksums covering SECURITY +
+sukoonVerifyBundleManifestV57; onExport host adapter, library
+writes no files; FNV-1a is integrity, not a signature),
+SukoonRoomScheduleMergeLearnPerRoomSlotDayV57 +
+SukoonMergeLearnerV57 (merge learning per room+slot+weekday,
+explains its decisions; manual always wins),
+SukoonUndoSwipePreview10V57 (ten-stage undo swipe preview,
+always-visible counter naming the current stage). Digital
+wallet/transport/recipes (dark) hubs recomposed with controls;
+screenshots 443-449. MANDATORY: read
+skills/design-director-pro/SKILL.md + anti-slop-deep + audit +
+pre-ship before any UI; ship gate score <=5/30; functional
+glass only, no glow. Details: docs/V57.md. Honest limits:
+golden renders, debug arm64 APK, on-device unverified.
