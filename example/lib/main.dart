@@ -30,6 +30,8 @@ import 'v40_screens.dart';
 import 'v41_screens.dart';
 import 'v42_screens.dart';
 import 'v43_screens.dart';
+import 'v44_screens.dart';
+import 'v45_screens.dart';
 
 void main() => runApp(const SukoonDemoApp());
 
@@ -71,9 +73,19 @@ class _SukoonDemoAppState extends State<SukoonDemoApp> {
   @override
   Widget build(BuildContext context) {
     final screens = <Widget>[
-      // v43 leads: controls generation 4 showcase.
-      V43HubScreen(
-        extraTiles: [
+      // v45 leads: controls generation 6 showcase.
+      V45HubScreen(
+        onOpenV44: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => Scaffold(
+              extendBody: true,
+              body: V44HubScreen(
+                onOpenV43: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => Scaffold(
+              extendBody: true,
+              body: V43HubScreen(
+                extraTiles: [
           _v29Row(
             context,
             '12',
@@ -192,7 +204,15 @@ class _SukoonDemoAppState extends State<SukoonDemoApp> {
               ],
             ),
           ),
-        ],
+                ],
+              ),
+            ),
+          ),
+        ),
+              ),
+            ),
+          ),
+        ),
       ),
       const WalletFlagshipTab(),
       const AIChatTab(),

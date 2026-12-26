@@ -606,3 +606,11 @@ export 'src/sukoon/v42/sukoon_controls_v42.dart';
 // Sukoon UI v43: controls generation 4 (triple climate dial, range
 // sheet exact edit, quad scene live preview, seed undo reverse flight).
 export 'src/sukoon/v43/sukoon_controls_v43.dart';
+// Sukoon UI v44: controls generation 5 (scheduled triple dial,
+// range distribution curve sheet, quad scene room-map preview,
+// multi-undo seed stack island).
+export 'src/sukoon/v44/sukoon_controls_v44.dart';
+// Sukoon UI v45: controls generation 6 (day-curve triple dial,
+// two-period range compare with in-range counts, multi-room floor-plan
+// map, selective undo history sheet).
+export 'src/sukoon/v45/sukoon_controls_v45.dart';

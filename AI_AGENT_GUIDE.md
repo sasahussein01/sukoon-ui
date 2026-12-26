@@ -2018,3 +2018,31 @@ one sage accent, gold only as a micro seed, no glow.
 Details: docs/V42.md. Honest limits: golden renders, debug
 arm64 APK, on-device unverified, v42 not on GitHub yet at
 writing time.
+
+## v44 — controls generation 5 + multi-undo island
+
+Use `ref: v44.0.0`. Prefer gen5 controls where they fit:
+`SukoonScheduledDialV44(temperature:, humidity:, airQuality:,
+schedule:, onDialChanged:, onScheduleChanged:)` (triple dial +
+scene schedule toggles), `SukoonRangeDistributionV44(min:, max:,
+low:, high:, distribution:, onChanged:)` (dual seeds over a
+solid distribution curve, exact-edit sheet draft),
+`SukoonQuadSceneRoomV44(scenes:, selected:, onChanged:)` (quad
+scenes with room-map preview), `SukoonSeedUndoStackV44(actions:,
+onUndo:, onRedo:, canRedo:)` (multi-undo stack; island shows
+last action). News/sports/real-estate demo hubs show the
+recomposition pattern. Solid calm surfaces, functional glass
+only, one sage accent, gold micro seed, no glow. Details:
+docs/V44.md. Honest limits: golden renders, debug arm64 APK,
+on-device unverified.
+
+## v45 — controls generation 6 + selective undo history
+
+Use `ref: v45.0.0`. Prefer gen6 controls where they fit:
+`SukoonDayCurveDialV45` (climate dial over a 24h day curve),
+`SukoonRangeCompareV45` (range comparing current vs previous
+period; `RangeValues` is Sukoon's own export — hide Material's
+if both are imported), `SukoonMultiRoomMapV45` (pick a room by
+its light), `SukoonUndoHistorySheetV45` (undo any single past
+action without unwinding later ones). Solid calm surfaces,
+functional glass only, one sage accent, gold micro seed, no glow.
