@@ -3,6 +3,55 @@
 كل التغييرات المهمة في Sukoon UI موثقة هنا.
 يتبع المشروع [Semantic Versioning](https://semver.org/lang/ar/).
 
+## [63.0.0] — 2026-12-26
+
+إصدار «عناصر تحكم جيل رابع وعشرين» — أكبر من v62، بلا توهج،
+ومهارة design-director-pro المدمجة كما هي.
+
+### أُضيف
+- أربعة عناصر تحكم جيل رابع وعشرين: `SukoonFourteenRoomLiveIslandV63`
+  (جزيرة أربع عشرة غرفة في صفين ٧+٧)،
+  `SukoonRangeCompareBundleAuthorsV63` (حزمة ثلاثة عشر ملفًا
+  بـREADME وCHANGELOG وCONTRIBUTING وSECURITY وCODE_OF_CONDUCT
+  وSUPPORT وGOVERNANCE وFUNDING.yml قالب معلّق بلا حسابات
+  مخترعة وCITATION.cff قالب بلا DOI مخترع وAUTHORS.md قالب
+  بلا أسماء مخترعة وبيان بصمات + تحقق)،
+  `SukoonRoomScheduleMergeLearnPerRoomSlotDaySeasonWeatherTimePresenceLightingActivityV63`
+  (دمج يتعلّم لكل غرفة وخانة ويوم وموسم وطقس وفترة وقت وحضور
+  وإضاءة ونشاط ويفسّر قراره، `SukoonActivityV63`)،
+  `SukoonUndoSwipePreview16V63` (سحب مصغّر يعاين ست عشرة
+  مرحلة بعدّاد دائم ونقاط بذور مصغّرة).
+- مراكز عطارة وقرطاسية ومقهى ليلي (داكنة) معاد تركيبها
+  بالكنترولز؛ لقطات ٤٨٥–٤٩١ مولّدة ومفحوصة بصريًا.
+- مهارة design-director-pro المدمجة كما هي (802 ملفًا بتراخيصها،
+  نقاط دخول إلزامية للوكلاء).
+- ref: v63.0.0 (لسه مش مرفوع على GitHub وقت الكتابة).
+- فاحص السلوب على الجديدة 485–491: 7/7 ناجحة؛ قياس التاريخ اكتمل بمهلة أطول (--jobs 16، نحو 374 ثانية): 491 لقطة، 477 مستمرة ثابتة، 14 جديدة، صفر تدهور، متوسط الدرجة 4.24 — PASS.
+
+## [62.0.0] — 2026-12-26
+
+إصدار «عناصر تحكم جيل ثالث وعشرين» — أكبر من v61، بلا توهج،
+ومهارة design-director-pro المدمجة كما هي.
+
+### أُضيف
+- أربعة عناصر تحكم جيل ثالث وعشرين: `SukoonThirteenRoomLiveIslandV62`
+  (جزيرة ثلاث عشرة غرفة في صفين ٧+٦)،
+  `SukoonRangeCompareBundleCitationV62` (حزمة اثني عشر ملفًا
+  بـREADME وCHANGELOG وCONTRIBUTING وSECURITY وCODE_OF_CONDUCT
+  وSUPPORT وGOVERNANCE وFUNDING.yml قالب معلّق بلا حسابات
+  مخترعة وCITATION.cff قالب بلا DOI مخترع وبيان بصمات + تحقق)،
+  `SukoonRoomScheduleMergeLearnPerRoomSlotDaySeasonWeatherTimePresenceLightingV62`
+  (دمج يتعلّم لكل غرفة وخانة ويوم وموسم وطقس وفترة وقت وحضور
+  وإضاءة ويفسّر قراره، `SukoonLightingV62`)،
+  `SukoonUndoSwipePreview15V62` (سحب مصغّر يعاين خمس عشرة
+  مرحلة بعدّاد دائم ونقاط بذور مصغّرة).
+- مراكز صالون حلاقة وورشة نجارة وسطح ليلي (داكنة) معاد
+  تركيبها بالكنترولز؛ لقطات ٤٧٨–٤٨٤ مخططة.
+- مهارة design-director-pro المدمجة كما هي (802 ملفًا بتراخيصها،
+  نقاط دخول إلزامية للوكلاء).
+- ref: v62.0.0 (لسه مش مرفوع على GitHub وقت الكتابة).
+- فاحص السلوب على الجديدة 478–484: 6/7 (483 تصنيف مختلط موثّق، تشبع 0.261)؛ قياس التاريخ الكامل لم يكتمل في 280 ثانية (--jobs 16)، لا أرقام مخترعة.
+
 ## [61.0.0] — 2026-12-26
 
 إصدار «عناصر تحكم جيل ثاني وعشرين» — أكبر من v60، بلا توهج،

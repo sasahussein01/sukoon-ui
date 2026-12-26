@@ -737,3 +737,34 @@ export 'src/sukoon/v60/sukoon_controls_v60.dart';
 // fourteen mini seed-dots). Anti-slop skill embedded complete
 // at skills/design-director-pro/ — read it before any UI.
 export 'src/sukoon/v61/sukoon_controls_v61.dart';
+
+// Sukoon UI v62: controls generation 23 (thirteen-room live
+// scene island rows ٧+٦, twelve-file export bundle with Arabic
+// README.md + CHANGELOG.md + CONTRIBUTING.md + SECURITY.md +
+// CODE_OF_CONDUCT.md + SUPPORT.md + GOVERNANCE.md + FUNDING.yml
+// commented funding template + CITATION.cff commented citation
+// template (no invented authors/DOI/ORCID) + data.csv +
+// report.md + manifest fingerprints covering CITATION.cff,
+// schedule merge learning per room + slot + weekday + season +
+// weather + time bucket + presence + lighting, fifteen-stage
+// compact undo swipe preview with always-visible counter naming
+// the current stage above fifteen mini seed-dots). Anti-slop
+// skill embedded complete at skills/design-director-pro/ — read
+// it before any UI.
+export 'src/sukoon/v62/sukoon_controls_v62.dart';
+
+// Sukoon UI v63: controls generation 24 (fourteen-room live
+// scene island rows ٧+٧, thirteen-file export bundle with Arabic
+// README.md + CHANGELOG.md + CONTRIBUTING.md + SECURITY.md +
+// CODE_OF_CONDUCT.md + SUPPORT.md + GOVERNANCE.md + FUNDING.yml
+// commented funding template + CITATION.cff commented citation
+// template (no invented authors/DOI/ORCID) + AUTHORS.md Arabic
+// authors template (commented placeholders, no invented
+// authors/emails) + data.csv + report.md + manifest
+// fingerprints covering AUTHORS.md, schedule merge learning per
+// room + slot + weekday + season + weather + time bucket +
+// presence + lighting + activity, sixteen-stage compact undo
+// swipe preview with always-visible counter naming the current
+// stage above sixteen mini seed-dots). Anti-slop skill embedded
+// complete at skills/design-director-pro/ — read it before any UI.
+export 'src/sukoon/v63/sukoon_controls_v63.dart';

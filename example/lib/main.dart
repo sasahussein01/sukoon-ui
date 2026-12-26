@@ -3,6 +3,8 @@ import 'package:sukoon_ui/sukoon_ui.dart';
 import 'v4_screens.dart';
 import 'v6_screens.dart';
 import 'v61_screens.dart';
+import 'v62_gen23_screens.dart';
+import 'v63_screens.dart';
 import 'v62_screens.dart';
 import 'v7_screens.dart';
 import 'v8_screens.dart';
@@ -88,9 +90,21 @@ class _SukoonDemoAppState extends State<SukoonDemoApp> {
   @override
   Widget build(BuildContext context) {
     final screens = <Widget>[
-      // v61 leads: controls generation 22 showcase.
-      V61HubScreen(
-        onOpenV60: () => Navigator.of(context).push(
+      // v63 leads: controls generation 24 showcase; v62 hub
+      // reachable from it. (The v62_screens.dart import above
+      // is the legacy v6.2 pack.)
+      V63HubScreen(
+        onOpenV62: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => Scaffold(
+              extendBody: true,
+              body: V62HubScreen(
+        onOpenV61: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => Scaffold(
+              extendBody: true,
+              body: V61HubScreen(
+                onOpenV60: () => Navigator.of(context).push(
           MaterialPageRoute<void>(
             builder: (_) => Scaffold(
               extendBody: true,
@@ -292,6 +306,14 @@ class _SukoonDemoAppState extends State<SukoonDemoApp> {
                   ),
                 ),
               ),
+            ),
+          ),
+        ),
+      ),
+            ),
+          ),
+        ),
+      ),
             ),
           ),
         ),
