@@ -20,6 +20,8 @@ import 'v30_kits_screens.dart';
 import 'v31_screens.dart';
 import 'v32_screens.dart';
 import 'v33_screens.dart';
+import 'v34_screens.dart';
+import 'v35_screens.dart';
 
 void main() => runApp(const SukoonDemoApp());
 
@@ -61,10 +63,26 @@ class _SukoonDemoAppState extends State<SukoonDemoApp> {
   @override
   Widget build(BuildContext context) {
     final screens = <Widget>[
-      // v33 leads: news/sports/real-estate kits, morning delay
-      // learning, karaoke + DAW, seat map, slop history.
-      V33HubScreen(
+      // v35 leads: local-AI/privacy/offline kits 15/15, morning
+      // voice+island plan, auto karaoke, dynamic pricing, kit slop.
+      V35HubScreen(
         extraTiles: [
+          _v29Row(
+            context,
+            '09',
+            'مركز v34 — قوالب مالية وإنتاجية',
+            'v34',
+            'خريطة ١٢ من ١٢ وصبح مربوط وكاراوكي مقاس',
+            const V34HubScreen(),
+          ),
+          _v29Row(
+            context,
+            '07',
+            'مركز v33 — أخبار ورياضة وعقارات',
+            'v33',
+            'خريطة كيتس وصبح يتعلم وكاراوكي وخريطة مقاعد',
+            const V33HubScreen(),
+          ),
           _v29Row(
             context,
             '09',

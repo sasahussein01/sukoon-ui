@@ -1891,16 +1891,35 @@ images and an updating PR comment. See docs/V31.md.
 
 ## v33 — news/sports/real-estate kits, morning cap, karaoke, seat map, slop history
 
-Use `ref: v33.0.0`. Calm solid surfaces, glass functional only
+Use `ref: v35.0.0`. Calm solid surfaces, glass functional only
 (island/dock/sheets/media), one sage accent + gold seed micro, no
 glow/blobs/gradient headlines/emoji icons/cards-in-cards. News,
 sports and real-estate kits (`SukoonNewsKitV33`,
 `SukoonSportsKitV33`, `SukoonRealEstateKitV33`) complete the
 12-kit map (`SukoonKitMapV33`); matching full project templates
-pin `v33.0.0`. Morning delay learning suggests a personal cap
+pin `v35.0.0`. Morning delay learning suggests a personal cap
 from the user's reaction to delay itself; urgent always delivers.
 Karaoke word timing is a labelled estimate; DAW export uses host
 samples only. Seat map prices are exact piastres; camera scanning
 is a host adapter. Slop scores are recorded per version in
 `tool/slop_history.json`; baseline estimates never enter trend
 math. Details: docs/V33.md.
+
+
+## v34 — finance/productivity templates 12/12, morning simulation, measured karaoke, seat zones, slop run
+
+Use `ref: v35.0.0`. Finance and productivity full project
+templates (`SukoonTemplatesV34.generateAll()`, 22 files each,
+exact basis-point/weighted-permille domain math) complete the
+kit map 12/12 (`SukoonKitMapV34`, cross-checked against the real
+v30–v34 catalogs). Morning cap links to the actual summary time
+(`SukoonMorningCapLinkerV34`, never past 11:00, urgent always
+delivers) with a labelled week forecast simulation that applies
+nothing. Karaoke word timing can be host-measured and validated
+per line (failure stays a labelled estimate); DAW export links
+host audio file paths, never invents audio. Seat price zones are
+exact piastres with a fair waitlist (offers hold real seats and
+expire) and batch entry scanning with Arabic rejection reasons.
+Slop history records real measurement runs
+(`tool/slop_history.py --record-run`); estimates never enter
+trend math. Details: docs/V34.md.

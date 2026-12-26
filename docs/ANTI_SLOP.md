@@ -305,3 +305,23 @@ GitHub فعليًا.
 `insufficient` بصراحة لحد قياس الإصدار الجاي. مرآة Dart في
 `lib/src/sukoon/v33/sukoon_slop_history_v33.dart` وبوابة CI في
 `.github/workflows/slop-history.yml` (غير مجربة على GitHub بعد).
+
+
+## قسم v34 — قياس حقيقي واتجاهات (Phase 20)
+
+`tool/slop_history.py --record-run <dir> --version v34` بيسجل
+قياسًا حقيقيًا لكل لقطة وبيحكم ضد القياسات السابقة بس — أي
+`score_kind` غير `measured` بره حساب Δ/الميل. v34 أول تشغيل
+فيه ملفات مستمرة من قياس v33، فهي أول بوابة تدهور حقيقية:
+الملفات الجديدة `insufficient` بصراحة، والمفقودة مدرجة من غير
+تنبيه ولا إسقاط للبوابة. مرآة Dart في
+`lib/src/sukoon/v34/sukoon_slop_history_v34.dart` بنفس الأحكام.
+
+## قسم v35 — درجات لكل كيت (Phase 21)
+
+`tool/slop_kit_scores.py` ومرآته Dart
+`lib/src/sukoon/v35/sukoon_slop_v35.dart` بيجمعوا درجات القياس
+لكل كيت (١٥ كيتًا + مراكز + ذكاء + غير مصنّف محسوب دايمًا):
+متوسط وأسوأ ملف واتجاه مقابل آخر قياس، وتنبيه تدهور عند قفزة
+متوسط ≥٢ أو عبور بوابة الشحن ٥. التقديرات بره الحساب، والكيت
+من غير قياس سابق `insufficient` بصراحة مش نضيف.

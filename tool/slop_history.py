@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sukoon UI v33 slop history — per-file scores across versions.
+"""Sukoon UI v34 slop history — per-file scores across versions.
 
 The slop gate (tool/slop_report.py) answers "is this screenshot
 slop *now*?"; the diff (tool/slop_diff.py) answers "did this PR
@@ -36,24 +36,50 @@ ledger but excluded from delta/slope maths: comparing an estimate
 (no loudness term) against a measured score would fabricate
 degradation that never happened. A file needs >= 2 measured
 points before it can alert; until then it reports
-``insufficient`` honestly instead of a fake clean bill.
+``insufficient`` honestly instead of a fake clean bill. Any
+point whose ``score_kind`` is not ``measured`` is an estimate
+for this purpose, not just ``baseline-estimate``.
+
+Measurement runs (v34): ``--record-run DIR --version v34`` is
+the release path. It appends one measured point per screenshot
+file in DIR (the run must sort after every recorded version;
+``--replace`` may only re-record the latest run — use the older
+``--record`` for a deliberate backfill), then judges *that run*
+against prior measured points only: per-file Δ vs the previous
+measured point, the window Δ/slope alert rules above, which
+files are new (no prior measured point — a prior estimate does
+not make a file "continuing"), and which previously measured
+files are missing from the run. Missing files are listed, never
+alerted on stale points, and do not fail the run gate; new
+files report ``insufficient``. Duplicate basenames anywhere
+under DIR and unreadable PNGs abort the recording with the
+ledger untouched, instead of silently overwriting a point or
+recording a corrupt file as a measured score.
+``--analyze-run v34`` recomputes the same run report from the
+committed ledger (later versions never contaminate it) without
+writing anything.
 
 Usage:
   # Seed once from the baseline + the current screenshots:
   python3 tool/slop_history.py --seed-baseline tool/slop_baseline.json \
       --record ../sukoon-ui-v33-screenshots --version v33
 
-  # Each release: record, then gate on degradation:
-  python3 tool/slop_history.py --record screenshots --version v34
+  # Each release: record a measurement run, gate on its alerts:
+  python3 tool/slop_history.py --record-run screenshots --version v34
 
-  # Just analyse the committed ledger (CI gate):
+  # Re-judge a recorded run, or analyse the whole ledger (CI):
+  python3 tool/slop_history.py --analyze-run v34 --json
   python3 tool/slop_history.py --md slop-history.md --json slop-history.json
   python3 tool/slop_history.py --json          # JSON to stdout
 
+  # --record (pre-v34) still works unchanged for backfills.
+
 Exit codes: 0 = no degradation alerts, 1 = alerts (the history is
-still written when recording — the alert is the point), 2 = bad
+still written when recording — the alert is the point; for
+--record-run/--analyze-run the gate is the run's alerts), 2 = bad
 input (missing/malformed history, missing screenshots dir,
-duplicate version without --replace, invalid parameters).
+duplicate version without --replace, duplicate screenshot
+basenames, unreadable PNG, invalid parameters).
 """
 import argparse
 import json
@@ -188,8 +214,31 @@ def record_results(history, version, results, source=None,
                    replace=False):
     """Add one version entry from scan results. A duplicate
     version raises ValueError unless ``replace`` — re-recording a
-    release silently would rewrite the trend being gated on."""
+    release silently would rewrite the trend being gated on.
+    Empty results, duplicate screenshot basenames (the filename
+    is the identity, so a nested copy would silently overwrite
+    a point) and unreadable PNGs (scan ``error`` results) also
+    raise, before the ledger is touched."""
     version_key(version)
+    results = list(results)
+    if not results:
+        raise ValueError("no screenshot results to record")
+    names = [r.get("name") for r in results]
+    if not all(names):
+        raise ValueError("every scan result needs a screenshot name")
+    duplicates = sorted({n for n in names if names.count(n) > 1})
+    if duplicates:
+        raise ValueError(
+            "duplicate screenshot filename(s) "
+            f"{', '.join(duplicates)}: the filename is the ledger "
+            "identity, so recording would silently overwrite a "
+            "measurement point")
+    unreadable = sorted(r["name"] for r in results if r.get("error"))
+    if unreadable:
+        raise ValueError(
+            "unreadable screenshot(s) "
+            f"{', '.join(unreadable)}: refusing to record a "
+            "corrupt file as a measured score")
     entries = [e for e in history["entries"]
                if e["version"] != version]
     if len(entries) != len(history["entries"]) and not replace:
@@ -210,6 +259,9 @@ def record_dir(history, version, screenshots_dir, replace=False,
                jobs=None):
     """Scan a screenshots dir (recursively, like the gate) and
     record it as ``version``. Returns the entry."""
+    if not screenshots_dir or not os.path.exists(screenshots_dir):
+        raise ValueError(
+            f"screenshots dir does not exist: {screenshots_dir}")
     results, _summary = sr.scan(screenshots_dir, jobs=jobs)
     if not results:
         raise ValueError(
@@ -242,7 +294,12 @@ def seed_from_baseline(history, baseline_path, replace=False):
         if not isinstance(item, dict) or not item.get("file"):
             continue
         findings = list(item.get("findings", []))
-        files[os.path.basename(item["file"])] = {
+        name = os.path.basename(item["file"])
+        if name in files:
+            raise ValueError(
+                f"baseline {baseline_path}: duplicate screenshot "
+                f"filename {name!r}")
+        files[name] = {
             "score": round(len(findings) * 10.0, 3),
             "passed": False,
             "score_kind": "baseline-estimate",
@@ -324,9 +381,10 @@ def analyze_file(name, points, threshold=DEFAULT_THRESHOLD,
                  window=DEFAULT_WINDOW,
                  slope_threshold=DEFAULT_SLOPE_THRESHOLD):
     """Degradation verdict for one file's series. Only measured
-    points count; the window is the last ``window`` of them."""
+    points count (any other ``score_kind`` is an estimate); the
+    window is the last ``window`` of them."""
     measured = [p for p in points
-                if p["score_kind"] != "baseline-estimate"]
+                if p.get("score_kind", "measured") == "measured"]
     latest = points[-1] if points else None
     base = {
         "file": name,
@@ -414,6 +472,176 @@ def analyze_history(history, threshold=DEFAULT_THRESHOLD,
     return {"summary": summary, "alerts": alerts, "files": files}
 
 
+# ------------------------------------------------------- measurement runs
+
+def _is_measured(point):
+    return point.get("score_kind", "measured") == "measured"
+
+
+def analyze_measurement_run(history, version,
+                            threshold=DEFAULT_THRESHOLD,
+                            window=DEFAULT_WINDOW,
+                            slope_threshold=DEFAULT_SLOPE_THRESHOLD):
+    """Judge one recorded version as a measurement run against
+    prior *measured* points only.
+
+    Per file in the run: the usual window Δ/slope verdict (series
+    truncated at ``version``, so later releases never contaminate
+    a re-judged run), Δ vs the previous measured point, and
+    whether it is new (no prior measured point; a prior estimate
+    is reported via ``prior_estimate_only`` but never feeds the
+    maths). Files measured before but absent from the run are
+    listed as missing — they cannot alert on stale points.
+    Raises ValueError when ``version`` was never recorded."""
+    if window < 2:
+        raise ValueError("window must be at least 2 versions")
+    if threshold < 0:
+        raise ValueError("threshold must not be negative")
+    run_key = version_key(version)
+    entries = sorted(history["entries"],
+                     key=lambda e: version_key(e["version"]))
+    run_entry = next((e for e in entries
+                      if e["version"] == version), None)
+    if run_entry is None:
+        recorded = ", ".join(e["version"] for e in entries) or "(none)"
+        raise ValueError(
+            f"version {version!r} is not recorded "
+            f"(recorded: {recorded})")
+    series = file_series(
+        {"entries": [e for e in entries
+                     if version_key(e["version"]) <= run_key]})
+    files = []
+    for name in sorted(run_entry["files"]):
+        point = run_entry["files"][name]
+        points = series.get(name, [])
+        trend = analyze_file(name, points, threshold, window,
+                             slope_threshold)
+        prior = [p for p in points
+                 if version_key(p["version"]) < run_key]
+        prior_measured = [p for p in prior if _is_measured(p)]
+        previous = prior_measured[-1] if prior_measured else None
+        measured_now = _is_measured(point)
+        files.append({
+            "file": name,
+            "score": point["score"],
+            "passed": bool(point.get("passed")),
+            "score_kind": point.get("score_kind", "measured"),
+            "status": trend["status"],
+            "reasons": trend["reasons"],
+            "delta_window": trend["delta_window"],
+            "slope_per_version": trend["slope_per_version"],
+            "window_versions": trend.get("window_versions", []),
+            "measured_points": trend["measured_points"],
+            "prior_measured_version":
+                previous["version"] if previous else None,
+            "prior_measured_score":
+                previous["score"] if previous else None,
+            "delta_vs_prior": (
+                round(point["score"] - previous["score"], 3)
+                if previous is not None and measured_now else None),
+            "is_new_measured": measured_now and previous is None,
+            "prior_estimate_only": bool(prior) and previous is None,
+            "points": points,
+            "verdict_en": trend["verdict_en"],
+            "verdict_ar": trend["verdict_ar"],
+        })
+    in_run = set(run_entry["files"])
+    prior_measured_names = set()
+    prior_any_names = set()
+    for entry in entries:
+        if version_key(entry["version"]) >= run_key:
+            continue
+        for name, point in entry["files"].items():
+            prior_any_names.add(name)
+            if _is_measured(point):
+                prior_measured_names.add(name)
+    missing_measured = sorted(prior_measured_names - in_run)
+    missing_estimate_only = sorted(
+        (prior_any_names - prior_measured_names) - in_run)
+    alerts = sorted(
+        (f for f in files if f["status"] == "alert"),
+        key=lambda f: (-(f["delta_window"] or 0), f["file"]))
+    continuing = [f for f in files
+                  if f["delta_vs_prior"] is not None]
+    deltas = [f["delta_vs_prior"] for f in continuing]
+    scores = [f["score"] for f in files if _is_measured(f)]
+    worst = max(continuing, key=lambda f: f["delta_vs_prior"],
+                default=None)
+    best = min(continuing, key=lambda f: f["delta_vs_prior"],
+               default=None)
+    summary = {
+        "version": version,
+        "source": run_entry.get("source"),
+        "files_recorded": len(files),
+        "continuing": len(continuing),
+        "new_measured": sum(1 for f in files
+                            if f["is_new_measured"]),
+        "prior_estimate_only": sum(
+            1 for f in files if f["prior_estimate_only"]),
+        "missing_measured": missing_measured,
+        "missing_estimate_only": missing_estimate_only,
+        "alerts": len(alerts),
+        "improving": sum(1 for f in files
+                         if f["status"] == "improving"),
+        "stable": sum(1 for f in files if f["status"] == "stable"),
+        "insufficient": sum(1 for f in files
+                            if f["status"] == "insufficient"),
+        "mean_score": (round(sum(scores) / len(scores), 3)
+                       if scores else None),
+        "mean_delta_vs_prior": (
+            round(sum(deltas) / len(deltas), 3) if deltas else None),
+        "worst_regression": (
+            {"file": worst["file"],
+             "delta_vs_prior": worst["delta_vs_prior"]}
+            if worst is not None else None),
+        "best_improvement": (
+            {"file": best["file"],
+             "delta_vs_prior": best["delta_vs_prior"]}
+            if best is not None else None),
+        "threshold": threshold,
+        "window": window,
+        "slope_threshold": slope_threshold,
+        "gate_passed": not alerts,
+    }
+    return {"summary": summary, "alerts": alerts, "files": files}
+
+
+def record_measurement_run(history, version, screenshots_dir,
+                           replace=False, jobs=None,
+                           threshold=DEFAULT_THRESHOLD,
+                           window=DEFAULT_WINDOW,
+                           slope_threshold=DEFAULT_SLOPE_THRESHOLD):
+    """Scan ``screenshots_dir``, append one measured point per
+    screenshot file as ``version``, and return the run report
+    (``analyze_measurement_run``) against prior measured points.
+
+    Append-only: ``version`` must sort after every recorded
+    version, except that ``replace`` may re-record the latest
+    run. A mid-ledger rewrite would silently change every later
+    trend; use ``record_dir`` for a deliberate backfill. All
+    validation happens before the ledger is mutated."""
+    run_key = version_key(version)
+    entries = sorted(history["entries"],
+                     key=lambda e: version_key(e["version"]))
+    existing = [e["version"] for e in entries]
+    if version in existing and not replace:
+        raise ValueError(
+            f"version {version!r} already recorded "
+            "(pass --replace to re-record it)")
+    if entries and run_key <= version_key(entries[-1]["version"]) \
+            and not (replace and version == entries[-1]["version"]):
+        raise ValueError(
+            f"measurement run {version!r} does not append after "
+            f"the latest recorded version "
+            f"{entries[-1]['version']!r} (use --record for a "
+            "backfill, or --replace to re-record the latest run)")
+    record_dir(history, version, screenshots_dir,
+               replace=replace, jobs=jobs)
+    return analyze_measurement_run(
+        history, version, threshold=threshold, window=window,
+        slope_threshold=slope_threshold)
+
+
 # ---------------------------------------------------------------- reports
 
 def _fmt(value, spec=".1f"):
@@ -456,7 +684,51 @@ def human_report(analysis):
     return "\n".join(lines)
 
 
-def markdown_report(analysis):
+def human_run_report(run):
+    s = run["summary"]
+    lines = [
+        f"Measurement run {s['version']} / قياس {s['version']}: "
+        f"{s['files_recorded']} files, {s['continuing']} "
+        f"continuing, {s['new_measured']} new, "
+        f"{len(s['missing_measured'])} missing, "
+        f"alerts: {s['alerts']}, improving: {s['improving']}, "
+        f"stable: {s['stable']}, insufficient: {s['insufficient']}",
+        f"ملفات مستمرة: {s['continuing']} — جديدة: "
+        f"{s['new_measured']} — غايبة عن القياس: "
+        f"{len(s['missing_measured'])} — بتتدهور: {s['alerts']}",
+    ]
+    if s["mean_delta_vs_prior"] is not None:
+        lines.append(
+            "mean Δ vs prior measured: "
+            f"{s['mean_delta_vs_prior']:+.2f} "
+            f"(mean score {_fmt(s['mean_score'], '.2f')})")
+    for f in run["alerts"]:
+        lines.append(
+            f"  [ALERT] {f['file']}: {f['prior_measured_score']} "
+            f"({f['prior_measured_version']}) → {f['score']} "
+            f"({s['version']}), Δ vs prior "
+            f"{_fmt(f['delta_vs_prior'], '+.1f')}, Δ window "
+            f"{_fmt(f['delta_window'], '+.1f')}, slope "
+            f"{_fmt(f['slope_per_version'], '+.2f')}/version "
+            f"[{', '.join(f['reasons'])}]")
+        lines.append(f"          {f['verdict_ar']}")
+    if s["missing_measured"]:
+        shown = ", ".join(s["missing_measured"][:8])
+        extra = (f" (+{len(s['missing_measured']) - 8} more)"
+                 if len(s["missing_measured"]) > 8 else "")
+        lines.append(
+            f"missing from this run (not alerted): {shown}{extra}")
+    lines.append(
+        "RUN RESULT: " + ("PASS — no degradation vs prior "
+                          "measured points / تمام — مفيش تدهور "
+                          "عن آخر قياس"
+                          if s["gate_passed"] else
+                          "FAIL — degradation alerts above / "
+                          "فيه تدهور — شوف التنبيهات فوق"))
+    return "\n".join(lines)
+
+
+def markdown_report(analysis, run=None):
     s = analysis["summary"]
     lines = [
         "## Slop history — سجل درجات السلوب عبر النسخ",
@@ -508,13 +780,46 @@ def markdown_report(analysis):
         "ونقاط البذرة تقديرية ومش بتدخل في حساب التدهور.",
         "",
     ]
+    if run is not None:
+        rs = run["summary"]
+        lines += [
+            f"### Measurement run {rs['version']} — قياس "
+            f"{rs['version']}",
+            "",
+            ("Run gate: **PASS** — no degradation vs prior "
+             "measured points. / **تمام** — مفيش تدهور عن آخر قياس."
+             if rs["gate_passed"] else
+             f"Run gate: **FAIL** — {rs['alerts']} file(s) "
+             "degrading vs prior measured points. / "
+             f"**فيه تدهور** — {rs['alerts']} ملف."),
+            "",
+            f"{rs['files_recorded']} files recorded · "
+            f"{rs['continuing']} continuing · "
+            f"{rs['new_measured']} new · "
+            f"{len(rs['missing_measured'])} previously measured "
+            "missing from this run (listed, not alerted).",
+            "",
+        ]
+        for f in run["alerts"]:
+            lines.append(
+                f"- `{f['file']}` ({', '.join(f['reasons'])}): "
+                f"{f['prior_measured_version']} "
+                f"{f['prior_measured_score']} → {rs['version']} "
+                f"{f['score']} (Δ vs prior "
+                f"{_fmt(f['delta_vs_prior'], '+.1f')}). "
+                f"{f['verdict_ar']}")
+        if run["alerts"]:
+            lines.append("")
     return "\n".join(lines)
 
 
-def json_report(analysis):
-    return {"summary": analysis["summary"],
-            "alerts": analysis["alerts"],
-            "files": analysis["files"]}
+def json_report(analysis, run=None):
+    report = {"summary": analysis["summary"],
+              "alerts": analysis["alerts"],
+              "files": analysis["files"]}
+    if run is not None:
+        report["measurement_run"] = run
+    return report
 
 
 # ---------------------------------------------------------------- CLI
@@ -529,8 +834,16 @@ def main(argv=None):
         "--record", default=None, metavar="DIR",
         help="scan this screenshots dir and record it")
     parser.add_argument(
+        "--record-run", default=None, metavar="DIR",
+        help="append a measurement run from this screenshots dir "
+             "and gate on degradation vs prior measured points")
+    parser.add_argument(
+        "--analyze-run", default=None, metavar="VERSION",
+        help="re-judge a recorded version as a measurement run "
+             "(no writing)")
+    parser.add_argument(
         "--version", default=None,
-        help="version label for --record (e.g. v33)")
+        help="version label for --record/--record-run (e.g. v34)")
     parser.add_argument(
         "--seed-baseline", default=None, metavar="PATH",
         help="seed a vNN-baseline entry from a slop_baseline.json")
@@ -561,13 +874,25 @@ def main(argv=None):
     history_path = args.history or os.path.join(
         os.path.dirname(os.path.abspath(__file__)),
         "slop_history.json")
-    recording = bool(args.record or args.seed_baseline)
+    recording = bool(args.record or args.record_run
+                     or args.seed_baseline)
+    run = None
     try:
-        if args.record and not args.version:
-            raise ValueError("--record needs --version (e.g. v33)")
-        if args.record and not os.path.exists(args.record):
+        if args.record and args.record_run:
             raise ValueError(
-                f"screenshots dir does not exist: {args.record}")
+                "pass only one of --record and --record-run")
+        if args.analyze_run and recording:
+            raise ValueError(
+                "--analyze-run does not record; drop the "
+                "recording flags")
+        for flag, shots in (("--record", args.record),
+                            ("--record-run", args.record_run)):
+            if shots and not args.version:
+                raise ValueError(
+                    f"{flag} needs --version (e.g. v34)")
+            if shots and not os.path.exists(shots):
+                raise ValueError(
+                    f"screenshots dir does not exist: {shots}")
         history = load_history(history_path, missing_ok=recording)
         if args.seed_baseline:
             entry = seed_from_baseline(
@@ -581,10 +906,24 @@ def main(argv=None):
             print(f"recorded {entry['version']}: "
                   f"{len(entry['files'])} screenshots from "
                   f"{entry['source']}")
+        if args.record_run:
+            run = record_measurement_run(
+                history, args.version, args.record_run,
+                replace=args.replace, jobs=args.jobs,
+                threshold=args.threshold, window=args.window,
+                slope_threshold=args.slope_threshold)
+            print(f"recorded measurement run {args.version}: "
+                  f"{run['summary']['files_recorded']} screenshots "
+                  f"from {run['summary']['source']}")
         if recording:
             save_history(history_path, history)
             print(f"history: wrote {history_path} "
                   f"({len(history['entries'])} version(s))")
+        if args.analyze_run:
+            run = analyze_measurement_run(
+                history, args.analyze_run,
+                threshold=args.threshold, window=args.window,
+                slope_threshold=args.slope_threshold)
         analysis = analyze_history(
             history, threshold=args.threshold, window=args.window,
             slope_threshold=args.slope_threshold)
@@ -594,18 +933,22 @@ def main(argv=None):
 
     if args.md:
         with open(args.md, "w", encoding="utf-8") as fh:
-            fh.write(markdown_report(analysis))
+            fh.write(markdown_report(analysis, run=run))
     if args.json_path and args.json_path != "-":
         with open(args.json_path, "w", encoding="utf-8") as fh:
-            json.dump(json_report(analysis), fh,
+            json.dump(json_report(analysis, run=run), fh,
                       ensure_ascii=False, indent=2)
             fh.write("\n")
     if args.json_path == "-":
-        print(json.dumps(json_report(analysis),
+        print(json.dumps(json_report(analysis, run=run),
                          ensure_ascii=False, indent=2))
+    elif run is not None:
+        print(human_run_report(run))
     else:
         print(human_report(analysis))
-    return 0 if analysis["summary"]["gate_passed"] else 1
+    gate = (run["summary"]["gate_passed"] if run is not None
+            else analysis["summary"]["gate_passed"])
+    return 0 if gate else 1
 
 
 if __name__ == "__main__":

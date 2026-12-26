@@ -543,3 +543,20 @@ export 'src/sukoon/v33/sukoon_kits_v33.dart';
 export 'src/sukoon/v33/sukoon_smart_v33.dart';
 export 'src/sukoon/v33/sukoon_templates_v33.dart';
 export 'src/sukoon/v33/sukoon_slop_history_v33.dart';
+
+// Sukoon UI v34: finance/productivity templates (kit map 12/12),
+// morning cap linked to actual time + week simulation, measured
+// karaoke + linked DAW, seat zones/waitlist/batch entry, slop
+// history measurement runs.
+export 'src/sukoon/v34/sukoon_templates_v34.dart';
+export 'src/sukoon/v34/sukoon_smart_v34.dart';
+export 'src/sukoon/v34/sukoon_slop_history_v34.dart';
+
+// Sukoon UI v35: local-AI/privacy/offline kits+templates (kit map
+// 15/15), morning voice+island plan, karaoke auto-alignment + DAW
+// word markers, dynamic seat pricing + adjacent waitlist, per-kit
+// slop scores.
+export 'src/sukoon/v35/sukoon_kits_v35.dart';
+export 'src/sukoon/v35/sukoon_templates_v35.dart';
+export 'src/sukoon/v35/sukoon_smart_v35.dart';
+export 'src/sukoon/v35/sukoon_slop_v35.dart';
