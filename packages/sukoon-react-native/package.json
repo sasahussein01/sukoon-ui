@@ -1,7 +1,7 @@
 {
   "name": "@sukoon/ui-react-native",
-  "version": "17.0.0",
-  "description": "Sukoon UI v16 for React Native — calm frosted glass v5 + black island v5, petal corners, golden seed dot, 10 presets, Arabic RTL first. Zero native dependencies.",
+  "version": "25.0.0",
+  "description": "Sukoon UI v23 for React Native — calm frosted glass + black island, notification studio, smart notification rules engine (deliver/quiet/digest/suppress, VIP bypass), morning digest with calm score, synced lyrics (LRC), live-activity priority (learned + pinned + expiring), petal/gold-seed, Arabic RTL first. Zero native dependencies; no native blur (tint + edge, renderBlur slot for expo-blur).",
   "main": "dist/index.js",
   "module": "dist/index.js",
   "types": "dist/index.d.ts",

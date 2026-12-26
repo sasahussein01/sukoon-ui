@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sukoon v21 — collapsed RemoteViews notification layout.
+
+     Copy to res/layout/ in your app and build it with
+     SukoonRichNotifications.kt (remoteViewsNotification). Only
+     RemoteViews-allowed views are used (LinearLayout, TextView,
+     ImageView): no ConstraintLayout, no custom views, no blur.
+     Pair with Notification.DecoratedCustomViewStyle so Android still
+     draws its own header row (app name, time, expand chevron) and
+     action buttons around this content — that framing is the OS's
+     and cannot be removed.
+
+     Heights: keep collapsed content <= ~64dp; the system crops
+     taller collapsed layouts. Text colours are fixed light-on-sage
+     because the background drawable is always dark; do not rely on
+     ?android:attr/textColorPrimary here. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/sukoon_notification_bg"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="14dp"
+    android:paddingTop="10dp"
+    android:paddingEnd="14dp"
+    android:paddingBottom="10dp">
+
+    <ImageView
+        android:id="@+id/sukoon_art"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:contentDescription="@null"
+        android:scaleType="centerCrop"
+        android:src="@drawable/sukoon_petal_badge" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/sukoon_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="#F3EFE4"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/sukoon_body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="#C8D2C4"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/sukoon_badge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:background="@drawable/sukoon_petal_badge"
+        android:gravity="center"
+        android:minWidth="26dp"
+        android:minHeight="26dp"
+        android:textColor="#16241C"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
+</LinearLayout>

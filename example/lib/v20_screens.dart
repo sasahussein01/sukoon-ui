@@ -12,7 +12,7 @@ const _sage = Color(0xFF3E5C48);
 const _muted = Color(0xFF5A6A5C);
 
 TextStyle _t(double size, {FontWeight w = FontWeight.w600, Color? c}) =>
-    TextStyle(fontSize: size, fontWeight: w, color: c ?? _ink, height: 1.4);
+    TextStyle(fontSize: size, fontWeight: w, color: c ?? _ink, height: size >= 20 ? 1.3 : 1.8);
 
 Widget _title(String eyebrow, String title, String sub) => Column(
   crossAxisAlignment: CrossAxisAlignment.start,
@@ -26,7 +26,6 @@ Widget _title(String eyebrow, String title, String sub) => Column(
           style: const TextStyle(
             fontSize: 12.5,
             fontWeight: FontWeight.w700,
-            letterSpacing: 1.6,
             color: _sage,
           ),
         ),

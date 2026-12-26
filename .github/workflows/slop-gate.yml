@@ -1,0 +1,159 @@
+name: Slop gate
+
+# Anti-slop CI gate (docs/ANTI_SLOP.md): checker + report unit
+# tests, the code checker on the current anti-slop surface, and
+# (v29) a report over ALL committed screenshots with a PR comment.
+#
+# Screenshots: every PNG under screenshots/ (or docs/screenshots/)
+# is scored by tool/slop_report.py. Legacy screenshots known to
+# fail today's heuristics are grandfathered in
+# tool/slop_baseline.json (verdict legacy-known, still listed in
+# the report); the gate fails only on NEW regressions. The
+# Markdown report is uploaded as an artifact and, on pull
+# requests, posted/updated as a PR comment. If no screenshots are
+# committed yet, the report step warns and gates on code + tests.
+#
+# Code scope is a ratchet, deliberately: current dirs (v29 when
+# present, v28, v27 archive hub, their example screens). Legacy
+# dirs (v11-v26, whole example/lib) still contain known findings
+# from their era, so gating them would keep CI red without
+# catching new slop. Widen CODE_PATHS as legacy screens rebuild.
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+concurrency:
+  group: slop-gate-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  slop-gate:
+    name: Slop checker (tests + screenshots + code)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Optional fast PNG decode for the checker; the stdlib
+      # decoder is the fallback, so a failed install is not fatal.
+      - name: Install Pillow (optional checker fast path)
+        continue-on-error: true
+        run: python3 -m pip install --quiet pillow
+      - name: Checker + report unit tests (generated fixtures)
+        run: |
+          python3 tool/test_slop_checker.py
+          python3 tool/test_slop_report.py
+      - name: Slop checker on code dirs
+        shell: bash
+        run: |
+          set -u
+          code_paths=()
+          for path in \
+            lib/src/sukoon/v29 \
+            lib/src/sukoon/v28 \
+            lib/src/sukoon/v27 \
+            example/lib/v29_project_screens.dart \
+            example/lib/v28_screens.dart \
+            example/lib/v28_subscreens.dart \
+            example/lib/v27_screens.dart; do
+            if [ -e "$path" ]; then
+              code_paths+=("$path")
+            fi
+          done
+          if [ "${#code_paths[@]}" -eq 0 ]; then
+            echo "::error::no code dirs found to gate"
+            exit 1
+          fi
+          echo "code paths: ${code_paths[*]}"
+          python3 tool/slop_checker.py --code "${code_paths[@]}"
+      - name: Slop report over all screenshots (baseline-aware)
+        id: slop-report
+        shell: bash
+        continue-on-error: true
+        run: |
+          set -u
+          screenshots_dir=""
+          for dir in screenshots docs/screenshots; do
+            if [ -d "$dir" ] && \
+               [ -n "$(find "$dir" -name '*.png' -print -quit)" ]; then
+              screenshots_dir="$dir"
+              break
+            fi
+          done
+          if [ -z "$screenshots_dir" ]; then
+            echo "::warning::no screenshots committed under" \
+              "screenshots/ — gating on code + tests only"
+            {
+              echo "## Slop gate report"
+              echo ""
+              echo "No screenshots committed under \`screenshots/\` yet;"
+              echo "gated on code + tests only."
+            } > slop-report.md
+            echo '{"summary": {"total": 0, "gate_passed": true},' \
+              '"results": []}' > slop-report.json
+            exit 0
+          fi
+          echo "screenshots dir: $screenshots_dir"
+          python3 tool/slop_report.py "$screenshots_dir" \
+            --baseline tool/slop_baseline.json \
+            --md slop-report.md \
+            --json slop-report.json
+      - name: Upload slop report artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: slop-report
+          path: |
+            slop-report.md
+            slop-report.json
+          if-no-files-found: warn
+      - name: Comment slop report on PR
+        if: >-
+          always() && github.event_name == 'pull_request' &&
+          hashFiles('slop-report.md') != ''
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const marker = '<!-- sukoon-slop-gate -->';
+            let body = fs.readFileSync('slop-report.md', 'utf8');
+            // GitHub comments cap at 65536 chars; keep summary +
+            // worst offenders, drop the tail of the full table.
+            if (body.length > 60000) {
+              body = body.slice(0, 60000) +
+                '\n\n_Report truncated; full table in the ' +
+                'slop-report artifact._\n';
+            }
+            body = marker + '\n' + body;
+            const { owner, repo } = context.repo;
+            const issue_number = context.payload.pull_request.number;
+            const comments = await github.paginate(
+              github.rest.issues.listComments,
+              { owner, repo, issue_number });
+            const existing = comments.find(
+              c => c.body && c.body.includes(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner, repo, comment_id: existing.id, body });
+            } else {
+              await github.rest.issues.createComment({
+                owner, repo, issue_number, body });
+            }
+      # The report step is continue-on-error so the artifact and PR
+      # comment always land; the gate itself fails here.
+      - name: Fail on new slop regressions
+        if: steps.slop-report.outcome == 'failure'
+        run: |
+          echo "::error::slop gate: new screenshot regressions" \
+            "(see slop-report.md / PR comment). Legacy-known" \
+            "files in tool/slop_baseline.json do not fail the gate."
+          exit 1

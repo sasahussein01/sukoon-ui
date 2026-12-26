@@ -2080,3 +2080,33 @@ SukoonLightGlassAuto(child: SukoonCalmBackdropV16(
 const SukoonIslandStudioV5();      // design island, export recipe code
 const SukoonRefractionPreview();   // tune glass, export tokens
 ```
+
+
+## v24 delivery prediction & evening
+```dart
+final predictor = SukoonDeliveryPredictor();
+predictor.recordOpen(appId: 'shop', channelId: 'promo');
+final decision = predictor.decideDelivery(
+  const SukoonIncomingNotificationV24(
+    id: 'n1', appId: 'shop', channelId: 'promo', title: 'عرض'),
+);
+// decision.action: deliverNow / holdUntil / digest (urgent never held)
+SukoonEveningSummaryCard(summary: SukoonEveningSummary.sample())
+final png = SukoonPngIconGenerator.generate(512); // real PNG bytes
+```
+
+## v25 explainable delivery & connected night
+```dart
+final learner = SukoonDeliveryCorrectionLearner();
+final result = learner.explainWithCorrections(
+  predictor: SukoonDeliveryPredictor(),
+  notification: const SukoonIncomingNotificationV24(
+    id: 'n1', appId: 'shop', channelId: 'promo', title: 'عرض'),
+);
+SukoonDeliveryExplainCard(explanation: result.explanation)
+// user override teaches the learner:
+learner.recordOverrideFor(notification,
+    override: SukoonDeliveryOverrideV25.deliverNow);
+final pkg = const SukoonProjectPackageBuilder().build();
+final zip = pkg.zipBytes; // real downloadable project ZIP
+```

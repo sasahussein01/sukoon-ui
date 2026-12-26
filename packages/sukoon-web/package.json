@@ -1,7 +1,7 @@
 {
   "name": "@sukoon/ui-web",
-  "version": "20.0.0",
-  "description": "Sukoon UI v20 for the web — calm frosted glass, black learned island (weekly pattern heatmap + proactive card), photo-theme icon pack + synced lock wallpaper, petal/gold-seed, Arabic RTL, no glow: framework-agnostic CSS + React components at parity with the Flutter core.",
+  "version": "25.0.0",
+  "description": "Sukoon UI v23 for the web — calm frosted glass, black island, notification studio, smart notification rules engine (deliver/quiet/digest/suppress, VIP bypass), morning digest with calm score, synced lyrics (LRC), live-activity priority (learned + pinned + expiring), petal/gold-seed, Arabic RTL, no glow: framework-agnostic CSS + React components.",
   "license": "BSD-3-Clause",
   "type": "module",
   "main": "./src/react/index.ts",

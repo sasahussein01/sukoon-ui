@@ -15,9 +15,36 @@ import 'v14_screens.dart';
 import 'v15_screens.dart';
 import 'v16_screens.dart';
 import 'v17_screens.dart';
-import 'v20_screens.dart';
+import 'v28_screens.dart';
+import 'v29_project_screens.dart';
+import 'v29_screens.dart';
+import 'v29_smart_screens.dart';
 
 void main() => runApp(const SukoonDemoApp());
+
+Widget _v29Row(
+  BuildContext context,
+  String index,
+  String label,
+  String value,
+  String note,
+  Widget screen,
+) {
+  return InkWell(
+    onTap: () => Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => Scaffold(extendBody: true, body: screen),
+      ),
+    ),
+    child: SukoonSpecimenRow(
+      index: index,
+      label: label,
+      value: value,
+      note: note,
+    ),
+  );
+}
+
 
 class SukoonDemoApp extends StatefulWidget {
   const SukoonDemoApp({super.key});
@@ -34,8 +61,37 @@ class _SukoonDemoAppState extends State<SukoonDemoApp> {
   @override
   Widget build(BuildContext context) {
     final screens = <Widget>[
-      // v20 leads: weekly-learning island hub first seen.
-      const V20HubScreen(),
+      // v29 leads: zero legacy composition + voice scheduling,
+      // rehearsal sync, QR-H seed, templates. v28 hub stays
+      // reachable from the archive rows inside earlier hubs.
+      V29HubScreen(
+        extraTiles: [
+          _v29Row(
+            context,
+            '07',
+            'صوت وجدولة وبروفة وQR ببذرة',
+            '٤ شاشات',
+            'كلامك يجدول الإشعارات ويلخص الصبح، ومزامنة بروفة مرئية',
+            const SukoonV29SmartHubScreen(),
+          ),
+          _v29Row(
+            context,
+            '08',
+            'قوالب موسيقى ومحفظة وفحص نشر',
+            '٢٠ ملفًا',
+            'مشروع كامل من قالب، وفحص ما قبل نشر بدرجة من ١٠٠',
+            const SukoonV29ProjectHubScreen(),
+          ),
+          _v29Row(
+            context,
+            '09',
+            'مركز v28 — الشاشات الفرعية والأرشيف الداكن',
+            'v28',
+            'محفظة ووكيل وكيتس بدفتر تحريري',
+            const V28HubScreen(),
+          ),
+        ],
+      ),
       const WalletFlagshipTab(),
       const AIChatTab(),
       const ComponentsScreen(),
@@ -1622,7 +1678,6 @@ class WalletCard extends StatelessWidget {
                   style: TextStyle(
                     color: Colors.white70,
                     fontSize: 15,
-                    letterSpacing: 1.5,
                   ),
                 ),
                 const Spacer(),

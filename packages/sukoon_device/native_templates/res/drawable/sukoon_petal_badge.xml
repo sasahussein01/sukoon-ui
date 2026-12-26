@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sukoon petal + gold seed, drawn with plain shapes so it inflates
+     inside RemoteViews on every Android version (vector drawables in
+     RemoteViews are unreliable on some OEM builds). Two rotated ovals
+     make the petal; the small gold oval is the seed.
+     Copy to res/drawable/ in your app. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:left="6dp" android:top="2dp" android:right="6dp" android:bottom="10dp">
+        <rotate
+            android:fromDegrees="-24"
+            android:pivotX="50%"
+            android:pivotY="50%">
+            <shape android:shape="oval">
+                <solid android:color="#3E5C48" />
+                <stroke android:width="1dp" android:color="#C9A86A" />
+            </shape>
+        </rotate>
+    </item>
+    <item android:left="14dp" android:top="16dp" android:right="14dp" android:bottom="8dp">
+        <shape android:shape="oval">
+            <solid android:color="#C9A86A" />
+        </shape>
+    </item>
+</layer-list>

@@ -1,5 +1,5 @@
 /**
- * @sukoon/ui-react-native — Sukoon UI v16 for React Native.
+ * @sukoon/ui-react-native — Sukoon UI v23 for React Native.
  * Calm frosted glass v5 + black island v5, petal/gold-seed, no glow.
  * Arabic RTL first, 10 presets, Seed Bloom motion, zero native dependencies.
  */
@@ -99,3 +99,104 @@ export { SettingsRow, type SettingsRowProps } from './components/SettingsRow';
 
 // Real brand-logo SVG data (v9.1, CC0 sources — render with react-native-svg's SvgXml)
 export { BRAND_SVG, type BrandSvg } from './brand-svg-data';
+
+// v22 — notification studio + smart center + multi live island.
+// Honest note: RN core has no backdrop blur; glass = tint + hairline
+// edge, with a renderBlur slot (e.g. expo-blur) for real frost.
+export {
+  SukoonNotificationStudio,
+  SukoonSmartNotificationCenter,
+  SukoonMultiLiveIsland,
+  sukoonNotificationCode,
+  groupSukoonNotifications,
+  sukoonMorningSummary,
+  sukoonMultiLivePriority,
+  sortSukoonMultiLive,
+  SUKOON_NOTIFICATION_CHANNELS,
+  SUKOON_NOTIFICATION_KIND_LABEL_AR,
+  SUKOON_IMPORTANCE_LABEL_AR,
+  SUKOON_IMPORTANCE_WEIGHT,
+  SUKOON_NOTIFICATION_DRAFT_DEFAULT,
+  SUKOON_CODE_PLATFORM_LABEL,
+  SUKOON_MULTI_LIVE_BASE,
+  SUKOON_MULTI_LIVE_LABEL_AR,
+  type SukoonNotificationKind,
+  type SukoonNotificationImportance,
+  type SukoonNotificationChannel,
+  type SukoonNotificationDraft,
+  type SukoonNotificationCodePlatform,
+  type SukoonNotificationStudioProps,
+  type SukoonSmartNotification,
+  type SukoonChannelRule,
+  type SukoonNotificationGroup,
+  type SukoonMorningSummary,
+  type SukoonSmartNotificationCenterProps,
+  type SukoonMultiLiveKind,
+  type SukoonMultiLiveActivity,
+  type SukoonMultiLiveIslandProps,
+} from './components/NotificationStudio';
+
+// v23 — smart notification rules engine + morning digest + synced
+// lyrics (LRC) + live-activity priority. Pure TypeScript, zero
+// imports, same math as web `src/react/v23.ts` and Flutter v23.
+export {
+  evaluateSukoonSmartRules,
+  partitionSukoonByDecision,
+  sukoonDefaultSmartRules,
+  sukoonMinuteInWindow,
+  buildSukoonMorningDigest,
+  parseSukoonLrc,
+  sukoonActiveLyricIndex,
+  sukoonLyricProgress,
+  sukoonLyricWindow,
+  sukoonLivePriorityV23,
+  sortSukoonLiveActivitiesV23,
+  sukoonPrimaryLiveActivityV23,
+  SUKOON_RULE_IMPORTANCE_WEIGHT,
+  SUKOON_DELIVERY_ACTION_LABEL_AR,
+  SUKOON_SAMPLE_LRC_AR,
+  SUKOON_LIVE_LABEL_AR_V23,
+  SUKOON_LIVE_BASE_V23,
+  type SukoonRuleImportance,
+  type SukoonDeliveryAction,
+  type SukoonIncomingNotification,
+  type SukoonSmartRule,
+  type SukoonRuleDecision,
+  type SukoonDigestChannelCount,
+  type SukoonMorningDigest,
+  type SukoonMorningDigestOptions,
+  type SukoonLyricLineV23,
+  type SukoonParsedLyrics,
+  type SukoonLyricLineState,
+  type SukoonLyricWindowEntry,
+  type SukoonLiveKindV23,
+  type SukoonLiveActivityV23,
+  type SukoonLiveSortOptions,
+} from './v23';
+
+// v24 — delivery-time prediction + evening summary + quick replies
+// + skip learning + live share links. Pure TypeScript, zero imports.
+export {
+  sukoonEmptyChannelStats,
+  sukoonRecordOpen,
+  sukoonRecordDismiss,
+  sukoonPredictBestWindow,
+  sukoonDecideDeliveryTiming,
+  sukoonBuildEveningSummary,
+  sukoonRankQuickReplies,
+  sukoonSkipPenalty,
+  sukoonRerankBySkips,
+  sukoonEncodeLiveShareLink,
+  sukoonParseLiveShareLink,
+  SUKOON_QUICK_REPLIES_AR,
+  type SukoonChannelOpenStats,
+  type SukoonDeliveryWindow,
+  type SukoonDeliveryTiming,
+  type SukoonDeliveryDecisionV24,
+  type SukoonEveningSummaryInput,
+  type SukoonEveningSummary,
+  type SukoonQuickReplyStats,
+  type SukoonSkipStats,
+  type SukoonLiveKindV24,
+  type SukoonLiveSharePayload,
+} from './v24';

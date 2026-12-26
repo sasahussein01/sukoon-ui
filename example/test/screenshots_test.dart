@@ -27,6 +27,9 @@ import 'package:sukoon_demo/v17_screens.dart';
 import 'package:sukoon_demo/v18_screens.dart';
 import 'package:sukoon_demo/v19_screens.dart';
 import 'package:sukoon_demo/v20_screens.dart';
+import 'package:sukoon_demo/v21_screens.dart';
+import 'package:sukoon_demo/v22_screens.dart';
+import 'package:sukoon_demo/v23_screens.dart';
 import 'package:sukoon_ui/sukoon_ui.dart';
 
 Future<void> _loadFonts() async {
@@ -1133,5 +1136,68 @@ void main() {
   });
   testWidgets('169 rich notifications', (tester) async {
     await _shoot(tester, _app(const V20RichNotificationsScreen(), nav: false), '169-rich-notifications');
+  });
+  // ---- v21 media + system notifications ----
+  testWidgets('170 v21 hub', (tester) async {
+    await _shoot(tester, _app(const V21HubScreen(), nav: false), '170-v21-hub');
+  });
+  testWidgets('171 notification designer', (tester) async {
+    await _shoot(tester, _app(const V21DesignerScreen(), nav: false), '171-notification-designer');
+  });
+  testWidgets('172 notification center', (tester) async {
+    await _shoot(tester, _app(const V21CenterScreen(), nav: false), '172-notification-center');
+  });
+  testWidgets('173 channels badges', (tester) async {
+    await _shoot(tester, _app(const V21ChannelsScreen(), nav: false), '173-channels-badges');
+  });
+  testWidgets('174 now playing v21', (tester) async {
+    await _shoot(tester, _app(const SukoonNowPlayingV21(dark: false), nav: false), '174-now-playing-v21');
+  });
+  testWidgets('175 podcast kit', (tester) async {
+    await _shoot(tester, _app(const SukoonPodcastKitV21(animateBackdrop: false), nav: false), '175-podcast-kit');
+  });
+  testWidgets('176 radio kit', (tester) async {
+    await _shoot(tester, _app(const SukoonRadioKitV21(animateBackdrop: false), nav: false), '176-radio-kit');
+  });
+  testWidgets('177 audiobook kit', (tester) async {
+    await _shoot(tester, _app(const SukoonAudiobookKitV21(animateBackdrop: false), nav: false), '177-audiobook-kit');
+  });
+  // ---- v22 smart notifications + music app ----
+  testWidgets('178 v22 hub', (tester) async {
+    await _shoot(tester, _app(const V22HubScreen(), nav: false), '178-v22-hub');
+  });
+  testWidgets('179 music app', (tester) async {
+    await _shoot(tester, _app(const V22MusicAppScreen(), nav: false), '179-music-app');
+  });
+  testWidgets('180 smart center', (tester) async {
+    await _shoot(tester, _app(const V22SmartCenterScreen(), nav: false), '180-smart-center');
+  });
+  testWidgets('181 live island multi', (tester) async {
+    await _shoot(tester, _app(const V22LiveIslandScreen(), nav: false), '181-live-island-multi');
+  });
+  testWidgets('182 notification studio native', (tester) async {
+    await _shoot(tester, _app(const V22StudioScreen(), nav: false), '182-notification-studio-native');
+  });
+  // ---- v23 learning notifications + morning + lyrics + live ----
+  testWidgets('183 v23 hub', (tester) async {
+    await _shoot(tester, _app(const V23HubScreen(), nav: false), '183-v23-hub');
+  });
+  testWidgets('184 smart learning', (tester) async {
+    await _shoot(tester, _app(const V23LearningScreen(), nav: false), '184-smart-learning');
+  });
+  testWidgets('185 morning summary', (tester) async {
+    await _shoot(tester, _app(const V23MorningScreen(), nav: false), '185-morning-summary');
+  });
+  testWidgets('186 synced lyrics', (tester) async {
+    await _shoot(tester, _app(const V23LyricsScreen(), nav: false), '186-synced-lyrics');
+  });
+  testWidgets('187 music share', (tester) async {
+    await _shoot(tester, _app(const V23ShareScreen(), nav: false), '187-music-share');
+  });
+  testWidgets('188 live context', (tester) async {
+    await _shoot(tester, _app(const V23LiveContextScreen(), nav: false), '188-live-context');
+  });
+  testWidgets('189 system bundle', (tester) async {
+    await _shoot(tester, _app(const V23BundleScreen(), nav: false), '189-system-bundle');
   });
 }

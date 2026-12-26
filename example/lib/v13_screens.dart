@@ -98,7 +98,6 @@ Widget _eyebrow(String text, bool dark) => Row(
         color: dark ? SukoonIdentityColors.gold : SukoonIdentityColors.goldDeep,
         fontSize: 13,
         fontWeight: FontWeight.w800,
-        letterSpacing: 0.4,
       ),
     ),
   ],

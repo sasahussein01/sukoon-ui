@@ -1,0 +1,30 @@
+name: sukoon_duet_ws
+description: "Sukoon Duet WS — optional real WebSocket transport for Sukoon UI duet clock-sync: dart:io client implementing SukoonDuetSocketTransport, reconnect with backoff, NTP-style ping, and a reference room server. Arabic-first docs."
+version: 29.0.0
+homepage: https://github.com/sasahussein01/sukoon-ui
+repository: https://github.com/sasahussein01/sukoon-ui
+issue_tracker: https://github.com/sasahussein01/sukoon-ui/issues
+publish_to: none
+
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  sukoon_ui:
+    path: ../../
+  # No web_socket_channel: dart:io WebSocket covers client + server
+  # with zero new dependencies. Trade-off: not for Flutter Web.
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+topics:
+  - ui
+  - websocket
+  - realtime
+  - rtl

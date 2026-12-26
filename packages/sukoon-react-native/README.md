@@ -1,4 +1,4 @@
-# Sukoon UI v16 for React Native — `@sukoon/ui-react-native` (16.0.0)
+# Sukoon UI v23 for React Native — `@sukoon/ui-react-native` (23.0.0)
 
 **سكون** — a calm, professional design system for React Native & Expo, Arabic
 RTL first. The same identity as the Flutter package: **petal corners**
@@ -242,3 +242,39 @@ npm run build      # emits dist/ (JS + .d.ts)
 ## License
 
 BSD-3-Clause — see [LICENSE](./LICENSE). Part of Sukoon UI.
+
+## v22 — Notification studio + smart center + multi live island
+
+Same model, Arabic labels, code generation, grouping and
+learned-priority math as web v22 (`src/components/NotificationStudio.tsx`):
+`SukoonNotificationStudio` (editor + preview + Flutter/Kotlin/Swift/Web
+code tabs, selectable code text), `SukoonSmartNotificationCenter`
+(auto grouping, morning summary, quiet/digest `Toggle` rules), and
+`SukoonMultiLiveIsland` (media/call/delivery/workout, learned priority).
+Pure helpers: `sukoonNotificationCode`, `groupSukoonNotifications`,
+`sukoonMorningSummary`, `sukoonMultiLivePriority`, `sortSukoonMultiLive`.
+
+Honest note: React Native core has **no native backdrop blur** — the
+glass is the translucent tint + hairline edge from the tokens. Pass
+`renderBlur={(intensity) => <BlurView intensity={intensity} />}`
+(e.g. expo-blur) to the studio/center for real frost. Code generation
+is text only; it does not request permission or schedule notifications.
+
+
+## v23 — Smart rules + morning digest + synced lyrics + live priority
+
+Pure TypeScript decision layer in `src/v23.ts` (zero imports, same
+math as web `src/react/v23.ts` and Flutter v23): ordered first-match
+smart rules (`evaluateSukoonSmartRules` —
+deliver/quiet/digest/suppress by channel, app, keyword, importance
+floor/ceiling, midnight-wrapping time window and weekday, urgent
+VIP bypass), `buildSukoonMorningDigest` (counts by decision and
+channel, calm score, Arabic/English headlines, highlights), synced
+lyrics (`parseSukoonLrc`, `sukoonActiveLyricIndex`,
+`sukoonLyricProgress`, `sukoonLyricWindow`), and live-activity
+priority (`sukoonLivePriorityV23`, `sortSukoonLiveActivitiesV23`,
+`sukoonPrimaryLiveActivityV23` — base kind + learned + pinned +
+expiring-soon − staleness). It decides and sorts only; wire it into
+your own notifications/player setup. Note: `dist/` is rebuilt at
+publish time (`prepublishOnly`); the `react-native`/`source` entry
+points at `src/index.ts`, which already exports v23.

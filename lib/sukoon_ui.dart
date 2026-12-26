@@ -428,3 +428,83 @@ export 'src/sukoon/v20/sukoon_recipe_studio_v20.dart';
 export 'src/sukoon/v20/sukoon_traveling_v20.dart';
 export 'src/sukoon/v20/sukoon_kits_v20.dart';
 export 'src/sukoon/v20/sukoon_media_playback_v20.dart';
+
+// Sukoon UI v21: media + system notifications completion —
+// notification designer studio, notification center, channels/badges,
+// queue/lyrics/output/sleep timer, podcast/radio/audiobook kits.
+// Calm glass, black island, no glow.
+export 'src/sukoon/v21/sukoon_media_notif_v21.dart' hide SukoonLyricLine;
+export 'src/sukoon/v21/sukoon_kits_v21.dart';
+
+// Sukoon UI v22: smart notifications + full music app — auto
+// grouping, morning summary, channel rules, simultaneous live
+// activities with learned priority, native-code notification studio.
+// Calm glass, black island, no glow.
+export 'src/sukoon/v22/sukoon_smart_notifications_v22.dart'
+    hide SukoonMorningSummary, SukoonMorningSummaryCard;
+export 'src/sukoon/v22/sukoon_live_activities_v22.dart';
+export 'src/sukoon/v22/sukoon_notification_studio_v22.dart';
+export 'src/sukoon/v22/sukoon_music_app_v22.dart';
+
+// Sukoon UI v23: notifications that learn, morning summary voice/
+// island scheduling, synced lyrics + smart playlists + share card,
+// contextual live activities, full system bundle studio. Calm glass.
+export 'src/sukoon/v23/sukoon_smart_learning_v23.dart'
+    hide SukoonNotificationAction, SukoonDeliveryDecision;
+export 'src/sukoon/v23/sukoon_music_v23.dart';
+export 'src/sukoon/v23/sukoon_live_context_v23.dart' hide SukoonFocusMode;
+export 'src/sukoon/v23/sukoon_system_bundle_v23.dart';
+
+// Sukoon UI v24: delivery-time prediction + evening summary +
+// unlock-read + island quick replies, lyrics translation/duet +
+// skip learning, delivery/workout/cooking live activities + share
+// links, bundle studio PNG icons + manifest merge check. Calm glass.
+export 'src/sukoon/v24/sukoon_delivery_evening_v24.dart';
+export 'src/sukoon/v24/sukoon_music_v24.dart';
+export 'src/sukoon/v24/sukoon_live_bundle_v24.dart';
+
+// Sukoon UI v25: explainable delivery decisions + correction
+// learning, evening->morning sleep continuity, private conversation
+// replies, lyrics alignment editor + remote duet + weekly taste,
+// map ETA / heart-rate / cooking-voice live activities, bundle
+// studio project package + manifest patcher. Calm glass, no glow.
+export 'src/sukoon/v25/sukoon_delivery_explain_v25.dart';
+export 'src/sukoon/v25/sukoon_music_live_v25.dart';
+export 'src/sukoon/v25/sukoon_bundle_studio_v25.dart';
+
+// Sukoon UI v26: anti-slop design-director audit (15-item scoring,
+// functional-glass adaptation), rejection learning + what-if
+// timeline, sleep debt, reply template packs, duet rooms + weekly
+// share playlist, multimodal ETA + parallel cooking timers, full
+// Flutter project generation from recipe + pre-publish check.
+export 'src/sukoon/v26/sukoon_anti_slop_v26.dart';
+export 'src/sukoon/v26/sukoon_smart_v26.dart';
+export 'src/sukoon/v26/sukoon_project_gen_v26.dart';
+
+// Sukoon UI v27: anti-slop applied to every legacy hub (rebuilt
+// archive hubs v11-v26), notification rejection prediction + voice
+// explanation adapter, sleep debt linked to morning summary +
+// island, duet scheduling + live adapters, weekly playlist deep
+// link share/open payload, project generator with actual ZIP +
+// PNG icons + structural build check. No glow.
+export 'src/sukoon/v27/sukoon_archive_hub_v27.dart';
+export 'src/sukoon/v27/sukoon_project_zip_v27.dart';
+export 'src/sukoon/v27/sukoon_smart_v27.dart';
+
+// Sukoon UI v28: legacy sub-screens recomposed to the ledger
+// standard, dark archive hubs with calibrated contrast, rejection
+// voice-feedback learning, duet socket clock-sync, playlist QR +
+// App Links, deflate project ZIP. Anti-slop, no glow.
+export 'src/sukoon/v28/sukoon_legacy_subscreens_v28.dart';
+export 'src/sukoon/v28/sukoon_archive_dark_v28.dart';
+export 'src/sukoon/v28/sukoon_smart_v28.dart';
+export 'src/sukoon/v28/sukoon_project_deflate_v28.dart';
+
+// Sukoon UI v29: remaining legacy sub-screens recomposed (zero
+// legacy composition), voice learning linked to scheduling +
+// morning summary, duet rehearsal visual sync, QR EC-H with seed
+// logo, App Links hosting check, music/wallet project templates +
+// automated pre-publish. Anti-slop, no glow.
+export 'src/sukoon/v29/sukoon_remaining_subscreens_v29.dart';
+export 'src/sukoon/v29/sukoon_smart_v29.dart';
+export 'src/sukoon/v29/sukoon_project_templates_v29.dart';

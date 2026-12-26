@@ -24,7 +24,7 @@
 <div class="wrap">
 
   <header>
-    <p class="sk-label sk-muted"><span class="sk-seed-dot"></span> Sukoon UI v15 · Glass Island Web</p>
+    <p class="sk-label sk-muted"><span class="sk-seed-dot"></span> Sukoon UI v22 · Notification Studio Web</p>
     <h1 class="sk-display">هدوء يليق<br>بتجربتك.</h1>
     <p class="sk-body sk-muted">زجاج مطفي هادئ فوق غسلة مريمية/عاجية، جزيرة سوداء، بتلة وبذرة ذهبية بلا توهّج ولا أورورا.</p>
   </header>
@@ -280,6 +280,114 @@
     </nav>
     <p class="sk-caption sk-muted">جرّب preset «زجاج عاجي v14» من الأعلى — وفعّل «تقليل الشفافية» في نظامك لترى السطح الصلب البديل.</p>
   </section>
+
+  <section>
+    <h2 class="sk-title">استوديو الإشعارات v22</h2>
+    <div class="sk-notif-studio">
+      <header class="sk-notif-studio__head">
+        <span class="sk-notif-seed"></span><h3>استوديو الإشعارات</h3>
+        <span class="sk-notif-studio__badge">v22</span>
+      </header>
+      <div class="sk-notif-studio__grid">
+        <div class="sk-notif-studio__editor">
+          <label class="sk-notif-field"><span>العنوان</span>
+            <input id="notifTitle" value="طلبك في الطريق"></label>
+          <label class="sk-notif-field"><span>النص</span>
+            <textarea id="notifBody" rows="3">المندوب على بُعد عشر دقائق — جهّز نفسك بهدوء.</textarea></label>
+          <div class="sk-notif-field"><span>الأهمية</span>
+            <div class="sk-notif-chips" id="notifImportance">
+              <button type="button" class="sk-notif-chip">منخفضة</button>
+              <button type="button" class="sk-notif-chip">عادية</button>
+              <button type="button" class="sk-notif-chip is-active">عالية</button>
+              <button type="button" class="sk-notif-chip">عاجلة</button>
+            </div></div>
+        </div>
+        <div class="sk-notif-studio__preview">
+          <div class="sk-notif-island"><span class="sk-notif-seed"></span>
+            <span id="notifIslandTitle">طلبك في الطريق</span>
+            <span class="sk-notif-island__meta">عالية</span></div>
+          <article class="sk-notif-card">
+            <header><span class="sk-notif-seed"></span><span>التوصيل · توصيل</span><time>الآن</time></header>
+            <strong id="notifCardTitle">طلبك في الطريق</strong>
+            <p id="notifCardBody">المندوب على بُعد عشر دقائق — جهّز نفسك بهدوء.</p>
+          </article>
+        </div>
+      </div>
+      <div class="sk-notif-code">
+        <div class="sk-notif-code__tabs" role="tablist" aria-label="منصة الكود">
+          <button type="button" class="sk-notif-code__tab is-active" data-code="flutter">Flutter</button>
+          <button type="button" class="sk-notif-code__tab" data-code="kotlin">Android Kotlin</button>
+          <button type="button" class="sk-notif-code__tab" data-code="swift">iOS Swift</button>
+          <button type="button" class="sk-notif-code__tab" data-code="web">Web</button>
+        </div>
+        <pre dir="ltr"><code id="notifCode"></code></pre>
+      </div>
+    </div>
+
+    <div class="sk-multi-island" role="group" aria-label="جزيرة حية متعددة">
+      <button type="button" class="sk-multi-island__row is-primary">
+        <span class="sk-notif-seed"></span>
+        <span class="sk-multi-island__text"><strong>سارة — مكالمة جارية</strong><span>٠٢:١٤</span></span>
+        <span class="sk-multi-island__kind">مكالمة</span></button>
+      <button type="button" class="sk-multi-island__row">
+        <span class="sk-notif-seed"></span>
+        <span class="sk-multi-island__text"><strong>طلبك في الطريق</strong><span>المندوب على بُعد عشر دقائق</span></span>
+        <span class="sk-multi-island__kind">توصيل</span>
+        <span class="sk-multi-island__track"><span style="width:72%"></span></span></button>
+      <button type="button" class="sk-multi-island__row">
+        <span class="sk-notif-seed"></span>
+        <span class="sk-multi-island__text"><strong>هدوء المساء</strong><span>قائمة تشغيل للتركيز</span></span>
+        <span class="sk-multi-island__kind">وسائط</span>
+        <span class="sk-multi-island__track"><span style="width:45%"></span></span></button>
+      <button type="button" class="sk-multi-island__row">
+        <span class="sk-notif-seed"></span>
+        <span class="sk-multi-island__text"><strong>جري صباحي</strong><span>٣٫٢ كم · نبض ١٢٨</span></span>
+        <span class="sk-multi-island__kind">تمرين</span>
+        <span class="sk-multi-island__track"><span style="width:60%"></span></span></button>
+      <p class="sk-multi-island__note">الأولوية متعلَّمة: اضغط أي نشاط ليتقدّم في المرات الجاية.</p>
+    </div>
+
+    <div class="sk-notif-center">
+      <article class="sk-notif-summary">
+        <span class="sk-notif-seed"></span>
+        <div><strong>ملخص الصباح</strong>
+          <p>صباحك هادئ، وعندك إشعار عاجل واحد يستحق نظرة أولى.</p>
+          <p class="sk-notif-summary__meta">٣ غير مقروء · ١ في الملخص · ١ صامت</p></div>
+      </article>
+      <div class="sk-notif-group">
+        <header class="sk-notif-group__head"><strong>التوصيل</strong>
+          <span class="sk-notif-group__count">٢</span>
+          <span class="sk-notif-group__rules">
+            <button type="button" class="sk-notif-rule" role="switch" aria-checked="false">هادئ</button>
+            <button type="button" class="sk-notif-rule" role="switch" aria-checked="false">ملخص</button>
+          </span></header>
+        <ul class="sk-notif-group__list">
+          <li><button type="button" class="sk-notif-row is-urgent">
+            <span class="sk-notif-seed"></span>
+            <span class="sk-notif-row__text"><strong>المندوب وصل</strong><span>بانتظارك عند الباب</span></span>
+            <time>الآن</time></button></li>
+          <li><button type="button" class="sk-notif-row">
+            <span class="sk-notif-seed"></span>
+            <span class="sk-notif-row__text"><strong>طلبك في الطريق</strong><span>على بُعد عشر دقائق</span></span>
+            <time>قبل ساعة</time></button></li>
+        </ul>
+      </div>
+      <div class="sk-notif-group">
+        <header class="sk-notif-group__head"><strong>الرسائل</strong>
+          <span class="sk-notif-group__count">١</span>
+          <span class="sk-notif-group__rules">
+            <button type="button" class="sk-notif-rule is-on" role="switch" aria-checked="true">هادئ</button>
+            <button type="button" class="sk-notif-rule" role="switch" aria-checked="false">ملخص</button>
+          </span></header>
+        <ul class="sk-notif-group__list">
+          <li><button type="button" class="sk-notif-row">
+            <span class="sk-notif-seed"></span>
+            <span class="sk-notif-row__text"><strong>نورة</strong><span>حوّلت لك المبلغ، شكرًا لك</span></span>
+            <time>قبل ساعتين</time></button></li>
+        </ul>
+      </div>
+    </div>
+  </section>
 </div>
 
 <div class="nav-dock">
@@ -479,6 +587,38 @@
       cells[Math.min(digits.length, cells.length - 1)].focus();
     });
   });
+
+  // v22 notification studio demo (static preview + code tabs)
+  const notifCodeSamples = {
+    flutter: "await notifications.show(\n  1, \"طلبك في الطريق\",\n  \"المندوب على بُعد عشر دقائق\",\n  NotificationDetails(android: AndroidNotificationDetails(\n    \"delivery\", \"delivery\",\n    importance: Importance.high, priority: Priority.high)),\n);",
+    kotlin: "val notification = NotificationCompat.Builder(context, \"delivery\")\n    .setContentTitle(\"طلبك في الطريق\")\n    .setContentText(\"المندوب على بُعد عشر دقائق\")\n    .setPriority(NotificationCompat.PRIORITY_HIGH)\n    .build()",
+    swift: "let content = UNMutableNotificationContent()\ncontent.title = \"طلبك في الطريق\"\ncontent.body = \"المندوب على بُعد عشر دقائق\"\ncontent.interruptionLevel = .active\ncontent.threadIdentifier = \"delivery\"",
+    web: "await registration.showNotification(\"طلبك في الطريق\", {\n  body: \"المندوب على بُعد عشر دقائق\",\n  tag: \"delivery\", lang: \"ar\", dir: \"rtl\",\n  requireInteraction: true,\n});",
+  };
+  const notifCodeEl = $('#notifCode');
+  if (notifCodeEl) notifCodeEl.textContent = notifCodeSamples.flutter;
+  $$('.sk-notif-code__tab').forEach((tab) => tab.addEventListener('click', () => {
+    $$('.sk-notif-code__tab').forEach((t) => t.classList.remove('is-active'));
+    tab.classList.add('is-active');
+    notifCodeEl.textContent = notifCodeSamples[tab.dataset.code];
+  }));
+  const syncNotifPreview = () => {
+    $('#notifIslandTitle').textContent = $('#notifTitle').value || 'إشعار جديد';
+    $('#notifCardTitle').textContent = $('#notifTitle').value || 'بدون عنوان';
+    $('#notifCardBody').textContent = $('#notifBody').value || 'بدون نص';
+  };
+  $('#notifTitle')?.addEventListener('input', syncNotifPreview);
+  $('#notifBody')?.addEventListener('input', syncNotifPreview);
+  $$('#notifImportance .sk-notif-chip').forEach((chip) => chip.addEventListener('click', () => {
+    $$('#notifImportance .sk-notif-chip').forEach((c) => c.classList.remove('is-active'));
+    chip.classList.add('is-active');
+    $('.sk-notif-island__meta').textContent = chip.textContent;
+  }));
+  $$('.sk-notif-rule').forEach((rule) => rule.addEventListener('click', () => {
+    const on = rule.getAttribute('aria-checked') !== 'true';
+    rule.setAttribute('aria-checked', String(on));
+    rule.classList.toggle('is-on', on);
+  }));
 </script>
 </body>
 </html>

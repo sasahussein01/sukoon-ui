@@ -1,4 +1,4 @@
-# @sukoon/ui-web — Sukoon UI v16 Glass Island للويب
+# @sukoon/ui-web — Sukoon UI v23 للويب
 
 مكتبة تصميم فاخرة للويب **بمستوى نواة Flutter نفسه**. هوية v14
 «Glass Island»: زجاج مطفي هادئ (`backdrop-filter` + صبغة + حافة شعرية)
@@ -357,3 +357,51 @@ dark-mode toggle and real interactions, plus typed React versions in
 - Brand logos are real SVG data shared with the Flutter package
   (`assets/brands/`); see `src/react/brand-svg-data.ts` for sources.
 - License: BSD-3-Clause (see `LICENSE`).
+
+## v22 — Notification studio + smart center + multi live island
+
+Calm frosted glass, black island, petal/gold seed, no glow, Arabic RTL.
+React: `src/react/v22.tsx`; CSS-only classes: `.sk-notif-studio`,
+`.sk-notif-center`, `.sk-multi-island` (+ `__` parts) in `src/sukoon.css`.
+Live demo section in `demo/index.html`.
+
+```tsx
+import {
+  SukoonNotificationStudio, SukoonSmartNotificationCenter,
+  SukoonMultiLiveIsland, sukoonNotificationCode,
+} from '@sukoon/ui-web';
+
+// Editor (title/body/channel/importance/kind) + live glass preview +
+// generated code tabs: Flutter / Android Kotlin / iOS Swift / Web.
+<SukoonNotificationStudio onChange={(draft) => save(draft)} />
+
+// Auto-grouping by channel, morning summary, quiet/digest rules.
+<SukoonSmartNotificationCenter items={items} onRuleChange={saveRules} />
+
+// Media + call + delivery + workout at once; learned priority
+// (base kind weight + learnedScore, taps teach locally).
+<SukoonMultiLiveIsland activities={activities} />
+```
+
+Pure helpers exported for your own UI/persistence:
+`sukoonNotificationCode(draft, platform)`, `groupSukoonNotifications`,
+`sukoonMorningSummary`, `sukoonMultiLivePriority`, `sortSukoonMultiLive`.
+Code generation is text only — it never requests permission or sends
+anything; paste it into your app's notification setup.
+
+
+## v23 — Smart rules + morning digest + synced lyrics + live priority
+
+Pure TypeScript decision layer in `src/react/v23.ts` (zero imports,
+same math as Flutter v23 and the React Native twin): ordered
+first-match smart rules (`evaluateSukoonSmartRules` —
+deliver/quiet/digest/suppress by channel, app, keyword, importance
+floor/ceiling, midnight-wrapping time window and weekday, urgent
+VIP bypass), `buildSukoonMorningDigest` (counts by decision and
+channel, calm score, Arabic/English headlines, highlights), synced
+lyrics (`parseSukoonLrc`, `sukoonActiveLyricIndex`,
+`sukoonLyricProgress`, `sukoonLyricWindow`), and live-activity
+priority (`sukoonLivePriorityV23`, `sortSukoonLiveActivitiesV23`,
+`sukoonPrimaryLiveActivityV23` — base kind + learned + pinned +
+expiring-soon − staleness). It decides and sorts only; it never
+requests permission, schedules, or plays audio.

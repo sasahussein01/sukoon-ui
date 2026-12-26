@@ -1411,3 +1411,33 @@ Kits: SukoonGlassTravelKit/App, SukoonGlassFoodKit/App,
 SukoonGlassCameraKit/App, SukoonGlassMapsKit/App (+ models).
 Studio: SukoonIslandStudioV5, SukoonIslandRecipe,
 SukoonRefractionPreview, SukoonRefractionRecipe, SukoonStudioV16.
+
+
+## v24 additions
+Delivery/evening: SukoonDeliveryPredictor, SukoonDeliveryWindowV24,
+SukoonDeliveryDecisionV24, SukoonIncomingNotificationV24,
+SukoonQuietHoursV24, SukoonEveningSummary, SukoonEveningSummaryCard,
+SukoonUnlockReadSession, SukoonUnlockReadIslandV24,
+SukoonQuickReply, SukoonQuickReplyLearner, SukoonIslandQuickReplyBar.
+Music: SukoonLyricTranslation, SukoonBilingualLyricsView,
+SukoonDuetLine, SukoonDuetLyricsView, SukoonDuetScorer,
+SukoonSkipLearner, SukoonSkipLearningPanel.
+Live/bundle: SukoonDeliveryLive, SukoonWorkoutLive,
+SukoonCookingTimerLive (+ Pill/IslandCard widgets),
+SukoonLiveShareLink, SukoonPngIconGenerator, SukoonPngIconManifest,
+SukoonPngIconPreview, SukoonManifestMergeChecker,
+SukoonManifestCheckCard. See docs/V24.md (ref: v26.0.0).
+
+## v25
+Delivery: SukoonDeliveryExplanation, SukoonDeliveryFactorV25,
+SukoonDeliveryExplainCard, SukoonDeliveryCorrectionLearner,
+SukoonCorrectedDecisionV25. Night: SukoonNightContinuity,
+SukoonSleepLive, SukoonSleepLivePill, SukoonSleepLiveIslandCard.
+Replies: SukoonConversationReplyEngine, SukoonReplyTemplateStore,
+SukoonConversationReplyIslandBar. Music: SukoonLyricsAlignmentEditor,
+SukoonLyricsAlignmentEditorView, SukoonRemoteDuetSession,
+SukoonRemoteDuetCard, SukoonWeeklyTasteProfile, SukoonWeeklyTasteCard.
+Live: SukoonMapEtaLive, SukoonHeartRateLive, SukoonCookingVoiceLive
+(+ Pill/Card widgets). Bundle: SukoonProjectPackageBuilder,
+SukoonProjectPackage, SukoonZipWriter, SukoonManifestPatcher,
+SukoonBundleStudioCard. See docs/V25.md (ref: v26.0.0).

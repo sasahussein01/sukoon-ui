@@ -1767,7 +1767,7 @@ See docs/V18.md.
 
 ## v19 — Island learns, photo theme+, recipe codegen, kits v4
 
-Use `ref: v20.0.0`. Calm frosted glass, black island, petal + gold
+Use `ref: v29.0.0`. Calm frosted glass, black island, petal + gold
 seed, no glow. `SukoonIslandScheduler.withQuietHours(profile:)`
 scores live activities from learned usage + context + schedule with
 Arabic explanations (`applyToQueue`); `SukoonTravelingGlassElement` /
@@ -1778,3 +1778,95 @@ harmonyVariants()` + `SukoonAnimatedCalmBackdrop`; kits
 `SukoonRecipeCodeGenerator.generate(recipe)` returns real Flutter
 Dart + web TSX/CSS, `SukoonRecipePlatformPreview` previews
 phone/tablet/web. See docs/V19.md.
+
+## v21 — Media + system notifications completion
+
+Use `ref: v29.0.0`. Calm frosted glass, black island, petal + gold
+seed, no glow. Headline: notification designer studio (live preview
+across shade/lock/island, saved recipes), notification center v21
+(grouping by channel/app, search, quick actions), full channel
+management + unread-synced badges, playback completion (queue with
+reorder/shuffle/repeat, synced lyrics, output picker, sleep timer
+with gentle fade), and podcast/radio/audiobook kits (simulated data —
+wire real data through parameters/callbacks, never ship demo data).
+Native templates: Android RemoteViews (compact/expanded), channel
+creation, RemoteInput direct reply, CallStyle calls; iOS Live
+Activity Widget Extension template (lock screen + Dynamic Island
+compact/expanded/minimal). Verify exact class names/parameters in
+docs/API_REFERENCE.md before coding — never invent API. Honest
+limits: the Android notification shade is system-owned and cannot be
+fully restyled (maximize MediaStyle/RemoteViews/channels instead);
+native Kotlin/Swift templates are review-only and were not compiled
+in the build environment, so first on-device build is the real
+verification; the Dart side no-ops gracefully when the native side is
+absent. See docs/V21.md and docs/MEDIA_NOTIFICATIONS.md.
+
+
+## v24 — delivery prediction, evening, duet, live bundle
+
+Use `ref: v29.0.0`. Calm frosted glass, black island, petal + gold
+seed, no glow. `SukoonDeliveryPredictor` learns open-hours per
+channel and decides deliver-now/hold/digest (urgent never held);
+`SukoonEveningSummaryCard` closes the day; `SukoonUnlockReadSession`
+reads the morning summary only after unlock through an app-supplied
+biometrics+TTS adapter; `SukoonIslandQuickReplyBar` learns reply
+ranking. Music: `SukoonBilingualLyricsView`, `SukoonDuetLyricsView`
++ `SukoonDuetScorer`, `SukoonSkipLearner` re-ranks smart playlists.
+Live: delivery/workout/cooking activities + `SukoonLiveShareLink`.
+Bundle studio: `SukoonPngIconGenerator` real PNG bytes all sizes,
+`SukoonManifestMergeChecker` Arabic merge report. Verify exact
+names in docs/API_REFERENCE.md; learning is local/deterministic,
+platform services are app adapters. See docs/V24.md.
+
+## v25 — explainable delivery, connected night, deeper music/live
+
+Use `ref: v29.0.0`. Calm frosted glass, black island, petal + gold
+seed, no glow. `SukoonDeliveryExplanation` + `SukoonDeliveryExplainCard`
+show why a notification delivered/held (factor weights sum to 1);
+`SukoonDeliveryCorrectionLearner` learns user overrides per
+channel/hour-bucket and exposes its bias in the explanation (urgent
+never deferred). `SukoonNightContinuity` carries the evening summary
+through `SukoonSleepLive` into a morning unlock-read queue.
+`SukoonConversationReplyEngine` + `SukoonReplyTemplateStore` suggest
+replies from local context with private editable templates (no
+network code). Music: `SukoonLyricsAlignmentEditor` (LRC/JSON),
+`SukoonRemoteDuetSession` (clock-sync, latency-adjusted scoring,
+transport is an interface), `SukoonWeeklyTasteProfile`. Live:
+`SukoonMapEtaLive` confidence interval, `SukoonHeartRateLive`,
+`SukoonCookingVoiceLive` Arabic voice intents. Bundle:
+`SukoonProjectPackageBuilder` real ZIP + `SukoonManifestPatcher`
+idempotent patches. All learning local/deterministic; platform
+services are app adapters. See docs/V25.md.
+
+
+## v26 anti-slop gate (read before building any screen)
+
+Use `ref: v29.0.0`. Before shipping a screen, score it with
+`SukoonSlopAudit` (15 items, 0/1/2; total >= 6 = redesign,
+ship gate <= 5) and follow docs/ANTI_SLOP.md. Glass is
+functional only (island/dock/sheets/media over real content);
+solid calm surfaces elsewhere, one sage accent, gold only as
+the seed micro-mark. No blobs, glow, gradient headlines,
+emoji icons, identical card trios, hype copy, or fake metrics.
+Arabic body line-height >= 1.8, never letter-space Arabic,
+4px spacing grid, motion 120-240ms. Fix in order: spacing,
+color, type, icons, copy, states. Specific Arabic copy with
+numbers/names beats vague praise copy every time.
+
+## v27 anti-slop everywhere (read before building any screen)
+
+Use `ref: v29.0.0`. Every legacy hub v11-v26 is rebuilt as an
+editorial ledger (`sukoonArchiveHubsV27`, scores 127 -> 33/480 in
+docs/ANTI_SLOP.md v27 section). Before shipping a screen: score it
+with the 15-item audit (ship gate <=5/30), then run
+`python3 tool/slop_checker.py <screenshot.png> --code <dart paths>`
+and fix every finding. Glass is functional only (island/dock/
+sheets/media); solid surfaces elsewhere; one sage accent, gold
+seed micro-mark only; no glow/blobs/gradient text/emoji icons/
+cards-in-cards/identical trios/hype/fake metrics; Arabic body
+line-height >=1.8 and never letter-space Arabic; 4px grid; real
+loading/empty/error/focus states. New APIs: SukoonRejectionPredictor
++ SukoonVoiceExplanation/SukoonVoiceAdapter, SukoonMorningSleepLink,
+SukoonDuetScheduler + SukoonDuetLiveAdapter, SukoonPlaylistDeepLink,
+SukoonProjectPackagerV27 (real ZIP + PNG icons) +
+SukoonProjectBuildCheck. See docs/V27.md.

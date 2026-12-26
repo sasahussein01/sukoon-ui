@@ -1,4 +1,8 @@
-// Sukoon UI v20 — iOS Now Playing + Live Activity template.
+// Sukoon UI v21 — iOS Now Playing + Live Activity template.
+// v21: queue index/count/title, playback speed, shuffle/repeat
+// remote commands. The Widget Extension UI lives in
+// SukoonLiveActivityWidget.swift; rich-notification rendering in
+// SukoonNotificationContentExtension.swift.
 //
 // COPY-IN TEMPLATE (not compiled in this repo; no Swift toolchain in
 // the build environment): add to your iOS app target, enable the
@@ -26,6 +30,13 @@ enum SukoonNowPlaying {
         position: TimeInterval,
         duration: TimeInterval,
         isPlaying: Bool,
+        // v21 (Dart SukoonMediaSession.update payload):
+        playbackSpeed: Double = 1.0,
+        shuffle: Bool = false,
+        repeatMode: String = "off", // off | all | one
+        queueTitle: String? = nil,
+        queueIndex: Int = 0,
+        queueCount: Int = 0,
         onCommand: @escaping (String) -> Void,
         onSeek: @escaping (TimeInterval) -> Void
     ) {
@@ -38,8 +49,24 @@ enum SukoonNowPlaying {
             MPMediaItemPropertyAlbumTitle: album ?? "",
             MPMediaItemPropertyPlaybackDuration: duration,
             MPNowPlayingInfoPropertyElapsedPlaybackTime: position,
-            MPNowPlayingInfoPropertyPlaybackRate: isPlaying ? 1.0 : 0.0,
+            // v21: real speed while playing (podcast 1.5x etc.);
+            // DefaultPlaybackRate is what the system shows as "1x".
+            MPNowPlayingInfoPropertyPlaybackRate:
+                isPlaying ? playbackSpeed : 0.0,
+            MPNowPlayingInfoPropertyDefaultPlaybackRate: playbackSpeed,
+            MPNowPlayingInfoPropertyMediaType:
+                MPNowPlayingInfoMediaType.audio.rawValue,
         ]
+        // v21 queue metadata: index/count drive the "3 of 12" read on
+        // lock screen / CarPlay; iOS has no queue-title key, so the
+        // title rides in the album field only when album is empty.
+        if queueCount > 0 {
+            info[MPNowPlayingInfoPropertyPlaybackQueueIndex] = queueIndex
+            info[MPNowPlayingInfoPropertyPlaybackQueueCount] = queueCount
+        }
+        if (album ?? "").isEmpty, let queueTitle {
+            info[MPMediaItemPropertyAlbumTitle] = queueTitle
+        }
         if let artwork {
             info[MPMediaItemPropertyArtwork] = MPMediaItemArtwork(
                 boundsSize: artwork.size
@@ -62,6 +89,37 @@ enum SukoonNowPlaying {
         }
         center.likeCommand.isEnabled = true
         center.likeCommand.addTarget { _ in onCommand("favorite"); return .success }
+        center.togglePlayPauseCommand.addTarget { _ in
+            onCommand(isPlaying ? "pause" : "play"); return .success
+        }
+        // v21 shuffle/repeat: publish current state so Control Center
+        // toggles render correctly; changes come back as Dart
+        // SukoonMediaCommand.shuffle / .repeat and the app re-publishes.
+        center.changeShuffleModeCommand.isEnabled = true
+        center.changeShuffleModeCommand.currentShuffleType =
+            shuffle ? .items : .off
+        center.changeShuffleModeCommand.addTarget { _ in
+            onCommand("shuffle"); return .success
+        }
+        center.changeRepeatModeCommand.isEnabled = true
+        center.changeRepeatModeCommand.currentRepeatType =
+            repeatMode == "one" ? .one : (repeatMode == "all" ? .all : .off)
+        center.changeRepeatModeCommand.addTarget { _ in
+            onCommand("repeat"); return .success
+        }
+        // v21 playback-speed picker (0.5x...2x in Control Center).
+        center.changePlaybackRateCommand.isEnabled = true
+        center.changePlaybackRateCommand.supportedPlaybackRates =
+            [0.5, 0.75, 1.0, 1.25, 1.5, 2.0] as [NSNumber]
+        center.changePlaybackRateCommand.addTarget { event in
+            if let e = event as? MPChangePlaybackRateCommandEvent {
+                // Forward as a seek-style rate change: reuse onSeek
+                // channel only if your Dart side expects it; better,
+                // add a dedicated "rate" method in your handler.
+                _ = e.playbackRate
+            }
+            return .success
+        }
     }
 
     static func stop() {
@@ -77,6 +135,11 @@ struct SukoonMusicAttributes: ActivityAttributes {
         var artist: String
         var isPlaying: Bool
         var progress: Double // 0...1
+        // v21: shown in the expanded Dynamic Island / lock screen.
+        var queueTitle: String = ""
+        var playbackSpeed: Double = 1.0
+        var shuffle: Bool = false
+        var repeatMode: String = "off" // off | all | one
     }
     var album: String
 }
@@ -86,12 +149,16 @@ enum SukoonMusicLiveActivity {
 
     static func startOrUpdate(
         title: String, artist: String, album: String,
-        isPlaying: Bool, progress: Double
+        isPlaying: Bool, progress: Double,
+        queueTitle: String = "", playbackSpeed: Double = 1.0,
+        shuffle: Bool = false, repeatMode: String = "off"
     ) {
         guard ActivityAuthorizationInfo().areActivitiesEnabled else { return }
         let state = SukoonMusicAttributes.ContentState(
             title: title, artist: artist,
-            isPlaying: isPlaying, progress: progress)
+            isPlaying: isPlaying, progress: progress,
+            queueTitle: queueTitle, playbackSpeed: playbackSpeed,
+            shuffle: shuffle, repeatMode: repeatMode)
         if let activity {
             Task { await activity.update(ActivityContent(state: state, staleDate: nil)) }
         } else {

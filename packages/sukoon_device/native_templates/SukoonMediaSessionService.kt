@@ -1,4 +1,7 @@
-// Sukoon UI v20 — Android media session + rich notifications template.
+// Sukoon UI v21 — Android media session + rich notifications template.
+// v21: queue metadata (setQueue/setQueueTitle), playback speed,
+// shuffle/repeat state + onSetShuffleMode/onSetRepeatMode commands.
+// Rich notifications proper now live in SukoonRichNotifications.kt.
 //
 // COPY-IN TEMPLATE (not compiled in this repo): drop this file into
 // your app's Android source, register the service + permissions in
@@ -80,6 +83,13 @@ object SukoonMediaNotifications {
         contentIntent: PendingIntent?,
         onCommand: (String) -> Unit,
         onSeek: (Long) -> Unit,
+        // v21 (Dart SukoonMediaSession.update payload):
+        queueTitle: String? = null,
+        queueItems: List<Map<String, Any?>> = emptyList(),
+        queueIndex: Int = 0,
+        playbackSpeed: Float = 1f,
+        shuffle: Boolean = false,
+        repeatMode: String = "off", // off | all | one
     ): Notification {
         ensureChannels(context)
         val art: Bitmap? = artBytes?.let {
@@ -96,6 +106,13 @@ object SukoonMediaNotifications {
                 override fun onCustomAction(action: String?, extras: android.os.Bundle?) {
                     if (action == "favorite") onCommand("favorite")
                 }
+                // v21: system shuffle/repeat toggles -> Dart commands
+                // SukoonMediaCommand.shuffle / .repeat. The app flips
+                // its state and calls update() again to publish it.
+                override fun onSetShuffleMode(shuffleMode: Int) =
+                    onCommand("shuffle")
+                override fun onSetRepeatMode(repeatMode: Int) =
+                    onCommand("repeat")
             })
             session = s
         }
@@ -111,18 +128,45 @@ object SukoonMediaNotifications {
             PlaybackState.Builder()
                 .setState(
                     if (isPlaying) PlaybackState.STATE_PLAYING else PlaybackState.STATE_PAUSED,
-                    positionMs, if (isPlaying) 1f else 0f)
+                    positionMs, if (isPlaying) playbackSpeed else 0f)
                 .setActions(
                     PlaybackState.ACTION_PLAY or PlaybackState.ACTION_PAUSE or
                     PlaybackState.ACTION_SKIP_TO_NEXT or
                     PlaybackState.ACTION_SKIP_TO_PREVIOUS or
-                    PlaybackState.ACTION_SEEK_TO or PlaybackState.ACTION_STOP)
+                    PlaybackState.ACTION_SEEK_TO or PlaybackState.ACTION_STOP or
+                    PlaybackState.ACTION_SET_SHUFFLE_MODE or
+                    PlaybackState.ACTION_SET_REPEAT_MODE)
+                .setActiveQueueItemId(queueIndex.toLong())
                 .addCustomAction(
                     PlaybackState.CustomAction.Builder(
                         "favorite",
                         if (isFavorite) "إزالة من المفضلة" else "أضف للمفضلة",
                         android.R.drawable.btn_star_big_on).build())
                 .build())
+        // v21 queue + shuffle/repeat state. Queue items let system
+        // surfaces (Android Auto, Wear, some OEM shades) show what is
+        // up next; the phone shade itself mostly shows the card.
+        if (queueItems.isNotEmpty()) {
+            mediaSession.setQueueTitle(queueTitle ?: "قائمة التشغيل")
+            mediaSession.setQueue(queueItems.mapIndexed { index, item ->
+                val description = android.media.MediaDescription.Builder()
+                    .setMediaId(item["id"] as? String ?: index.toString())
+                    .setTitle(item["title"] as? String ?: "")
+                    .setSubtitle(item["artist"] as? String ?: "")
+                    .build()
+                android.media.session.MediaSession.QueueItem(
+                    description, index.toLong())
+            })
+        }
+        mediaSession.setShuffleMode(
+            if (shuffle) PlaybackState.SHUFFLE_MODE_ALL
+            else PlaybackState.SHUFFLE_MODE_NONE)
+        mediaSession.setRepeatMode(
+            when (repeatMode) {
+                "one" -> PlaybackState.REPEAT_MODE_ONE
+                "all" -> PlaybackState.REPEAT_MODE_ALL
+                else -> PlaybackState.REPEAT_MODE_NONE
+            })
         mediaSession.isActive = true
 
         return Notification.Builder(context, CHANNEL_MEDIA)

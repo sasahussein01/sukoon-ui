@@ -1,6 +1,6 @@
 # Sukoon UI
 
-> Sukoon UI v15.0.0 "Glass Island, deeper" is a multi-platform design system (Arabic RTL first): calm frosted matte glass over a sage/ivory wash, black island pill (compact/expanded/split), glass dock, petal + small gold seed, NO glow/aurora/neon (docs/IDENTITY_V3.md, docs/V14.md).
+> Sukoon UI v22.0.0 "Smart notifications + music app" is a multi-platform design system (Arabic RTL first): calm frosted matte glass over a sage/ivory wash, black island pill (compact/expanded/split), glass dock, petal + small gold seed, NO glow/aurora/neon (docs/IDENTITY_V3.md, docs/V14.md).
 > Flutter is the flagship at the repo root: a complete Flutter design system
 > a professional fork/upgrade of the Material 3 source with integrated
 > Liquid Glass elements, a floating "Sukoon Island" for notifications and
@@ -20,7 +20,7 @@
 >   sukoon_ui:
 >     git:
 >       url: https://github.com/sasahussein01/sukoon-ui.git
->       ref: v20.0.0
+>       ref: v29.0.0
 > ```
 > Minimal app: `SukoonApp(island: true, preset: SukoonPreset.sukoon,
 > locale: Locale('ar'), home: HomeScreen())`.
@@ -43,6 +43,8 @@
   `packages/` (SwiftUI, Jetpack Compose, React Native, Web, Tokens);
   components, verification level, and install per platform.
 - [docs/V14.md](docs/V14.md): v14 Glass Island release notes + API list.
+- [docs/V21.md](docs/V21.md): v21 media + system notifications completion (designer studio, notification center, channels/badges, queue/lyrics/output/sleep timer, podcast/radio/audiobook kits, Android RemoteViews + iOS Live Activity templates; honest platform limits).
+- [docs/MEDIA_NOTIFICATIONS.md](docs/MEDIA_NOTIFICATIONS.md): Media playback + rich notifications guide and native setup steps.
 - [docs/IDENTITY_V3.md](docs/IDENTITY_V3.md): Identity V3 anti-glow rules, glass tokens, island states, blur budget, accessibility over blur.
 - [docs/V8.md](docs/V8.md): v8 multi-platform release notes.
 - [docs/V7.md](docs/V7.md): The 14 v7 mega modules overview.
@@ -187,7 +189,7 @@
 
 ## Key facts for agents
 
-- Version: 20.0.0 (`ref: v20.0.0`). Dart SDK ^3.13.0, Flutter >=3.47.0.
+- Version: 29.0.0 (`ref: v29.0.0`). Dart SDK ^3.13.0, Flutter >=3.47.0.
 - Presets: sukoon, ocean, sunset, violet, rose, mono, aurora, pearl,
   midnight, onyxOlive (fintech dark). Each has light + dark schemes.
 - `SukoonApp(island: true)` is required for island/live activities.
@@ -235,3 +237,26 @@
 - AI_AGENT_GUIDE.md §21 — glass rules + recipes for agents
 
 - [docs/V15.md](docs/V15.md): v15 glass refraction, Island v5, flagship glass kits, motion/a11y/perf.
+
+## v21 (media + system notifications completion)
+- docs/V21.md — release notes; docs/MEDIA_NOTIFICATIONS.md — setup + limits
+- Notification designer studio (live shade/lock/island preview, saved
+  recipes), notification center v21 (grouping, search, quick actions),
+  channel management + unread-synced badges
+- Playback completion: queue (reorder/shuffle/repeat), synced lyrics,
+  output picker, sleep timer with gentle fade
+- Kits: podcast (episodes/chapters/speed/bookmarks), radio (live
+  stations/favorites), audiobook (chapters/bookmarks/progress);
+  simulated data — wire real data via callbacks
+- Android native templates: RemoteViews (compact/expanded), channels,
+  RemoteInput reply, CallStyle; iOS: Live Activity Widget Extension
+  template (lock screen + Dynamic Island states)
+- Honest limits: Android shade is system-owned and cannot be fully
+  restyled; native Kotlin/Swift templates are review-only, not compiled
+  in the build environment; Dart side no-ops gracefully without them
+
+- v23: learning notifications with suggested channel rules, morning summary voice/island scheduling adapters, synced lyrics/smart playlists/share card, contextual live activities, full system bundle studio. See docs/V23.md. ref: v29.0.0
+- v24: delivery-time prediction + evening summary, morning unlock-read + island quick replies, lyrics translation/duet + skip learning, delivery/workout/cooking live activities + share links, bundle PNG icons + manifest merge check. See docs/V24.md. ref: v29.0.0
+- v25: explainable delivery decisions + correction learning, evening->sleep->morning continuity, private conversation-context replies, lyrics alignment editor, remote duet + weekly taste, map ETA confidence / heart-rate / cooking-voice live activities, bundle studio downloadable project ZIP + manifest patcher, interactive web demo. See docs/V25.md. ref: v29.0.0
+- v26: anti-slop design-director audit (15-item scoring, functional-glass adaptation, docs/ANTI_SLOP.md), rejection learning + what-if timeline, sleep debt adaptive bedtime, reply template packs, duet rooms + weekly share playlist, multimodal ETA + parallel cooking timers, full Flutter project generation from recipe + pre-publish check. See docs/V26.md. ref: v29.0.0
+- v27: anti-slop applied to all legacy hubs v11-v26 (rebuilt archive ledgers, 127->33/480), automated slop checker tool (image+code heuristics), notification rejection prediction + voice explanation adapter, sleep debt linked to morning summary + island, duet scheduling + live adapters, weekly playlist deep link share/open, project generator actual ZIP + PNG icons + structural build check (generated project dart-analyze verified). See docs/V27.md and docs/ANTI_SLOP.md. ref: v29.0.0

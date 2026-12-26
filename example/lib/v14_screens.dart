@@ -54,7 +54,6 @@ Widget _eyebrow(String text, bool dark) => Row(
       style: TextStyle(
         fontSize: 12.5,
         fontWeight: FontWeight.w700,
-        letterSpacing: 1.6,
         color: dark ? _gold : _sage,
       ),
     ),

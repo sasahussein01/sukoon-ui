@@ -1,0 +1,511 @@
+{
+  "version": 1,
+  "note": "Known-legacy screenshots grandfathered by the slop gate. The gate fails only on failures NOT listed here. Prune an entry when its screen is rebuilt and passes; never add a new screenshot here to silence a regression.",
+  "generated_from": "sukoon-ui-v28-screenshots",
+  "legacy_below": 226,
+  "entries": [
+    {
+      "file": "01-home.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "gradient-ish variance 0.71 > 0.55 (light, 172 coarse colors) — blobs/gradient fields?"
+      ]
+    },
+    {
+      "file": "03-presets.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "accent colors: 4 saturated hue buckets (>0.4% each) — one accent + gold seed expected",
+        "gradient-ish variance 0.73 > 0.55 (light, 193 coarse colors) — blobs/gradient fields?"
+      ]
+    },
+    {
+      "file": "05-music.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "mean saturation 0.28 > 0.25 (light) — loud screen",
+        "gradient-ish variance 0.68 > 0.55 (light, 142 coarse colors) — blobs/gradient fields?"
+      ]
+    },
+    {
+      "file": "06-island.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "gradient-ish variance 0.72 > 0.55 (light, 180 coarse colors) — blobs/gradient fields?"
+      ]
+    },
+    {
+      "file": "07-settings.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "gradient-ish variance 0.67 > 0.55 (light, 234 coarse colors) — blobs/gradient fields?"
+      ]
+    },
+    {
+      "file": "08-home-dark.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "accent colors: 5 saturated hue buckets (>0.4% each) — one accent + gold seed expected",
+        "mean saturation 0.41 > 0.4 (dark) — loud screen",
+        "gradient-ish variance 0.95 > 0.5 (dark, 176 coarse colors) — blobs/gradient fields?",
+        "dark glow: 23% saturated pixels (s>0.5) > 12% — glow/blob field on dark, not a calm dark surface"
+      ]
+    },
+    {
+      "file": "100-signature-home-light.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "accent colors: 4 saturated hue buckets (>0.4% each) — one accent + gold seed expected",
+        "mean saturation 0.26 > 0.25 (light) — loud screen",
+        "gradient-ish variance 0.75 > 0.55 (light, 223 coarse colors) — blobs/gradient fields?"
+      ]
+    },
+    {
+      "file": "101-signature-wallet.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "accent colors: 5 saturated hue buckets (>0.4% each) — one accent + gold seed expected",
+        "mean saturation 0.46 > 0.4 (dark) — loud screen",
+        "gradient-ish variance 1.00 > 0.5 (dark, 238 coarse colors) — blobs/gradient fields?",
+        "dark glow: 20% saturated pixels (s>0.5) > 12% — glow/blob field on dark, not a calm dark surface"
+      ]
+    },
+    {
+      "file": "102-signature-agent.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "accent colors: 5 saturated hue buckets (>0.4% each) — one accent + gold seed expected",
+        "mean saturation 0.44 > 0.4 (dark) — loud screen",
+        "gradient-ish variance 0.98 > 0.5 (dark, 230 coarse colors) — blobs/gradient fields?",
+        "dark glow: 14% saturated pixels (s>0.5) > 12% — glow/blob field on dark, not a calm dark surface"
+      ]
+    },
+    {
+      "file": "103-lottie-gallery.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "accent colors: 5 saturated hue buckets (>0.4% each) — one accent + gold seed expected",
+        "gradient-ish variance 0.86 > 0.5 (dark, 153 coarse colors) — blobs/gradient fields?"
+      ]
+    },
+    {
+      "file": "104-v13-hub.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "accent colors: 5 saturated hue buckets (>0.4% each) — one accent + gold seed expected",
+        "mean saturation 0.46 > 0.4 (dark) — loud screen",
+        "gradient-ish variance 1.00 > 0.5 (dark, 235 coarse colors) — blobs/gradient fields?",
+        "dark glow: 19% saturated pixels (s>0.5) > 12% — glow/blob field on dark, not a calm dark surface"
+      ]
+    },
+    {
+      "file": "114-island-v5.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "equal-card-stack: 4 wide bands of ~238px (bands [358, 240, 246, 176, 228, 280, 236, 522]) — identical cards/pills, use asymmetric spans or ledger rows"
+      ]
+    },
+    {
+      "file": "119-glass-banking.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "gradient-ish variance 0.52 > 0.5 (dark, 103 coarse colors) — blobs/gradient fields?"
+      ]
+    },
+    {
+      "file": "12-login.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "luminance contrast p0.5/p99.5 3.4:1 < 4.5:1"
+      ]
+    },
+    {
+      "file": "120-glass-social.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "accent colors: 4 saturated hue buckets (>0.4% each) — one accent + gold seed expected"
+      ]
+    },
+    {
+      "file": "125-glass-food.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "whitespace/background share 18% — crowded",
+        "equal-card-stack: 3 wide bands of ~190px (bands [194, 356, 114, 290, 250, 184, 192]) — identical cards/pills, use asymmetric spans or ledger rows"
+      ]
+    },
+    {
+      "file": "13-sunset-dark.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "accent colors: 4 saturated hue buckets (>0.4% each) — one accent + gold seed expected",
+        "mean saturation 0.42 > 0.4 (dark) — loud screen",
+        "gradient-ish variance 0.96 > 0.5 (dark, 227 coarse colors) — blobs/gradient fields?",
+        "dark glow: 35% saturated pixels (s>0.5) > 12% — glow/blob field on dark, not a calm dark surface"
+      ]
+    },
+    {
+      "file": "133-wallet-v2.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "mean saturation 0.40 > 0.4 (dark) — loud screen"
+      ]
+    },
+    {
+      "file": "135-sleep-kit.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "accent colors: 4 saturated hue buckets (>0.4% each) — one accent + gold seed expected",
+        "mean saturation 0.41 > 0.4 (dark) — loud screen"
+      ]
+    },
+    {
+      "file": "139-recipe-gallery.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "equal-card-stack: 4 wide bands of ~336px (bands [308, 332, 340, 332, 340]) — identical cards/pills, use asymmetric spans or ledger rows"
+      ]
+    },
+    {
+      "file": "144-photo-theme.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "accent colors: 6 saturated hue buckets (>0.4% each) — one accent + gold seed expected"
+      ]
+    },
+    {
+      "file": "145-travel-v3.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "accent colors: 4 saturated hue buckets (>0.4% each) — one accent + gold seed expected",
+        "whitespace/background share 14% — crowded"
+      ]
+    },
+    {
+      "file": "147-camera-v3.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "accent colors: 5 saturated hue buckets (>0.4% each) — one accent + gold seed expected",
+        "gradient-ish variance 0.59 > 0.5 (dark, 118 coarse colors) — blobs/gradient fields?",
+        "equal-card-stack: 3 wide bands of ~149px (bands [114, 148, 92, 144, 154]) — identical cards/pills, use asymmetric spans or ledger rows"
+      ]
+    },
+    {
+      "file": "148-maps-v3.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "whitespace/background share 17% — crowded"
+      ]
+    },
+    {
+      "file": "149-recipe-studio.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "equal-card-stack: 3 wide bands of ~110px (bands [114, 300, 108, 252, 108]) — identical cards/pills, use asymmetric spans or ledger rows"
+      ]
+    },
+    {
+      "file": "150-widgets-live.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "equal-card-stack: 3 wide bands of ~343px (bands [346, 340, 342, 176]) — identical cards/pills, use asymmetric spans or ledger rows"
+      ]
+    },
+    {
+      "file": "151-v19-hub.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "equal-card-stack: 3 wide bands of ~117px (bands [108, 116, 118, 116]) — identical cards/pills, use asymmetric spans or ledger rows"
+      ]
+    },
+    {
+      "file": "158-recipe-codegen.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "equal-card-stack: 3 wide bands of ~137px (bands [100, 320, 138, 136, 114, 136, 418, 476]) — identical cards/pills, use asymmetric spans or ledger rows"
+      ]
+    },
+    {
+      "file": "166-travel-v5.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "gradient-ish variance 0.57 > 0.5 (dark, 116 coarse colors) — blobs/gradient fields?"
+      ]
+    },
+    {
+      "file": "17-onboarding.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "luminance contrast p0.5/p99.5 2.7:1 < 4.5:1"
+      ]
+    },
+    {
+      "file": "179-music-app.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "gradient-ish variance 0.69 > 0.5 (dark, 142 coarse colors) — blobs/gradient fields?"
+      ]
+    },
+    {
+      "file": "187-music-share.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "luminance contrast p0.5/p99.5 4.2:1 < 4.5:1"
+      ]
+    },
+    {
+      "file": "190-v24-hub.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "mean saturation 0.31 > 0.25 (light) — loud screen"
+      ]
+    },
+    {
+      "file": "192-evening-summary.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "mean saturation 0.31 > 0.25 (light) — loud screen",
+        "luminance contrast p0.5/p99.5 4.1:1 < 4.5:1"
+      ]
+    },
+    {
+      "file": "198-v25-hub.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "mean saturation 0.28 > 0.25 (light) — loud screen",
+        "equal-card-stack: 6 wide bands of ~216px (bands [444, 216, 216, 216, 216, 216, 216, 128]) — identical cards/pills, use asymmetric spans or ledger rows"
+      ]
+    },
+    {
+      "file": "199-delivery-explain.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "mean saturation 0.31 > 0.25 (light) — loud screen"
+      ]
+    },
+    {
+      "file": "208-slop-audit.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "mean saturation 0.28 > 0.25 (light) — loud screen"
+      ]
+    },
+    {
+      "file": "22-island-split.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "gradient-ish variance 0.73 > 0.55 (light, 182 coarse colors) — blobs/gradient fields?"
+      ]
+    },
+    {
+      "file": "24-textscale.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "mean saturation 0.27 > 0.25 (light) — loud screen",
+        "gradient-ish variance 0.76 > 0.55 (light, 169 coarse colors) — blobs/gradient fields?"
+      ]
+    },
+    {
+      "file": "27-shaders.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "mean saturation 0.30 > 0.25 (light) — loud screen",
+        "gradient-ish variance 0.60 > 0.55 (light, 121 coarse colors) — blobs/gradient fields?"
+      ]
+    },
+    {
+      "file": "31-widgets.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "accent colors: 6 saturated hue buckets (>0.4% each) — one accent + gold seed expected",
+        "gradient-ish variance 0.56 > 0.55 (light, 166 coarse colors) — blobs/gradient fields?",
+        "luminance contrast p0.5/p99.5 3.3:1 < 4.5:1"
+      ]
+    },
+    {
+      "file": "32-standby.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "mean saturation 0.36 > 0.25 (light) — loud screen"
+      ]
+    },
+    {
+      "file": "34-lockscreen.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "accent colors: 5 saturated hue buckets (>0.4% each) — one accent + gold seed expected",
+        "mean saturation 0.46 > 0.4 (dark) — loud screen",
+        "gradient-ish variance 0.66 > 0.5 (dark, 106 coarse colors) — blobs/gradient fields?",
+        "dark glow: 39% saturated pixels (s>0.5) > 12% — glow/blob field on dark, not a calm dark surface",
+        "whitespace/background share 11% — crowded"
+      ]
+    },
+    {
+      "file": "35-pay.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "accent colors: 5 saturated hue buckets (>0.4% each) — one accent + gold seed expected"
+      ]
+    },
+    {
+      "file": "36-camera.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "mean saturation 0.26 > 0.25 (light) — loud screen",
+        "gradient-ish variance 0.74 > 0.55 (light, 171 coarse colors) — blobs/gradient fields?",
+        "luminance contrast p0.5/p99.5 2.9:1 < 4.5:1"
+      ]
+    },
+    {
+      "file": "37-lyrics.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "accent colors: 5 saturated hue buckets (>0.4% each) — one accent + gold seed expected",
+        "luminance contrast p0.5/p99.5 2.8:1 < 4.5:1"
+      ]
+    },
+    {
+      "file": "38-aurora.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "accent colors: 5 saturated hue buckets (>0.4% each) — one accent + gold seed expected",
+        "mean saturation 0.26 > 0.25 (light) — loud screen",
+        "gradient-ish variance 0.74 > 0.55 (light, 203 coarse colors) — blobs/gradient fields?"
+      ]
+    },
+    {
+      "file": "39-midnight.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "accent colors: 5 saturated hue buckets (>0.4% each) — one accent + gold seed expected",
+        "mean saturation 0.47 > 0.4 (dark) — loud screen",
+        "gradient-ish variance 1.00 > 0.5 (dark, 203 coarse colors) — blobs/gradient fields?",
+        "dark glow: 23% saturated pixels (s>0.5) > 12% — glow/blob field on dark, not a calm dark surface"
+      ]
+    },
+    {
+      "file": "40-radar.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "equal-card-stack: 4 wide bands of ~171px (bands [172, 170, 172, 170, 126]) — identical cards/pills, use asymmetric spans or ledger rows"
+      ]
+    },
+    {
+      "file": "41-wallet-dark.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "accent colors: 4 saturated hue buckets (>0.4% each) — one accent + gold seed expected",
+        "gradient-ish variance 0.63 > 0.5 (dark, 130 coarse colors) — blobs/gradient fields?"
+      ]
+    },
+    {
+      "file": "43-asset-sheet.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "accent colors: 5 saturated hue buckets (>0.4% each) — one accent + gold seed expected",
+        "gradient-ish variance 0.56 > 0.5 (dark, 114 coarse colors) — blobs/gradient fields?"
+      ]
+    },
+    {
+      "file": "46-transactions.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "gradient-ish variance 0.55 > 0.5 (dark, 114 coarse colors) — blobs/gradient fields?"
+      ]
+    },
+    {
+      "file": "54-account-fixed.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "gradient-ish variance 0.67 > 0.55 (light, 234 coarse colors) — blobs/gradient fields?"
+      ]
+    },
+    {
+      "file": "67-brand-icons.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "accent colors: 5 saturated hue buckets (>0.4% each) — one accent + gold seed expected",
+        "emoji-like color clusters: many tiny saturated hue buckets"
+      ]
+    },
+    {
+      "file": "68-connect-buttons.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "equal-card-stack: 3 wide bands of ~175px (bands [174, 176, 176, 204]) — identical cards/pills, use asymmetric spans or ledger rows"
+      ]
+    },
+    {
+      "file": "69-masonry.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "gradient-ish variance 0.70 > 0.55 (light, 181 coarse colors) — blobs/gradient fields?"
+      ]
+    },
+    {
+      "file": "70-island-logos.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "gradient-ish variance 0.91 > 0.5 (dark, 174 coarse colors) — blobs/gradient fields?"
+      ]
+    },
+    {
+      "file": "71-agent-summary.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "gradient-ish variance 0.51 > 0.5 (dark, 97 coarse colors) — blobs/gradient fields?"
+      ]
+    },
+    {
+      "file": "77-collaboration.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "luminance contrast p0.5/p99.5 2.9:1 < 4.5:1"
+      ]
+    },
+    {
+      "file": "80-spatial.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "accent colors: 5 saturated hue buckets (>0.4% each) — one accent + gold seed expected",
+        "gradient-ish variance 0.70 > 0.5 (dark, 127 coarse colors) — blobs/gradient fields?"
+      ]
+    },
+    {
+      "file": "84-emoji-picker.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "accent colors: 7 saturated hue buckets (>0.4% each) — one accent + gold seed expected",
+        "mean saturation 0.41 > 0.4 (dark) — loud screen",
+        "gradient-ish variance 0.94 > 0.5 (dark, 1274 coarse colors) — blobs/gradient fields?",
+        "dark glow: 13% saturated pixels (s>0.5) > 12% — glow/blob field on dark, not a calm dark surface",
+        "emoji-like color clusters: many tiny saturated hue buckets"
+      ]
+    },
+    {
+      "file": "90-storage-vault.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "equal-card-stack: 4 wide bands of ~327px (bands [328, 326, 328, 326, 262, 192]) — identical cards/pills, use asymmetric spans or ledger rows"
+      ]
+    },
+    {
+      "file": "98-signature-controls.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "accent colors: 4 saturated hue buckets (>0.4% each) — one accent + gold seed expected",
+        "gradient-ish variance 0.63 > 0.55 (light, 221 coarse colors) — blobs/gradient fields?"
+      ]
+    },
+    {
+      "file": "99-signature-home-dark.png",
+      "reason": "legacy screenshot from before the v26 anti-slop rebuild; known to fail current heuristics, grandfathered until rebuilt",
+      "findings": [
+        "accent colors: 5 saturated hue buckets (>0.4% each) — one accent + gold seed expected",
+        "mean saturation 0.48 > 0.4 (dark) — loud screen",
+        "gradient-ish variance 1.00 > 0.5 (dark, 242 coarse colors) — blobs/gradient fields?",
+        "dark glow: 24% saturated pixels (s>0.5) > 12% — glow/blob field on dark, not a calm dark surface"
+      ]
+    }
+  ]
+}

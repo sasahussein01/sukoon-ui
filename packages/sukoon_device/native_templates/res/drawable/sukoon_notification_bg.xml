@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sukoon v21 RemoteViews background: deep sage "glass" slab with a
+     hairline gold edge. RemoteViews cannot blur or refract — there is
+     no backdrop filter in the shade — so the glass read comes from a
+     calm vertical gradient (sage -> ink), a 1dp gold stroke and a
+     petal-radius corner. No glow, per the Sukoon identity.
+     Copy to res/drawable/ in your app. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:angle="270"
+        android:startColor="#2C4638"
+        android:centerColor="#22382D"
+        android:endColor="#16241C"
+        android:type="linear" />
+    <corners android:radius="20dp" />
+    <stroke
+        android:width="1dp"
+        android:color="#66C9A86A" />
+    <padding
+        android:left="14dp"
+        android:top="10dp"
+        android:right="14dp"
+        android:bottom="10dp" />
+</shape>
