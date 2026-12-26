@@ -632,3 +632,14 @@ export 'src/sukoon/v48/sukoon_controls_v48.dart';
 // export, room schedule copy to another room, undo swipe previewing
 // two steps).
 export 'src/sukoon/v49/sukoon_controls_v49.dart';
+// Sukoon UI v50: controls generation 11 (live scene transition island
+// with progress bar, four-period compare exporting a named file via a
+// host adapter, room schedule copy with diff preview sheet, undo
+// swipe previewing three steps).
+export 'src/sukoon/v50/sukoon_controls_v50.dart';
+// Sukoon UI v51: controls generation 12 (dual-room live scene island
+// with two simultaneous transitions, four-period compare exporting a
+// CSV + Markdown bundle via one host adapter call, room schedule
+// merge — union of slots — with diff preview sheet, undo swipe
+// previewing four steps).
+export 'src/sukoon/v51/sukoon_controls_v51.dart';

@@ -3,6 +3,38 @@
 كل التغييرات المهمة في Sukoon UI موثقة هنا.
 يتبع المشروع [Semantic Versioning](https://semver.org/lang/ar/).
 
+## [51.0.0] — 2026-12-26
+
+إصدار «عناصر تحكم جيل ثاني عشر + مهارة design-director-pro مدمجة» —
+المرحلة ٣٧ من ماراثون ٤٨ ساعة، أكبر من v50، بلا توهج.
+
+### أُضيف
+- أربعة عناصر تحكم جيل ثاني عشر: `SukoonDualRoomLiveIslandV51`
+  (جزيرة غرفتين معًا)، `SukoonRangeCompareBundleV51` (حزمة CSV+Markdown)،
+  `SukoonRoomScheduleMergeV51` (دمج جداول بلا حذف)،
+  `SukoonUndoSwipePreview4V51` (سحب يعاين أربع مراحل).
+- مهارة design-director-pro كاملة مدمجة في `skills/design-director-pro/`
+  (٨٠٢ ملفًا، تراخيص vendor محفوظة، web-design-guidelines مستبعد لعدم
+  وجود ترخيص) + نقاط دخول إلزامية للوكلاء في AGENTS/CLAUDE/GEMINI/
+  Cursor/Copilot/README/AI_AGENT_GUIDE/llms/ANTI_SLOP/example/templates.
+- مراكز تجارة واجتماعي وإعلام معاد تركيبها بالكنترولز؛ إصلاح قصّ عنوان
+  المنحنى.
+- ref: v51.0.0 (لسه مش مرفوع على GitHub وقت الكتابة).
+
+## [50.0.0] — 2026-12-26
+
+إصدار «عناصر تحكم جيل حادي عشر» — المرحلة ٣٦ من
+ماراثون ٤٨ ساعة، أكبر من v49، بلا توهج.
+
+### أُضيف
+- أربعة عناصر تحكم جيل حادي عشر: `SukoonLiveSceneIslandCurveV50`
+  (منحنى مشاهد بجزيرة حية بتعدّ للي جاي)،
+  `SukoonRangeCompareFileV50` (مقارنة أربع فترات بتصدير ملف)،
+  `SukoonRoomScheduleCopyDiffV50` (نسخ جدول بمعاينة الفرق)،
+  `SukoonUndoSwipePreview3V50` (سحب يعاين ثلاث مراحل).
+- مراكز سفر جماعي ولغة ومطبخ معاد تركيبها بالكنترولز.
+- ref: v50.0.0 (لسه مش مرفوع على GitHub وقت الكتابة).
+
 ## [49.0.0] — 2026-12-26
 
 إصدار «عناصر تحكم جيل عاشر» — المرحلة ٣٥ من

@@ -1,3 +1,22 @@
+## ⛔ إلزامي لأي وكيل ذكاء اصطناعي — اقرأ قبل أي واجهة / MANDATORY FOR ANY AI AGENT
+
+قبل ما تكتب أو تعدّل أي واجهة (شاشة، مكوّن، قالب، ويب، موبايل) باستخدام Sukoon UI، **لازم** تقرأ وتنفّذ مهارة مكافحة السلوب المدمجة كاملة داخل المكتبة:
+
+1. `skills/design-director-pro/SKILL.md`
+2. `skills/design-director-pro/references/anti-slop-deep.md`
+3. `skills/design-director-pro/references/audit.md`
+4. `skills/design-director-pro/references/pre-ship.md`
+
+وباقي المراجع حسب المرحلة (tokens / components / motion / page-recipes / brand-styles).
+
+**بوابة الشحن:** قيّم كل شاشة بنموذج التدقيق ١٥ بندًا، ولا تعتبر أي واجهة خلصت ودرجتها أكبر من **٥/٣٠**. صوّر، انقد، صلّح بالترتيب: مسافات ← لون ← خط ← أيقونات ← نص ← حالات، وكرّر مرة.
+
+**تكييف سكون (يتقدّم على منع الزجاج العام في المهارة):** الزجاج وظيفي فقط — جزيرة/دوك/شيتات/وسائط فوق محتوى حقيقي — وباقي الأسطح صلبة هادية، لون مميز واحد sage والذهبي بذرة صغيرة فقط، بلا توهج ولا فقاعات ولا عناوين متدرجة ولا إيموجي كأيقونات ولا بطاقات داخل بطاقات ولا ثلاثيات متطابقة ولا أرقام وهمية. الهوية مميزة عن آيفون: بتلة + بذرة ذهبية + دفتر تحريري عربي، عربي RTL أولًا وبلا تباعد حروف على العربي.
+
+Before writing or editing ANY UI with Sukoon UI, you MUST read and execute the bundled anti-slop skill at `skills/design-director-pro/` (SKILL.md + anti-slop-deep + audit + pre-ship), score every screen with the 15-item audit, and do not ship above **5/30**. Sukoon adaptation: functional glass only (island/dock/sheets/media), solid calm surfaces elsewhere, one sage accent, gold micro-seed only, no glow/blobs/gradient text/emoji icons.
+
+---
+
 # Sukoon UI v9 — AI Agent Guide
 
 > **You are an AI coding agent. This file is written for you.** Read it
@@ -2111,3 +2130,33 @@ below threshold cancels; parent owns `entries`). Solid calm
 surfaces, functional glass only, one sage accent, gold micro seed,
 no glow. Details: docs/V49.md. Honest limits: golden renders,
 debug arm64 APK, on-device unverified.
+
+## v50 — controls generation 11 + three-stage undo preview
+
+Use `ref: v50.0.0`. Prefer gen11 controls where they fit:
+`SukoonLiveSceneIslandCurveV50` (scene curve; live island rides
+the current scene and counts down to the next, live on drag;
+`points, currentHour, onChanged, transitionMinutes=30, dark`),
+`SukoonRangeCompareFileV50` (four-period compare exporting a real
+file object via `onExportFile: ValueChanged<SukoonExportFileV50>`;
+host saves/shares, library writes nothing itself;
+`periods, min, max, unit, dark`),
+`SukoonRoomScheduleCopyDiffV50` (copy a room schedule to another
+room with a diff preview before it lands; parent owns `rooms`,
+`onChanged` returns the updated list),
+`SukoonUndoSwipePreview3V50` (swipe previews one, two, then three
+undo/redo steps in stages as the drag deepens, naming each;
+release commits the previewed stage, below threshold cancels;
+parent owns `entries`, `onUndoSteps`/`onRedoSteps`).
+Solid calm surfaces, functional glass only, one sage accent,
+gold micro seed, no glow. Details: docs/V50.md. Honest limits:
+golden renders, debug arm64 APK, on-device unverified.
+
+## v51 — controls generation 12 + embedded design-director-pro
+
+Use ref: v51.0.0. Prefer gen12: SukoonDualRoomLiveIslandV51,
+SukoonRangeCompareBundleV51 (onExportBundle host adapter; library writes
+no files), SukoonRoomScheduleMergeV51 (merge never deletes/disables),
+SukoonUndoSwipePreview4V51 (64/128/192/256px stages). MANDATORY: read
+skills/design-director-pro/SKILL.md + anti-slop-deep + audit + pre-ship
+before any UI; ship gate score <=5/30; functional glass only.
