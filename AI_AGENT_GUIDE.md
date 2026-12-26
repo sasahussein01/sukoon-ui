@@ -1949,7 +1949,7 @@ content not icons). Details: docs/V37.md.
 
 ## v38 — games/podcast/social-maps kits 24/24, morning channel learning, live karaoke, adaptive pricing
 
-Use `ref: v41.0.0`. Kits `SukoonGamesKitV38`,
+Use `ref: v43.0.0`. Kits `SukoonGamesKitV38`,
 `SukoonPodcastKitV38`, `SukoonSocialMapsKitV38` (sharing off
 by default, approximate radius, no coordinate fields), templates
 via `SukoonTemplatesV38.generateAll()`, kit map
@@ -1965,7 +1965,7 @@ seed micro, no glow.
 
 ## v40 — tactile controls + island text fix
 
-Use `ref: v41.0.0`. v40 focuses on controls, not new kits:
+Use `ref: v43.0.0`. v40 focuses on controls, not new kits:
 the anti-slop audit found the remaining screens mostly textual
 (ledger lines that pass the gate) while the touch controls
 were the weakest identity link. Prefer the v40 controls for
@@ -1988,7 +1988,7 @@ yet at writing time.
 
 ## v41 — controls generation 2 + unified seed motion
 
-Use `ref: v41.0.0`. Prefer gen2 controls where they fit:
+Use `ref: v43.0.0`. Prefer gen2 controls where they fit:
 `SukoonRangeSliderV41` (value `SukoonRangeV41(start,end)`,
 `format: String Function(SukoonRangeV41)`), `SukoonTripleSwitchV41`
 (exactly 3 options), `SukoonTemperatureDialV41`,
@@ -1998,3 +1998,23 @@ shared with controls. Wallet/music/settings demo hubs show the
 recomposition pattern: controls visible, ledger only where it fits.
 Details: docs/V41.md. Honest limits: golden renders, debug arm64
 APK, v41 not on GitHub yet at writing time.
+
+## v42 — controls generation 3 + seed flight to island
+
+Use `ref: v43.0.0`. Prefer gen3 controls where they fit:
+`SukoonRangeSliderV42(values: SukoonRangeV42(...))` (unified
+value bubble over both thumbs), `SukoonDualDialV42(temperature:,
+humidity:)` (one dial, two physical quantities),
+`SukoonQuadSwitchV42(index:, labels:)` (four scene stops),
+`SukoonTwoStageLongPressV42(label:, onStage1:, onStage2:)`
+(two hold stages; early release cancels, stage 1 is not a
+commit), `SukoonSeedConfirmV42(label:, islandMessage:,
+onConfirmed:)` (gold seed flies control -> island as a
+shared element, then the island shows `islandMessage`).
+Health/travel/food demo hubs show the recomposition pattern:
+controls visible, ledger only where it fits. Solid calm
+surfaces, functional glass only (island/dock/sheets/media),
+one sage accent, gold only as a micro seed, no glow.
+Details: docs/V42.md. Honest limits: golden renders, debug
+arm64 APK, on-device unverified, v42 not on GitHub yet at
+writing time.

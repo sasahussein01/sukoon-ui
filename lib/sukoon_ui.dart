@@ -599,3 +599,10 @@ export 'src/sukoon/v40/sukoon_controls_v40.dart';
 // Sukoon UI v41: controls generation 2 (dual range, triple switch,
 // temperature dial, long-press progress, unified seed motion island).
 export 'src/sukoon/v41/sukoon_controls_v41.dart';
+// Sukoon UI v42: controls generation 3 (unified-bubble range, dual
+// temp/humidity dial, quad switch, two-stage long press, seed flight
+// confirm to the island).
+export 'src/sukoon/v42/sukoon_controls_v42.dart';
+// Sukoon UI v43: controls generation 4 (triple climate dial, range
+// sheet exact edit, quad scene live preview, seed undo reverse flight).
+export 'src/sukoon/v43/sukoon_controls_v43.dart';

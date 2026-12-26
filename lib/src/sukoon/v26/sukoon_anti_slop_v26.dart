@@ -119,7 +119,9 @@ abstract final class SukoonTypeScaleV26 {
 
   static TextStyle _s(double size, FontWeight w, Color c, double h) =>
       TextStyle(
+        fontFamily: 'packages/sukoon_ui/SukoonArabic',
         fontFamilyFallback: _fontFallback,
+        decoration: TextDecoration.none,
         fontSize: size,
         fontWeight: w,
         color: c,
