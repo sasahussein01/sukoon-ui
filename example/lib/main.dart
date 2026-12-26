@@ -26,6 +26,8 @@ import 'v36_screens.dart';
 import 'v37_screens.dart';
 import 'v38_screens.dart';
 import 'v39_screens.dart';
+import 'v40_screens.dart';
+import 'v41_screens.dart';
 
 void main() => runApp(const SukoonDemoApp());
 
@@ -67,10 +69,25 @@ class _SukoonDemoAppState extends State<SukoonDemoApp> {
   @override
   Widget build(BuildContext context) {
     final screens = <Widget>[
-      // v39 leads: cinema/books/museums 27/27, morning
-      // channel timing, audience-vote karaoke, fairness pricing.
-      V39HubScreen(
+      // v41 leads: controls generation 2 showcase.
+      V41HubScreen(
         extraTiles: [
+          _v29Row(
+            context,
+            '10',
+            'مركز v40 — عناصر تحكم لمسية',
+            'v40',
+            'أزرار وبذرة وقرص وإصلاح قص الجزيرة',
+            const V40HubScreen(),
+          ),
+          _v29Row(
+            context,
+            '10',
+            'مركز v39 — سينما وكتب ومتاحف',
+            'v39',
+            'خريطة ٢٧ من ٢٧ وتوقيت صبح وتصويت جمهور',
+            const V39HubScreen(),
+          ),
           _v29Row(
             context,
             '09',

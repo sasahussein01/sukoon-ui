@@ -678,7 +678,10 @@ abstract final class SukoonLegacySubScreensV28 {
 /// The black island pill: one specific line, seed mark, solid near-black
 /// ground. This is functional glass territory (island), so it is the
 /// one element allowed to sit over content; everything else is solid.
-/// Set at 72% measure, start-aligned — never a centred banner.
+/// Set at 92% measure, start-aligned — never a centred banner.
+/// v40: widened from 72% and allowed two lines so long Arabic
+/// island lines wrap instead of clipping to an ellipsis; short
+/// lines render exactly as before (same minHeight, petal, seed).
 class SukoonIslandPillV28 extends StatelessWidget {
   const SukoonIslandPillV28({
     super.key,
@@ -692,7 +695,7 @@ class SukoonIslandPillV28 extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return FractionallySizedBox(
-      widthFactor: 0.72,
+      widthFactor: 0.92,
       alignment: AlignmentDirectional.centerStart,
       child: Container(
         constraints: const BoxConstraints(minHeight: 48),
@@ -708,7 +711,8 @@ class SukoonIslandPillV28 extends StatelessWidget {
             Expanded(
               child: Text(
                 textAr,
-                maxLines: 1,
+                maxLines: 2,
+                softWrap: true,
                 overflow: TextOverflow.ellipsis,
                 style: SukoonTypeScaleV26.caption(palette.onIsland)
                     .copyWith(height: 1.8, fontWeight: FontWeight.w700),

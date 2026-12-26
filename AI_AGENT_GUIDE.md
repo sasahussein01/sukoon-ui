@@ -1949,7 +1949,7 @@ content not icons). Details: docs/V37.md.
 
 ## v38 — games/podcast/social-maps kits 24/24, morning channel learning, live karaoke, adaptive pricing
 
-Use `ref: v39.0.0`. Kits `SukoonGamesKitV38`,
+Use `ref: v41.0.0`. Kits `SukoonGamesKitV38`,
 `SukoonPodcastKitV38`, `SukoonSocialMapsKitV38` (sharing off
 by default, approximate radius, no coordinate fields), templates
 via `SukoonTemplatesV38.generateAll()`, kit map
@@ -1962,3 +1962,39 @@ DAW role-track export), `SukoonAdaptiveCollectivePricingV38`
 `SukoonLegacySunsetDarkV38`. Anti-slop gate still applies:
 solid surfaces, functional glass only, one sage accent, gold
 seed micro, no glow.
+
+## v40 — tactile controls + island text fix
+
+Use `ref: v41.0.0`. v40 focuses on controls, not new kits:
+the anti-slop audit found the remaining screens mostly textual
+(ledger lines that pass the gate) while the touch controls
+were the weakest identity link. Prefer the v40 controls for
+new interactive UI: `SukoonTactileButtonV40`,
+`SukoonSeedToggleV40`, `SukoonSeedSliderV40`,
+`SukoonSegmentedV40`, `SukoonStepperV40`, `SukoonDialV40`,
+`SukoonPressCardV40` — controlled state (`value`+`onChanged`,
+or `onPressed`/`onTap`), Arabic-first labels, solid surfaces,
+one sage accent, gold seed micro, petal corner, no glow or
+gradient selected states, reduced-motion respected, semantics
+carry state/value (never colour alone). Verify exact
+signatures in the v40 source / docs/API_REFERENCE.md; never
+invent parameters. Island fix: `SukoonIslandPillV28` widened
+0.72 -> 0.92 with `maxLines: 2` + `softWrap` (same fix in the
+v17/v18/v23 private pills, `SukoonSyncIslandPill`,
+`SukoonLiveClapIslandPill`); no public API changed, short
+island text renders as before. Details: docs/V40.md. Honest
+limits: golden renders, debug arm64 APK, v40 not on GitHub
+yet at writing time.
+
+## v41 — controls generation 2 + unified seed motion
+
+Use `ref: v41.0.0`. Prefer gen2 controls where they fit:
+`SukoonRangeSliderV41` (value `SukoonRangeV41(start,end)`,
+`format: String Function(SukoonRangeV41)`), `SukoonTripleSwitchV41`
+(exactly 3 options), `SukoonTemperatureDialV41`,
+`SukoonLongPressButtonV41` (sensitive actions only; early release
+cancels), `SukoonSeedIslandV41` + `SukoonSeedMotionV41` physics
+shared with controls. Wallet/music/settings demo hubs show the
+recomposition pattern: controls visible, ledger only where it fits.
+Details: docs/V41.md. Honest limits: golden renders, debug arm64
+APK, v41 not on GitHub yet at writing time.

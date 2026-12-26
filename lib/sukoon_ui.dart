@@ -592,3 +592,10 @@ export 'src/sukoon/v39/sukoon_kits_v39.dart';
 export 'src/sukoon/v39/sukoon_templates_v39.dart';
 export 'src/sukoon/v39/sukoon_smart_v39.dart';
 export 'src/sukoon/v39/sukoon_legacy_v39.dart';
+
+// Sukoon UI v40: flagship tactile controls (button/toggle/slider/
+// segmented/stepper/dial/press card), island no-clip fix.
+export 'src/sukoon/v40/sukoon_controls_v40.dart';
+// Sukoon UI v41: controls generation 2 (dual range, triple switch,
+// temperature dial, long-press progress, unified seed motion island).
+export 'src/sukoon/v41/sukoon_controls_v41.dart';

@@ -2718,6 +2718,8 @@ class SukoonLiveClapIslandPill extends StatelessWidget {
               child: Text(
                 pill.labelAr,
                 style: _body(13.5, FontWeight.w700, _surface),
+                maxLines: 2,
+                softWrap: true,
                 overflow: TextOverflow.ellipsis,
               ),
             ),

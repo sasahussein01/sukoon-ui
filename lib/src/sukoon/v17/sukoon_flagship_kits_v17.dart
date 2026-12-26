@@ -84,7 +84,8 @@ class _IslandPill extends StatelessWidget {
           Flexible(
             child: Text(
               text,
-              maxLines: 1,
+              maxLines: 2,
+              softWrap: true,
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(
                 color: SukoonGlassColors.inkDark,

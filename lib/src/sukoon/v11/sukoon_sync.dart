@@ -2720,11 +2720,16 @@ class _SukoonSyncIslandPillState extends State<SukoonSyncIslandPill>
                 ),
               ),
               const SizedBox(width: 7),
-              Text(
-                text,
-                style: theme.textTheme.labelLarge?.copyWith(
-                  color: foreground,
-                  fontWeight: FontWeight.w700,
+              Flexible(
+                child: Text(
+                  text,
+                  maxLines: 2,
+                  softWrap: true,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.labelLarge?.copyWith(
+                    color: foreground,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ),
               if (widget.count != null && widget.count! > 0) ...<Widget>[

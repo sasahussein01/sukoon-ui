@@ -142,7 +142,15 @@ class _IslandPill extends StatelessWidget {
             Icon(icon, size: 15, color: _ivory),
             const SizedBox(width: 6),
           ],
-          Text(label, style: _style(12.5, FontWeight.w600, _ivory)),
+          Flexible(
+            child: Text(
+              label,
+              maxLines: 2,
+              softWrap: true,
+              overflow: TextOverflow.ellipsis,
+              style: _style(12.5, FontWeight.w600, _ivory),
+            ),
+          ),
         ],
       ),
     );
