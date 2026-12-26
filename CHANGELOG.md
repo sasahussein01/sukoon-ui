@@ -3,6 +3,49 @@
 كل التغييرات المهمة في Sukoon UI موثقة هنا.
 يتبع المشروع [Semantic Versioning](https://semver.org/lang/ar/).
 
+## [59.0.0] — 2026-12-26
+
+إصدار «عناصر تحكم جيل عشرين» — أكبر من v58، بلا توهج،
+ومهارة design-director-pro المدمجة كما هي.
+
+### أُضيف
+- أربعة عناصر تحكم جيل عشرين: `SukoonTenRoomLiveIslandV59`
+  (جزيرة عشر غرف في صفين ٥+٥)،
+  `SukoonRangeCompareBundleSupportV59` (حزمة تسعة ملفات
+  بـREADME وCHANGELOG وCONTRIBUTING وSECURITY وCODE_OF_CONDUCT
+  وSUPPORT وبيان بصمات + تحقق)،
+  `SukoonRoomScheduleMergeLearnPerRoomSlotDaySeasonWeatherV59`
+  (دمج يتعلّم لكل غرفة وخانة ويوم وموسم وطقس ويفسّر قراره،
+  `SukoonWeatherV59`)، `SukoonUndoSwipePreview12V59` (سحب
+  مصغّر يعاين اثنتي عشرة مرحلة بعدّاد دائم ونقاط بذور مصغّرة).
+- مراكز صيدلية ومكتبة كتب وسفر ليلي (داكنة) معاد تركيبها
+  بالكنترولز؛ لقطات ٤٥٧–٤٦٣.
+- مهارة design-director-pro المدمجة كما هي (802 ملفًا بتراخيصها،
+  نقاط دخول إلزامية للوكلاء).
+- ref: v59.0.0 (لسه مش مرفوع على GitHub وقت الكتابة).
+- أرقام السلوب: pending measurement — لا أرقام مخترعة.
+
+## [58.0.0] — 2026-12-26
+
+إصدار «عناصر تحكم جيل تاسع عشر» — المرحلة ٤٤ من ماراثون ٤٨ ساعة،
+أكبر من v57، بلا توهج، ومهارة design-director-pro المدمجة كما هي.
+
+### أُضيف
+- أربعة عناصر تحكم جيل تاسع عشر: `SukoonNineRoomLiveIslandV58`
+  (جزيرة تسع غرف في صفين ٥+٤)،
+  `SukoonRangeCompareBundleCodeOfConductV58` (حزمة ثمانية ملفات
+  بـREADME وCHANGELOG وCONTRIBUTING وSECURITY وCODE_OF_CONDUCT
+  وبيان بصمات + تحقق)،
+  `SukoonRoomScheduleMergeLearnPerRoomSlotDaySeasonV58` (دمج
+  يتعلّم لكل غرفة وخانة ويوم وموسم ويفسّر قراره)،
+  `SukoonUndoSwipePreview11V58` (سحب مصغّر يعاين إحدى عشرة
+  مرحلة بعدّاد دائم ونقاط بذور مصغّرة).
+- مراكز بريد وحديقة ومسرح (داكنة) معاد تركيبها بالكنترولز؛
+  لقطات ٤٥٠–٤٥٦.
+- مهارة design-director-pro المدمجة كما هي (802 ملفًا بتراخيصها،
+  نقاط دخول إلزامية للوكلاء).
+- ref: v58.0.0 (لسه مش مرفوع على GitHub وقت الكتابة).
+
 ## [57.0.0] — 2026-12-26
 
 إصدار «عناصر تحكم جيل ثامن عشر» — المرحلة ٤٣ من ماراثون ٤٨ ساعة،

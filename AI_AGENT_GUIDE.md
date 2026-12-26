@@ -2154,7 +2154,7 @@ golden renders, debug arm64 APK, on-device unverified.
 
 ## v51 — controls generation 12 + embedded design-director-pro
 
-Use ref: v57.0.0. Prefer gen12: SukoonDualRoomLiveIslandV51,
+Use ref: v59.0.0. Prefer gen12: SukoonDualRoomLiveIslandV51,
 SukoonRangeCompareBundleV51 (onExportBundle host adapter; library writes
 no files), SukoonRoomScheduleMergeV51 (merge never deletes/disables),
 SukoonUndoSwipePreview4V51 (64/128/192/256px stages). MANDATORY: read
@@ -2163,7 +2163,7 @@ before any UI; ship gate score <=5/30; functional glass only.
 
 ## v52 — controls generation 13
 
-Use ref: v57.0.0. Prefer gen13: SukoonTripleRoomLiveIslandV52,
+Use ref: v59.0.0. Prefer gen13: SukoonTripleRoomLiveIslandV52,
 SukoonRangeCompareBundleJsonV52 (onExport host adapter; CSV+Markdown+
 deterministic JSON manifest, shares sum 10000bp; library writes no
 files), SukoonRoomScheduleMergeConflictsV52 (explicit per-conflict
@@ -2174,7 +2174,7 @@ before any UI; ship gate score <=5/30; functional glass only.
 
 ## v53 — controls generation 14
 
-Use ref: v57.0.0. Prefer gen14: SukoonQuadRoomLiveIslandV53,
+Use ref: v59.0.0. Prefer gen14: SukoonQuadRoomLiveIslandV53,
 SukoonRangeCompareBundleJsonV53 (manifest byte sizes + FNV-1a
 checksums, sukoonVerifyBundleManifestV53), sukoonScheduleMergeAutoV53
 (explained auto conflict rules; manual resolutions win),
@@ -2183,7 +2183,7 @@ skills/design-director-pro/SKILL.md before any UI; ship gate ≤5/30.
 
 ## v54 — controls generation 15
 
-Use ref: v57.0.0. Prefer gen15: SukoonFiveRoomLiveIslandV54,
+Use ref: v59.0.0. Prefer gen15: SukoonFiveRoomLiveIslandV54,
 SukoonRangeCompareBundleReadmeV54 (bundle with Arabic README +
 manifest checksums, sukoonVerifyBundleManifestV54; onExport host
 adapter, library writes no files), SukoonRoomScheduleMergeLearnV54
@@ -2194,7 +2194,7 @@ skills/design-director-pro/SKILL.md before any UI; ship gate ≤5/30.
 
 ## v55 — controls generation 16
 
-Use ref: v57.0.0. Prefer gen16: SukoonSixRoomLiveIslandV55
+Use ref: v59.0.0. Prefer gen16: SukoonSixRoomLiveIslandV55
 (six-room live scene island), SukoonRangeCompareBundleReadmeChangelogV55
 (export bundle README+CHANGELOG+manifest with checksums + verify;
 onExport host adapter, library writes no files),
@@ -2210,7 +2210,7 @@ unverified, slop measure pending screenshots.
 
 ## v56 — controls generation 17
 
-Use ref: v57.0.0. Prefer gen17: SukoonSevenRoomLiveIslandV56
+Use ref: v59.0.0. Prefer gen17: SukoonSevenRoomLiveIslandV56
 (seven-room live scene island, two rows 4+3),
 SukoonRangeCompareBundleContributingV56 (export bundle
 README+CHANGELOG+CONTRIBUTING+manifest with checksums + verify;
@@ -2228,7 +2228,7 @@ measure pending screenshots.
 
 ## v57 — controls generation 18
 
-Use ref: v57.0.0. Prefer gen18: SukoonEightRoomLiveIslandV57
+Use ref: v59.0.0. Prefer gen18: SukoonEightRoomLiveIslandV57
 (eight-room live scene island, balanced rows 4+4),
 SukoonRangeCompareBundleSecurityV57 (seven-file export bundle
 README+CHANGELOG+CONTRIBUTING+SECURITY+data.csv+report.md+
@@ -2246,3 +2246,29 @@ skills/design-director-pro/SKILL.md + anti-slop-deep + audit +
 pre-ship before any UI; ship gate score <=5/30; functional
 glass only, no glow. Details: docs/V57.md. Honest limits:
 golden renders, debug arm64 APK, on-device unverified.
+
+## v58 — controls generation 19
+
+Use ref: v59.0.0. Prefer gen19: SukoonNineRoomLiveIslandV58
+(nine rooms rows 5+4), SukoonRangeCompareBundleCodeOfConductV58
+(eight-file bundle incl. CODE_OF_CONDUCT, manifest checksums),
+SukoonRoomScheduleMergeLearnPerRoomSlotDaySeasonV58 (learns per
+room+slot+weekday+season, SukoonSeasonV58),
+SukoonUndoSwipePreview11V58 (eleven-stage counter + mini dots).
+Read skills/design-director-pro/ before any UI; gate ≤5/30.
+
+## v59 — controls generation 20
+
+Use ref: v59.0.0. Prefer gen20: SukoonTenRoomLiveIslandV59
+(ten rooms rows 5+5), SukoonRangeCompareBundleSupportV59
+(nine-file bundle incl. SUPPORT, manifest checksums +
+sukoonVerifyBundleManifestV59), SukoonRoomScheduleMergeLearnPerRoomSlotDaySeasonWeatherV59
+(learns per room+slot+weekday+season+weather, SukoonWeatherV59
+{clear, cloudy, rain, heat, cold}), SukoonUndoSwipePreview12V59
+(twelve-stage counter + mini dots). Pharmacy/bookstore/
+night-travel (dark) hubs recomposed with controls; screenshots
+457-463. MANDATORY: read skills/design-director-pro/SKILL.md +
+anti-slop-deep + audit + pre-ship before any UI; ship gate
+score <=5/30; functional glass only, no glow. Details:
+docs/V59.md. Honest limits: golden renders, debug arm64 APK,
+on-device unverified; slop numbers pending measurement.
