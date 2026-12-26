@@ -24,6 +24,8 @@ import 'v34_screens.dart';
 import 'v35_screens.dart';
 import 'v36_screens.dart';
 import 'v37_screens.dart';
+import 'v38_screens.dart';
+import 'v39_screens.dart';
 
 void main() => runApp(const SukoonDemoApp());
 
@@ -65,10 +67,26 @@ class _SukoonDemoAppState extends State<SukoonDemoApp> {
   @override
   Widget build(BuildContext context) {
     final screens = <Widget>[
-      // v37 leads: social-travel/language/kitchen 21/21, morning
-      // voice island plan, group karaoke, collective consent.
-      V37HubScreen(
+      // v39 leads: cinema/books/museums 27/27, morning
+      // channel timing, audience-vote karaoke, fairness pricing.
+      V39HubScreen(
         extraTiles: [
+          _v29Row(
+            context,
+            '09',
+            'مركز v38 — ألعاب وبودكاست وخرائط اجتماعية',
+            'v38',
+            'خريطة ٢٤ من ٢٤ وقناة صبح وكاراوكي حي',
+            const V38HubScreen(),
+          ),
+          _v29Row(
+            context,
+            '09',
+            'مركز v37 — سفر جماعي ولغة ومطبخ',
+            'v37',
+            'خريطة ٢١ من ٢١ وخطة صبح وأدوار كاراوكي',
+            const V37HubScreen(),
+          ),
           _v29Row(
             context,
             '09',

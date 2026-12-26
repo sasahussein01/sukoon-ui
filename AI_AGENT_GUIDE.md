@@ -1946,3 +1946,19 @@ threshold, everyone at base until it completes, clamp last,
 anonymous fairness report. Legacy emoji picker recomposed
 `SukoonLegacyEmojiPickerV37` (18 glyphs/page, glyphs are
 content not icons). Details: docs/V37.md.
+
+## v38 — games/podcast/social-maps kits 24/24, morning channel learning, live karaoke, adaptive pricing
+
+Use `ref: v39.0.0`. Kits `SukoonGamesKitV38`,
+`SukoonPodcastKitV38`, `SukoonSocialMapsKitV38` (sharing off
+by default, approximate radius, no coordinate fields), templates
+via `SukoonTemplatesV38.generateAll()`, kit map
+`SukoonKitMapV38` 24/24. Smart: `SukoonMorningChannelLearnerV38`
+(island vs voice, quiet hours island-only, urgent both),
+`SukoonLiveKaraokeSessionV38` (role switching at line bounds,
+DAW role-track export), `SukoonAdaptiveCollectivePricingV38`
+(audience-banded threshold, clamp last, cap never exceeded) +
+`SukoonFairnessComparisonV38`. Legacy sunset recompose
+`SukoonLegacySunsetDarkV38`. Anti-slop gate still applies:
+solid surfaces, functional glass only, one sage accent, gold
+seed micro, no glow.

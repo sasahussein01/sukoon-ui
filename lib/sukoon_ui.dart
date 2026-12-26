@@ -576,3 +576,19 @@ export 'src/sukoon/v37/sukoon_kits_v37.dart';
 export 'src/sukoon/v37/sukoon_templates_v37.dart';
 export 'src/sukoon/v37/sukoon_smart_v37.dart';
 export 'src/sukoon/v37/sukoon_legacy_v37.dart';
+
+// Sukoon UI v38: games/podcast/social-maps kits+templates
+// (kit map 24/24), morning channel learning, live karaoke
+// role switching, adaptive collective pricing, sunset recompose.
+export 'src/sukoon/v38/sukoon_kits_v38.dart';
+export 'src/sukoon/v38/sukoon_templates_v38.dart';
+export 'src/sukoon/v38/sukoon_smart_v38.dart';
+export 'src/sukoon/v38/sukoon_legacy_v38.dart';
+
+// Sukoon UI v39: cinema/books/museums kits+templates 27/27,
+// morning channel timing, audience-vote karaoke, fairness-
+// learned pricing, signature-home-dark legacy recompose.
+export 'src/sukoon/v39/sukoon_kits_v39.dart';
+export 'src/sukoon/v39/sukoon_templates_v39.dart';
+export 'src/sukoon/v39/sukoon_smart_v39.dart';
+export 'src/sukoon/v39/sukoon_legacy_v39.dart';
