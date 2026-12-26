@@ -768,3 +768,42 @@ export 'src/sukoon/v62/sukoon_controls_v62.dart';
 // stage above sixteen mini seed-dots). Anti-slop skill embedded
 // complete at skills/design-director-pro/ — read it before any UI.
 export 'src/sukoon/v63/sukoon_controls_v63.dart';
+
+// Sukoon UI v64: controls generation 25 (fifteen-room live
+// scene island rows ٨+٧, fourteen-file export bundle with Arabic
+// README.md + CHANGELOG.md + CONTRIBUTING.md + SECURITY.md +
+// CODE_OF_CONDUCT.md + SUPPORT.md + GOVERNANCE.md + FUNDING.yml
+// commented funding template + CITATION.cff commented citation
+// template (no invented authors/DOI/ORCID) + AUTHORS.md Arabic
+// authors template (commented placeholders, no invented
+// authors/emails) + NOTICE.md Arabic attribution / third-party
+// notices template (commented placeholders, no invented names
+// or licenses) + data.csv + report.md + manifest fingerprints
+// covering NOTICE.md, schedule merge learning per room + slot +
+// weekday + season + weather + time bucket + presence +
+// lighting + activity + mood, seventeen-stage compact undo
+// swipe preview with always-visible counter naming the current
+// stage above seventeen mini seed-dots). Anti-slop skill
+// embedded complete at skills/design-director-pro/ — read it
+// before any UI.
+export 'src/sukoon/v64/sukoon_controls_v64.dart';
+
+// Sukoon UI v65: controls generation 26 (sixteen-room live
+// scene island rows ٨+٨, fifteen-file export bundle with Arabic
+// README.md + CHANGELOG.md + CONTRIBUTING.md + SECURITY.md +
+// CODE_OF_CONDUCT.md + SUPPORT.md + GOVERNANCE.md + FUNDING.yml
+// commented funding template + CITATION.cff commented citation
+// template (no invented authors/DOI/ORCID) + AUTHORS.md Arabic
+// authors template (commented placeholders, no invented
+// authors/emails) + NOTICE.md Arabic attribution template +
+// THIRD_PARTY.md Arabic third-party components template
+// (commented placeholders, no invented components or licenses)
+// + data.csv + report.md + manifest fingerprints covering
+// THIRD_PARTY.md, schedule merge learning per room + slot +
+// weekday + season + weather + time bucket + presence +
+// lighting + activity + mood + energy, eighteen-stage compact
+// undo swipe preview with always-visible counter naming the
+// current stage above eighteen mini seed-dots). Anti-slop skill
+// embedded complete at skills/design-director-pro/ — read it
+// before any UI.
+export 'src/sukoon/v65/sukoon_controls_v65.dart';

@@ -3,6 +3,59 @@
 كل التغييرات المهمة في Sukoon UI موثقة هنا.
 يتبع المشروع [Semantic Versioning](https://semver.org/lang/ar/).
 
+## [65.0.0] — 2026-12-26
+
+إصدار «عناصر تحكم جيل سادس وعشرين» — أكبر من v64، بلا توهج،
+ومهارة design-director-pro المدمجة كما هي.
+
+### أُضيف
+- أربعة عناصر تحكم جيل سادس وعشرين: `SukoonSixteenRoomLiveIslandV65`
+  (جزيرة ست عشرة غرفة في صفين ٨+٨)،
+  `SukoonRangeCompareBundleThirdPartyV65` (حزمة خمسة عشر ملفًا
+  بـREADME وCHANGELOG وCONTRIBUTING وSECURITY وCODE_OF_CONDUCT
+  وSUPPORT وGOVERNANCE وFUNDING.yml قالب معلّق بلا حسابات
+  مخترعة وCITATION.cff قالب بلا DOI مخترع وAUTHORS.md قالب
+  بلا أسماء مخترعة وNOTICE.md قالب بلا أسماء ولا تراخيص مخترعة
+  وTHIRD_PARTY.md قالب سجل مكونات خارجية بلا مكونات ولا تراخيص
+  مخترعة وبيان بصمات + تحقق `sukoonVerifyBundleManifestV65`)،
+  `SukoonRoomScheduleMergeLearnPerRoomSlotDaySeasonWeatherTimePresenceLightingActivityMoodEnergyV65`
+  (دمج يتعلّم لكل غرفة وخانة ويوم وموسم وطقس وفترة وقت وحضور
+  وإضاءة ونشاط ومزاج وطاقة ويفسّر قراره، `SukoonEnergyV65`)،
+  `SukoonUndoSwipePreview18V65` (سحب مصغّر يعاين ثماني عشرة
+  مرحلة بعدّاد دائم ونقاط بذور مصغّرة).
+- مراكز عيادة أسنان ومتجر ألعاب وحديقة حيوان ليلية (داكنة) معاد
+  تركيبها بالكنترولز؛ لقطات ٤٩٩–٥٠٥ مولّدة ومفحوصة بصريًا.
+- مهارة design-director-pro المدمجة كما هي (802 ملفًا بتراخيصها،
+  نقاط دخول إلزامية للوكلاء).
+- ref: v65.0.0 (لسه مش مرفوع على GitHub وقت الكتابة).
+- فاحص السلوب على الجديدة 499–505: 6/7 ناجحة (504 تصنيف مختلط موثّق).
+
+## [64.0.0] — 2026-12-26
+
+إصدار «عناصر تحكم جيل خامس وعشرين» — أكبر من v63، بلا توهج،
+ومهارة design-director-pro المدمجة كما هي.
+
+### أُضيف
+- أربعة عناصر تحكم جيل خامس وعشرين: `SukoonFifteenRoomLiveIslandV64`
+  (جزيرة خمس عشرة غرفة في صفين ٨+٧)،
+  `SukoonRangeCompareBundleNoticeV64` (حزمة أربعة عشر ملفًا
+  بـREADME وCHANGELOG وCONTRIBUTING وSECURITY وCODE_OF_CONDUCT
+  وSUPPORT وGOVERNANCE وFUNDING.yml قالب معلّق بلا حسابات
+  مخترعة وCITATION.cff قالب بلا DOI مخترع وAUTHORS.md قالب
+  بلا أسماء مخترعة وNOTICE.md قالب بلا أسماء ولا تراخيص مخترعة وبيان بصمات + تحقق
+  `sukoonVerifyBundleManifestV64`)،
+  `SukoonRoomScheduleMergeLearnPerRoomSlotDaySeasonWeatherTimePresenceLightingActivityMoodV64`
+  (دمج يتعلّم لكل غرفة وخانة ويوم وموسم وطقس وفترة وقت وحضور
+  وإضاءة ونشاط ومزاج ويفسّر قراره، `SukoonMoodV64`)،
+  `SukoonUndoSwipePreview17V64` (سحب مصغّر يعاين سبع عشرة
+  مرحلة بعدّاد دائم ونقاط بذور مصغّرة).
+- مراكز استوديو تصوير ومشتل وورشة خزف (داكنة) معاد تركيبها
+  بالكنترولز؛ لقطات ٤٩٢–٤٩٨ مولّدة ومفحوصة بصريًا.
+- مهارة design-director-pro المدمجة كما هي (802 ملفًا بتراخيصها،
+  نقاط دخول إلزامية للوكلاء).
+- ref: v64.0.0 (لسه مش مرفوع على GitHub وقت الكتابة).
+- فاحص السلوب على الجديدة 492–498: 7/7 ناجحة.
+
 ## [63.0.0] — 2026-12-26
 
 إصدار «عناصر تحكم جيل رابع وعشرين» — أكبر من v62، بلا توهج،

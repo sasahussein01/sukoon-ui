@@ -5,6 +5,8 @@ import 'v6_screens.dart';
 import 'v61_screens.dart';
 import 'v62_gen23_screens.dart';
 import 'v63_screens.dart';
+import 'v64_screens.dart';
+import 'v65_screens.dart';
 import 'v62_screens.dart';
 import 'v7_screens.dart';
 import 'v8_screens.dart';
@@ -90,153 +92,179 @@ class _SukoonDemoAppState extends State<SukoonDemoApp> {
   @override
   Widget build(BuildContext context) {
     final screens = <Widget>[
-      // v63 leads: controls generation 24 showcase; v62 hub
-      // reachable from it. (The v62_screens.dart import above
-      // is the legacy v6.2 pack.)
-      V63HubScreen(
-        onOpenV62: () => Navigator.of(context).push(
+      // v65 leads: controls generation 26 showcase; v64 hub
+      // reachable from it, archive below. (The v62_screens.dart
+      // import above is the legacy v6.2 pack.)
+      V65HubScreen(
+        onOpenV64: () => Navigator.of(context).push(
           MaterialPageRoute<void>(
             builder: (_) => Scaffold(
               extendBody: true,
-              body: V62HubScreen(
-        onOpenV61: () => Navigator.of(context).push(
-          MaterialPageRoute<void>(
-            builder: (_) => Scaffold(
-              extendBody: true,
-              body: V61HubScreen(
-                onOpenV60: () => Navigator.of(context).push(
-          MaterialPageRoute<void>(
-            builder: (_) => Scaffold(
-              extendBody: true,
-              body: V60HubScreen(
-                onOpenV59: () => Navigator.of(context).push(
+              body: V64HubScreen(
+                onOpenV63: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(
                     builder: (_) => Scaffold(
                       extendBody: true,
-                      body: V59HubScreen(
-                        onOpenV58: () => Navigator.of(context).push(
+                      body: V63HubScreen(
+                        onOpenV62: () => Navigator.of(context).push(
                           MaterialPageRoute<void>(
                             builder: (_) => Scaffold(
                               extendBody: true,
-                              body: V58HubScreen(
-                                onOpenV57: () => Navigator.of(context).push(
+                              body: V62HubScreen(
+                                onOpenV61: () => Navigator.of(context).push(
                                   MaterialPageRoute<void>(
                                     builder: (_) => Scaffold(
                                       extendBody: true,
-                                      body: V57HubScreen(
-                                        onOpenV56: () => Navigator.of(context).push(
+                                      body: V61HubScreen(
+                                        onOpenV60: () => Navigator.of(context).push(
                                           MaterialPageRoute<void>(
                                             builder: (_) => Scaffold(
                                               extendBody: true,
-                                              body: V56HubScreen(
-                                                onOpenV55: () => Navigator.of(context).push(
+                                              body: V60HubScreen(
+                                                onOpenV59: () => Navigator.of(context).push(
                                                   MaterialPageRoute<void>(
                                                     builder: (_) => Scaffold(
                                                       extendBody: true,
-                                                      body: V55HubScreen(
-                                                        onOpenV54: () => Navigator.of(context).push(
+                                                      body: V59HubScreen(
+                                                        onOpenV58: () => Navigator.of(context).push(
                                                           MaterialPageRoute<
                                                             void
                                                           >(
                                                             builder: (_) => Scaffold(
                                                               extendBody: true,
-                                                              body: V54HubScreen(
-                                                                onOpenV53: () => Navigator.of(context).push(
+                                                              body: V58HubScreen(
+                                                                onOpenV57: () => Navigator.of(context).push(
                                                                   MaterialPageRoute<
                                                                     void
                                                                   >(
                                                                     builder: (_) => Scaffold(
                                                                       extendBody:
                                                                           true,
-                                                                      body: V53HubScreen(
-                                                                        onOpenV52: () => Navigator.of(context).push(
+                                                                      body: V57HubScreen(
+                                                                        onOpenV56: () => Navigator.of(context).push(
                                                                           MaterialPageRoute<
                                                                             void
                                                                           >(
                                                                             builder: (_) => Scaffold(
                                                                               extendBody: true,
-                                                                              body: V52HubScreen(
-                                                                                onOpenV51: () => Navigator.of(context).push(
+                                                                              body: V56HubScreen(
+                                                                                onOpenV55: () => Navigator.of(context).push(
                                                                                   MaterialPageRoute<void>(
                                                                                     builder: (_) => Scaffold(
                                                                                       extendBody: true,
-                                                                                      body: V51HubScreen(
-                                                                                        onOpenV50: () => Navigator.of(context).push(
+                                                                                      body: V55HubScreen(
+                                                                                        onOpenV54: () => Navigator.of(context).push(
                                                                                           MaterialPageRoute<void>(
                                                                                             builder: (_) => Scaffold(
                                                                                               extendBody: true,
-                                                                                              body: V50HubScreen(
-                                                                                                onOpenV49: () => Navigator.of(context).push(
+                                                                                              body: V54HubScreen(
+                                                                                                onOpenV53: () => Navigator.of(context).push(
                                                                                                   MaterialPageRoute<void>(
                                                                                                     builder: (_) => Scaffold(
                                                                                                       extendBody: true,
-                                                                                                      body: V49HubScreen(
-                                                                                                        onOpenV48: () => Navigator.of(context).push(
+                                                                                                      body: V53HubScreen(
+                                                                                                        onOpenV52: () => Navigator.of(context).push(
                                                                                                           MaterialPageRoute<void>(
                                                                                                             builder: (_) => Scaffold(
                                                                                                               extendBody: true,
-                                                                                                              body: V48HubScreen(
-                                                                                                                onOpenV47: () => Navigator.of(context).push(
+                                                                                                              body: V52HubScreen(
+                                                                                                                onOpenV51: () => Navigator.of(context).push(
                                                                                                                   MaterialPageRoute<void>(
                                                                                                                     builder: (_) => Scaffold(
                                                                                                                       extendBody: true,
-                                                                                                                      body: V47HubScreen(
-                                                                                                                        onOpenV46: () => Navigator.of(context).push(
+                                                                                                                      body: V51HubScreen(
+                                                                                                                        onOpenV50: () => Navigator.of(context).push(
                                                                                                                           MaterialPageRoute<void>(
                                                                                                                             builder: (_) => Scaffold(
                                                                                                                               extendBody: true,
-                                                                                                                              body: V46HubScreen(
-                                                                                                                                onOpenV45: () => Navigator.of(context).push(
+                                                                                                                              body: V50HubScreen(
+                                                                                                                                onOpenV49: () => Navigator.of(context).push(
                                                                                                                                   MaterialPageRoute<void>(
                                                                                                                                     builder: (_) => Scaffold(
                                                                                                                                       extendBody: true,
-                                                                                                                                      body: V45HubScreen(
-                                                                                                                                        onOpenV44: () => Navigator.of(context).push(
+                                                                                                                                      body: V49HubScreen(
+                                                                                                                                        onOpenV48: () => Navigator.of(context).push(
                                                                                                                                           MaterialPageRoute<void>(
                                                                                                                                             builder: (_) => Scaffold(
                                                                                                                                               extendBody: true,
-                                                                                                                                              body: V44HubScreen(
-                                                                                                                                                onOpenV43: () => Navigator.of(context).push(
+                                                                                                                                              body: V48HubScreen(
+                                                                                                                                                onOpenV47: () => Navigator.of(context).push(
                                                                                                                                                   MaterialPageRoute<void>(
                                                                                                                                                     builder: (_) => Scaffold(
                                                                                                                                                       extendBody: true,
-                                                                                                                                                      body: V43HubScreen(
-                                                                                                                                                        extraTiles: [
-                                                                                                                                                          _v29Row(
-                                                                                                                                                            context,
-                                                                                                                                                            '12',
-                                                                                                                                                            'مركز v42 — عناصر الجيل التالت',
-                                                                                                                                                            'v42',
-                                                                                                                                                            'فقاعة موحدة وقرص مزدوج وبذرة تطير للجزيرة',
-                                                                                                                                                            V42HubScreen(
-                                                                                                                                                              extraTiles: [
-                                                                                                                                                                _v29Row(
-                                                                                                                                                                  context,
-                                                                                                                                                                  '11',
-                                                                                                                                                                  'مركز v41 — عناصر الجيل التاني',
-                                                                                                                                                                  'v41',
-                                                                                                                                                                  'نافذة مدى ومفتاح ثلاثي وقرص حرارة وجزيرة بذرة',
-                                                                                                                                                                  V41HubScreen(
-                                                                                                                                                                    extraTiles: [
-                                                                                                                                                                      _v29Row(context, '10', 'مركز v40 — عناصر تحكم لمسية', 'v40', 'أزرار وبذرة وقرص وإصلاح قص الجزيرة', const V40HubScreen()),
-                                                                                                                                                                      _v29Row(context, '10', 'مركز v39 — سينما وكتب ومتاحف', 'v39', 'خريطة ٢٧ من ٢٧ وتوقيت صبح وتصويت جمهور', const V39HubScreen()),
-                                                                                                                                                                      _v29Row(context, '09', 'مركز v38 — ألعاب وبودكاست وخرائط اجتماعية', 'v38', 'خريطة ٢٤ من ٢٤ وقناة صبح وكاراوكي حي', const V38HubScreen()),
-                                                                                                                                                                      _v29Row(context, '09', 'مركز v37 — سفر جماعي ولغة ومطبخ', 'v37', 'خريطة ٢١ من ٢١ وخطة صبح وأدوار كاراوكي', const V37HubScreen()),
-                                                                                                                                                                      _v29Row(context, '09', 'مركز v36 — صحة نفسية وعادات ويوميات', 'v36', 'خريطة ١٨ من ١٨ ونافذة صوت وتسعير بموافقة', const V36HubScreen()),
-                                                                                                                                                                      _v29Row(context, '09', 'مركز v35 — ذكاء محلي وخصوصية وأوفلاين', 'v35', 'خريطة ١٥ من ١٥ وخطة صبح وتسعير ديناميكي', const V35HubScreen()),
-                                                                                                                                                                      _v29Row(context, '09', 'مركز v34 — قوالب مالية وإنتاجية', 'v34', 'خريطة ١٢ من ١٢ وصبح مربوط وكاراوكي مقاس', const V34HubScreen()),
-                                                                                                                                                                      _v29Row(context, '07', 'مركز v33 — أخبار ورياضة وعقارات', 'v33', 'خريطة كيتس وصبح يتعلم وكاراوكي وخريطة مقاعد', const V33HubScreen()),
-                                                                                                                                                                      _v29Row(context, '09', 'مركز v32 — اجتماعي وتجارة وإعلام', 'v32', 'دفاتر تفاعلية وصبح مرتبط بالنوم وتذاكر مقاعد', const V32HubScreen()),
-                                                                                                                                                                      _v29Row(context, '10', 'مركز v31 — تعليم ومالية وإنتاجية', 'v31', 'دفاتر تفاعلية وصبح شخصي ودويتو بالأجزاء', const V31HubScreen()),
-                                                                                                                                                                      _v29Row(context, '11', 'مركز v30 — كيتس صحة وسفر وطعام', 'v30', 'دفاتر تفاعلية وفرق سلوب وقوالب متجر وتعليم ووكيل', const V30KitsHubScreen()),
-                                                                                                                                                                      _v29Row(context, '12', 'مركز v29 — صفر تكوين قديم', 'v29', 'إعدادات وملف وبحث ومتجر بدفتر تحريري', const V29HubScreen()),
-                                                                                                                                                                    ],
+                                                                                                                                                      body: V47HubScreen(
+                                                                                                                                                        onOpenV46: () => Navigator.of(context).push(
+                                                                                                                                                          MaterialPageRoute<void>(
+                                                                                                                                                            builder: (_) => Scaffold(
+                                                                                                                                                              extendBody: true,
+                                                                                                                                                              body: V46HubScreen(
+                                                                                                                                                                onOpenV45: () => Navigator.of(context).push(
+                                                                                                                                                                  MaterialPageRoute<void>(
+                                                                                                                                                                    builder: (_) => Scaffold(
+                                                                                                                                                                      extendBody: true,
+                                                                                                                                                                      body: V45HubScreen(
+                                                                                                                                                                        onOpenV44: () => Navigator.of(context).push(
+                                                                                                                                                                          MaterialPageRoute<void>(
+                                                                                                                                                                            builder: (_) => Scaffold(
+                                                                                                                                                                              extendBody: true,
+                                                                                                                                                                              body: V44HubScreen(
+                                                                                                                                                                                onOpenV43: () => Navigator.of(context).push(
+                                                                                                                                                                                  MaterialPageRoute<void>(
+                                                                                                                                                                                    builder: (_) => Scaffold(
+                                                                                                                                                                                      extendBody: true,
+                                                                                                                                                                                      body: V43HubScreen(
+                                                                                                                                                                                        extraTiles: [
+                                                                                                                                                                                          _v29Row(
+                                                                                                                                                                                            context,
+                                                                                                                                                                                            '12',
+                                                                                                                                                                                            'مركز v42 — عناصر الجيل التالت',
+                                                                                                                                                                                            'v42',
+                                                                                                                                                                                            'فقاعة موحدة وقرص مزدوج وبذرة تطير للجزيرة',
+                                                                                                                                                                                            V42HubScreen(
+                                                                                                                                                                                              extraTiles: [
+                                                                                                                                                                                                _v29Row(
+                                                                                                                                                                                                  context,
+                                                                                                                                                                                                  '11',
+                                                                                                                                                                                                  'مركز v41 — عناصر الجيل التاني',
+                                                                                                                                                                                                  'v41',
+                                                                                                                                                                                                  'نافذة مدى ومفتاح ثلاثي وقرص حرارة وجزيرة بذرة',
+                                                                                                                                                                                                  V41HubScreen(
+                                                                                                                                                                                                    extraTiles: [
+                                                                                                                                                                                                      _v29Row(context, '10', 'مركز v40 — عناصر تحكم لمسية', 'v40', 'أزرار وبذرة وقرص وإصلاح قص الجزيرة', const V40HubScreen()),
+                                                                                                                                                                                                      _v29Row(context, '10', 'مركز v39 — سينما وكتب ومتاحف', 'v39', 'خريطة ٢٧ من ٢٧ وتوقيت صبح وتصويت جمهور', const V39HubScreen()),
+                                                                                                                                                                                                      _v29Row(context, '09', 'مركز v38 — ألعاب وبودكاست وخرائط اجتماعية', 'v38', 'خريطة ٢٤ من ٢٤ وقناة صبح وكاراوكي حي', const V38HubScreen()),
+                                                                                                                                                                                                      _v29Row(context, '09', 'مركز v37 — سفر جماعي ولغة ومطبخ', 'v37', 'خريطة ٢١ من ٢١ وخطة صبح وأدوار كاراوكي', const V37HubScreen()),
+                                                                                                                                                                                                      _v29Row(context, '09', 'مركز v36 — صحة نفسية وعادات ويوميات', 'v36', 'خريطة ١٨ من ١٨ ونافذة صوت وتسعير بموافقة', const V36HubScreen()),
+                                                                                                                                                                                                      _v29Row(context, '09', 'مركز v35 — ذكاء محلي وخصوصية وأوفلاين', 'v35', 'خريطة ١٥ من ١٥ وخطة صبح وتسعير ديناميكي', const V35HubScreen()),
+                                                                                                                                                                                                      _v29Row(context, '09', 'مركز v34 — قوالب مالية وإنتاجية', 'v34', 'خريطة ١٢ من ١٢ وصبح مربوط وكاراوكي مقاس', const V34HubScreen()),
+                                                                                                                                                                                                      _v29Row(context, '07', 'مركز v33 — أخبار ورياضة وعقارات', 'v33', 'خريطة كيتس وصبح يتعلم وكاراوكي وخريطة مقاعد', const V33HubScreen()),
+                                                                                                                                                                                                      _v29Row(context, '09', 'مركز v32 — اجتماعي وتجارة وإعلام', 'v32', 'دفاتر تفاعلية وصبح مرتبط بالنوم وتذاكر مقاعد', const V32HubScreen()),
+                                                                                                                                                                                                      _v29Row(context, '10', 'مركز v31 — تعليم ومالية وإنتاجية', 'v31', 'دفاتر تفاعلية وصبح شخصي ودويتو بالأجزاء', const V31HubScreen()),
+                                                                                                                                                                                                      _v29Row(context, '11', 'مركز v30 — كيتس صحة وسفر وطعام', 'v30', 'دفاتر تفاعلية وفرق سلوب وقوالب متجر وتعليم ووكيل', const V30KitsHubScreen()),
+                                                                                                                                                                                                      _v29Row(context, '12', 'مركز v29 — صفر تكوين قديم', 'v29', 'إعدادات وملف وبحث ومتجر بدفتر تحريري', const V29HubScreen()),
+                                                                                                                                                                                                    ],
+                                                                                                                                                                                                  ),
+                                                                                                                                                                                                ),
+                                                                                                                                                                                              ],
+                                                                                                                                                                                            ),
+                                                                                                                                                                                          ),
+                                                                                                                                                                                        ],
+                                                                                                                                                                                      ),
+                                                                                                                                                                                    ),
+                                                                                                                                                                                  ),
+                                                                                                                                                                                ),
+                                                                                                                                                                              ),
+                                                                                                                                                                            ),
+                                                                                                                                                                          ),
+                                                                                                                                                                        ),
+                                                                                                                                                                      ),
+                                                                                                                                                                    ),
                                                                                                                                                                   ),
                                                                                                                                                                 ),
-                                                                                                                                                              ],
+                                                                                                                                                              ),
                                                                                                                                                             ),
                                                                                                                                                           ),
-                                                                                                                                                        ],
+                                                                                                                                                        ),
                                                                                                                                                       ),
                                                                                                                                                     ),
                                                                                                                                                   ),
@@ -306,14 +334,6 @@ class _SukoonDemoAppState extends State<SukoonDemoApp> {
                   ),
                 ),
               ),
-            ),
-          ),
-        ),
-      ),
-            ),
-          ),
-        ),
-      ),
             ),
           ),
         ),
