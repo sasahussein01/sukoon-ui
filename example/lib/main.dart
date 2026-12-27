@@ -13,6 +13,7 @@ import 'v68_screens.dart';
 import 'v69_screens.dart';
 import 'v70_screens.dart';
 import 'v71_screens.dart';
+import 'v72_screens.dart';
 import 'v62_screens.dart';
 import 'v7_screens.dart';
 import 'v8_screens.dart';
@@ -58,7 +59,12 @@ import 'v58_screens.dart';
 import 'v59_screens.dart';
 import 'v60_screens.dart';
 
-void main() => runApp(const SukoonDemoApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  // v72: transparent system bars, content behind them.
+  await SukoonSystemBars.apply(SukoonHueWorld.sage.background);
+  runApp(const SukoonDemoApp());
+}
 
 Widget _v29Row(
   BuildContext context,
@@ -103,7 +109,12 @@ class _SukoonDemoAppState extends State<SukoonDemoApp> {
       // import above is the legacy v6.2 pack.)
       // v71 leads: living composition; v70 hub reachable
       // from it, archive chain below intact.
-      V71HubScreen(
+      V72HubScreen(
+        onOpenV71: () => Navigator.of(context).push(
+          SukoonPageRoute<void>(
+            builder: (_) => Scaffold(
+              extendBody: true,
+              body: V71HubScreen(
         onOpenV70: () => Navigator.of(context).push(
           MaterialPageRoute<void>(
             builder: (_) => Scaffold(
@@ -399,7 +410,7 @@ class _SukoonDemoAppState extends State<SukoonDemoApp> {
             ),
           ),
         ),
-      ),
+      ))))),
       const WalletFlagshipTab(),
       const AIChatTab(),
       const ComponentsScreen(),

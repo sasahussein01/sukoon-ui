@@ -3,6 +3,24 @@
 كل التغييرات المهمة في Sukoon UI موثقة هنا.
 يتبع المشروع [Semantic Versioning](https://semver.org/lang/ar/).
 
+## 72.0.0 — بلا أشرطة قبيحة + حركة هادية
+
+- Edge-to-edge: أشرطة حالة وتنقّل شفافة تمامًا والمحتوى وراها،
+  سطوع أيقونات تلقائي من إضاءة السطح، جزيرة مدمجة في منطقة
+  الحالة، دوك عائم فوق حافة التنقّل، سكريم تلاشي وظيفي،
+  `SukoonSystemBars`/`SukoonEdgeToEdge`/`SukoonEdgeScaffold`/
+  `SukoonInsets`/`SukoonSimulatedSystemBars` (قبل/بعد).
+- أندرويد: MainActivity edge-to-edge وستايلات شفافة ورجوع تنبؤي
+  (`enableOnBackInvokedCallback`)؛ قوالب في `templates/android/`
+  وملاحظات iOS في `templates/ios/`.
+- حركة هادية v2: توكنز ١٢٠–٣٢٠ms، `SukoonPageRoute` (إزهار بذرة/
+  محور مشترك/تلاشي)، انتقالات ثيم لكل المسارات، معاينة رجوع
+  تنبؤي، شيتات وحوارات فوق تمويه، تدرّج قوائم وغوص زر وسفر
+  مفتاح وتحوّل جزيرة/دوك، احترام تقليل الحركة.
+- افتراضي في `SukoonApp` والثيم؛ قواعد في
+  `skills/sukoon-patterns/references/system-bars-motion.md`.
+
+
 ## [71.0.0] — 2026-12-27
 
 إصدار «التدفّق الكامل»: مشهد بطل متحرّك `SukoonHeroSceneV2` (قوس متحرّك،

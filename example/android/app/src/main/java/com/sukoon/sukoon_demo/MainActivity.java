@@ -2,7 +2,11 @@ package com.sukoon.sukoon_demo;
 
 import android.content.Context;
 import android.content.res.AssetFileDescriptor;
+import android.graphics.Color;
 import android.os.BatteryManager;
+import android.os.Build;
+import android.os.Bundle;
+import android.view.Window;
 import android.media.AudioAttributes;
 import android.media.SoundPool;
 
@@ -24,6 +28,21 @@ import io.flutter.plugin.common.MethodChannel;
  * Copy this pattern into your own app to enable Sukoon sounds.
  */
 public class MainActivity extends FlutterActivity {
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        // Sukoon v72 edge-to-edge: content flows behind fully
+        // transparent status/navigation bars.
+        Window window = getWindow();
+        androidx.core.view.WindowCompat.setDecorFitsSystemWindows(window, false);
+        window.setStatusBarColor(Color.TRANSPARENT);
+        window.setNavigationBarColor(Color.TRANSPARENT);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            window.setStatusBarContrastEnforced(false);
+            window.setNavigationBarContrastEnforced(false);
+        }
+    }
+
     private SoundPool soundPool;
     private final Map<String, Integer> soundIds = new HashMap<>();
 

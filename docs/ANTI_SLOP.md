@@ -1,3 +1,20 @@
+## ⛔ v72 System Bars + Motion — أشرطة شفافة وحركة هادية / EDGE-TO-EDGE + CALM MOTION
+
+شريط الحالة وشريط التنقّل شفافين دائمًا والمحتوى ماشي وراهم
+(`SukoonApp` افتراضيًا، `SukoonEdgeScaffold`/`SukoonEdgeDock`،
+سطوع أيقونات تلقائي من السطح) — ممنوع أي شريط صلب. كل حركة
+١٢٠–٣٢٠ms بمنحنى واحد (`SukoonCalmMotion`، `SukoonPageRoute`،
+شيتات/حوارات هادية، رجوع تنبؤي) مع احترام تقليل الحركة. اقرأ
+`skills/sukoon-patterns/references/system-bars-motion.md` وقوالب
+`templates/android/EDGE_TO_EDGE.md` قبل أي شاشة.
+
+Status/navigation bars are always transparent with content behind
+them (SukoonApp default); never paint an opaque bar. All motion is
+120–320ms, one easing, reduced-motion aware. Read
+`skills/sukoon-patterns/references/system-bars-motion.md` first.
+
+---
+
 ## ⛔ v69 Skills Pack — اقرأ قبل أي بناء / READ BEFORE BUILDING ANY APP
 
 قبل بناء أي برنامج بسكون، اقرأ بالترتيب: `skills/SUKOON_AGENT_PLAYBOOK.md` ثم
@@ -877,3 +894,10 @@ not degradation: 538/544 "gradient-ish" from solid tinted hero /
 blurred dialog variance (no gradient in code, composition audit v2
 passes), 543 contrast heuristic measured over the blurred backdrop
 behind the dialog, not dialog text. Screenshots inspected visually.
+
+## v72 — استثناء موثّق واحد
+
+سكريم التلاشي خلف أشرطة النظام الشفافة (`_FadeScrim`) يستخدم
+تدرجًا وظيفيًا من لون السطح الصلب إلى الشفاف حتى يذوب النص
+المتحرك قبل أيقونات النظام — ليس تدرجًا زخرفيًا ولا لونين.
+فاحص الكود على ملفات v72: ‏3/30 (هذا البند وحده) داخل البوابة.

@@ -1,3 +1,20 @@
+## ⛔ v72 System Bars + Motion — أشرطة شفافة وحركة هادية / EDGE-TO-EDGE + CALM MOTION
+
+شريط الحالة وشريط التنقّل شفافين دائمًا والمحتوى ماشي وراهم
+(`SukoonApp` افتراضيًا، `SukoonEdgeScaffold`/`SukoonEdgeDock`،
+سطوع أيقونات تلقائي من السطح) — ممنوع أي شريط صلب. كل حركة
+١٢٠–٣٢٠ms بمنحنى واحد (`SukoonCalmMotion`، `SukoonPageRoute`،
+شيتات/حوارات هادية، رجوع تنبؤي) مع احترام تقليل الحركة. اقرأ
+`skills/sukoon-patterns/references/system-bars-motion.md` وقوالب
+`templates/android/EDGE_TO_EDGE.md` قبل أي شاشة.
+
+Status/navigation bars are always transparent with content behind
+them (SukoonApp default); never paint an opaque bar. All motion is
+120–320ms, one easing, reduced-motion aware. Read
+`skills/sukoon-patterns/references/system-bars-motion.md` first.
+
+---
+
 ## ⛔ v71 Design Intelligence — اقرأ مكتبة الأنماط قبل أي تصميم / READ THE PATTERN LIBRARY BEFORE DESIGNING
 
 قبل تصميم أي شاشة بسكون اقرأ `skills/sukoon-patterns/SKILL.md`

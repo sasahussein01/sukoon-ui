@@ -9,6 +9,8 @@
 
 import 'package:flutter/widgets.dart';
 
+import 'v72/sukoon_motion_v72.dart';
+
 import '../app_bar_theme.dart';
 import '../badge_theme.dart';
 import '../bottom_sheet_theme.dart';
@@ -225,11 +227,11 @@ abstract final class SukoonTheme {
       dividerColor: scheme.outlineVariant,
       pageTransitionsTheme: const PageTransitionsTheme(
         builders: <TargetPlatform, PageTransitionsBuilder>{
-          TargetPlatform.android: FadeForwardsPageTransitionsBuilder(),
-          TargetPlatform.iOS: FadeForwardsPageTransitionsBuilder(),
-          TargetPlatform.macOS: FadeForwardsPageTransitionsBuilder(),
-          TargetPlatform.windows: FadeForwardsPageTransitionsBuilder(),
-          TargetPlatform.linux: FadeForwardsPageTransitionsBuilder(),
+          TargetPlatform.android: SukoonCalmPageTransitionsBuilder(),
+          TargetPlatform.iOS: SukoonCalmPageTransitionsBuilder(),
+          TargetPlatform.macOS: SukoonCalmPageTransitionsBuilder(),
+          TargetPlatform.windows: SukoonCalmPageTransitionsBuilder(),
+          TargetPlatform.linux: SukoonCalmPageTransitionsBuilder(),
         },
       ),
       appBarTheme: AppBarThemeData(

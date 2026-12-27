@@ -906,3 +906,12 @@ export 'src/sukoon/v71/sukoon_wallet_v71.dart';
 // (thought summary, tool tree, diff bars), debug guard overlay.
 // Read skills/sukoon-patterns/SKILL.md before designing any screen.
 export 'src/sukoon/v71/sukoon_intelligence_v71.dart';
+
+// Sukoon UI v72: edge-to-edge system bars (transparent status/nav,
+// luminance icon brightness, island merges with status area, dock
+// floats above nav inset) + calm motion system v2 (seed bloom /
+// shared axis / fade-through, sheet/dialog, stagger, predictive
+// back). Defaults in SukoonApp; read skills/sukoon-patterns/
+// references/system-bars-motion.md.
+export 'src/sukoon/v72/sukoon_edge_v72.dart';
+export 'src/sukoon/v72/sukoon_motion_v72.dart';

@@ -19,6 +19,7 @@ import '../island/sukoon_island.dart';
 import '../sukoon_glass.dart';
 import '../sukoon_theme.dart';
 import '../sukoon_tokens.dart';
+import '../v72/sukoon_edge_v72.dart';
 
 /// The one-liner Sukoon app shell.
 ///
@@ -52,6 +53,7 @@ class SukoonApp extends StatelessWidget {
     this.routes = const <String, WidgetBuilder>{},
     this.navigatorKey,
     this.island = false,
+    this.edgeToEdge = true,
   });
 
   /// The first screen of the app.
@@ -96,6 +98,11 @@ class SukoonApp extends StatelessWidget {
   /// Enable Sukoon Island (floating morphing notifications) above the app.
   final bool island;
 
+  /// Edge-to-edge by default (v72): transparent status/navigation
+  /// bars, content flows behind them, icon brightness follows the
+  /// surface. Set false only for a deliberate opaque-bar design.
+  final bool edgeToEdge;
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -116,9 +123,16 @@ class SukoonApp extends StatelessWidget {
       supportedLocales: supportedLocales,
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       builder: (BuildContext context, Widget? child) {
-        final Widget content = island && child != null
+        Widget content = island && child != null
             ? SukoonIslandHost(child: child)
             : child ?? const SizedBox.shrink();
+        if (edgeToEdge) {
+          content = SukoonEdgeToEdge(
+            surface: Theme.of(context).scaffoldBackgroundColor,
+            topScrim: false,
+            child: content,
+          );
+        }
         return builder?.call(context, content) ?? content;
       },
       routes: routes,
