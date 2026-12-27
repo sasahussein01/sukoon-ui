@@ -862,3 +862,18 @@ v48 الحقيقي: 386 لقطة، 379 مستمرة (377 ثابتة + 2 متحس
 ## v70 composition guard
 
 `SukoonCompositionAudit` measures: exactly one primary action, hero ratio 30-55%, one hue family, no equal card stack, no gradient/glow/emoji icons, human question headline, trust row with real logos. Skill: `skills/sukoon-composition/SKILL.md`. Reference inspiration Peek (principles only, nothing copied).
+
+## v71 composition guard (stricter)
+
+`SukoonCompositionAuditV2` measures, CI-ready: hero ratio, exactly one
+primary action, one hue family, whitespace budget, type-scale steps,
+no equal card stack / gradient / glow / emoji icons, human question,
+real trust row, real loading/empty/error/offline states. Screenshot
+critique loop (light/dark/RTL/mid-animation/mid-drag) in
+`skills/sukoon-composition/SKILL.md`; gate <=5/30. Details docs/V71.md.
+
+v71 slop checker on 537–544: 5/8 PASS. Documented false positives,
+not degradation: 538/544 "gradient-ish" from solid tinted hero /
+blurred dialog variance (no gradient in code, composition audit v2
+passes), 543 contrast heuristic measured over the blurred backdrop
+behind the dialog, not dialog text. Screenshots inspected visually.

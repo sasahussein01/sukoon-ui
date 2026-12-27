@@ -882,3 +882,27 @@ export 'src/sukoon/v68/sukoon_controls_v68.dart';
 // Peek-grade coordination in Sukoon identity; read
 // skills/sukoon-composition/SKILL.md before home/landing screens.
 export 'src/sukoon/v70/sukoon_composition_v70.dart';
+// Sukoon UI v71: living composition — animated hero scene
+// (SukoonHeroSceneV2), complete hero flows (SukoonHeroFlow +
+// parcel/finance/health/travel presets with real states), logo
+// sheet dialog v2 (search/detents/multi-select), measured
+// composition audit v2. Read skills/sukoon-composition/SKILL.md.
+export 'src/sukoon/v71/sukoon_composition_v71.dart';
+// Sukoon UI v71 finance: dark calm-matte finance world —
+// safe-to-spend hero, balance card, upcoming tiles, owed ledger,
+// arc gauge, subscriptions, activity ledger, insights chart,
+// keypad-first composer, one-liner SukoonFinanceApp. Deep olive/ink
+// solid surfaces, one lime-sage accent, gold micro-seed; read the
+// dark finance recipe in skills/sukoon-composition/SKILL.md.
+export 'src/sukoon/v71/sukoon_finance_v71.dart';
+// Sukoon UI v71 wallet: foolproof locked-composition wallet shell
+// (data-only params), pay sheet over blur with real QR, and
+// SukoonGuard debug composition audit. See templates/wallet_app.dart
+// and the dumb-agent-proof section of the composition skill.
+export 'src/sukoon/v71/sukoon_wallet_v71.dart';
+// Sukoon UI v71 design intelligence: locked rhythm/type/surfaces,
+// accent guard (radius/spacing/saturation/contrast clamps), music
+// shelves + artwork tiles + floating dock, agent transparency
+// (thought summary, tool tree, diff bars), debug guard overlay.
+// Read skills/sukoon-patterns/SKILL.md before designing any screen.
+export 'src/sukoon/v71/sukoon_intelligence_v71.dart';

@@ -49,6 +49,17 @@ about visual identity; the embedded skills win on process.
 - Preserve upstream licenses in skills/; never edit embedded skill files —
   adapt here in the playbook instead.
 
-## Composition first (v70)
+## Composition first (v71)
 
-For home/landing/flagship screens read `skills/sukoon-composition/SKILL.md` and start from `SukoonHeroApp(...)`: one hue world, hero scene with route arc, one human question, one input, ONE primary action, quiet trust row with real logos. Pass `SukoonCompositionAudit` + anti-slop gate <=5/30.
+For home/landing/flagship screens read `skills/sukoon-composition/SKILL.md` and start from `SukoonHeroFlow` / `templates/hero_flow_app.dart` (or `SukoonHeroApp(...)` for a single screen): one hue world, animated `SukoonHeroSceneV2`, one human question, one input, ONE primary action, quiet trust row with real logos, full flow home -> ledger detail -> confirm sheet -> success island with loading/empty/error/offline states, `SukoonLogoSheetDialogV2` for logo pickers. Pass `SukoonCompositionAuditV2` + screenshot critique loop + anti-slop gate <=5/30.
+
+
+## Design intelligence (v71) — read the pattern library first
+
+Before designing any screen: `skills/sukoon-patterns/SKILL.md` +
+`skills/sukoon-patterns/references/` per app type (finance, music,
+agent, tracking, dialog, wallet). 90/9/1 color law, locked rhythm,
+decision trees, mandatory screenshot critique (redesign > 5/30),
+build from intelligence primitives (`SukoonRhythmScaffold`,
+`SukoonAccentGuard`, shelves/dock/tool tree), and gate with
+`python3 tool/slop_code_checker.py <dart files>`.

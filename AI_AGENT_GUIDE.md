@@ -1,3 +1,23 @@
+## ⛔ v71 Design Intelligence — اقرأ مكتبة الأنماط قبل أي تصميم / READ THE PATTERN LIBRARY BEFORE DESIGNING
+
+قبل تصميم أي شاشة بسكون اقرأ `skills/sukoon-patterns/SKILL.md`
+ومرجع نوع التطبيق في `skills/sukoon-patterns/references/`
+(finance/music/agent/tracking/dialog/wallet): قانون اللون 90/9/1،
+إيقاع مسافات مقفل 4..48، شجرة قرار نوع التطبيق ← النمط ← المكونات،
+وحلقة نقد اللقطات الإلزامية (إعادة تصميم لو الدرجة > ٥/٣٠).
+ابنِ من بدائيات الذكاء (`SukoonRhythmScaffold`، `SukoonAccentGuard`،
+الرفوف، الدوك، شجرة الأدوات) — هي تمنع التكوين السيئ بالبناء —
+ومرّر `python3 tool/slop_code_checker.py` على كودك قبل التسليم.
+
+Before designing ANY Sukoon screen, read
+`skills/sukoon-patterns/SKILL.md` + the app-type reference:
+90/9/1 color law, locked spacing rhythm, decision trees
+(app type -> pattern -> components), mandatory screenshot
+critique loop (redesign if > 5/30). Build from the intelligence
+primitives; run `tool/slop_code_checker.py` before shipping.
+
+---
+
 ## ⛔ v69 Skills Pack — اقرأ قبل أي بناء / READ BEFORE BUILDING ANY APP
 
 قبل بناء أي برنامج بسكون، اقرأ بالترتيب: `skills/SUKOON_AGENT_PLAYBOOK.md` ثم
@@ -2168,7 +2188,7 @@ golden renders, debug arm64 APK, on-device unverified.
 
 ## v51 — controls generation 12 + embedded design-director-pro
 
-Use ref: v69.0.0. Prefer gen12: SukoonDualRoomLiveIslandV51,
+Use ref: v71.0.0. Prefer gen12: SukoonDualRoomLiveIslandV51,
 SukoonRangeCompareBundleV51 (onExportBundle host adapter; library writes
 no files), SukoonRoomScheduleMergeV51 (merge never deletes/disables),
 SukoonUndoSwipePreview4V51 (64/128/192/256px stages). MANDATORY: read
@@ -2177,7 +2197,7 @@ before any UI; ship gate score <=5/30; functional glass only.
 
 ## v52 — controls generation 13
 
-Use ref: v69.0.0. Prefer gen13: SukoonTripleRoomLiveIslandV52,
+Use ref: v71.0.0. Prefer gen13: SukoonTripleRoomLiveIslandV52,
 SukoonRangeCompareBundleJsonV52 (onExport host adapter; CSV+Markdown+
 deterministic JSON manifest, shares sum 10000bp; library writes no
 files), SukoonRoomScheduleMergeConflictsV52 (explicit per-conflict
@@ -2188,7 +2208,7 @@ before any UI; ship gate score <=5/30; functional glass only.
 
 ## v53 — controls generation 14
 
-Use ref: v69.0.0. Prefer gen14: SukoonQuadRoomLiveIslandV53,
+Use ref: v71.0.0. Prefer gen14: SukoonQuadRoomLiveIslandV53,
 SukoonRangeCompareBundleJsonV53 (manifest byte sizes + FNV-1a
 checksums, sukoonVerifyBundleManifestV53), sukoonScheduleMergeAutoV53
 (explained auto conflict rules; manual resolutions win),
@@ -2197,7 +2217,7 @@ skills/design-director-pro/SKILL.md before any UI; ship gate ≤5/30.
 
 ## v54 — controls generation 15
 
-Use ref: v69.0.0. Prefer gen15: SukoonFiveRoomLiveIslandV54,
+Use ref: v71.0.0. Prefer gen15: SukoonFiveRoomLiveIslandV54,
 SukoonRangeCompareBundleReadmeV54 (bundle with Arabic README +
 manifest checksums, sukoonVerifyBundleManifestV54; onExport host
 adapter, library writes no files), SukoonRoomScheduleMergeLearnV54
@@ -2208,7 +2228,7 @@ skills/design-director-pro/SKILL.md before any UI; ship gate ≤5/30.
 
 ## v55 — controls generation 16
 
-Use ref: v69.0.0. Prefer gen16: SukoonSixRoomLiveIslandV55
+Use ref: v71.0.0. Prefer gen16: SukoonSixRoomLiveIslandV55
 (six-room live scene island), SukoonRangeCompareBundleReadmeChangelogV55
 (export bundle README+CHANGELOG+manifest with checksums + verify;
 onExport host adapter, library writes no files),
@@ -2224,7 +2244,7 @@ unverified, slop measure pending screenshots.
 
 ## v56 — controls generation 17
 
-Use ref: v69.0.0. Prefer gen17: SukoonSevenRoomLiveIslandV56
+Use ref: v71.0.0. Prefer gen17: SukoonSevenRoomLiveIslandV56
 (seven-room live scene island, two rows 4+3),
 SukoonRangeCompareBundleContributingV56 (export bundle
 README+CHANGELOG+CONTRIBUTING+manifest with checksums + verify;
@@ -2242,7 +2262,7 @@ measure pending screenshots.
 
 ## v57 — controls generation 18
 
-Use ref: v69.0.0. Prefer gen18: SukoonEightRoomLiveIslandV57
+Use ref: v71.0.0. Prefer gen18: SukoonEightRoomLiveIslandV57
 (eight-room live scene island, balanced rows 4+4),
 SukoonRangeCompareBundleSecurityV57 (seven-file export bundle
 README+CHANGELOG+CONTRIBUTING+SECURITY+data.csv+report.md+
@@ -2263,7 +2283,7 @@ golden renders, debug arm64 APK, on-device unverified.
 
 ## v58 — controls generation 19
 
-Use ref: v69.0.0. Prefer gen19: SukoonNineRoomLiveIslandV58
+Use ref: v71.0.0. Prefer gen19: SukoonNineRoomLiveIslandV58
 (nine rooms rows 5+4), SukoonRangeCompareBundleCodeOfConductV58
 (eight-file bundle incl. CODE_OF_CONDUCT, manifest checksums),
 SukoonRoomScheduleMergeLearnPerRoomSlotDaySeasonV58 (learns per
@@ -2273,7 +2293,7 @@ Read skills/design-director-pro/ before any UI; gate ≤5/30.
 
 ## v59 — controls generation 20
 
-Use ref: v69.0.0. Prefer gen20: SukoonTenRoomLiveIslandV59
+Use ref: v71.0.0. Prefer gen20: SukoonTenRoomLiveIslandV59
 (ten rooms rows 5+5), SukoonRangeCompareBundleSupportV59
 (nine-file bundle incl. SUPPORT, manifest checksums +
 sukoonVerifyBundleManifestV59), SukoonRoomScheduleMergeLearnPerRoomSlotDaySeasonWeatherV59
@@ -2289,7 +2309,7 @@ on-device unverified; slop numbers pending measurement.
 
 ## v60 — controls generation 21
 
-Use ref: v69.0.0. Prefer gen21: SukoonElevenRoomLiveIslandV60
+Use ref: v71.0.0. Prefer gen21: SukoonElevenRoomLiveIslandV60
 (eleven rooms rows 6+5), SukoonRangeCompareBundleGovernanceV60
 (ten-file bundle incl. GOVERNANCE, manifest checksums +
 sukoonVerifyBundleManifestV60), SukoonRoomScheduleMergeLearnPerRoomSlotDaySeasonWeatherTimeV60
@@ -2309,7 +2329,7 @@ PASS.
 
 ## v61 — controls generation 22
 
-Use ref: v69.0.0. Prefer gen22: SukoonTwelveRoomLiveIslandV61
+Use ref: v71.0.0. Prefer gen22: SukoonTwelveRoomLiveIslandV61
 (twelve rooms rows 6+6), SukoonRangeCompareBundleFundingV61
 (eleven-file bundle incl. FUNDING.yml commented template with
 no invented accounts, manifest checksums +
@@ -2328,7 +2348,7 @@ numbers pending measurement.
 
 ## v62 — controls generation 23
 
-Use ref: v69.0.0. Prefer gen23: SukoonThirteenRoomLiveIslandV62
+Use ref: v71.0.0. Prefer gen23: SukoonThirteenRoomLiveIslandV62
 (thirteen rooms rows 7+6), SukoonRangeCompareBundleCitationV62
 (twelve-file bundle incl. CITATION.cff template with no
 invented DOI, manifest checksums +
@@ -2353,7 +2373,7 @@ files), not yet on GitHub at writing time; slop checker 6/7 on 478-484 (483 mixe
 
 ## v63 — controls generation 24
 
-Use ref: v69.0.0. Prefer gen24: SukoonFourteenRoomLiveIslandV63
+Use ref: v71.0.0. Prefer gen24: SukoonFourteenRoomLiveIslandV63
 (fourteen rooms rows 7+7), SukoonRangeCompareBundleAuthorsV63
 (thirteen-file bundle incl. CITATION.cff template with no
 invented DOI and an AUTHORS.md template with no invented names,
@@ -2379,7 +2399,7 @@ invented DOI or names, anti-slop skill embedded complete
 
 ## v64 — controls generation 25
 
-Use ref: v69.0.0. Prefer gen25: SukoonFifteenRoomLiveIslandV64
+Use ref: v71.0.0. Prefer gen25: SukoonFifteenRoomLiveIslandV64
 (fifteen rooms rows 8+7), SukoonRangeCompareBundleNoticeV64
 (fourteen-file bundle incl. CITATION.cff template with no
 invented DOI, an AUTHORS.md template with no invented names
@@ -2407,7 +2427,7 @@ invented DOI or names, anti-slop skill embedded complete
 
 ## v65 — controls generation 26
 
-Use ref: v69.0.0. Prefer gen26: SukoonSixteenRoomLiveIslandV65
+Use ref: v71.0.0. Prefer gen26: SukoonSixteenRoomLiveIslandV65
 (sixteen rooms rows 8+8), SukoonRangeCompareBundleThirdPartyV65
 (fifteen-file bundle incl. CITATION.cff template with no
 invented DOI, an AUTHORS.md template with no invented names,
@@ -2438,7 +2458,7 @@ GitHub at writing time; slop checker 6/7 pass on 499-505
 
 ## v66 — controls generation 27
 
-Use ref: v69.0.0. Prefer gen27: SukoonSeventeenRoomLiveIslandV66
+Use ref: v71.0.0. Prefer gen27: SukoonSeventeenRoomLiveIslandV66
 (seventeen rooms rows 9+8; nine-across cells ≈43px wide on a
 390px phone, 82px tall, ≥48px wide from 436px — documented
 honestly), SukoonRangeCompareBundleRoadmapV66
@@ -2473,7 +2493,7 @@ GitHub at writing time; slop checker 6/7 pass on 506-512
 
 ## v67 — controls generation 28
 
-Use ref: v69.0.0. Prefer gen28: SukoonEighteenRoomLiveIslandV67
+Use ref: v71.0.0. Prefer gen28: SukoonEighteenRoomLiveIslandV67
 (eighteen rooms rows 9+9; nine-across cells ≈43px wide on a
 390px phone, 82px tall, ≥48px wide from 436px — documented
 honestly), SukoonRangeCompareBundleArchitectureV67
@@ -2510,7 +2530,7 @@ Slop checker 6/7 pass on 513-519
 
 ## v68 — controls generation 29
 
-Use ref: v69.0.0. Prefer gen29: SukoonNineteenRoomLiveIslandV68
+Use ref: v71.0.0. Prefer gen29: SukoonNineteenRoomLiveIslandV68
 (nineteen rooms rows 10+9; ten-across cells ≈39px wide on a
 390px phone, 82px tall — documented honestly),
 SukoonRangeCompareBundleMigrationV68
@@ -2546,4 +2566,16 @@ writing time.
 
 ## v70 Hero Composer
 
-Build flagship/home screens with `SukoonHeroApp(...)` (world, hero scene, question, hint, buttonLabel, trustBrands) or `templates/hero_composer_app.dart`. Read `skills/sukoon-composition/SKILL.md` first. ref: v70.0.0
+Build flagship/home screens with `SukoonHeroApp(...)` (world, hero scene, question, hint, buttonLabel, trustBrands) or `templates/hero_composer_app.dart`. Read `skills/sukoon-composition/SKILL.md` first. ref: v71.0.0
+
+## v71 Hero Flow
+
+Animated `SukoonHeroSceneV2` (arc draw-on, traveling seed, parallax,
+status island) + `SukoonHeroFlow` (home -> ledger detail -> confirm
+sheet -> success island; loading/empty/error/offline states;
+parcel/finance/health/travel one-liner flow apps) +
+`SukoonLogoSheetDialogV2` (search, detents, grid/list morph,
+multi-select, long-press menu) + `SukoonCompositionAuditV2` (measured,
+CI-ready). Start from `templates/hero_flow_app.dart`; read
+`skills/sukoon-composition/SKILL.md` incl. screenshot critique loop.
+Details docs/V71.md + docs/COMPOSITION.md. ref: v71.0.0

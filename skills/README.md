@@ -50,6 +50,17 @@ Popularity figures: skills.sh leaderboard + GitHub, December 2026 snapshots.
 Stars/installs measure adoption, not quality; selection above weights
 relevance to calm app design + end-to-end program building.
 
-## sukoon-composition (v70, original)
+## sukoon-composition (v71, original)
 
-`skills/sukoon-composition/SKILL.md` — Peek-grade composition in Sukoon identity. Mandatory before home/landing/flagship screens, after design-director-pro in reading order.
+`skills/sukoon-composition/SKILL.md` — Peek-grade composition in Sukoon identity: animated hero, full `SukoonHeroFlow` with states, dialog v2, `SukoonCompositionAuditV2` thresholds, screenshot critique loop. Mandatory before home/landing/flagship screens, after design-director-pro in reading order.
+
+
+## Design intelligence (v71) — read the pattern library first
+
+Before designing any screen: `skills/sukoon-patterns/SKILL.md` +
+`skills/sukoon-patterns/references/` per app type (finance, music,
+agent, tracking, dialog, wallet). 90/9/1 color law, locked rhythm,
+decision trees, mandatory screenshot critique (redesign > 5/30),
+build from intelligence primitives (`SukoonRhythmScaffold`,
+`SukoonAccentGuard`, shelves/dock/tool tree), and gate with
+`python3 tool/slop_code_checker.py <dart files>`.

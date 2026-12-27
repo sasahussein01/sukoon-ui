@@ -1,6 +1,6 @@
 ---
 name: Sukoon UI — سكون
-version: 69.0.0
+version: 71.0.0
 colors:
   ivory: "#F6F1E7"
   ink: "#1C2420"
@@ -23,6 +23,19 @@ motion:
   name: Seed Bloom
   duration-ms: "120-240"
   reduced-motion: respected
+hero:
+  scene: SukoonHeroSceneV2 # animated arc, traveling seed, parallax, status island
+  ratio: "0.30-0.55 of screen height, ~0.40 target"
+  radius: "24-28 petal"
+  question-size: 32
+  primary-height: 58
+flow:
+  component: SukoonHeroFlow # home -> ledger detail -> confirm sheet -> success island
+  states: [loading, empty, error, offline]
+dialog:
+  component: SukoonLogoSheetDialogV2 # search, detents, grid/list morph, multi-select
+audit:
+  component: SukoonCompositionAuditV2 # measured, CI-ready; gate <=5/30
 ---
 
 # Sukoon DESIGN.md
@@ -49,6 +62,6 @@ no letter-spaced Arabic. Audit gate: design-director-pro score ≤ 5/30.
 Read `skills/SUKOON_AGENT_PLAYBOOK.md`, then `skills/README.md` in order,
 before designing or coding any screen with this library.
 
-## Composition (v70)
+## Composition (v71)
 
-Flagship screens use the Hero Composer system (`docs/COMPOSITION.md`): one hue world (sand/sage/clay/nightSage tint+primary pairs), hero scene ~40%, question headline 32, single input, one primary button 58px, trust row with real logos, radius 24-28 petal, whitespace hierarchy, no equal card stacks.
+Flagship screens use the Hero Composer + Hero Flow system (`docs/COMPOSITION.md`, `docs/V71.md`): one hue world (sand/sage/clay/nightSage tint+primary pairs), animated `SukoonHeroSceneV2` ~40%, question headline 32, single input, one primary button 58px, trust row with real logos, radius 24-28 petal, whitespace hierarchy, no equal card stacks. Full apps start from `SukoonHeroFlow` (home -> ledger detail -> confirm sheet -> success island, real loading/empty/error/offline states); logo pickers use `SukoonLogoSheetDialogV2`; `SukoonCompositionAuditV2` is the measured CI gate.

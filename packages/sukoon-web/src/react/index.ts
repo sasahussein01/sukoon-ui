@@ -402,3 +402,29 @@ export {
   type SukoonLiveKindV24,
   type SukoonLiveSharePayload,
 } from './v24';
+
+// v71 — composition parity (Flutter v70): hue worlds, hero scene,
+// question composer, trust row, hero app, floating logo-sheet dialog.
+export {
+  SukoonHeroScene,
+  SukoonQuestionComposer,
+  SukoonTrustRow,
+  SukoonHeroApp,
+  SukoonLogoSheetDialog,
+  SUKOON_HUE_WORLDS,
+  resolveSukoonWorld,
+  sukoonWorldCssVars,
+  sukoonCompositionAudit,
+  type SukoonHueWorldName,
+  type SukoonHueWorld,
+  type SukoonWorldProp,
+  type SukoonHeroSceneProps,
+  type SukoonComposerChip,
+  type SukoonQuestionComposerProps,
+  type SukoonTrustRowProps,
+  type SukoonHeroAppProps,
+  type SukoonWorkspaceItem,
+  type SukoonLogoSheetDialogProps,
+  type SukoonCompositionInput,
+  type SukoonCompositionResult,
+} from './v71';

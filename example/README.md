@@ -1,14 +1,18 @@
-## ⛔ v70 Composition — اقرأ قبل أي شاشة رئيسية / READ BEFORE HOME/LANDING SCREENS
+## ⛔ v71 Composition — اقرأ قبل أي شاشة رئيسية / READ BEFORE HOME/LANDING SCREENS
 
 قبل أي شاشة رئيسية أو هبوط أو واجهة تطبيق بسكون، اقرأ ونفّذ
 `skills/sukoon-composition/SKILL.md` و`docs/COMPOSITION.md`: عالم لوني واحد،
-مشهد بطل ملوّن بخط سير، سؤال بشري كبير، حقل واحد، زر أساسي واحد، صف ثقة
-بشعارات حقيقية. ابدأ من `SukoonHeroApp(...)` و`templates/hero_composer_app.dart`
-بدل التكوين من الصفر، ومرّر `SukoonCompositionAudit` وبوابة السلوب ≤٥/٣٠.
+مشهد بطل متحرّك (`SukoonHeroSceneV2`)، سؤال بشري كبير، حقل واحد، زر أساسي
+واحد، صف ثقة بشعارات حقيقية، وتدفّق كامل `SukoonHeroFlow` (رئيسية ← تفاصيل
+دفترية ← تأكيد ← جزيرة نجاح + حالات تحميل/فراغ/خطأ/غير متصل). ابدأ من
+`SukoonHeroApp(...)` أو `templates/hero_flow_app.dart` بدل التكوين من الصفر،
+ومرّر `SukoonCompositionAuditV2` وحلقة نقد اللقطات وبوابة السلوب ≤٥/٣٠.
 
 Before any home/landing/flagship screen, read and execute
-`skills/sukoon-composition/SKILL.md`: one hue world, hero scene,
-one human question, one input, ONE primary action, quiet trust row.
+`skills/sukoon-composition/SKILL.md`: one hue world, animated hero
+scene, one human question, one input, ONE primary action, quiet
+trust row, full `SukoonHeroFlow` with real states. Start from
+`templates/hero_flow_app.dart`; pass `SukoonCompositionAuditV2`.
 
 ---
 

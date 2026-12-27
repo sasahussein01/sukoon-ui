@@ -2,6 +2,8 @@
 // One hue world, hero scene, one human question, one input, ONE
 // primary action, quiet trust row. Read
 // skills/sukoon-composition/SKILL.md before changing the layout.
+// v71: for a full app flow use hero_flow_app.dart (SukoonHeroFlow).
+// ref: v71.0.0
 import 'package:sukoon_ui/sukoon_ui.dart';
 
 void main() => runApp(const HeroComposerApp());
