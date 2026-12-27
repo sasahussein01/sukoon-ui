@@ -54,3 +54,12 @@ them.
 6. Screenshot critique includes mid-transition frames: if a
    mid-frame looks broken (clipping, double bars, jumping dock),
    the motion is wrong even if endpoints look fine.
+
+## v73 — NEVER draw fake system bars
+
+The phone draws its own status/navigation bars. Drawing a copy
+(clock/battery/wifi/back-home) inside the app duplicates them on
+a real device (user-reported v72 bug). Simulated bars are for
+golden screenshots ONLY, gated behind
+`--dart-define=SUKOON_SIMULATE_SYSTEM_BARS=true`, default off.
+In the app: transparent real bars + content behind them, always.

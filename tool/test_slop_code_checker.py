@@ -60,6 +60,14 @@ class CheckerTest(unittest.TestCase):
                          "arabic-letter-spacing", "fake-metric"]:
             self.assertIn(expected, rules)
 
+    def test_fake_system_bars_flagged(self):
+        fake = "SukoonSimulatedSystemBars(enabled: true, child: x)"
+        self.assertIn("fake-system-bars", self.rules(fake))
+        hand = "Text('9:41') Icon(Icons.wifi) Icon(Icons.signal_cellular_alt)"
+        self.assertIn("fake-system-bars", self.rules(hand))
+        gated = hand + " sukoonSimulateSystemBarsForScreenshots"
+        self.assertNotIn("fake-system-bars", self.rules(gated))
+
     def test_score_gate_exit_codes_and_json(self):
         with tempfile.TemporaryDirectory() as d:
             good = Path(d) / "good.dart"

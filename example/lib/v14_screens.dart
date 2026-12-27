@@ -84,7 +84,12 @@ Widget _sectionLabel(String text, bool dark) => Row(
 );
 
 /// Slim iPhone status row (time + radios), as in Concept D.
-Widget _statusBar(bool dark) => Padding(
+/// SCREENSHOT ONLY: in the real app the phone draws its own status
+/// bar, so drawing this too duplicates it (v72 bug, fixed v73).
+/// Renders only with --dart-define=SUKOON_SIMULATE_SYSTEM_BARS=true.
+Widget _statusBar(bool dark) => !sukoonSimulateSystemBarsForScreenshots
+    ? const SizedBox(height: 30)
+    : Padding(
   padding: const EdgeInsets.fromLTRB(30, 18, 30, 0),
   child: Row(
     children: [
@@ -888,9 +893,10 @@ class V14LockGlassScreen extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 18),
-          Container(
-            width: 134,
-            height: 5,
+          if (sukoonSimulateSystemBarsForScreenshots)
+            Container(
+              width: 134,
+              height: 5,
             decoration: BoxDecoration(
               color: _fg(dark).withValues(alpha: 0.85),
               borderRadius: BorderRadius.circular(99),

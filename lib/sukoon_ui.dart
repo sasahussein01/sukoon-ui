@@ -915,3 +915,4 @@ export 'src/sukoon/v71/sukoon_intelligence_v71.dart';
 // references/system-bars-motion.md.
 export 'src/sukoon/v72/sukoon_edge_v72.dart';
 export 'src/sukoon/v72/sukoon_motion_v72.dart';
+export 'src/sukoon/v73/sukoon_v73.dart';

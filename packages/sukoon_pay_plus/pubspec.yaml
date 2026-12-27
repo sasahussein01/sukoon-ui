@@ -1,0 +1,23 @@
+name: sukoon_pay_plus
+description: "Sukoon Pay Plus — optional Apple/Google Pay + RevenueCat adapter for Sukoon UI v73. Egypt: Paymob/Fawry via server REST recipe in README."
+version: 73.0.0
+publish_to: none
+homepage: https://github.com/sasahussein01/sukoon-ui
+repository: https://github.com/sasahussein01/sukoon-ui
+
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  sukoon_ui:
+    path: ../../
+  pay: ^4.0.1
+  purchases_flutter: ^12.6.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0

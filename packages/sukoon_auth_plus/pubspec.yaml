@@ -1,0 +1,24 @@
+name: sukoon_auth_plus
+description: "Sukoon Auth Plus — optional Google/Apple/passkey sign-in adapter for Sukoon UI v73, Arabic errors, token bridge for Supabase/Firebase."
+version: 73.0.0
+publish_to: none
+homepage: https://github.com/sasahussein01/sukoon-ui
+repository: https://github.com/sasahussein01/sukoon-ui
+
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  sukoon_ui:
+    path: ../../
+  google_sign_in: ^7.2.0
+  sign_in_with_apple: ^8.2.0
+  passkeys: ^2.24.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0

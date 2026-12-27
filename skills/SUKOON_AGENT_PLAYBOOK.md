@@ -63,3 +63,10 @@ decision trees, mandatory screenshot critique (redesign > 5/30),
 build from intelligence primitives (`SukoonRhythmScaffold`,
 `SukoonAccentGuard`, shelves/dock/tool tree), and gate with
 `python3 tool/slop_code_checker.py <dart files>`.
+
+## v73 packs
+
+Fourteen more embedded packs (184 skills) — see `skills/README.md`
+v73 table. Match pack to task: Android/Firebase/Supabase/Expo/
+iOS/mobile audits/anti-slop-extra/context-engineering. Sukoon
+identity and anti-slop gate still outrank every pack.

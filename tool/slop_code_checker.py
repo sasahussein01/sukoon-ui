@@ -142,6 +142,30 @@ def check_source(path: str, text: str) -> list[Finding]:
             "One surface level per region; inner content sits on "
             "hairlines, not another card.")
 
+    # Fake system bars: the phone draws its own status/navigation
+    # bars; drawing a copy duplicates them on screen (v72 bug).
+    for m in re.finditer(r"SukoonSimulatedSystemBars\s*\(", text):
+        window = text[m.start():m.start() + 300]
+        before = text[max(0, m.start() - 300):m.start()]
+        if "enabled: true" in window and "illustration" not in before \
+                and "test" not in path:
+            add(m.start(), "fake-system-bars", 5,
+                "Simulated system bars enabled in app code — they "
+                "duplicate the phone's real bars.",
+                "Leave enabled at its default (screenshot builds "
+                "only, --dart-define=SUKOON_SIMULATE_SYSTEM_BARS="
+                "true). Real bars: SukoonSystemBars transparent.")
+    if ("Icons.wifi" in text and "signal_cellular" in text
+            and "9:41" in text
+            and "sukoonSimulateSystemBarsForScreenshots" not in text
+            and "class SukoonSimulatedSystemBars" not in text):
+        add(text.index("9:41"), "fake-system-bars", 5,
+            "Hand-drawn status bar (clock + signal + wifi) in app "
+            "code duplicates the phone's real status bar.",
+            "Delete it; use SukoonEdgeScaffold behind the real "
+            "transparent bars. Gate screenshot mocks behind "
+            "sukoonSimulateSystemBarsForScreenshots.")
+
     return findings
 
 

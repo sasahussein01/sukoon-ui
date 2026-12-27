@@ -1,0 +1,25 @@
+name: sukoon_forms
+description: "Sukoon Forms — optional flutter_form_builder + phone_form_field + formz adapter for Sukoon UI v73, Arabic validation."
+version: 73.0.0
+publish_to: none
+homepage: https://github.com/sasahussein01/sukoon-ui
+repository: https://github.com/sasahussein01/sukoon-ui
+
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  sukoon_ui:
+    path: ../../
+  flutter_form_builder: ^11.0.0
+  phone_form_field: ^12.1.2
+  formz: ^0.8.1
+  material_ui: ^1.14.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0

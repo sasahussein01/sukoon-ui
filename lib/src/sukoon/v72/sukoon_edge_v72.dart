@@ -21,6 +21,19 @@ import '../../icons.dart';
 import '../../material.dart';
 import '../v70/sukoon_composition_v70.dart';
 
+/// Screenshot-only switch for simulated system bars.
+///
+/// NEVER draw fake status/navigation bars inside a running app:
+/// the phone already shows the real ones, so a drawn copy appears
+/// TWICE (user-reported bug, v72 -> fixed v72.1/v73). Simulated
+/// bars exist only so golden screenshots can show the edge-to-edge
+/// effect. They render only when a test/screenshot build passes
+/// `--dart-define=SUKOON_SIMULATE_SYSTEM_BARS=true`; in every real
+/// app build this is false and [SukoonSimulatedSystemBars] is a
+/// pass-through (the real island still renders).
+const bool sukoonSimulateSystemBarsForScreenshots =
+    bool.fromEnvironment('SUKOON_SIMULATE_SYSTEM_BARS');
+
 /// How the phone's bottom navigation presents itself.
 enum SukoonNavMode {
   /// Gesture pill (modern Android / iPhone home indicator).
@@ -474,14 +487,24 @@ class SukoonStatusIsland extends StatelessWidget {
   }
 }
 
-/// Simulated phone system bars for demos and golden screenshots:
-/// status icons and the navigation pill/buttons drawn transparent
-/// over the content, exactly as a real edge-to-edge phone shows
-/// them. [solid] renders the old ugly opaque bars for comparison.
+/// Simulated phone system bars for GOLDEN SCREENSHOTS ONLY.
+///
+/// STOP — Never enable this in a running app: the phone draws the real
+/// status/navigation bars itself, so a simulated copy duplicates
+/// them on screen. [enabled] defaults to
+/// [sukoonSimulateSystemBarsForScreenshots] (false in real builds);
+/// screenshot tests opt in with
+/// `--dart-define=SUKOON_SIMULATE_SYSTEM_BARS=true`. The one
+/// legitimate in-app use is a clearly framed miniature phone
+/// illustration inside content (before/after comparison), never
+/// at the screen edges. [solid] renders the old ugly opaque bars
+/// for that comparison. When disabled, only [child] and the real
+/// island (if [islandLabel] is set) render.
 class SukoonSimulatedSystemBars extends StatelessWidget {
   const SukoonSimulatedSystemBars({
     super.key,
     required this.child,
+    this.enabled = sukoonSimulateSystemBarsForScreenshots,
     this.dark = false,
     this.navMode = SukoonNavMode.gesture,
     this.solid = false,
@@ -491,6 +514,9 @@ class SukoonSimulatedSystemBars extends StatelessWidget {
   });
 
   final Widget child;
+
+  /// Draw the fake bars. Screenshot builds only; see class docs.
+  final bool enabled;
 
   /// True when the content behind the bars is dark (white icons).
   final bool dark;
@@ -504,6 +530,22 @@ class SukoonSimulatedSystemBars extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (!enabled) {
+      // Real app: the phone owns the bars. Render content plus the
+      // real island only — no fake clock/battery/nav, ever.
+      if (islandLabel == null) return child;
+      return Stack(
+        children: [
+          Positioned.fill(child: child),
+          Positioned(
+            top: 8,
+            left: 0,
+            right: 0,
+            child: Center(child: SukoonStatusIsland(label: islandLabel!)),
+          ),
+        ],
+      );
+    }
     final ink = solid
         ? Colors.white
         : (dark ? Colors.white : const Color(0xFF1C241B));

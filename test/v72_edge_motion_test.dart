@@ -68,6 +68,44 @@ void main() {
     });
   });
 
+  group('simulated bars never duplicate real system bars', () {
+    testWidgets('default (real app): no fake clock/wifi/battery/nav',
+        (tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: SukoonSimulatedSystemBars(
+            islandLabel: 'الشحنة في الطريق',
+            child: SizedBox.expand(),
+          ),
+        ),
+      );
+      // Real island still renders; fake system chrome does not.
+      expect(find.byType(SukoonStatusIsland), findsOneWidget);
+      expect(find.text('9:41'), findsNothing);
+      expect(find.byIcon(Icons.wifi), findsNothing);
+      expect(find.byIcon(Icons.signal_cellular_alt), findsNothing);
+      expect(find.byIcon(Icons.change_history), findsNothing);
+      expect(find.byIcon(Icons.crop_square), findsNothing);
+      expect(sukoonSimulateSystemBarsForScreenshots, isFalse);
+    });
+
+    testWidgets('enabled (screenshots only): fake bars render',
+        (tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: SukoonSimulatedSystemBars(
+            enabled: true,
+            navMode: SukoonNavMode.threeButton,
+            child: SizedBox.expand(),
+          ),
+        ),
+      );
+      expect(find.text('9:41'), findsOneWidget);
+      expect(find.byIcon(Icons.wifi), findsOneWidget);
+      expect(find.byIcon(Icons.change_history), findsOneWidget);
+    });
+  });
+
   group('edge widgets', () {
     testWidgets('dock floats above nav inset, island merges', (tester) async {
       tester.view.physicalSize = const Size(1170, 2532);

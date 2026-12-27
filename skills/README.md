@@ -64,3 +64,32 @@ decision trees, mandatory screenshot critique (redesign > 5/30),
 build from intelligence primitives (`SukoonRhythmScaffold`,
 `SukoonAccentGuard`, shelves/dock/tool tree), and gate with
 `python3 tool/slop_code_checker.py <dart files>`.
+
+## v73 expansion — 14 more packs, 184 skills (embedded 2026-12-28)
+
+Same license gate: permissive only (MIT/Apache-2.0), unmodified
+skill files, LICENSE + SOURCE.md (upstream + commit) in each pack.
+Images/binaries/.git excluded. Read the pack that matches the task:
+
+| Pack | Upstream | License | Skills | When to read |
+|---|---|---|---|---|
+| android-official | github.com/android/skills | Apache-2.0 | 46 | Android/Compose, edge-to-edge, performance, Play |
+| firebase-official | github.com/firebase/agent-skills | Apache-2.0 | 15 | Firebase auth/firestore/rules/crashlytics |
+| supabase-official | github.com/supabase/agent-skills | MIT | 2 | Supabase + Postgres best practices |
+| cloudflare-official | github.com/cloudflare/skills | Apache-2.0 | 25 | Workers, web-perf, durable objects |
+| cloudflare-security-audit | github.com/cloudflare/security-audit-skill | MIT | 1 | Security audit workflow |
+| expo-official | github.com/expo/skills | MIT | 23 | Expo/React Native mobile |
+| callstack-mobile | github.com/callstackincubator/agent-skills | MIT | 9 | React Native best practices/upgrades |
+| mobile-agent-skills | github.com/leotyndale/mobile-agent-skills | MIT | 10 | Flutter audit, crash triage, release readiness |
+| ios-agent-skills | github.com/koshkinvv/ios-agent-skills | MIT | 9 | iOS/SwiftUI |
+| anti-slop-extra | github.com/miqdadbadjuber/anti-slop | MIT | 7 | Extra anti-slop UI/layout/copy checks |
+| flutter-mobile-dev | github.com/shammarafzal/claude-flutter-mobile-app-development-skill | MIT | 1 | Flutter app development |
+| playwright-skill | github.com/lackeyjb/playwright-skill | MIT | 1 | Browser testing |
+| prisma-official | github.com/prisma/skills | MIT | 11 | Prisma/Postgres |
+| context-engineering | github.com/muratcankoylan/Agent-Skills-for-Context-Engineering | MIT | 24 | Context/memory for agents |
+
+Link-only (not copied): openai/skills, browserbase/skills,
+clerk/skills (no root LICENSE file), trailofbits/skills
+(CC-BY-SA, not permissive), anthropics/skills beyond the
+frontend-design already vendored in design-director-pro
+(per-skill licenses), vercel-labs/agent-skills (as before).

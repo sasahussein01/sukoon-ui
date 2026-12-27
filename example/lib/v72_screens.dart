@@ -1,10 +1,12 @@
 import 'package:sukoon_ui/sukoon_ui.dart';
 
 // Sukoon UI v72 demo — edge-to-edge transparent system bars +
-// calm motion v2. Golden renders simulate the phone bars
-// (SukoonSimulatedSystemBars) so the effect is visible in
-// screenshots; on a real phone the same screens run behind the
-// actual transparent status/navigation bars. Demo data simulated.
+// calm motion v2. STOP — Simulated bars are SCREENSHOT-ONLY
+// (--dart-define=SUKOON_SIMULATE_SYSTEM_BARS=true in golden tests):
+// in the real app the phone draws its own bars and a drawn copy
+// duplicates them (user-reported v72 bug, fixed v72.1/v73).
+// On a real phone these screens run behind the actual transparent
+// status/navigation bars. Demo data simulated.
 
 const _dockItems = <SukoonEdgeDockItem>[
   SukoonEdgeDockItem(icon: Icons.home_rounded, label: 'الرئيسية'),
@@ -205,7 +207,10 @@ class V72BeforeAfterScreen extends StatelessWidget {
         Expanded(
           child: ClipRRect(
             borderRadius: BorderRadius.circular(26),
+            // Miniature phone illustration inside content (not at the
+            // screen edges) — the one legitimate in-app simulation.
             child: SukoonSimulatedSystemBars(
+              enabled: true,
               solid: solid,
               child: ColoredBox(
                 color: w.background,
