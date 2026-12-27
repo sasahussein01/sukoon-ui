@@ -11,6 +11,7 @@ import 'v66_screens.dart';
 import 'v67_screens.dart';
 import 'v68_screens.dart';
 import 'v69_screens.dart';
+import 'v70_screens.dart';
 import 'v62_screens.dart';
 import 'v7_screens.dart';
 import 'v8_screens.dart';
@@ -99,7 +100,12 @@ class _SukoonDemoAppState extends State<SukoonDemoApp> {
       // v68 leads: controls generation 29 showcase; v67 hub
       // reachable from it, archive below. (The v62_screens.dart
       // import above is the legacy v6.2 pack.)
-      V69HubScreen(
+      V70HubScreen(
+        onOpenV69: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => Scaffold(
+              extendBody: true,
+              body: V69HubScreen(
         onOpenV68: () => Navigator.of(context).push(
           MaterialPageRoute<void>(
             builder: (_) => Scaffold(
@@ -370,6 +376,10 @@ class _SukoonDemoAppState extends State<SukoonDemoApp> {
                   ),
                 ),
               ),
+            ),
+          ),
+        ),
+      ),
             ),
           ),
         ),

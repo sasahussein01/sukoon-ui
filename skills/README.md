@@ -49,3 +49,7 @@ Read them at `design-director-pro/references/vendor/`.
 Popularity figures: skills.sh leaderboard + GitHub, December 2026 snapshots.
 Stars/installs measure adoption, not quality; selection above weights
 relevance to calm app design + end-to-end program building.
+
+## sukoon-composition (v70, original)
+
+`skills/sukoon-composition/SKILL.md` — Peek-grade composition in Sukoon identity. Mandatory before home/landing/flagship screens, after design-director-pro in reading order.

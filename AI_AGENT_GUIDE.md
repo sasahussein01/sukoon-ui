@@ -2543,3 +2543,7 @@ are templates with no invented DOI, names, components,
 licenses, dates, structure, versions or steps, anti-slop
 skill embedded complete (802 files), not yet on GitHub at
 writing time.
+
+## v70 Hero Composer
+
+Build flagship/home screens with `SukoonHeroApp(...)` (world, hero scene, question, hint, buttonLabel, trustBrands) or `templates/hero_composer_app.dart`. Read `skills/sukoon-composition/SKILL.md` first. ref: v70.0.0

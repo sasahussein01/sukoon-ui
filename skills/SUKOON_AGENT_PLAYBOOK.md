@@ -48,3 +48,7 @@ about visual identity; the embedded skills win on process.
 - Simulated/demo data must be labeled. Checksums are not signatures.
 - Preserve upstream licenses in skills/; never edit embedded skill files —
   adapt here in the playbook instead.
+
+## Composition first (v70)
+
+For home/landing/flagship screens read `skills/sukoon-composition/SKILL.md` and start from `SukoonHeroApp(...)`: one hue world, hero scene with route arc, one human question, one input, ONE primary action, quiet trust row with real logos. Pass `SukoonCompositionAudit` + anti-slop gate <=5/30.

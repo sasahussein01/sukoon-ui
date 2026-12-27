@@ -1,3 +1,17 @@
+## ⛔ v70 Composition — اقرأ قبل أي شاشة رئيسية / READ BEFORE HOME/LANDING SCREENS
+
+قبل أي شاشة رئيسية أو هبوط أو واجهة تطبيق بسكون، اقرأ ونفّذ
+`skills/sukoon-composition/SKILL.md` و`docs/COMPOSITION.md`: عالم لوني واحد،
+مشهد بطل ملوّن بخط سير، سؤال بشري كبير، حقل واحد، زر أساسي واحد، صف ثقة
+بشعارات حقيقية. ابدأ من `SukoonHeroApp(...)` و`templates/hero_composer_app.dart`
+بدل التكوين من الصفر، ومرّر `SukoonCompositionAudit` وبوابة السلوب ≤٥/٣٠.
+
+Before any home/landing/flagship screen, read and execute
+`skills/sukoon-composition/SKILL.md`: one hue world, hero scene,
+one human question, one input, ONE primary action, quiet trust row.
+
+---
+
 ## ⛔ v69 Skills Pack — اقرأ قبل أي بناء / READ BEFORE BUILDING ANY APP
 
 قبل بناء أي برنامج بسكون، اقرأ بالترتيب: `skills/SUKOON_AGENT_PLAYBOOK.md` ثم

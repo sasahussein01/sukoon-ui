@@ -876,3 +876,9 @@ export 'src/sukoon/v67/sukoon_controls_v67.dart';
 // above twenty-one mini seed-dots). Anti-slop skill embedded
 // complete at skills/design-director-pro/ — read it before any UI.
 export 'src/sukoon/v68/sukoon_controls_v68.dart';
+// Sukoon UI v70: composition system (Hero Composer) — one hue
+// world, tinted hero scene with painted route arc, one human
+// question, one input, ONE primary action, quiet trust row.
+// Peek-grade coordination in Sukoon identity; read
+// skills/sukoon-composition/SKILL.md before home/landing screens.
+export 'src/sukoon/v70/sukoon_composition_v70.dart';

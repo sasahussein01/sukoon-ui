@@ -48,3 +48,7 @@ no letter-spaced Arabic. Audit gate: design-director-pro score ≤ 5/30.
 
 Read `skills/SUKOON_AGENT_PLAYBOOK.md`, then `skills/README.md` in order,
 before designing or coding any screen with this library.
+
+## Composition (v70)
+
+Flagship screens use the Hero Composer system (`docs/COMPOSITION.md`): one hue world (sand/sage/clay/nightSage tint+primary pairs), hero scene ~40%, question headline 32, single input, one primary button 58px, trust row with real logos, radius 24-28 petal, whitespace hierarchy, no equal card stacks.

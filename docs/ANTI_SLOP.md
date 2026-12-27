@@ -858,3 +858,7 @@ v48 الحقيقي: 386 لقطة، 379 مستمرة (377 ثابتة + 2 متحس
 بلا توهج، عربي RTL بلا تباعد حروف وارتفاع سطر ١٫٨.
 فاحص السلوب على الجديدة ٦/٧؛ ٥٢٥ قسم داكن على فاتح تصنيف مختلط موثّق (تشبع 0.266) مش تدهور.
 قياس تاريخ v68 الكامل (--jobs 16، مهلة أطول نحو ٣٦٩ ثانية): ٥٢٦ لقطة، ٥١٩ مستمرة ثابتة، ٧ جديدة، صفر تدهور، متوسط Δ +0.00 (متوسط الدرجة 4.14) — PASS.
+
+## v70 composition guard
+
+`SukoonCompositionAudit` measures: exactly one primary action, hero ratio 30-55%, one hue family, no equal card stack, no gradient/glow/emoji icons, human question headline, trust row with real logos. Skill: `skills/sukoon-composition/SKILL.md`. Reference inspiration Peek (principles only, nothing copied).
