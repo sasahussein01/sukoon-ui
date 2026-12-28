@@ -2721,7 +2721,7 @@ class _SukoonRoomClimateScheduleV48State
                           ],
                         ),
                         Text(
-                          '${_fmtTemp(room.temp)}° · جداول '
+                          '${_fmtTemp(room.temp)}° · صوت ${_pct(room.sound)} · جداول '
                           '${_arDigits(room.enabledSchedules)}/'
                           '${_arDigits(room.schedules.length)}',
                           maxLines: 1,
