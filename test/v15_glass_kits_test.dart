@@ -3,7 +3,6 @@
 // found in the LICENSE file.
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sukoon_ui/src/sukoon/kits/sukoon_glass_kits_v15.dart';
 import 'package:sukoon_ui/sukoon_ui.dart';
 
 Widget _host(Widget kit) {

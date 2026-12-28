@@ -7,7 +7,6 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sukoon_ui/src/sukoon/v29/sukoon_project_templates_v29.dart';
 import 'package:sukoon_ui/sukoon_ui.dart';
 
 void main() {

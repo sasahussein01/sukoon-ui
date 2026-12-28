@@ -50,7 +50,8 @@ export function sukoonRecordOpen(
 ): SukoonChannelOpenStats {
   const w = Math.pow(DECAY_PER_DAY, Math.max(0, daysAgo));
   const openByHour = stats.openByHour.slice();
-  openByHour[((hour % 24) + 24) % 24] += w;
+  const openIdx = ((hour % 24) + 24) % 24;
+  openByHour[openIdx] = (openByHour[openIdx] ?? 0) + w;
   return { ...stats, openByHour, totalOpens: stats.totalOpens + w };
 }
 
@@ -61,7 +62,8 @@ export function sukoonRecordDismiss(
 ): SukoonChannelOpenStats {
   const w = Math.pow(DECAY_PER_DAY, Math.max(0, daysAgo));
   const dismissByHour = stats.dismissByHour.slice();
-  dismissByHour[((hour % 24) + 24) % 24] += w;
+  const dismissIdx = ((hour % 24) + 24) % 24;
+  dismissByHour[dismissIdx] = (dismissByHour[dismissIdx] ?? 0) + w;
   return { ...stats, dismissByHour, totalDismisses: stats.totalDismisses + w };
 }
 
@@ -88,8 +90,10 @@ export function sukoonPredictBestWindow(
   for (let h = 0; h < 24; h++) {
     if (inQuiet(h) || inQuiet((h + 1) % 24)) continue;
     const score =
-      stats.openByHour[h] + stats.openByHour[(h + 1) % 24] -
-      0.7 * (stats.dismissByHour[h] + stats.dismissByHour[(h + 1) % 24]);
+      (stats.openByHour[h] ?? 0) + (stats.openByHour[(h + 1) % 24] ?? 0) -
+      0.7 *
+        ((stats.dismissByHour[h] ?? 0) +
+          (stats.dismissByHour[(h + 1) % 24] ?? 0));
     if (score > bestScore) {
       bestScore = score;
       bestHour = h;

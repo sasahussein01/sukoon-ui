@@ -242,12 +242,15 @@ abstract final class SukoonConnectivity {
     String offlineBody = 'سنواصل المحاولة تلقائيًا عند عودة الاتصال',
     String onlineTitle = 'عاد الاتصال',
   }) {
-    SukoonLiveActivity? offlineActivity;
+    // Dismiss callback, not the Island handle itself: sukoon_ui hides
+    // that handle type from its export (the v18 data class reuses the
+    // name SukoonLiveActivity), so it cannot be named here.
+    void Function()? dismissOfflineActivity;
     bool? wasOnline;
 
     void dismissOffline() {
-      offlineActivity?.dismiss();
-      offlineActivity = null;
+      dismissOfflineActivity?.call();
+      dismissOfflineActivity = null;
     }
 
     final StreamSubscription<SukoonConnectivityState> sub = watch().listen((
@@ -260,7 +263,7 @@ abstract final class SukoonConnectivity {
       if (!context.mounted) return;
       if (!online && previous != false) {
         if (sukoonDeviceHasIslandHost(context)) {
-          offlineActivity = sukoonDeviceGuardSync<SukoonLiveActivity?>(
+          dismissOfflineActivity = sukoonDeviceGuardSync<void Function()?>(
             () => SukoonIsland.liveActivity(
               context,
               SukoonIslandContent(
@@ -305,7 +308,7 @@ abstract final class SukoonConnectivity {
                 ),
                 expandedHeight: 96,
               ),
-            ),
+            ).dismiss,
             null,
           );
         } else {

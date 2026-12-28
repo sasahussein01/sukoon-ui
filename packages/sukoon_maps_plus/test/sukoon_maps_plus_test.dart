@@ -9,7 +9,10 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:sukoon_maps_plus/sukoon_maps_plus.dart';
-import 'package:sukoon_ui/sukoon_ui.dart';
+// Hide core names that collide with this package's own public API
+// (the package's SukoonRouteStep, SukoonTravelMode is the one used here).
+import 'package:sukoon_ui/sukoon_ui.dart'
+    hide SukoonRouteStep, SukoonTravelMode;
 
 Widget _host(Widget child) => MaterialApp(
   theme: SukoonTheme.light(),

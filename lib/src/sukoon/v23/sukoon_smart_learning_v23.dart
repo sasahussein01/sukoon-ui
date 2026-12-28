@@ -806,7 +806,7 @@ class SukoonNotificationLearner {
     final Set<String> seen = <String>{};
     final List<SukoonChannelStats> out = <SukoonChannelStats>[];
     for (final SukoonNotificationEvent e in _events) {
-      if (seen.add('${e.appId} ${e.channelId}')) {
+      if (seen.add('${e.appId}\u0000${e.channelId}')) {
         out.add(statsFor(e.appId, e.channelId, now: now));
       }
     }

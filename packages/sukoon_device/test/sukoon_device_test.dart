@@ -4,7 +4,9 @@
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sukoon_device/sukoon_device.dart';
-import 'package:sukoon_ui/sukoon_ui.dart';
+// Hide core names that collide with this package's own public API
+// (the package's SukoonDeepLink is the one used here).
+import 'package:sukoon_ui/sukoon_ui.dart' hide SukoonDeepLink;
 
 void main() {
   group('SukoonBattery intensity mapping (pure)', () {

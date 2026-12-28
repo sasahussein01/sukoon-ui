@@ -70,7 +70,7 @@ Before writing or editing ANY UI with Sukoon UI, you MUST read and execute the b
 **زجاج مطفي هادئ فوق غسلة مريمية/عاجية + جزيرة سوداء + بتلة وبذرة ذهبية — بلا توهّج ولا أورورا — وعربي أولًا، بسطر واحد.**
 
 [![Flutter](https://img.shields.io/badge/Flutter-stable-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
-[![Version](https://img.shields.io/badge/version-73.0.0-0E6B5C)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-73.0.1-0E6B5C)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/license-BSD--style%20%2B%20MIT-6B7C6B)](LICENSE)
 [![RTL](https://img.shields.io/badge/RTL-Arabic--first-C9A24B)](#العربية-واتجاه-rtl)
 [![pub.dev](https://img.shields.io/badge/pub.dev-قريبًا-lightgrey)](#التثبيت)

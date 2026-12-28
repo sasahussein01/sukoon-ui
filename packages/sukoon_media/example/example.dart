@@ -8,7 +8,9 @@ import 'dart:async';
 
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:sukoon_media/sukoon_media.dart';
-import 'package:sukoon_ui/sukoon_ui.dart';
+// Hide core names that collide with this package's own public API
+// (the package's SukoonQrCode is the one used here).
+import 'package:sukoon_ui/sukoon_ui.dart' hide SukoonQrCode;
 
 void main() => runApp(
   const SukoonApp(title: 'وسائط سكون', island: true, home: MediaDemoPage()),

@@ -6,6 +6,13 @@ analyzer:
     deprecated_member_use: ignore
   exclude:
     - build/**
+    # Nested packages/example are separate pub packages with their own
+    # analysis_options; analyzing them from root produced phantom errors.
+    - packages/**
+    - example/**
+    # Embedded third-party agent skills are kept unmodified with their
+    # licenses; their template snippets are not compiled library code.
+    - skills/**
 # NOTE (v12): stricter linting via very_good_analysis (^11.1.0) is a
 # documented *optional* dev choice for apps/contributors — see
 # docs/PROFESSIONAL.md §7. It is intentionally NOT enabled here: the

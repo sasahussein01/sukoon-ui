@@ -13,20 +13,25 @@ typedef SukoonContextProvider = BuildContext? Function();
 /// [SukoonIslandFeedback.loading]. Call [dismiss] when work finishes;
 /// dismissing twice (or after the app tore down) is a safe no-op.
 class SukoonLoadingIsland {
-  SukoonLoadingIsland._(this._activity);
+  SukoonLoadingIsland._(this._dismissActivity);
 
-  final SukoonLiveActivity? _activity;
+  // Stored as a callback, not as the Island live-activity handle type:
+  // sukoon_ui hides that handle from its public export because the v18
+  // multi-activity data class reuses the name SukoonLiveActivity, so the
+  // handle type cannot be named here. The inferred handle's dismiss
+  // tear-off carries the same behavior.
+  final void Function()? _dismissActivity;
   bool _dismissed = false;
 
   /// Whether the Island is actually on screen.
-  bool get isShowing => _activity != null && !_dismissed;
+  bool get isShowing => _dismissActivity != null && !_dismissed;
 
   /// End the loading Island.
   void dismiss() {
     if (_dismissed) return;
     _dismissed = true;
     try {
-      _activity?.dismiss();
+      _dismissActivity?.call();
     } catch (_) {
       // Guarded: feedback must never crash the data layer.
     }
@@ -129,7 +134,7 @@ abstract final class SukoonIslandFeedback {
     final BuildContext? context = _resolve(contextProvider);
     if (context == null) return SukoonLoadingIsland._(null);
     try {
-      final SukoonLiveActivity activity = SukoonIsland.liveActivity(
+      final activity = SukoonIsland.liveActivity(
         context,
         SukoonIslandContent(
           id: 'sukoon-data-loading-${DateTime.now().microsecondsSinceEpoch}',
@@ -164,7 +169,7 @@ abstract final class SukoonIslandFeedback {
           ),
         ),
       );
-      return SukoonLoadingIsland._(activity);
+      return SukoonLoadingIsland._(activity.dismiss);
     } catch (_) {
       return SukoonLoadingIsland._(null);
     }

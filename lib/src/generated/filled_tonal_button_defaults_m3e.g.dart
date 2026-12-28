@@ -33,14 +33,9 @@ class _FilledTonalButtonDefaultsM3E extends ButtonStyle {
   @override
   ButtonShapeVariant get shapeVariant => _shapeVariant ?? ButtonShapeVariant.round;
 
-  /// The space between the icon and the label for the given [sizeVariant].
-  static double iconLabelSpace(ButtonSizeVariant sizeVariant) => switch (sizeVariant) {
-    ButtonSizeVariant.xSmall => 4.0,
-    ButtonSizeVariant.small => 8.0,
-    ButtonSizeVariant.medium => 8.0,
-    ButtonSizeVariant.large => 12.0,
-    ButtonSizeVariant.xLarge => 16.0,
-  };
+  // iconLabelSpace tokens are identical to filled buttons and are read
+  // from _FilledButtonDefaultsM3E (see filled_button.dart), so the
+  // generated copy was removed to avoid an unused-element warning.
 
   @override
   WidgetStateProperty<TextStyle?> get textStyle =>

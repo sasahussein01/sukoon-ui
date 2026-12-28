@@ -100,8 +100,14 @@ void main() {
           ),
         ),
       );
-      Opacity opacity() =>
-          tester.widget<Opacity>(find.byType(Opacity).first);
+      // Scope to the entrance itself: the host app contains other
+      // Opacity widgets (opacity 1) earlier in the tree.
+      Opacity opacity() => tester.widget<Opacity>(
+            find.descendant(
+              of: find.byType(SukoonBloomEntrance),
+              matching: find.byType(Opacity),
+            ),
+          );
       expect(opacity().opacity, 0);
       controller.value = 1;
       await tester.pump();

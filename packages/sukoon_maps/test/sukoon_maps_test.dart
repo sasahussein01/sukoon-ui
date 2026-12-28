@@ -3,7 +3,9 @@
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sukoon_maps/sukoon_maps.dart';
-import 'package:sukoon_ui/sukoon_ui.dart';
+// Hide core names that collide with this package's own public API
+// (the package's SukoonPlaceCard is the one used here).
+import 'package:sukoon_ui/sukoon_ui.dart' hide SukoonPlaceCard;
 
 SukoonMapPoint _point(String id, double lat, double lng) =>
     SukoonMapPoint(id: id, position: LatLng(lat, lng), title: id);

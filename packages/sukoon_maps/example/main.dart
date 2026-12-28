@@ -4,7 +4,9 @@
 // INTERNET permission on Android (see README). Tiles load from CARTO/OSM.
 
 import 'package:sukoon_maps/sukoon_maps.dart';
-import 'package:sukoon_ui/sukoon_ui.dart';
+// Hide core names that collide with this package's own public API
+// (the package's SukoonPlaceCard is the one used here).
+import 'package:sukoon_ui/sukoon_ui.dart' hide SukoonPlaceCard;
 
 void main() => runApp(const SukoonMapsExample());
 

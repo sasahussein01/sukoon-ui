@@ -4,6 +4,9 @@
 // Island v3 presets + widget row + standby clock.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sukoon_ui/sukoon_ui.dart';
+// Island activity handle; barrel hides it in favour of the v18 queue
+// model SukoonLiveActivity, so qualify it explicitly here.
+import 'package:sukoon_ui/src/sukoon/island/sukoon_island.dart' as island;
 
 Widget _wrap(Widget child, {bool scroll = true}) {
   return MaterialApp(
@@ -519,7 +522,7 @@ void main() {
         ),
       );
 
-      final SukoonLiveActivity hotspot = SukoonIslandV3.showHotspot(
+      final island.SukoonLiveActivity hotspot = SukoonIslandV3.showHotspot(
         ctx,
         connectedDevices: 2,
       );
@@ -530,7 +533,7 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 700));
 
-      final SukoonLiveActivity vpn = SukoonIslandV3.showVpn(
+      final island.SukoonLiveActivity vpn = SukoonIslandV3.showVpn(
         ctx,
         server: 'القاهرة',
       );
@@ -547,7 +550,7 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 700));
 
-      final SukoonLiveActivity car = SukoonIslandV3.showCarNowPlaying(
+      final island.SukoonLiveActivity car = SukoonIslandV3.showCarNowPlaying(
         ctx,
         title: 'ليلة هادئة',
         artist: 'فرقة سكون',
@@ -559,7 +562,7 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 700));
 
-      final SukoonLiveActivity workout = SukoonIslandV3.showWorkoutRings(
+      final island.SukoonLiveActivity workout = SukoonIslandV3.showWorkoutRings(
         ctx,
         move: 0.7,
         exercise: 0.45,

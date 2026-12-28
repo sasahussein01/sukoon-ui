@@ -120,7 +120,10 @@ class SukoonAudioPlayer extends ChangeNotifier {
   final List<StreamSubscription<dynamic>> _subscriptions =
       <StreamSubscription<dynamic>>[];
   SukoonAudioState _state = const SukoonAudioState();
-  SukoonLiveActivity? _islandActivity;
+  // Dismiss callback, not the Island handle itself: sukoon_ui hides
+  // that handle type from its export (the v18 data class reuses the
+  // name SukoonLiveActivity), so it cannot be named here.
+  void Function()? _dismissIslandActivity;
   bool _disposed = false;
 
   /// Current playback snapshot (listen to this controller for changes).
@@ -224,9 +227,10 @@ class SukoonAudioPlayer extends ChangeNotifier {
 
   /// إظهار في الجزيرة — put a now-playing live activity on the Sukoon
   /// Island (requires SukoonApp(island: true) / SukoonIslandHost).
-  /// Returns the activity handle; call [hideFromIsland] to end it.
-  SukoonLiveActivity showInIsland(BuildContext context) {
-    _islandActivity = SukoonIsland.music(
+  /// Call [hideFromIsland] to end it. (No handle is returned: the core
+  /// Island handle type is not part of sukoon_ui's public export.)
+  void showInIsland(BuildContext context) {
+    _dismissIslandActivity = SukoonIsland.music(
       context,
       title: title,
       artist: artist,
@@ -234,14 +238,13 @@ class SukoonAudioPlayer extends ChangeNotifier {
       onPlayPause: () => unawaited(toggle()),
       onNext: () => unawaited(seekBy(const Duration(seconds: 10))),
       onPrevious: () => unawaited(seekBy(const Duration(seconds: -10))),
-    );
-    return _islandActivity!;
+    ).dismiss;
   }
 
   /// إنهاء نشاط الجزيرة.
   void hideFromIsland() {
-    _islandActivity?.dismiss();
-    _islandActivity = null;
+    _dismissIslandActivity?.call();
+    _dismissIslandActivity = null;
   }
 
   @override

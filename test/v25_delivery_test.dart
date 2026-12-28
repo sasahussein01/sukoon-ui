@@ -1,5 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sukoon_ui/src/sukoon/v25/sukoon_delivery_explain_v25.dart';
 import 'package:sukoon_ui/sukoon_ui.dart';
 
 void main() {

@@ -3,6 +3,9 @@
 // podcast / voice memo.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sukoon_ui/sukoon_ui.dart';
+// Legacy v6 home-widget shell; barrel hides it in favour of the v18
+// data-driven SukoonHomeWidget, so qualify it explicitly here.
+import 'package:sukoon_ui/src/sukoon/kits/sukoon_kits_v6a.dart' as v6a;
 
 Widget _wrap(
   Widget child, {
@@ -86,7 +89,7 @@ void main() {
               const SizedBox(height: 12),
               const SukoonMusicWidget(),
               const SizedBox(height: 12),
-              SukoonHomeWidget(
+              v6a.SukoonHomeWidget(
                 size: SukoonWidgetSize.large,
                 title: 'مخصص',
                 icon: Icons.star_rounded,
@@ -237,7 +240,7 @@ void main() {
           SukoonLockScreen(
             time: DateTime(2026, 12, 24, 9, 41),
             liveActivities: const <Widget>[
-              SukoonHomeWidget(
+              v6a.SukoonHomeWidget(
                 title: 'نشاط مباشر',
                 child: Text('الطلب في الطريق · ١٢ دقيقة'),
               ),

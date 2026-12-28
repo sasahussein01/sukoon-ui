@@ -2,12 +2,12 @@
   "compilerOptions": {
     "declaration": true,
     "declarationMap": false,
-    "module": "commonjs",
+    "module": "nodenext",
     "noEmit": false,
     "outDir": "dist",
     "rootDir": "src",
     "sourceMap": false,
-    "moduleResolution": "node10"
+    "moduleResolution": "nodenext"
   },
   "exclude": [
     "node_modules",
