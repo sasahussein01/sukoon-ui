@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "tool": "tool/slop_pr_images.py",
+  "generated_at": "2026-12-28T18:02:16.438306+00:00",
+  "repo": "sasahussein01/sukoon-ui",
+  "pr_number": 1,
+  "branch": "slop-images/pr-1",
+  "branch_path_prefix": "pr-1/",
+  "url_ref": "slop-images/pr-1",
+  "published": false,
+  "commit_sha": null,
+  "baseline_missing": true,
+  "diff_mode": "overlay",
+  "pixel_tolerance": 16,
+  "out_dir": "slop-pr-images",
+  "publish_dir": "slop-pr-images/publish",
+  "summary": {
+    "total": 0,
+    "counts": {},
+    "failing": [],
+    "gate_passed": true,
+    "allow_removed": false,
+    "pixel_tolerance": 16,
+    "baseline_missing": true,
+    "new_slop_files": [],
+    "baseline_known_files": [],
+    "legacy_fixed_files": []
+  },
+  "files": [],
+  "image_count": 0,
+  "publish_plan": {
+    "strategy": "orphan branch, single generated commit, force-push; never merge, safe to delete",
+    "remote": "https://github.com/sasahussein01/sukoon-ui.git",
+    "refspec": "HEAD:refs/heads/slop-images/pr-1",
+    "token_env": "SLOP_IMAGES_TOKEN",
+    "commands_preview": [
+      "git init <tmp> && git symbolic-ref HEAD refs/heads/slop-images/pr-1",
+      "cp -r slop-pr-images/publish/. <tmp>/",
+      "git add -A && git commit -m 'slop images for PR #1 (generated)'",
+      "git push --force https://github.com/sasahussein01/sukoon-ui.git HEAD:refs/heads/slop-images/pr-1  # auth via env extraheader, token never in argv"
+    ]
+  }
+}
