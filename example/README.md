@@ -8,7 +8,7 @@ v73). `SukoonSimulatedSystemBars` is screenshot-only
 Use real transparent bars: `SukoonSystemBars`/`SukoonEdgeScaffold`.
 v73 also adds Arabic utilities/validators, zakat/hijri/qibla,
 async helpers, calm data widgets, six optional adapter packages
-(auth/forms/db/observe/camera/pay) — see `docs/V73.md`, ref v73.0.0.
+(auth/forms/db/observe/camera/pay) — see `docs/V73.md`, ref v73.0.1.
 
 ---
 ## ⛔ v72 System Bars + Motion — أشرطة شفافة وحركة هادية / EDGE-TO-EDGE + CALM MOTION

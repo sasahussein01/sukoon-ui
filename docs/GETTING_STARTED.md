@@ -20,7 +20,7 @@ dependencies:
   sukoon_ui:
     git:
       url: https://github.com/sasahussein01/sukoon-ui.git
-      ref: v3.0.0   # اختياري: ثبّت على إصدار محدد
+      ref: v73.0.1   # اختياري: ثبّت على إصدار محدد
 ```
 
 أو من مسار محلي أثناء التطوير على المكتبة نفسها:

@@ -12,7 +12,7 @@ dependencies:
   sukoon_ui:
     git:
       url: https://github.com/sasahussein01/sukoon-ui.git
-      ref: v3.0.0
+      ref: v73.0.1
 ```
 
 ```bash

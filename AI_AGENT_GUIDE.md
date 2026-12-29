@@ -8,7 +8,7 @@ v73). `SukoonSimulatedSystemBars` is screenshot-only
 Use real transparent bars: `SukoonSystemBars`/`SukoonEdgeScaffold`.
 v73 also adds Arabic utilities/validators, zakat/hijri/qibla,
 async helpers, calm data widgets, six optional adapter packages
-(auth/forms/db/observe/camera/pay) — see `docs/V73.md`, ref v73.0.0.
+(auth/forms/db/observe/camera/pay) — see `docs/V73.md`, ref v73.0.1.
 
 ---
 ## ⛔ v72 System Bars + Motion — أشرطة شفافة وحركة هادية / EDGE-TO-EDGE + CALM MOTION
@@ -157,7 +157,7 @@ they are **not** ports of the full Flutter catalog. Full matrix:
 
 | User's stack | Use | Path | Install | Verification level |
 |---|---|---|---|---|
-| Flutter app | Flutter flagship (this guide) | repo root | git dependency `ref: v18.0.0` (§2) | analyze + tests + 65 goldens + demo APK |
+| Flutter app | Flutter flagship (this guide) | repo root | git dependency `ref: v73.0.1` (§2) | analyze + tests + 65 goldens + demo APK |
 | Native iOS/macOS (SwiftUI) | `SukoonUI` Swift package | `packages/sukoon-swiftui` | local SPM package (SPM cannot point at a monorepo subdir) | code review only here — build in Xcode before claiming it runs |
 | React Native / Expo | `@sukoon/ui-react-native` | `packages/sukoon-react-native` | `npm install file:…/packages/sukoon-react-native` (not on npm yet; GitHub install of a subdir does not work) | `tsc` strict passes, `dist/` built; no device run here |
 | Web (any framework / React) | `@sukoon/ui-web` | `packages/sukoon-web` | link `src/sukoon.css`, or React wrappers from the repo (not on npm yet) | `tsc --noEmit` passes + static demo |
@@ -191,7 +191,7 @@ dependencies:
   sukoon_ui:
     git:
       url: https://github.com/sasahussein01/sukoon-ui.git
-      ref: v18.0.0
+      ref: v73.0.1
 ```
 
 Then `flutter pub get`. No other setup is required for the UI itself:
@@ -1480,7 +1480,7 @@ docs/COOKBOOK.md for copy-paste snippets. Start from the closest file in
 templates/ (ai_chat_app.dart, wallet_app.dart, shop_app.dart).
 
 Rules:
-- Add the git dependency (ref: v18.0.0) exactly as in AI_AGENT_GUIDE.md §2.
+- Add the git dependency (ref: v73.0.1) exactly as in AI_AGENT_GUIDE.md §2.
 - Import ONLY package:sukoon_ui/sukoon_ui.dart — never material.dart.
 - Wrap the app in SukoonApp(island: true, preset: …, locale: Locale('ar')).
 - Use Sukoon components/kits and themed Material 3 widgets; use
@@ -1503,7 +1503,7 @@ Material 3 نفسه + زجاج سائل + جزيرة عائمة للإشعارا
 `import 'package:sukoon_ui/sukoon_ui.dart';` — ولا تستورد
 `material.dart` بجانبه أبدًا.
 
-- **التثبيت**: تبعية git على `ref: v18.0.0` (§2)، ثم
+- **التثبيت**: تبعية git على `ref: v73.0.1` (§2)، ثم
   `SukoonApp(island: true, preset: SukoonPreset.sukoon, locale: Locale('ar'), home: …)`.
 - **الثيمات**: `sukoon` الافتراضي، `onyxOlive` الداكن للمحافظ والمال،
   و٨ غيرها (§3) — كلٌّ منها فاتح وداكن، ويُبدَّل حيًّا بـ
@@ -1601,7 +1601,7 @@ SukoonBrandIcon(SukoonBrand.python, size: 28, variant: SukoonBrandIconVariant.ti
 ## 17. v10 API integrations (optional adapter packages)
 
 Core stays light. Add only needed adapters from `packages/` (git path
-deps, ref v11.0.0). Full matrix: `docs/INTEGRATIONS.md`; per-package
+deps, ref v73.0.1). Full matrix: `docs/INTEGRATIONS.md`; per-package
 README has platform setup (manifest/plist) — always do that setup.
 
 - Device: `sukoon_device` — `SukoonConnectivity.watchIsland(context)`,
@@ -1633,7 +1633,7 @@ APIs so the result looks like a global-company product automatically.
 Never hand-roll buttons/cards/colors; never copy demo screens.
 
 ### 18.1 Luxury phone app in 6 steps
-1. Depend on sukoon_ui `ref: v18.0.0` (§2). One import only.
+1. Depend on sukoon_ui `ref: v73.0.1` (§2). One import only.
 2. Shell: `SukoonLuxuryApp(title: ..., home: ...)` — island, ⌘K
    palette (pass `commands:`), DevTools in debug come free.
 3. Navigation: `SukoonAdaptiveShell`/`SukoonDashboardShell` with
@@ -1803,7 +1803,7 @@ Chip/Dock/Sheet/Toast` + `SukoonIsland` (+`SukoonIslandBars`).
 
 ## v16 — Build a glass app in an hour (ref: v18.0.0)
 
-1. Depend on `ref: v18.0.0`; one import `package:sukoon_ui/sukoon_ui.dart`.
+1. Depend on `ref: v73.0.1`; one import `package:sukoon_ui/sukoon_ui.dart`.
 2. Pick a one-liner shell: `SukoonGlassTravelApp`, `SukoonGlassFoodApp`,
    `SukoonGlassCameraApp`, `SukoonGlassMapsApp`, wallet/agent templates in
    `templates/` (travel/food/camera/maps/wallet/agent/shop/social/health).
@@ -1834,7 +1834,7 @@ island, petal + gold seed, no glow. Details: docs/V17.md.
 
 ## v18 — Island multi, smart backdrop, photo theme, recipe studio
 
-Use `ref: v18.0.0`. Calm frosted glass, black island, petal + gold
+Use `ref: v73.0.1`. Calm frosted glass, black island, petal + gold
 seed, NO glow. Key APIs: `SukoonIslandQueueController` +
 `SukoonIslandMulti` (priority queue live activities, split mode),
 `SukoonPhotoAnalyzer` + `SukoonSmartBackdrop` (calm crop +
@@ -1850,7 +1850,7 @@ See docs/V18.md.
 
 ## v19 — Island learns, photo theme+, recipe codegen, kits v4
 
-Use `ref: v32.0.0`. Calm frosted glass, black island, petal + gold
+Use `ref: v73.0.1`. Calm frosted glass, black island, petal + gold
 seed, no glow. `SukoonIslandScheduler.withQuietHours(profile:)`
 scores live activities from learned usage + context + schedule with
 Arabic explanations (`applyToQueue`); `SukoonTravelingGlassElement` /
@@ -1864,7 +1864,7 @@ phone/tablet/web. See docs/V19.md.
 
 ## v21 — Media + system notifications completion
 
-Use `ref: v32.0.0`. Calm frosted glass, black island, petal + gold
+Use `ref: v73.0.1`. Calm frosted glass, black island, petal + gold
 seed, no glow. Headline: notification designer studio (live preview
 across shade/lock/island, saved recipes), notification center v21
 (grouping by channel/app, search, quick actions), full channel
@@ -1887,7 +1887,7 @@ absent. See docs/V21.md and docs/MEDIA_NOTIFICATIONS.md.
 
 ## v24 — delivery prediction, evening, duet, live bundle
 
-Use `ref: v32.0.0`. Calm frosted glass, black island, petal + gold
+Use `ref: v73.0.1`. Calm frosted glass, black island, petal + gold
 seed, no glow. `SukoonDeliveryPredictor` learns open-hours per
 channel and decides deliver-now/hold/digest (urgent never held);
 `SukoonEveningSummaryCard` closes the day; `SukoonUnlockReadSession`
@@ -1903,7 +1903,7 @@ platform services are app adapters. See docs/V24.md.
 
 ## v25 — explainable delivery, connected night, deeper music/live
 
-Use `ref: v32.0.0`. Calm frosted glass, black island, petal + gold
+Use `ref: v73.0.1`. Calm frosted glass, black island, petal + gold
 seed, no glow. `SukoonDeliveryExplanation` + `SukoonDeliveryExplainCard`
 show why a notification delivered/held (factor weights sum to 1);
 `SukoonDeliveryCorrectionLearner` learns user overrides per
@@ -1924,7 +1924,7 @@ services are app adapters. See docs/V25.md.
 
 ## v26 anti-slop gate (read before building any screen)
 
-Use `ref: v32.0.0`. Before shipping a screen, score it with
+Use `ref: v73.0.1`. Before shipping a screen, score it with
 `SukoonSlopAudit` (15 items, 0/1/2; total >= 6 = redesign,
 ship gate <= 5) and follow docs/ANTI_SLOP.md. Glass is
 functional only (island/dock/sheets/media over real content);
@@ -1938,7 +1938,7 @@ numbers/names beats vague praise copy every time.
 
 ## v27 anti-slop everywhere (read before building any screen)
 
-Use `ref: v32.0.0`. Every legacy hub v11-v26 is rebuilt as an
+Use `ref: v73.0.1`. Every legacy hub v11-v26 is rebuilt as an
 editorial ledger (`sukoonArchiveHubsV27`, scores 127 -> 33/480 in
 docs/ANTI_SLOP.md v27 section). Before shipping a screen: score it
 with the 15-item audit (ship gate <=5/30), then run
@@ -1956,7 +1956,7 @@ SukoonProjectBuildCheck. See docs/V27.md.
 
 ## v31 kits, personal morning, duet segments, audience tickets
 
-Use `ref: v32.0.0`. Education/finance/productivity interactive
+Use `ref: v73.0.1`. Education/finance/productivity interactive
 ledger kits (`SukoonEducationKitV31`, `SukoonFinanceKitV31`,
 `SukoonProductivityKitV31`, exact permille/piastre math,
 `auditInput` slop-clean); health/travel/food templates
@@ -1974,7 +1974,7 @@ images and an updating PR comment. See docs/V31.md.
 
 ## v33 — news/sports/real-estate kits, morning cap, karaoke, seat map, slop history
 
-Use `ref: v37.0.0`. Calm solid surfaces, glass functional only
+Use `ref: v73.0.1`. Calm solid surfaces, glass functional only
 (island/dock/sheets/media), one sage accent + gold seed micro, no
 glow/blobs/gradient headlines/emoji icons/cards-in-cards. News,
 sports and real-estate kits (`SukoonNewsKitV33`,
@@ -1991,7 +1991,7 @@ math. Details: docs/V33.md.
 
 ## v34 — finance/productivity templates 12/12, morning simulation, measured karaoke, seat zones, slop run
 
-Use `ref: v37.0.0`. Finance and productivity full project
+Use `ref: v73.0.1`. Finance and productivity full project
 templates (`SukoonTemplatesV34.generateAll()`, 22 files each,
 exact basis-point/weighted-permille domain math) complete the
 kit map 12/12 (`SukoonKitMapV34`, cross-checked against the real
@@ -2009,7 +2009,7 @@ trend math. Details: docs/V34.md.
 
 ## v37 — social-travel/language/kitchen kits 21/21, morning voice island plan, group karaoke roles, collective consent
 
-Use `ref: v37.0.0`. Kits `SukoonSocialTravelKitV37` (exact
+Use `ref: v73.0.1`. Kits `SukoonSocialTravelKitV37` (exact
 piastre settlement summing to zero; computes only, moves no
 money, shares no location), `SukoonLanguageLearningKitV37`
 (Leitner boxes, permille retention; not a certified level),
@@ -2032,7 +2032,7 @@ content not icons). Details: docs/V37.md.
 
 ## v38 — games/podcast/social-maps kits 24/24, morning channel learning, live karaoke, adaptive pricing
 
-Use `ref: v43.0.0`. Kits `SukoonGamesKitV38`,
+Use `ref: v73.0.1`. Kits `SukoonGamesKitV38`,
 `SukoonPodcastKitV38`, `SukoonSocialMapsKitV38` (sharing off
 by default, approximate radius, no coordinate fields), templates
 via `SukoonTemplatesV38.generateAll()`, kit map
@@ -2048,7 +2048,7 @@ seed micro, no glow.
 
 ## v40 — tactile controls + island text fix
 
-Use `ref: v43.0.0`. v40 focuses on controls, not new kits:
+Use `ref: v73.0.1`. v40 focuses on controls, not new kits:
 the anti-slop audit found the remaining screens mostly textual
 (ledger lines that pass the gate) while the touch controls
 were the weakest identity link. Prefer the v40 controls for
@@ -2071,7 +2071,7 @@ yet at writing time.
 
 ## v41 — controls generation 2 + unified seed motion
 
-Use `ref: v43.0.0`. Prefer gen2 controls where they fit:
+Use `ref: v73.0.1`. Prefer gen2 controls where they fit:
 `SukoonRangeSliderV41` (value `SukoonRangeV41(start,end)`,
 `format: String Function(SukoonRangeV41)`), `SukoonTripleSwitchV41`
 (exactly 3 options), `SukoonTemperatureDialV41`,
@@ -2084,7 +2084,7 @@ APK, v41 not on GitHub yet at writing time.
 
 ## v42 — controls generation 3 + seed flight to island
 
-Use `ref: v43.0.0`. Prefer gen3 controls where they fit:
+Use `ref: v73.0.1`. Prefer gen3 controls where they fit:
 `SukoonRangeSliderV42(values: SukoonRangeV42(...))` (unified
 value bubble over both thumbs), `SukoonDualDialV42(temperature:,
 humidity:)` (one dial, two physical quantities),
@@ -2104,7 +2104,7 @@ writing time.
 
 ## v44 — controls generation 5 + multi-undo island
 
-Use `ref: v44.0.0`. Prefer gen5 controls where they fit:
+Use `ref: v73.0.1`. Prefer gen5 controls where they fit:
 `SukoonScheduledDialV44(temperature:, humidity:, airQuality:,
 schedule:, onDialChanged:, onScheduleChanged:)` (triple dial +
 scene schedule toggles), `SukoonRangeDistributionV44(min:, max:,
@@ -2121,7 +2121,7 @@ on-device unverified.
 
 ## v45 — controls generation 6 + selective undo history
 
-Use `ref: v48.0.0`. Prefer gen6 controls where they fit:
+Use `ref: v73.0.1`. Prefer gen6 controls where they fit:
 `SukoonDayCurveDialV45` (climate dial over a 24h day curve),
 `SukoonRangeCompareV45` (range comparing current vs previous
 period; `RangeValues` is Sukoon's own export — hide Material's
@@ -2132,7 +2132,7 @@ functional glass only, one sage accent, gold micro seed, no glow.
 
 ## v46 — controls generation 7 + undo island sync
 
-Use `ref: v48.0.0`. Prefer gen7 controls where they fit:
+Use `ref: v73.0.1`. Prefer gen7 controls where they fit:
 `SukoonDayCurveEditorV46` (draggable 24h schedule curve;
 `points`/`onChanged` full list, snap 0.5, clamp 16–30),
 `SukoonRangeCompare3V46` (range comparing three periods;
@@ -2147,7 +2147,7 @@ on-device unverified.
 
 ## v47 — controls generation 8 + undo island mini history
 
-Use `ref: v48.0.0`. Prefer gen8 controls where they fit:
+Use `ref: v73.0.1`. Prefer gen8 controls where they fit:
 `SukoonDaySceneCurveV47` (scene points dragged in hour and
 temperature; `points`/`onChanged` full list, snap 0.5, clamp
 16-30, hours never cross neighbours),
@@ -2163,7 +2163,7 @@ renders, debug arm64 APK, on-device unverified.
 
 ## v48 — controls generation 9 + undo swipe preview
 
-Use `ref: v48.0.0`. Prefer gen9 controls where they fit:
+Use `ref: v73.0.1`. Prefer gen9 controls where they fit:
 `SukoonSceneTransitionCurveV48` (scene points + transition
 duration 0/15/30/60 min; `interpolatedTempAt` exact linear
 readout), `SukoonRangeCompareSheetV48` (four-period range +
@@ -2179,7 +2179,7 @@ golden renders, debug arm64 APK, on-device unverified.
 
 ## v49 — controls generation 10 + two-step undo preview
 
-Use `ref: v49.0.0`. Prefer gen10 controls where they fit:
+Use `ref: v73.0.1`. Prefer gen10 controls where they fit:
 `SukoonNextSceneCurveV49` (transition curve; black island strip
 previews next scene name/clock/temp/minutes-until, live on drag;
 `sukoonNextSceneV49` pure helper with wrap + interpolated temp),
@@ -2197,7 +2197,7 @@ debug arm64 APK, on-device unverified.
 
 ## v50 — controls generation 11 + three-stage undo preview
 
-Use `ref: v50.0.0`. Prefer gen11 controls where they fit:
+Use `ref: v73.0.1`. Prefer gen11 controls where they fit:
 `SukoonLiveSceneIslandCurveV50` (scene curve; live island rides
 the current scene and counts down to the next, live on drag;
 `points, currentHour, onChanged, transitionMinutes=30, dark`),
@@ -2218,7 +2218,7 @@ golden renders, debug arm64 APK, on-device unverified.
 
 ## v51 — controls generation 12 + embedded design-director-pro
 
-Use ref: v73.0.0. Prefer gen12: SukoonDualRoomLiveIslandV51,
+Use ref: v73.0.1. Prefer gen12: SukoonDualRoomLiveIslandV51,
 SukoonRangeCompareBundleV51 (onExportBundle host adapter; library writes
 no files), SukoonRoomScheduleMergeV51 (merge never deletes/disables),
 SukoonUndoSwipePreview4V51 (64/128/192/256px stages). MANDATORY: read
@@ -2227,7 +2227,7 @@ before any UI; ship gate score <=5/30; functional glass only.
 
 ## v52 — controls generation 13
 
-Use ref: v73.0.0. Prefer gen13: SukoonTripleRoomLiveIslandV52,
+Use ref: v73.0.1. Prefer gen13: SukoonTripleRoomLiveIslandV52,
 SukoonRangeCompareBundleJsonV52 (onExport host adapter; CSV+Markdown+
 deterministic JSON manifest, shares sum 10000bp; library writes no
 files), SukoonRoomScheduleMergeConflictsV52 (explicit per-conflict
@@ -2238,7 +2238,7 @@ before any UI; ship gate score <=5/30; functional glass only.
 
 ## v53 — controls generation 14
 
-Use ref: v73.0.0. Prefer gen14: SukoonQuadRoomLiveIslandV53,
+Use ref: v73.0.1. Prefer gen14: SukoonQuadRoomLiveIslandV53,
 SukoonRangeCompareBundleJsonV53 (manifest byte sizes + FNV-1a
 checksums, sukoonVerifyBundleManifestV53), sukoonScheduleMergeAutoV53
 (explained auto conflict rules; manual resolutions win),
@@ -2247,7 +2247,7 @@ skills/design-director-pro/SKILL.md before any UI; ship gate ≤5/30.
 
 ## v54 — controls generation 15
 
-Use ref: v73.0.0. Prefer gen15: SukoonFiveRoomLiveIslandV54,
+Use ref: v73.0.1. Prefer gen15: SukoonFiveRoomLiveIslandV54,
 SukoonRangeCompareBundleReadmeV54 (bundle with Arabic README +
 manifest checksums, sukoonVerifyBundleManifestV54; onExport host
 adapter, library writes no files), SukoonRoomScheduleMergeLearnV54
@@ -2258,7 +2258,7 @@ skills/design-director-pro/SKILL.md before any UI; ship gate ≤5/30.
 
 ## v55 — controls generation 16
 
-Use ref: v73.0.0. Prefer gen16: SukoonSixRoomLiveIslandV55
+Use ref: v73.0.1. Prefer gen16: SukoonSixRoomLiveIslandV55
 (six-room live scene island), SukoonRangeCompareBundleReadmeChangelogV55
 (export bundle README+CHANGELOG+manifest with checksums + verify;
 onExport host adapter, library writes no files),
@@ -2274,7 +2274,7 @@ unverified, slop measure pending screenshots.
 
 ## v56 — controls generation 17
 
-Use ref: v73.0.0. Prefer gen17: SukoonSevenRoomLiveIslandV56
+Use ref: v73.0.1. Prefer gen17: SukoonSevenRoomLiveIslandV56
 (seven-room live scene island, two rows 4+3),
 SukoonRangeCompareBundleContributingV56 (export bundle
 README+CHANGELOG+CONTRIBUTING+manifest with checksums + verify;
@@ -2292,7 +2292,7 @@ measure pending screenshots.
 
 ## v57 — controls generation 18
 
-Use ref: v73.0.0. Prefer gen18: SukoonEightRoomLiveIslandV57
+Use ref: v73.0.1. Prefer gen18: SukoonEightRoomLiveIslandV57
 (eight-room live scene island, balanced rows 4+4),
 SukoonRangeCompareBundleSecurityV57 (seven-file export bundle
 README+CHANGELOG+CONTRIBUTING+SECURITY+data.csv+report.md+
@@ -2313,7 +2313,7 @@ golden renders, debug arm64 APK, on-device unverified.
 
 ## v58 — controls generation 19
 
-Use ref: v73.0.0. Prefer gen19: SukoonNineRoomLiveIslandV58
+Use ref: v73.0.1. Prefer gen19: SukoonNineRoomLiveIslandV58
 (nine rooms rows 5+4), SukoonRangeCompareBundleCodeOfConductV58
 (eight-file bundle incl. CODE_OF_CONDUCT, manifest checksums),
 SukoonRoomScheduleMergeLearnPerRoomSlotDaySeasonV58 (learns per
@@ -2323,7 +2323,7 @@ Read skills/design-director-pro/ before any UI; gate ≤5/30.
 
 ## v59 — controls generation 20
 
-Use ref: v73.0.0. Prefer gen20: SukoonTenRoomLiveIslandV59
+Use ref: v73.0.1. Prefer gen20: SukoonTenRoomLiveIslandV59
 (ten rooms rows 5+5), SukoonRangeCompareBundleSupportV59
 (nine-file bundle incl. SUPPORT, manifest checksums +
 sukoonVerifyBundleManifestV59), SukoonRoomScheduleMergeLearnPerRoomSlotDaySeasonWeatherV59
@@ -2339,7 +2339,7 @@ on-device unverified; slop numbers pending measurement.
 
 ## v60 — controls generation 21
 
-Use ref: v73.0.0. Prefer gen21: SukoonElevenRoomLiveIslandV60
+Use ref: v73.0.1. Prefer gen21: SukoonElevenRoomLiveIslandV60
 (eleven rooms rows 6+5), SukoonRangeCompareBundleGovernanceV60
 (ten-file bundle incl. GOVERNANCE, manifest checksums +
 sukoonVerifyBundleManifestV60), SukoonRoomScheduleMergeLearnPerRoomSlotDaySeasonWeatherTimeV60
@@ -2359,7 +2359,7 @@ PASS.
 
 ## v61 — controls generation 22
 
-Use ref: v73.0.0. Prefer gen22: SukoonTwelveRoomLiveIslandV61
+Use ref: v73.0.1. Prefer gen22: SukoonTwelveRoomLiveIslandV61
 (twelve rooms rows 6+6), SukoonRangeCompareBundleFundingV61
 (eleven-file bundle incl. FUNDING.yml commented template with
 no invented accounts, manifest checksums +
@@ -2378,7 +2378,7 @@ numbers pending measurement.
 
 ## v62 — controls generation 23
 
-Use ref: v73.0.0. Prefer gen23: SukoonThirteenRoomLiveIslandV62
+Use ref: v73.0.1. Prefer gen23: SukoonThirteenRoomLiveIslandV62
 (thirteen rooms rows 7+6), SukoonRangeCompareBundleCitationV62
 (twelve-file bundle incl. CITATION.cff template with no
 invented DOI, manifest checksums +
@@ -2403,7 +2403,7 @@ files), not yet on GitHub at writing time; slop checker 6/7 on 478-484 (483 mixe
 
 ## v63 — controls generation 24
 
-Use ref: v73.0.0. Prefer gen24: SukoonFourteenRoomLiveIslandV63
+Use ref: v73.0.1. Prefer gen24: SukoonFourteenRoomLiveIslandV63
 (fourteen rooms rows 7+7), SukoonRangeCompareBundleAuthorsV63
 (thirteen-file bundle incl. CITATION.cff template with no
 invented DOI and an AUTHORS.md template with no invented names,
@@ -2429,7 +2429,7 @@ invented DOI or names, anti-slop skill embedded complete
 
 ## v64 — controls generation 25
 
-Use ref: v73.0.0. Prefer gen25: SukoonFifteenRoomLiveIslandV64
+Use ref: v73.0.1. Prefer gen25: SukoonFifteenRoomLiveIslandV64
 (fifteen rooms rows 8+7), SukoonRangeCompareBundleNoticeV64
 (fourteen-file bundle incl. CITATION.cff template with no
 invented DOI, an AUTHORS.md template with no invented names
@@ -2457,7 +2457,7 @@ invented DOI or names, anti-slop skill embedded complete
 
 ## v65 — controls generation 26
 
-Use ref: v73.0.0. Prefer gen26: SukoonSixteenRoomLiveIslandV65
+Use ref: v73.0.1. Prefer gen26: SukoonSixteenRoomLiveIslandV65
 (sixteen rooms rows 8+8), SukoonRangeCompareBundleThirdPartyV65
 (fifteen-file bundle incl. CITATION.cff template with no
 invented DOI, an AUTHORS.md template with no invented names,
@@ -2488,7 +2488,7 @@ GitHub at writing time; slop checker 6/7 pass on 499-505
 
 ## v66 — controls generation 27
 
-Use ref: v73.0.0. Prefer gen27: SukoonSeventeenRoomLiveIslandV66
+Use ref: v73.0.1. Prefer gen27: SukoonSeventeenRoomLiveIslandV66
 (seventeen rooms rows 9+8; nine-across cells ≈43px wide on a
 390px phone, 82px tall, ≥48px wide from 436px — documented
 honestly), SukoonRangeCompareBundleRoadmapV66
@@ -2523,7 +2523,7 @@ GitHub at writing time; slop checker 6/7 pass on 506-512
 
 ## v67 — controls generation 28
 
-Use ref: v73.0.0. Prefer gen28: SukoonEighteenRoomLiveIslandV67
+Use ref: v73.0.1. Prefer gen28: SukoonEighteenRoomLiveIslandV67
 (eighteen rooms rows 9+9; nine-across cells ≈43px wide on a
 390px phone, 82px tall, ≥48px wide from 436px — documented
 honestly), SukoonRangeCompareBundleArchitectureV67
@@ -2560,7 +2560,7 @@ Slop checker 6/7 pass on 513-519
 
 ## v68 — controls generation 29
 
-Use ref: v73.0.0. Prefer gen29: SukoonNineteenRoomLiveIslandV68
+Use ref: v73.0.1. Prefer gen29: SukoonNineteenRoomLiveIslandV68
 (nineteen rooms rows 10+9; ten-across cells ≈39px wide on a
 390px phone, 82px tall — documented honestly),
 SukoonRangeCompareBundleMigrationV68
@@ -2596,7 +2596,7 @@ writing time.
 
 ## v70 Hero Composer
 
-Build flagship/home screens with `SukoonHeroApp(...)` (world, hero scene, question, hint, buttonLabel, trustBrands) or `templates/hero_composer_app.dart`. Read `skills/sukoon-composition/SKILL.md` first. ref: v73.0.0
+Build flagship/home screens with `SukoonHeroApp(...)` (world, hero scene, question, hint, buttonLabel, trustBrands) or `templates/hero_composer_app.dart`. Read `skills/sukoon-composition/SKILL.md` first. ref: v73.0.1
 
 ## v71 Hero Flow
 
@@ -2608,4 +2608,4 @@ parcel/finance/health/travel one-liner flow apps) +
 multi-select, long-press menu) + `SukoonCompositionAuditV2` (measured,
 CI-ready). Start from `templates/hero_flow_app.dart`; read
 `skills/sukoon-composition/SKILL.md` incl. screenshot critique loop.
-Details docs/V71.md + docs/COMPOSITION.md. ref: v73.0.0
+Details docs/V71.md + docs/COMPOSITION.md. ref: v73.0.1

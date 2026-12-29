@@ -12,6 +12,15 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  install-refs:
+    name: Install refs match pubspec version
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # An agent copying the install snippet must get the current
+      # release, not a stale tag. Historical changelog lines exempt.
+      - run: python3 tool/check_install_refs.py
+
   flutter-core:
     name: Flutter core (analyze + test)
     runs-on: ubuntu-latest

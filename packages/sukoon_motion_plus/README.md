@@ -26,11 +26,11 @@ dependencies:
   sukoon_ui:
     git:
       url: https://github.com/sasahussein01/sukoon-ui.git
-      ref: v13.0.0
+      ref: v73.0.1
   sukoon_motion_plus:
     git:
       url: https://github.com/sasahussein01/sukoon-ui.git
-      ref: v13.0.0
+      ref: v73.0.1
       path: packages/sukoon_motion_plus
 ```
 

@@ -8,7 +8,7 @@ v73). `SukoonSimulatedSystemBars` is screenshot-only
 Use real transparent bars: `SukoonSystemBars`/`SukoonEdgeScaffold`.
 v73 also adds Arabic utilities/validators, zakat/hijri/qibla,
 async helpers, calm data widgets, six optional adapter packages
-(auth/forms/db/observe/camera/pay) — see `docs/V73.md`, ref v73.0.0.
+(auth/forms/db/observe/camera/pay) — see `docs/V73.md`, ref v73.0.1.
 
 ---
 ## ⛔ v72 System Bars + Motion — أشرطة شفافة وحركة هادية / EDGE-TO-EDGE + CALM MOTION
@@ -86,7 +86,7 @@ Workflow: plan -> design -> build -> verify -> anti-slop gate (<=5/30).
 >   sukoon_ui:
 >     git:
 >       url: https://github.com/sasahussein01/sukoon-ui.git
->       ref: v32.0.0
+>       ref: v73.0.1
 > ```
 > Minimal app: `SukoonApp(island: true, preset: SukoonPreset.sukoon,
 > locale: Locale('ar'), home: HomeScreen())`.
@@ -255,7 +255,7 @@ Workflow: plan -> design -> build -> verify -> anti-slop gate (<=5/30).
 
 ## Key facts for agents
 
-- Version: 32.0.0 (`ref: v32.0.0`). Dart SDK ^3.13.0, Flutter >=3.47.0.
+- Version: 73.0.1 (`ref: v73.0.1`). Dart SDK ^3.13.0, Flutter >=3.47.0.
 - Presets: sukoon, ocean, sunset, violet, rose, mono, aurora, pearl,
   midnight, onyxOlive (fintech dark). Each has light + dark schemes.
 - `SukoonApp(island: true)` is required for island/live activities.
@@ -367,6 +367,6 @@ Workflow: plan -> design -> build -> verify -> anti-slop gate (<=5/30).
 > v67.0.0: controls generation 28 (SukoonEighteenRoomLiveIslandV67 eighteen-room live scene island rows 9+9, SukoonRangeCompareBundleArchitectureV67 seventeen-file export bundle with ARCHITECTURE.md template no invented structure + manifest checksums + verify, SukoonRoomScheduleMergeLearnPerRoomSlotDaySeasonWeatherTimePresenceLightingActivityMoodEnergyFocusNoiseV67 merge learning per room+slot+weekday+season+weather+time bucket+presence+lighting+activity+mood+energy+focus+noise with SukoonNoiseV67 {quiet, soft, moderate, loud}, SukoonUndoSwipePreview20V67 undo swipe previewing twenty stages); sweets-shop/furniture-store/night-garden (dark) hubs recomposed; design-director-pro anti-slop skill embedded complete at skills/design-director-pro/ (802 files) with mandatory agent entry points. Use ref: v73.0.0. Details docs/V67.md.
 > v69.0.0: controls generation 29 (SukoonNineteenRoomLiveIslandV68 nineteen-room live scene island rows 10+9, SukoonRangeCompareBundleMigrationV68 eighteen-file export bundle with MIGRATION.md template no invented versions/dates/steps + manifest checksums + verify, SukoonRoomScheduleMergeLearnPerRoomSlotDaySeasonWeatherTimePresenceLightingActivityMoodEnergyFocusNoiseHumidityV68 merge learning per room+slot+weekday+season+weather+time bucket+presence+lighting+activity+mood+energy+focus+noise+humidity with SukoonHumidityV68 {dry, balanced, humid, saturated}, SukoonUndoSwipePreview21V68 undo swipe previewing twenty-one stages); auto-workshop/fish-shop/pool-night (dark) hubs recomposed; design-director-pro anti-slop skill embedded complete at skills/design-director-pro/ (802 files) with mandatory agent entry points. Use ref: v73.0.0. Details docs/V68.md.
 
-v70: SukoonHeroApp composition system; read skills/sukoon-composition/SKILL.md before home/landing screens. ref: v73.0.0
+v70: SukoonHeroApp composition system; read skills/sukoon-composition/SKILL.md before home/landing screens. ref: v73.0.1
 
-v71: SukoonHeroSceneV2 animated hero + SukoonHeroFlow full flow with states + SukoonLogoSheetDialogV2 + SukoonCompositionAuditV2; templates/hero_flow_app.dart; read skills/sukoon-composition/SKILL.md (screenshot critique loop) before home/landing screens. ref: v73.0.0
+v71: SukoonHeroSceneV2 animated hero + SukoonHeroFlow full flow with states + SukoonLogoSheetDialogV2 + SukoonCompositionAuditV2; templates/hero_flow_app.dart; read skills/sukoon-composition/SKILL.md (screenshot critique loop) before home/landing screens. ref: v73.0.1

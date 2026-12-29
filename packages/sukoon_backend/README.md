@@ -25,11 +25,11 @@ dependencies:
   sukoon_ui:
     git:
       url: https://github.com/sasahussein01/sukoon-ui.git
-      ref: v10.0.0
+      ref: v73.0.1
   sukoon_backend:
     git:
       url: https://github.com/sasahussein01/sukoon-ui.git
-      ref: v10.0.0
+      ref: v73.0.1
       path: packages/sukoon_backend
 ```
 
