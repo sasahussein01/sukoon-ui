@@ -90,7 +90,7 @@ jobs:
             screenshots
             docs/screenshots
           sparse-checkout-cone-mode: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       # Optional fast PNG decode; stdlib decoder is the fallback.
