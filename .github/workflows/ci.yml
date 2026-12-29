@@ -16,7 +16,7 @@ jobs:
     name: Install refs match pubspec version
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # An agent copying the install snippet must get the current
       # release, not a stale tag. Historical changelog lines exempt.
       - run: python3 tool/check_install_refs.py
@@ -25,7 +25,7 @@ jobs:
     name: Flutter core (analyze + test)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: subosito/flutter-action@v2
         with:
           # Pinned: unpinned stable broke CI silently on SDK updates.
@@ -50,7 +50,7 @@ jobs:
     name: Flutter packages (analyze + test)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: subosito/flutter-action@v2
         with:
           # Pinned: unpinned stable broke CI silently on SDK updates.
@@ -83,7 +83,7 @@ jobs:
     name: Web + React Native (tsc)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -103,7 +103,7 @@ jobs:
     name: Bundle-size report
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

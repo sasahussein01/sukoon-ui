@@ -76,13 +76,13 @@ jobs:
       pull-requests: write
     steps:
       - name: Checkout PR head
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       # Base-branch screenshots only (sparse): the baseline half
       # of the diff. Missing dirs on the base are fine — the
       # resolve step below detects that and runs honestly.
       - name: Checkout base screenshots (baseline)
         if: github.event_name == 'pull_request'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.event.pull_request.base.sha }}
           path: _slop_base
